@@ -70,18 +70,18 @@ spec={
  "2b_melodia_circulo_24edo.png":dict(drop=[0]),
  "3a_sintesis_ciclos_metricos.png":dict(drop=[0]),
  "3c_sintesis_corpus_por_bloque.png":dict(drop=[0,1]),
- "g_campos_tiempo.png":dict(drop=[0,15,16,17]),
+ "g_campos_tiempo.png":dict(drop=[0],drop_last=3),   # título; barra de color y su rótulo
  "g_campos_resumen.png":dict(drop=[0,1]),
  "g_ciclos_metricos.png":dict(drop=[0,1,2,13]),
  "g_radar_ritmico.png":dict(drop=[0,1,9],rects=[(2,300,560,630)]),
- "bucle_compas.png":dict(drop=[0,1,10,11,12]),
+ "bucle_compas.png":dict(drop=[0,1],drop_last=3),
  "g_clasificacion_detalle.png":dict(drop=[0,4,5,6]),
  "g_equivalencias_edo.png":dict(drop=[0,1,4]),
  "g_matriz_rock_pop.png":dict(drop=[0]),
  "g_perfil.png":dict(drop=[0,1,4,7,10,13,16,17,18]),
- "g_tarjetas_1.png":dict(drop=[0,1,2]),
- "g_tarjetas_2.png":dict(drop=[3]),
- "g_verosimilitud_matriz.png":dict(drop=[0,1,3]),
+ "g_tarjetas_1.png":dict(drop=[0,1,2],drop_last=1),   # título, subtítulo, clave de colores; nota
+ "g_tarjetas_2.png":dict(drop=[0,1,2],drop_last=1),
+ "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1),
  "g_verosimilitud_mapa.png":dict(drop=[0,1,5],xmax=0.715),
  "g_distancias_estilos.png":dict(top_lines=1,rects=[(1480,5060,1873,5190)]),
  "g_veredictos_estilos_1.png":dict(drop=[0,1,2]),
@@ -91,22 +91,15 @@ spec={
  "g_bloques.png":dict(drop=[0,1,3,4,5]),  # la fila n= se monta con el rótulo del eje
  "g_bloques_sintesis.png":dict(drop=[0,1,2,3,4]),
 }
-for g in ("kg","zappa","kc","gg"): spec[f"g_comparar_{g}.png"]=dict(drop=[0,5])
+for g in ("kg","zappa","kc","gg"): spec[f"g_comparar_{g}.png"]=dict(drop=[0],drop_last=1)   # título; nota al pie
 for s in ["mata_zyklek","fabienk","sarniezz","yor_zarad","utzp"]: spec[f"{s}_radar_estilos.png"]=dict(drop=[0,1,5])
 for s in SONGS:
     spec[f"{s}_tira_de_ciclos.png"]=dict(drop=[0,1])
-    spec[f"{s}_circulo_armonico.png"]=dict(drop=[0],drop_last=1,rects=[(-320,0,0,0)])  # se ajusta abajo
+    spec[f"{s}_circulo_armonico.png"]=dict(drop=[0],drop_last=1)   # título y pie; ya viene sin clave de colores
 spec["sarniezz_mapa_ciclos.png"]=dict(drop=[0])
 only=sys.argv[1:]
 for n,kw in spec.items():
     if only and n not in only: continue
-    if n.endswith("circulo_armonico.png"):
-        a=Image.open(path(n)); W=a.width; b=bands(np.array(a.convert("RGB")))
-        arr=np.array(a.convert("RGB")).astype(int); y0,y1=b[1][0]-4,b[2][1]+4
-        # la clave empieza en la muestra azul de «Fundamentales», en la mitad derecha
-        blue=(np.abs(arr[y0:y1,W//2:]-[44,120,215]).sum(2)<60).any(0)
-        x0=W//2+int(np.argmax(blue))-6 if blue.any() else W-315
-        kw=dict(drop=[0],drop_last=1,rects=[(540,55,840,142)] if n.startswith("sarniezz") else [(x0,y0,W,y1)])
     print(n, proc(n,**kw))
 for s in SONGS:
     if not only or f"{s}_tarjeta.png" in only: print(s, tarjeta(f"{s}_tarjeta.png"))

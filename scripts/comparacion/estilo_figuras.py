@@ -7,6 +7,8 @@ Uso dentro de un script de scripts/comparacion/:
     ...
     guardar(fig, "outputs/ejemplo.png")        # avisa si algún texto se monta o se sale
 
+Al importarse, el módulo activa activar_letra_ejes(): toda figura agranda la letra de sus ejes al guardarse.
+
 La figura tiene tres franjas: encabezado (título y subtítulo), cuerpo (los gráficos) y pie (nota). El alto del
 encabezado y del pie se calcula en pulgadas a partir del texto, así que no crece con el alto de la figura. Los textos
 largos se parten solos según el ancho. El cuerpo usa el modo «constrained» de matplotlib, que mide etiquetas, títulos,
@@ -42,6 +44,74 @@ TITULO_PT, TEXTO_PT = 16, 9.5
 _MARGEN_IN = 0.22          # aire arriba del título y debajo de la nota
 _INTERLINEA = 1.35
 _ANCHO_LETRA = 0.56        # ancho medio de una letra de DejaVu Sans, en «em»
+
+
+ESCALA_EJES = 1.25         # letra de marcas, rótulos de ejes y barras de color, respecto de la que pide cada gráfica
+
+
+def agrandar_ejes(fig, factor: float | None = None) -> None:
+    """Agranda la letra de los ejes de todas las gráficas de `fig`: las marcas (números y rótulos de las divisiones) y
+    los nombres de los ejes, también los de las barras de color. No toca títulos, leyendas ni textos sobre los datos.
+    Se aplica una sola vez por figura, justo antes de guardarla (lo llama Figure.savefig, ver activar_letra_ejes)."""
+    if getattr(fig, "_ejes_agrandados", False):
+        return
+    fig._ejes_agrandados = True
+    factor = ESCALA_EJES if factor is None else factor
+    if factor == 1:
+        return
+    pendientes, ejes = [fig], []
+    while pendientes:                                   # la figura y sus subfiguras, a cualquier profundidad
+        f = pendientes.pop()
+        ejes += [a for a in getattr(f, "_localaxes", []) if a not in ejes]
+        pendientes += list(getattr(f, "subfigs", []))
+    for a in fig.get_axes():
+        if a not in ejes:
+            ejes.append(a)
+    for ax in ejes:
+        for nombre, eje in (("x", ax.xaxis), ("y", ax.yaxis)):
+            for cuales in ("major", "minor"):
+                marcas = eje.get_ticklabels(which=cuales)
+                if marcas:
+                    ax.tick_params(axis=nombre, which=cuales, labelsize=marcas[0].get_fontsize() * factor)
+            rotulo = eje.label
+            if rotulo.get_text():
+                rotulo.set_fontsize(rotulo.get_fontsize() * factor)
+
+
+def _se_sale(fig) -> bool:
+    """¿Algún texto de la figura queda fuera del lienzo? (pasa al agrandar la letra en figuras con márgenes fijos)."""
+    try:
+        caja = fig.get_tightbbox(fig.canvas.get_renderer())
+    except Exception:                                    # noqa: BLE001
+        return False
+    ancho, alto = fig.get_size_inches()
+    return caja.x0 < -0.01 or caja.y0 < -0.01 or caja.x1 > ancho + 0.01 or caja.y1 > alto + 0.01
+
+
+def activar_letra_ejes() -> None:
+    """Hace que toda figura de matplotlib agrande la letra de sus ejes (agrandar_ejes) al guardarse, y que
+    tight_layout la agrande antes de repartir el espacio. Si al agrandar algún texto se sale del lienzo (figuras con
+    márgenes fijos), la imagen se guarda con el borde ajustado al contenido (bbox_inches="tight")."""
+    from matplotlib.figure import Figure
+    if getattr(Figure, "_letra_ejes_activa", False):
+        return
+    guardar_original = Figure.savefig
+
+    def savefig(self, *args, **kwargs):
+        agrandar_ejes(self)
+        if "bbox_inches" not in kwargs and _se_sale(self):
+            kwargs.update(bbox_inches="tight", pad_inches=0.12)
+        return guardar_original(self, *args, **kwargs)
+
+    repartir_original = Figure.tight_layout
+
+    def tight_layout(self, *args, **kwargs):
+        agrandar_ejes(self)
+        return repartir_original(self, *args, **kwargs)
+
+    Figure.savefig = savefig
+    Figure.tight_layout = tight_layout
+    Figure._letra_ejes_activa = True
 
 
 def preparar() -> None:
@@ -194,6 +264,7 @@ def guardar(fig, ruta: str, dpi: int = 200) -> list[str]:
     """Revisa la distribución, guarda la imagen y cierra la figura; devuelve los problemas encontrados."""
     import matplotlib.pyplot as plt
 
+    agrandar_ejes(fig)                                  # antes de revisar, para medir con la letra final
     problemas = revisar(fig)
     fig.savefig(ruta, dpi=dpi, facecolor=FONDO)
     plt.close(fig)
@@ -201,3 +272,6 @@ def guardar(fig, ruta: str, dpi: int = 200) -> list[str]:
     for p in problemas:
         print(f"   aviso de distribución: {p}")
     return problemas
+
+
+activar_letra_ejes()

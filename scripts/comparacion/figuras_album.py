@@ -373,7 +373,7 @@ def dibujar_circulo(ax, alt: np.ndarray, tr: np.ndarray, titulo: str, grande: bo
         ax.scatter([x], [y], s=12 * escala + esc * p[d], color=CAMPO_Q if d % 2 else CAMPO_REG, edgecolor=FONDO, linewidth=1.2, zorder=3,
                    alpha=0.95 if p[d] > 0.005 else 0.25)
         f = 1.17 if d % 2 == 0 else 0.80
-        ax.text(x * f, y * f, grado24(d), ha="center", va="center", fontsize=tam_grado or (8.5 if grande else 7.2) * letra,
+        ax.text(x * f, y * f, grado24(d), ha="center", va="center", fontsize=tam_grado or (10 if grande else 8.6) * letra,
                 color=TINTA if p[d] >= 0.02 else MUTED, fontweight="bold" if p[d] >= 0.08 else "normal")
     cuartos = 100 * p[1::2].sum()
     ax.set_title(f"{titulo}{' · ' if una_linea else '\n'}¼ de tono {cuartos:.0f} %", fontsize=tam_titulo or (10.5 if grande else 8.5) * letra, color=TINTA,
@@ -498,7 +498,8 @@ def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
                ("paso_cuarto", "Pasos de ¼ de tono entre los que tocan un ¼ (%)", None),
                ("dif", "¼ en el pulso − regulares en el pulso (puntos)", "p_pulso")]
     grupos = [("banda", "Vol. II"), ("comparar", "King Gizzard"), ("control", "Primus")]
-    fig, ejes = plt.subplots(1, 3, figsize=(13, 4.6), facecolor=FONDO)
+    alto = max(4.6, 1.9 + 0.2 * len(filas))                 # una fila de letra por canción, sin montarse
+    fig, ejes = plt.subplots(1, 3, figsize=(13, alto), facecolor=FONDO)
     for ax, (k, titulo, pk) in zip(ejes, paneles):
         estilo(ax, grid_x=True)
         piso = [num(f[k]) if k in ("paso_cuarto",) else f[k] for f in filas if f["grupo"] == "control"]
@@ -559,7 +560,7 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
         ax.set_ylim(-0.05, 1.05)
         ax.set_yticks([0, 0.5, 1], ["0", "½", "1"], fontsize=7.5)
         ax.set_title(f"{n} · bucle de {L} corcheas ({L / 2:g} pulsos)", loc="center", fontsize=10.5, fontweight="bold", color=TINTA, pad=12)
-        ax.set_ylabel("Fase del riff / longitud del bucle", fontsize=8.5, color=GRIS, labelpad=12)
+        ax.set_ylabel("Fase del riff /\nlongitud del bucle", fontsize=8.5, color=GRIS, labelpad=12)
         ax.set_xlabel("Tiempo desde el inicio de la canción (min)", fontsize=8.5, color=GRIS, labelpad=12)
     for ax in list(ejes.flat)[len(canciones):]:
         ax.axis("off")

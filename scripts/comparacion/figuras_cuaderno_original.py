@@ -20,6 +20,8 @@ quitó. Las alturas son las escritas (el bajo suena una octava abajo), como las 
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401
+estilo_figuras.ESCALA_EJES = 1.0   # ya tienen letra grande, hecha para las diapositivas
 import argparse
 from pathlib import Path
 

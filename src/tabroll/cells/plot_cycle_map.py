@@ -9,7 +9,7 @@ def plot_cycle_map(groups, duration, filename='mapa_ciclos', layers=None):
     cmap = plt.get_cmap('tab10')
 
     for row, (voice, cycles) in enumerate(groups.items()):
-        ax.text(-0.01 * duration, row, voice, color='white', ha='right', va='center', fontsize=10)
+        ax.text(-0.01 * duration, row, voice, color='white', ha='right', va='center', fontsize=12.5)
 
         for c in cycles:
             ax.add_patch(Rectangle((c.start, row - 0.36), c.end - c.start, 0.72, ec=BG, lw=1, alpha=0.45 if c.doubled >= 0.8 else 1.0,
@@ -20,7 +20,7 @@ def plot_cycle_map(groups, duration, filename='mapa_ciclos', layers=None):
     if layers is not None:                                                         # capas de guitarra: nivel y cambios de loop
         events, level, dt = layers
         row = len(groups)
-        ax.text(-0.01 * duration, row, 'Capas', color='white', ha='right', va='center', fontsize=10)
+        ax.text(-0.01 * duration, row, 'Capas', color='white', ha='right', va='center', fontsize=12.5)
         ax.fill_between(np.arange(len(level)) * dt, row + 0.36, row + 0.36 - 0.72 * np.clip(level, 0, 1), color='0.5', lw=0)
 
         for t, kind in events:

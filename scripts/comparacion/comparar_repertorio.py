@@ -16,6 +16,7 @@ Escribe <salida>.csv, <salida>.json y <salida>.png (distancias de cuartos de ton
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401  (al guardar, agranda la letra de los ejes: estilo_figuras.agrandar_ejes)
 import argparse
 import csv
 import itertools
@@ -122,7 +123,8 @@ def dibujar(a, R, filas, escala, corto) -> None:
     tinta, gris, fondo = "#0b0b0b", "#52514e", "#fcfcfb"
     cmap = LinearSegmentedColormap.from_list("cerca", ["#0d3c78", "#2a78d6", "#a9c8ef", "#f1f0ea"])
     cols = a.repertorio + a.control
-    etiquetas = [f"{corto(c)}\n({' '.join(R[c]['top'])})" for c in cols]
+    import textwrap                                   # nombres largos en varias líneas: las columnas no se montan
+    etiquetas = ["\n".join(textwrap.wrap(corto(c), 11)) + f"\n({' '.join(R[c]['top'])})" for c in cols]
     filas_b = [f"{corto(b)}  ({' '.join(R[b]['top'])})" for b in a.banda]
     fig, ejes = plt.subplots(1, 2, figsize=(4 + 2.1 * len(cols), 1.8 + 0.62 * len(a.banda)), facecolor=fondo)
     for ax, k, titulo in ((ejes[0], "cuartos", "Distancia microtonal: grados en ¼ de tono"), (ejes[1], "todo", "Distancia conjunta: armonía, ¼ de tono y metro")):

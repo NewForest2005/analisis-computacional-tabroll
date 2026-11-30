@@ -21,6 +21,7 @@ todo como inflexión (bends, vibrato, slides). Lo que sube por encima de eso, so
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401  (al guardar, agranda la letra de los ejes: estilo_figuras.agrandar_ejes)
 import argparse
 import csv
 import json

@@ -29,7 +29,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import estilo_figuras  # noqa: E402
+import estilo_figuras
+estilo_figuras.ESCALA_EJES = 1.0   # ya tienen letra grande, hecha para las diapositivas  # noqa: E402
 from estilo_figuras import GRIS, MUTED, REJILLA, TINTA  # noqa: E402
 
 LETRA = 1.4                 # escala del texto de las mini-gráficas de fórmulas: se ven a ~200 px en la diapositiva
