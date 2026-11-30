@@ -6,6 +6,7 @@
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{fontspec}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\spanishplainpercent  % el espacio antes de % lo pone el texto (\,\%), no babel
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx,longtable,multirow}
@@ -15,6 +16,8 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage[titles]{tocloft}
 \usepackage[section]{placeins}
 \usepackage[round,authoryear]{natbib}
 \usepackage[algoruled,linesnumbered,spanish,onelanguage]{algorithm2e}
@@ -43,6 +46,18 @@
 \newcommand{\pendiente}[1]{\textcolor{orange!80!black}{[Pendiente: #1]}}
 \DeclareMathOperator{\mcd}{mcd}
 \DeclareMathOperator{\round}{round}
+
+% Índice: capítulos y secciones, con aire entre capítulos. En los capítulos cortos, cuyas secciones caen casi todas en la
+% misma página, el índice muestra solo el título del capítulo (\solotitulo, justo después de \chapter).
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforechapskip}{1.1em}
+\setlength{\cftbeforesecskip}{0.3em}
+\setlength{\cftbeforefigskip}{0.4em}
+\setlength{\cftbeforetabskip}{0.4em}
+\makeatletter
+\pretocmd{\@chapter}{\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}}{}{}
+\makeatother
+\newcommand{\solotitulo}{\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}}
 
 \theoremstyle{definition}
 \newtheorem{definicion}{Definición}[chapter]

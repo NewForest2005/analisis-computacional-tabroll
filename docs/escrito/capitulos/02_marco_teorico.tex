@@ -29,7 +29,7 @@ $1200/q$ cents y corresponde a la razón de frecuencias
 \end{definicion}
 
 Para $q = 12$ se obtiene el temperamento igual usual. Para $q = 24$ cada paso mide 50 cents, un cuarto de tono, y la razón
-entre pasos consecutivos es $\alpha = 2^{1/24} \approx 1.0293$: cada traste del instrumento de la banda sube la frecuencia
+entre pasos consecutivos es $\alpha = 2^{1/24} \approx 1.0293$: cada traste de cuarto de tono del instrumento de la banda sube la frecuencia
 cerca de un 2.93\,\%. Esta rejilla es la que forma las filas del tabroll.
 
 \subsection{MIDI fraccionario y clases de altura}
@@ -80,20 +80,20 @@ melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}. 
 cuartos de tono como dos mitades, los doce grados convencionales y los doce en cuarto de tono, y para pasar de una a otra
 recomienda movimiento contrario en las voces extremas \citep[cap.~II]{haba1927}; \citet[cap.~3]{skinner2006} encuentra en
 su \emph{Suite für vier Posaunen}, op.~72, acordes puramente convencionales que alternan con acordes puramente en cuarto
-de tono, aunque la regla del movimiento contrario no siempre se cumple. El manual de Wyschnegradsky deja ver por qué
-funciona esa regla: dos escalas de cuartos de tono en movimiento contrario que parten del unísono dan, paso a paso, todos
-los intervalos tradicionales \citep[§11, p.~6]{wyschnegradsky2017}. Cada voz cambia de campo en cada paso, pero las dos lo
-hacen a la vez, así que nunca quedan en campos distintos. En las figuras del círculo de 24-EDO
+de tono, aunque la regla del movimiento contrario no siempre se cumple. En las figuras del círculo de 24-EDO
 (capítulo~\ref{cap:resultados}) el anillo exterior es el campo regular y el interior, el de cuarto de tono; cada grado
 «+» queda junto a su vecino regular.
 
-La misma imagen aparece en Ivan Wyschnegradsky. En su \emph{Manuel d'harmonie à quarts de ton} (1932) describe los doce
+La imagen de las dos mitades aparece también en Ivan Wyschnegradsky. En su \emph{Manuel d'harmonie à quarts de ton} (1932) describe los doce
 grados nuevos como la relación entre dos escalas cromáticas, una transportada un cuarto de tono, que se parecen a dos
 peines cuyos dientes encajan \citep[§3, p.~1]{wyschnegradsky2017}. En el mismo manual observa que el ciclo de terceras
 neutras recorre las 24 notas y se parte en dos ciclos de quintas, separados por una tercera neutra
 \citep[§10, p.~5]{wyschnegradsky2017}. Es la proposición~\ref{prop:campos} vista desde la tercera neutra: como
 $\mcd(7, 24) = 1$, sumar 7 recorre todo $\mathbb{Z}_{24}$, y sumar 7 dos veces es sumar 14, la quinta, que no sale del
-campo. Charles Ives la llevó al instrumento en sus \emph{Three Quarter-Tone Pieces}
+campo. El manual deja ver también por qué funciona la regla de Hába: dos escalas de cuartos de tono en movimiento
+contrario que parten del unísono dan, paso a paso, todos los intervalos tradicionales
+\citep[§11, p.~6]{wyschnegradsky2017}. Cada voz cambia de campo en cada paso, pero las dos lo hacen a la vez, así que
+nunca quedan en campos distintos. Charles Ives llevó los dos campos al instrumento en sus \emph{Three Quarter-Tone Pieces}
 (1923--1924), para dos pianos afinados a un cuarto de tono de distancia \citep{ives1968}: un piano toca solo el campo
 regular y el otro, solo el de cuarto de tono \citep{flynn2025}.
 
@@ -221,10 +221,10 @@ Un audio digital es una sucesión de amplitudes $x[n] = x(n/f_s)$, con $f_s$ la 
 frecuencias suenan en cada instante, la señal se divide en ventanas y a cada una se le aplica la transformada discreta
 de Fourier:
 \begin{align*}
-  X(m, k) &= \sum_{n=0}^{N-1} x[n + mH]\, w[n]\, e^{-2\pi i k n / N}, &
+  X(m, k) &= \sum_{n=0}^{N-1} x[n + m\Delta]\, w[n]\, e^{-2\pi i k n / N}, &
   f_k &= \frac{k f_s}{N},
 \end{align*}
-donde $w$ es la ventana, $N$ su tamaño y $H$ el salto entre ventanas. El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
+donde $w$ es la ventana, $N$ su tamaño y $\Delta$ el salto entre ventanas. El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
 cómo cambia el contenido frecuencial en el tiempo. Una ventana larga mejora la resolución en frecuencia y empeora la
 temporal; en este trabajo la ventana del análisis de altura es de 4096 muestras (186~ms a 22\,050~Hz), lo que hace que
 las notas se detecten ligeramente antes de su ataque real (sección~\ref{sec:circulo-vivo}).
@@ -328,7 +328,8 @@ tabla~\ref{tab:calidades} muestra las ocho calidades que usa la herramienta.
 \end{table}
 
 Piston distingue además grados tonales (I, IV, V), casi tonal (II) y modales (III y VI), y propone una medida del centro
-en tres partes para música sin dominante, que este trabajo adapta (sección~\ref{sec:armonia-metodo}). Piston deja fuera
+en tres partes para música sin dominante, que este trabajo adapta para el centro de cada tramo
+(sección~\ref{sec:armonia-metodo}). Piston deja fuera
 las escalas microtonales \citep[p.~474]{piston1987}; por eso, en este trabajo, los grados en cuarto de tono reciben una
 función \emph{neutra}.
 
@@ -425,8 +426,9 @@ clases pares son las imágenes de los ejes de doce notas.
 \end{proof}
 
 Cada eje neutro queda entre dos ejes de Lendvai: T--D (1+, \fl3+, \sh4+, 6+), D--S (\fl2+, 3+, 5+, \fl7+) y S--T (2+, 4+,
-\fl6+, 7+). El eje y la función de Riemann solo difieren en cuatro grados: III y \fl II son dominante para Lendvai, VII es
-subdominante y \sh IV es tónica.
+\fl6+, 7+). El eje y la función de Riemann difieren en cuatro grados: III y \fl II son dominante para Lendvai, VII es
+subdominante y \sh IV es tónica. Además, II mayor, que para Riemann es dominante de la dominante, es subdominante para
+Lendvai.
 
 \section{Medidas de comparación}\label{sec:estadistica}
 
@@ -470,11 +472,11 @@ masa. Su raíz cuadrada es una métrica. Por ejemplo, el reparto de fundamentale
   \centering
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_js.png}
-    \caption{Jensen-Shannon. Verde: fundamentales de «My Name Is Mud»; gris: centro del rock ($D_{\mathrm{JS}}=0.15$).}
+    \caption[Jensen-Shannon.]{Jensen-Shannon. Verde: fundamentales de «My Name Is Mud»; gris: centro del rock ($D_{\mathrm{JS}}=0.15$).}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_percentil.png}
-    \caption{Percentil. Gris: distancias de las piezas de rock a su centro; verde: las más lejanas que «My Name Is Mud» ($p=37.2$).}
+    \caption[Percentil.]{Percentil. Gris: distancias de las piezas de rock a su centro; verde: las más lejanas que «My Name Is Mud» ($p=37.2$).}
   \end{subfigure}\\[0.8em]
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_repeticion.png}
@@ -589,9 +591,9 @@ principales sobre la raíz cuadrada de cada reparto. La raíz tiene una justific
 La aplicación $P \mapsto \sqrt{P} = (\sqrt{P_1}, \dots, \sqrt{P_n})$ lleva el símplex de distribuciones a la esfera
 unitaria de $\mathbb{R}^n$, y
 \[
-  \bigl\| \sqrt{P} - \sqrt{Q} \bigr\|_2^2 = 2 \Bigl(1 - \sum_i \sqrt{P_i Q_i}\Bigr) = 2\, H^2(P, Q),
+  \bigl\| \sqrt{P} - \sqrt{Q} \bigr\|_2^2 = 2 \Bigl(1 - \sum_i \sqrt{P_i Q_i}\Bigr) = 2\, d_{\mathrm{H}}^2(P, Q),
 \]
-donde $H(P, Q)$ es la distancia de Hellinger. Es decir, la distancia euclidiana entre las raíces es (salvo el factor
+donde $d_{\mathrm{H}}(P, Q)$ es la distancia de Hellinger. Es decir, la distancia euclidiana entre las raíces es (salvo el factor
 $\sqrt2$) una distancia entre distribuciones, que además da más peso relativo a las diferencias en los grados poco usados
 que la distancia euclidiana entre las distribuciones mismas.
 \end{proposicion}
