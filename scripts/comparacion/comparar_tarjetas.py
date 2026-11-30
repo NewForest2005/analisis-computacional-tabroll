@@ -8,6 +8,8 @@ Cada corrida debe tener tarjeta.json (lo escribe scripts/comparacion/tarjeta_can
 cuyo nombre contiene TEXTO van a ese grupo; las demás, a «Angine de Poitrine». Escribe <salida>.png y <salida>.csv.
 Las medidas son valores crudos del cuaderno (ver tarjeta_cancion.py). En la novedad, la línea gris es el pop consigo
 mismo y el número entre paréntesis dice cuántos cambios distintos hay: con menos de 5, el valor es poco fiable.
+Con --medidas 1,2,3 dibuja solo esas medidas (en el orden de MEDIDAS, desde 1); el escrito usa dos figuras de tres
+paneles (1,2,3 y 4,5,6), cada una con los nombres de las canciones.
 """
 from __future__ import annotations
 
@@ -59,23 +61,23 @@ def grupo_corrida(corrida: str) -> str:
     return "Angine de Poitrine"
 
 
-def dibujar(filas: list[dict], grupos: list[str]):
-    """Seis paneles en una fila (una medida cada uno) con las canciones compartidas en el eje vertical."""
+def dibujar(filas: list[dict], grupos: list[str], medidas: list[tuple[str, str]] = MEDIDAS):
+    """Un panel por medida, en una fila, con las canciones compartidas en el eje vertical."""
     import matplotlib.pyplot as plt
     from estilo_figuras import FONDO, GRIS, REJILLA, TINTA, partir
 
     ancho_panel = 3.1
     fig, cuerpo = estilo_figuras.figura(
-        2.4 + ancho_panel * len(MEDIDAS), 0.2 * len(filas) + 1.4,
+        2.4 + ancho_panel * len(medidas), 0.2 * len(filas) + 1.4,
         "Comparación de métricas estructurales entre canciones",
         subtitulo="Complejidad, tensión, novedad, microtonalidad y confiabilidad de la medición en la banda y sus "
                   "repertorios de referencia. Los valores son medidas directas del análisis; no son percentiles.",
         nota="Paréntesis en novedad: número de cambios de fundamental distintos observados. "
              "Menos de 5 cambios = estimación poco estable.")
-    ejes = cuerpo.subplots(1, len(MEDIDAS), sharey=True)
+    ejes = cuerpo.subplots(1, len(medidas), sharey=True)
     y = list(range(len(filas)))[::-1]
     colores = [PALETA.get(r["grupo"], COLORES[grupos.index(r["grupo"]) % 4]) for r in filas]
-    for ax, (m, titulo) in zip(ejes, MEDIDAS):
+    for ax, (m, titulo) in zip(ejes, medidas):
         vals = [r.get(m) for r in filas]
         ax.barh(y, [v or 0 for v in vals], color=colores, height=0.68)
         tope = max([v for v in vals if v is not None] + [1])
@@ -106,6 +108,7 @@ def main() -> None:
     ap.add_argument("corridas", nargs="+", type=Path)
     ap.add_argument("--grupo", action="append", default=[], metavar="NOMBRE=TEXTO")
     ap.add_argument("--salida", default="outputs/comparacion_tarjetas")
+    ap.add_argument("--medidas", default="", help="medidas a dibujar, por número desde 1 (por ejemplo 1,2,3); todas si no se da")
     a = ap.parse_args()
     reglas = [g.split("=", 1) for g in a.grupo]
     filas = []
@@ -127,7 +130,8 @@ def main() -> None:
         w.writerows(filas)
 
     estilo_figuras.preparar()
-    estilo_figuras.guardar(dibujar(filas, grupos), a.salida + ".png")
+    medidas = [MEDIDAS[int(k) - 1] for k in a.medidas.split(",") if k.strip()] or MEDIDAS
+    estilo_figuras.guardar(dibujar(filas, grupos, medidas), a.salida + ".png")
     print(f"{a.salida}.png y .csv · {len(filas)} canciones · grupos: {', '.join(grupos)}")
 
 

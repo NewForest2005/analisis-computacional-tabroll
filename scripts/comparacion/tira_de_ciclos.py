@@ -13,6 +13,7 @@ Lee armonia.json (resumen → patrones). Escribe tira_de_ciclos.png y tira_de_ci
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401  (al guardar, agranda la letra de los ejes: estilo_figuras.agrandar_ejes)
 import argparse
 import json
 import re
@@ -67,7 +68,7 @@ def dibujar(fs: list[dict], salida: Path, titulo: str, centro: str | None, modo:
     for k, f in enumerate(fs):
         y = alto - 1.9 - 1.35 * k
         ax.text(0.4, y, f"{f['patron']}", fontsize=13, fontweight="bold", color=tinta, va="center")
-        ax.text(0.85, y, f["voz"].replace("Voz ", ""), fontsize=8.5, color=gris, va="center")
+        ax.text(0.85, y, f["voz"].replace("Voz ", ""), fontsize=10.5, color=gris, va="center")
         for i, c in enumerate(f["acordes"]):
             x = 2.2 + 1.05 * i
             g = grado(c)
@@ -83,9 +84,9 @@ def dibujar(fs: list[dict], salida: Path, titulo: str, centro: str | None, modo:
                     ax.add_patch(Wedge((x, y + 0.12), 0.36, 270, 90, fc=COLORES[num if alt < 0 else otro], ec="none"))
                 if cuarto:
                     ax.add_patch(Circle((x, y + 0.12), 0.36, fc="none", ec=tinta, lw=2.2))
-            ax.text(x, y - 0.46, c, fontsize=9.5, color=tinta, ha="center", va="center", family="serif")
+            ax.text(x, y - 0.46, c, fontsize=10.5, color=tinta, ha="center", va="center", family="serif")
         ax.text(2.2 + 1.05 * n + 0.1, y + 0.12, f"×{f['vueltas']}" if f["vueltas"] else "", fontsize=12, fontweight="bold", color=tinta, va="center")
-        ax.text(2.2 + 1.05 * n + 0.1, y - 0.25, f"{f['periodo_s']:.2f} s por vuelta" if f["periodo_s"] else "", fontsize=8.5, color=gris, va="center")
+        ax.text(2.2 + 1.05 * n + 0.1, y - 0.25, f"{f['periodo_s']:.2f} s por vuelta" if f["periodo_s"] else "", fontsize=10.5, color=gris, va="center")
     fig.savefig(salida, dpi=200, facecolor=fondo)
     plt.close(fig)
 

@@ -54,6 +54,7 @@ Escribe <salida>.json, <salida>.csv, <salida>_bloques.png (percentiles por bloqu
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401  (al guardar, agranda la letra de los ejes: estilo_figuras.agrandar_ejes)
 import argparse
 import csv
 import json
@@ -588,12 +589,12 @@ def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float,
                                edgecolor="#d9d8d2", lw=1.0, zorder=0))
     xs = {"armonia": 3.55, "escala": 5.75, "microtono": 7.95, "metro": 10.15}
     for b, x in xs.items():
-        ax.text(x, -0.68, TITULO[b], ha="center", fontsize=10.5, fontweight="bold", color=tinta)
-    ax.text(12.45, -0.68, "Conjunto (mejor)", ha="center", fontsize=10.5, fontweight="bold", color=tinta)
-    ax.text(13.75, -0.68, "Veredicto", ha="left", fontsize=10.5, fontweight="bold", color=tinta)
+        ax.text(x, -0.68, TITULO[b], ha="center", fontsize=12, fontweight="bold", color=tinta)
+    ax.text(12.45, -0.68, "Conjunto (mejor)", ha="center", fontsize=12, fontweight="bold", color=tinta)
+    ax.text(13.75, -0.68, "Veredicto", ha="left", fontsize=12, fontweight="bold", color=tinta)
     for i, f in enumerate(filas):
         corto = f["cancion"] if len(f["cancion"]) <= 20 else f["cancion"][:19] + "…"
-        ax.text(0.1, i, MARCA[f["grupo"]] + corto, va="center", fontsize=10, color=tinta)
+        ax.text(0.1, i, MARCA[f["grupo"]] + corto, va="center", fontsize=11.5, color=tinta)
         for b, x in xs.items():
             m = f["mejor_por_bloque"].get(b)
             if b == "microtono" and not m:

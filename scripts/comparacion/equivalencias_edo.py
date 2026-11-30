@@ -20,6 +20,7 @@ Escribe <salida>.md, <salida>.json y <salida>.png (error por grado usado y siste
 """
 from __future__ import annotations
 
+import estilo_figuras  # noqa: F401  (al guardar, agranda la letra de los ejes: estilo_figuras.agrandar_ejes)
 import argparse
 import json
 import math

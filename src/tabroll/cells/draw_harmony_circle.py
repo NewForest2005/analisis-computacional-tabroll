@@ -4,7 +4,7 @@
 import numpy as np
 from pathlib import Path
 
-def draw_harmony_circle(circle, path, title=None):
+def draw_harmony_circle(circle, path, title=None, clave=True):
     from matplotlib.figure import Figure        # sin pyplot: no abre ventanas ni depende del backend
     from matplotlib.lines import Line2D
     from matplotlib.patches import Circle, Patch, PathPatch, Wedge
@@ -25,7 +25,7 @@ def draw_harmony_circle(circle, path, title=None):
         if b[k] > 0:
             ax.add_patch(Wedge((0, 0), 1.0, a - w / 2, a + w / 2, width=0.35 * b[k] / bm, color=BASS, lw=0))
         ax.text(1.62 * np.cos(ang(k)), 1.62 * np.sin(ang(k)), circle['posiciones'][k], ha='center', va='center',
-                fontsize=10 if k % 2 == 0 else 8, color=INK if k % 2 == 0 else MUTED)
+                fontsize=12.5 if k % 2 == 0 else 10, color=INK if k % 2 == 0 else MUTED)
     T = np.asarray(circle['transiciones'])
     if T.max() > 0:
         for i, j in zip(*np.nonzero(T)):
@@ -41,8 +41,9 @@ def draw_harmony_circle(circle, path, title=None):
     mov = ', '.join(f'{k} {round(100 * v)}%' for k, v in circle['movimientos'].items() if v > 0) or 'sin cambios'
     ax.text(-1.9, -1.98, f"Centro {circle.get('centro', '')} | modo {circle.get('modo', '')} | confiable {circle['tiempo_confiable']}% del tiempo\n"
                          f"Movimientos: {mov} | cambios por compás {circle['cambios_por_compas']}", fontsize=8.5, color='#52514e', va='bottom')
-    ax.legend(handles=[Patch(color=ROOT, label='Fundamentales'), Patch(color=BASS, label='Bajo'),
-                       Line2D([], [], color=TRANS, lw=2, label='Cambios de fundamental')],
-              loc='upper right', bbox_to_anchor=(1.02, 1.0), frameon=False, fontsize=8.5, labelcolor=INK)
+    if clave:
+        ax.legend(handles=[Patch(color=ROOT, label='Fundamentales'), Patch(color=BASS, label='Bajo'),
+                           Line2D([], [], color=TRANS, lw=2, label='Cambios de fundamental')],
+                  loc='upper right', bbox_to_anchor=(1.02, 1.0), frameon=False, fontsize=8.5, labelcolor=INK)
     fig.savefig(path, dpi=150, bbox_inches='tight', facecolor=SURF)
     return Path(path)

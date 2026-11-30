@@ -9,7 +9,7 @@ que la evaluación del capítulo~\ref{cap:resultados} sea honesta.
 
 El análisis vive en un cuaderno de Jupyter, que es la \emph{fuente de verdad}: todo cambio se hace en él. El cuaderno
 empezó en Google Colab y pasó a un repositorio de GitHub cuando la memoria disponible dejó de alcanzar. Para poder probar
-y reutilizar cada paso por separado, un script lo divide en módulos de Python, uno por celda: 123 módulos en
+y reutilizar cada paso por separado, un script lo divide en módulos de Python, uno por celda: 122 módulos en
 \texttt{src/tabroll/cells/}. Al extraerlos guarda la huella SHA-256 de cada módulo; si alguien edita uno a mano, la
 siguiente extracción lo detecta y se detiene, en lugar de borrar el cambio. Una prueba automática falla si el cuaderno y
 los módulos no coinciden. Así el cuaderno siempre manda.
