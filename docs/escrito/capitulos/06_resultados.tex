@@ -12,7 +12,7 @@ compases confiables.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.72\textwidth]{acierto_herramienta.png}
-  \caption{Acierto de la herramienta por canción, contra la referencia corregida de oído. Gris: melodía principal; verde claro: bajo; verde oscuro: fundamental del acorde; amarillo: fundamental en compases confiables, cuya media (línea punteada) es del 85\,\%.}\label{fig:acierto}
+  \caption[Acierto de la herramienta por canción, contra la referencia corregida de oído.]{Acierto de la herramienta por canción, contra la referencia corregida de oído. Gris: melodía principal; verde claro: bajo; verde oscuro: fundamental del acorde; amarillo: fundamental en compases confiables, cuya media (línea punteada) es del 85\,\%.}\label{fig:acierto}
 \end{figure}
 
 \begin{table}[ht]
@@ -111,18 +111,20 @@ superpone varias capas del mismo instrumento y ningún separador las distingue. 
 muestra que la medida no depende del separador y ubica con precisión el cuello de botella, que es separar las capas del
 looper, no medir los cuartos de tono. Demucs se mantiene como separador por defecto.
 
-\section{Armonía: fuera de todos los corpus}\label{sec:res-armonia}
+\section{Armonía: lejos del centro de todos los corpus}\label{sec:res-armonia}
 
 Frente a los cuatro corpus de armonía, los estilos más cercanos son el rock y el pop, pero ninguna canción pasa de 17.7
-(Utzp en pop), cuando una pieza típica daría 50 (figura~\ref{fig:matriz}). Las canciones con pedal (Mata Zyklek y Utzp)
-quedan cerca del borde del rock (12 y 11.7); Fabienk, Sarniezz y Yor Zarad quedan por debajo de 1 en rock. La práctica
-común y el jazz no encajan con ninguna canción. La matriz con las 36 canciones medidas, incluidos los repertorios, está en
+(Utzp en pop), cuando una pieza típica daría 50 (figura~\ref{fig:matriz}). Las canciones con pedal (Mata Zyklek, Utzp y Angor)
+quedan cerca del borde del rock (12, 11.7 y 5.5); Fabienk, Sarniezz y Yor Zarad quedan por debajo de 1 en rock. La práctica
+común y el jazz no encajan con ninguna canción. Lejos del centro no quiere decir sin vecinos: en el test por bloques
+(sección~\ref{sec:res-sintesis}), que mide la tipicidad por vecinos, cuatro de las seis canciones sí encuentran piezas
+de rock parecidas en armonía. La matriz con las 36 canciones medidas, incluidos los repertorios, está en
 el apéndice (figura~\ref{fig:g-matriz}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1a_armonia_matriz_verosimilitud.png}
-  \caption{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Percentil: 50 = típica; 0 = más rara que todas. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
+  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Percentil: 50 = típica; 0 = más rara que todas. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
   \label{fig:matriz}
 \end{figure}
 
@@ -136,7 +138,7 @@ principales comprime esos doce números en las dos direcciones en que más se di
 crece con el peso de II y VI y decrece con el de la tónica; el vertical baja cuando pesan \fl VI, \fl VII y \fl III. Dos
 puntos cercanos tienen repartos parecidos. Mata Zyklek y Utzp, que se apoyan en un pedal sobre la tónica, quedan en el
 borde del rock; Sarniezz y Fabienk caen donde no hay piezas de ningún corpus, por el peso de \fl VII y \fl III (en
-Sarniezz, \fl III ocupa el 42\,\% del tiempo). El mismo mapa con los repertorios de King Gizzard, Zappa, King Crimson y Gentle Giant está en el apéndice
+Sarniezz, \fl III ocupa el 40\,\% del tiempo). El mismo mapa con los repertorios de King Gizzard, Zappa, King Crimson y Gentle Giant está en el apéndice
 (figura~\ref{fig:g-mapa}). Las estrellas son, de arriba abajo: Mata Zyklek $(-0.48,\ 0.03)$, Angor
 $(-0.52,\ -0.05)$, Utzp $(-0.51,\ -0.10)$, Yor Zarad $(-0.46,\ -0.17)$, Fabienk $(-0.21,\ -0.55)$ y Sarniezz
 $(-0.21,\ -0.63)$. Angor cae en el mismo punto que «Flying Microtonal Banana» de King Gizzard.
@@ -144,7 +146,7 @@ $(-0.21,\ -0.63)$. Angor cae en el mismo punto que «Flying Microtonal Banana» 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1b_armonia_mapa_fundamentales.png}
-  \caption{Mapa de fundamentales. Puntos del fondo: rock (azul, RS~200, 400 piezas), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
+  \caption[Mapa de fundamentales.]{Mapa de fundamentales. Puntos del fondo: rock (azul, RS~200, 400 piezas), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
 \end{figure}
 
 Frente al pop de Hooktheory, la banda queda a una distancia de Jensen-Shannon de 0.40 a 0.59, cuando los nueve álbumes de
@@ -161,7 +163,7 @@ de progresiones de Piston.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Funciones y progresiones (compases confiables). T, D, N: porcentaje del tiempo en función de tónica,
+  \caption[Funciones y progresiones (compases confiables).]{Funciones y progresiones (compases confiables). T, D, N: porcentaje del tiempo en función de tónica,
   dominante y neutra.}\label{tab:funciones}
   \begin{tabular}{@{}lrrrrrl@{}}
     \toprule
@@ -184,7 +186,7 @@ La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran cómo usa cada can
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{2a_melodia_uso_cuartos_de_tono.png}
-  \caption{Cuartos de tono en la melodía (\% del tiempo). Oscuro: como grado sostenido; claro: como adorno. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
+  \caption[Cuartos de tono en la melodía (\% del tiempo).]{Cuartos de tono en la melodía (\% del tiempo). Oscuro: como grado sostenido; claro: como adorno. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
 \end{figure}
 
 \begin{table}[ht]
@@ -208,19 +210,21 @@ La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran cómo usa cada can
 
 Entre el 48 y el 82\,\% de los cuartos de tono de cada canción caen en solo dos grados, que vuelven en cada vuelta del
 loop; en Primus están repartidos (28--37\,\%). Son grados de la escala, no adornos: la mayor parte del tiempo en cuarto de
-tono es como grado sostenido. Angor, con 5\,\%, queda por debajo del piso de ruido y no cuenta. Las mismas barras para
+tono es como grado sostenido. Angor es el caso más débil: su 5\,\% queda por debajo de lo que la herramienta marca por
+error en Primus, aunque su concentración (58\,\%) y la prueba de campos lo dejan pasar al bloque de cuartos de tono
+(sección~\ref{sec:comparacion}). Las mismas barras para
 las 36 canciones y la escala de cada una están en el apéndice (figuras~\ref{fig:g-uso} a~\ref{fig:g-escalas2}).
 
 El círculo de 24-EDO (figura~\ref{fig:circulo}) muestra qué escalas forman esos grados. Aparecen dos familias:
 \begin{itemize}
-  \item \textbf{Frigia:} \fl2+ y \fl6+ sobre un frigio (Mata Zyklek, Yor Zarad y Utzp).
+  \item \textbf{Frigia:} \fl2+ y \fl6+ sobre un frigio dominante (Mata Zyklek y Yor Zarad) o un frigio (Utzp).
   \item \textbf{Dórica:} 7+, 6+ y \fl3+ sobre un dórico (Sarniezz: 7+ y \fl3+; Fabienk: 7+ y 6+).
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{2b_melodia_circulo_24edo.png}
-  \caption{Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción. Anillo amarillo: campo regular; anillo azul: campo de cuarto de tono. Área del punto: tiempo melódico en el grado; líneas grises: pasos dentro de un campo; azules: pasos entre campos.}\label{fig:circulo}
+  \caption[Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción.]{Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción. Anillo amarillo: campo regular; anillo azul: campo de cuarto de tono. Área del punto: tiempo melódico en el grado; líneas grises: pasos dentro de un campo; azules: pasos entre campos.}\label{fig:circulo}
 \end{figure}
 
 La tabla~\ref{tab:familias} compara esas familias con los corpus. La frigia no es exclusiva de la banda: es el par más
@@ -318,13 +322,13 @@ acordes con tercera neutra, lo que es coherente con un uso melódico de los cuar
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_campos_tiempo.png}
-  \caption{Cuartos de tono a lo largo de cada canción (eje en minutos). Franja: porcentaje de cada compás en cuarto de tono, de blanco (0\,\%) a azul oscuro (60\,\%). Barras negras: compases con guitarra y bajo en campos distintos (alto completo = 50\,\% o más).}\label{fig:campos-tiempo}
+  \caption[Cuartos de tono a lo largo de cada canción (eje en minutos).]{Cuartos de tono a lo largo de cada canción (eje en minutos). Franja: porcentaje de cada compás en cuarto de tono, de blanco (0\,\%) a azul oscuro (60\,\%). Barras negras: compases con guitarra y bajo en campos distintos (alto completo = 50\,\% o más).}\label{fig:campos-tiempo}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_campos_resumen.png}
-  \caption{Tres pruebas de separación de campos, una canción por fila. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre las notas que ya están en cuarto de tono (\%); derecha: diferencia entre los cuartos de tono y las notas regulares que caen en el pulso (puntos). Azul: la banda; naranja: repertorios comparados (King Gizzard, Zappa, King Crimson y Gentle Giant); verde: Primus. Círculo vacío: no significativo ($p \ge 0.003$); franja verde: rango del control.}\label{fig:campos-resumen}
+  \caption[Tres pruebas de separación de campos, una canción por fila.]{Tres pruebas de separación de campos, una canción por fila. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre las notas que ya están en cuarto de tono (\%); derecha: diferencia entre los cuartos de tono y las notas regulares que caen en el pulso (puntos). Azul: la banda; naranja: repertorios comparados (King Gizzard, Zappa, King Crimson y Gentle Giant); verde: Primus. Círculo vacío: no significativo ($p \ge 0.003$); franja verde: rango del control.}\label{fig:campos-resumen}
 \end{figure}
 
 \section{Metro: ciclos de 5 y de 7}\label{sec:res-metro}
@@ -361,7 +365,7 @@ tiene referencia de oído, así que esta lectura no está contrastada.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{3a_sintesis_ciclos_metricos.png}
-  \caption{Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. Un pico alto y aislado es un ciclo largo y estable: 20 y 28 corcheas.}
+  \caption[Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas.]{Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. Un pico alto y aislado es un ciclo largo y estable: 20 y 28 corcheas.}
   \label{fig:ciclos}
 \end{figure}
 
@@ -375,13 +379,13 @@ pulso constante es común a todos los grupos.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_ciclos_metricos.png}
-  \caption{Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant. Las cifras sobre las barras son los mejores periodos.}\label{fig:ciclos-todos}
+  \caption[Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1).]{Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant. Las cifras sobre las barras son los mejores periodos.}\label{fig:ciclos-todos}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.55\textwidth]{g_radar_ritmico.png}
-  \caption{Perfil rítmico por grupo (mediana, 0--100; más lejos del centro, más presente el rasgo). Verde azulado: la banda (5 canciones); azul: Fabienk, aparte; naranja: Primus; amarillo: King Gizzard; rosa: Zappa; violeta: King Crimson; verde: Gentle Giant.}\label{fig:radar-ritmico}
+  \caption[Perfil rítmico por grupo (mediana, 0--100; más lejos del centro, más presente el rasgo).]{Perfil rítmico por grupo (mediana, 0--100; más lejos del centro, más presente el rasgo). Verde azulado: la banda (5 canciones); azul: Fabienk, aparte; naranja: Primus; amarillo: King Gizzard; rosa: Zappa; violeta: King Crimson; verde: Gentle Giant.}\label{fig:radar-ritmico}
 \end{figure}
 
 \subsection{Bucle contra compás}
@@ -394,7 +398,7 @@ aislado tras un silencio indica que el riff volvió a entrar por otro punto (fig
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{bucle_compas.png}
-  \caption{Fase del riff al inicio de cada compás: cada punto es un compás (eje $x$: minuto; eje $y$: fracción del bucle). Fase fija: compás y bucle coinciden; en escalera: tienen largos distintos; salto aislado: el riff vuelve a entrar tras un silencio. Color: pulsos del compás (verde 3, azul 4, rosa 5, amarillo 6, naranja 7, violeta 8). Las dos últimas son de King Gizzard; en «Flying Microtonal Banana» no queda ningún compás que graficar.}\label{fig:bucle}
+  \caption[Fase del riff al inicio de cada compás: cada punto es un compás (eje $x$: minuto; eje $y$: fracción del bucle).]{Fase del riff al inicio de cada compás: cada punto es un compás (eje $x$: minuto; eje $y$: fracción del bucle). Fase fija: compás y bucle coinciden; en escalera: tienen largos distintos; salto aislado: el riff vuelve a entrar tras un silencio. Color: pulsos del compás (verde 3, azul 4, rosa 5, amarillo 6, naranja 7, violeta 8). Las dos últimas son de King Gizzard; en «Flying Microtonal Banana» no queda ningún compás que graficar.}\label{fig:bucle}
 \end{figure}
 
 \begin{table}[ht]
@@ -432,7 +436,7 @@ tiempo sobre I y 6\,\% sobre V), un reparto tónica-dominante que tiene cualquie
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_clasificacion_detalle.png}
-  \caption{Clasificación del álbum por corpus. Color: percentil medio de tipicidad, de blanco (atípica) a azul oscuro (muy típica). En cada casilla, la media y el percentil de cada bloque (A armonía, E escala, \cuarto{} cuartos de tono, M metro). Asterisco y rayado: corpus de menos de 100 piezas, fuera del veredicto. En los encabezados, «clasica» es la práctica común y «hindustani», el corpus indostánico.}\label{fig:clasificacion}
+  \caption[Clasificación del álbum por corpus.]{Clasificación del álbum por corpus. Color: percentil medio de tipicidad, de blanco (atípica) a azul oscuro (muy típica). En cada casilla, la media y el percentil de cada bloque (A armonía, E escala, \cuarto{} cuartos de tono, M metro). Asterisco y rayado: corpus de menos de 100 piezas, fuera del veredicto. En los encabezados, «clasica» es la práctica común y «hindustani», el corpus indostánico.}\label{fig:clasificacion}
 \end{figure}
 
 Las mismas medidas para las 36 canciones, bloque por bloque, están en el apéndice (figuras~\ref{fig:g-bloques}
@@ -445,7 +449,7 @@ percentil 5. La tabla~\ref{tab:veredictos} da el veredicto de cada canción.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{3c_sintesis_corpus_por_bloque.png}
-  \caption{Qué corpus gana cada bloque, en número de canciones. Azul: radif (7); naranja: rock (8); gris: sin vecino, ningún corpus llega al percentil 5 (9).}
+  \caption[Qué corpus gana cada bloque, en número de canciones.]{Qué corpus gana cada bloque, en número de canciones. Azul: radif (7); naranja: rock (8); gris: sin vecino, ningún corpus llega al percentil 5 (9).}
   \label{fig:ganadores}
 \end{figure}
 
@@ -483,7 +487,7 @@ La tabla~\ref{tab:resumen-canciones} resume las medidas principales.
 
 \begin{table}[ht]
   \centering\footnotesize\setlength{\tabcolsep}{4pt}
-  \caption{Resumen por canción. «Conf.»: porcentaje del tiempo en compases confiables. «Ciclo»: mejor periodo de
+  \caption[Resumen por canción.]{Resumen por canción. «Conf.»: porcentaje del tiempo en compases confiables. «Ciclo»: mejor periodo de
   $R(\ell)$ en corcheas.}\label{tab:resumen-canciones}
   \begin{tabular}{@{}lrrlllrr@{}}
     \toprule
@@ -501,7 +505,8 @@ La tabla~\ref{tab:resumen-canciones} resume las medidas principales.
 
 Los modos confirman las dos familias de la sección~\ref{sec:res-melodia}. Mata Zyklek y Yor Zarad tienen la misma
 descripción: \fl2+, 3, \fl6+, \fl7. Es un frigio dominante (\fl2, 3, \fl6, \fl7) con la segunda y la sexta subidas un
-cuarto de tono, es decir, con una segunda neutra en lugar de la aumentada; en doce notas se leería como hijaz, y eso
+cuarto de tono: el semitono entre 1 y \fl2 se vuelve una segunda neutra (150 cents) y la segunda aumentada entre \fl2 y 3
+se achica a 250 cents, la segunda-tercera de \citet[§6]{wyschnegradsky2017}. En doce notas se leería como hijaz, y eso
 explica la comparación de David Bennett. Utzp es el mismo esquema sobre un frigio menor (\fl3). Fabienk y Sarniezz son
 dóricos (2, \fl3, 6, \fl7), con los cuartos de tono en la melodía (7+, 6+, \fl3+) y no en el modo de los acordes.
 
@@ -514,7 +519,7 @@ La figura~\ref{fig:mata} muestra una página del tabroll24 y el mapa de ciclos; 
   \centering
   \includegraphics[width=0.78\textwidth]{mata_zyklek_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{mata_zyklek_mapa_ciclos.png}
-  \caption{Mata Zyklek. Arriba, una página del tabroll24: notas en 24-EDO (filas «¼», cuartos de tono), pulsos de cada compás («beats») y acorde debajo. Abajo, mapa de ciclos: cada barra es un tramo repetido de una voz, con su letra y su periodo; la curva gris estima las capas del looper (triángulos verdes: entra una capa; rojos: sale).}\label{fig:mata}
+  \caption[Mata Zyklek.]{Mata Zyklek. Arriba, una página del tabroll24: notas en 24-EDO (filas «¼», cuartos de tono), pulsos de cada compás («beats») y acorde debajo. Abajo, mapa de ciclos: cada barra es un tramo repetido de una voz, con su letra y su periodo; la curva gris estima las capas del looper (triángulos verdes: entra una capa; rojos: sale).}\label{fig:mata}
 \end{figure}
 
 \paragraph{Armonía.} Es un pedal: la fundamental está en I el 89\,\% del tiempo (quinta sola el 53\,\% y tríada mayor el
@@ -544,21 +549,22 @@ La figura~\ref{fig:fabienk-tarjeta} reúne la tarjeta y la tira de ciclos; la fi
   \begin{subfigure}[c]{0.55\textwidth}\centering
     \includegraphics[width=\linewidth]{fabienk_tira_de_ciclos.png}\caption{Ciclos repetidos.}
   \end{subfigure}
-  \caption{Fabienk: tarjeta de medidas crudas (izquierda) y tira de ciclos (derecha; cada fila es un ciclo de la voz indicada, grave o aguda; color = grado de la fundamental, $\times$ = vueltas, s = duración de cada vuelta). Centro Mi, modo 2, \fl3, 6, \fl7; compases confiables: 84.7\,\%; acierto F 45.4 en la melodía y 81.6 en la fundamental.}\label{fig:fabienk-tarjeta}
+  \caption[Fabienk: tarjeta de medidas crudas (izquierda) y tira de ciclos (derecha; cada fila es un ciclo de la voz indicada, grave o aguda; color = grado de la fundamental, $\times$ = vueltas, s = duración de cada vuelta).]{Fabienk: tarjeta de medidas crudas (izquierda) y tira de ciclos (derecha; cada fila es un ciclo de la voz indicada, grave o aguda; color = grado de la fundamental, $\times$ = vueltas, s = duración de cada vuelta). Centro Mi, modo 2, \fl3, 6, \fl7; compases confiables: 84.7\,\%; acierto antes del arbitraje a ciegas: F 45.4 en la melodía y 81.6 en la fundamental.}\label{fig:fabienk-tarjeta}
 \end{figure}
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.7\textwidth]{fabienk_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{fabienk_mapa_ciclos.png}
-  \caption{Fabienk: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:fabienk}
+  \caption[Fabienk: una página del tabroll24 (arriba) y el mapa de ciclos (abajo).]{Fabienk: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:fabienk}
 \end{figure}
 
 \paragraph{Armonía.} Es la canción con más movimiento armónico: 86 cambios entre compases confiables, la mitad por quintas
 (51\,\%), seguidos de segundas (28\,\%) y terceras abajo (21\,\%). Tres fundamentales se reparten el tiempo casi por igual:
 I (34\,\%), \fl VII (33\,\%) y \fl III (29\,\%). Las progresiones más frecuentes son \fl VII $\to$ \fl III y el vaivén
 \fl III $\leftrightarrow$ \fl VIIsus2; aparece la cadencia modal \fl VII--I. El acorde más usado es \fl VIIsus2 (26\,\%).
-El centro es dudoso (margen 0.015): el bajo descansa en \fl VII, y por eso se usa el centro que coincide con el oído, Mi.
+El centro usado, Mi, es el de la celda de tonalidad y coincide con el oído; la medida de centro en 24-EDO queda dudosa
+(margen 0.015) y se inclina por Re (\fl VII).
 
 \paragraph{Melodía.} Los cuartos de tono ocupan el 14.2\,\% de la melodía, concentrados en 7+ (4.6\,\%) y 6+ (4.3\,\%); 6+
 aparece en todas las vueltas del ciclo.
@@ -581,21 +587,22 @@ La figura~\ref{fig:sarniezz-tarjeta} reúne la tarjeta y la tira de ciclos; la f
   \begin{subfigure}[c]{0.55\textwidth}\centering
     \includegraphics[width=\linewidth]{sarniezz_tira_de_ciclos.png}\caption{Ciclos repetidos.}
   \end{subfigure}
-  \caption{Sarniezz: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Mi, modo 2, \fl3, 6, \fl7; compases confiables: 57.6\,\%; acierto F 44.9 en la melodía y 57.5 en la fundamental.}\label{fig:sarniezz-tarjeta}
+  \caption[Sarniezz: tarjeta y tira de ciclos.]{Sarniezz: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Mi, modo 2, \fl3, 6, \fl7; compases confiables: 57.6\,\%; acierto F 44.9 en la melodía y 57.5 en la fundamental.}\label{fig:sarniezz-tarjeta}
 \end{figure}
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.7\textwidth]{sarniezz_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{sarniezz_mapa_ciclos.png}
-  \caption{Sarniezz: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:sarniezz}
+  \caption[Sarniezz: una página del tabroll24 (arriba) y el mapa de ciclos (abajo).]{Sarniezz: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:sarniezz}
 \end{figure}
 
 \paragraph{Armonía.} La fundamental más usada no es la tónica sino \fl III (40\,\%), seguida de \fl VII (29\,\%) y I
 (24\,\%). El vaivén \fl III $\leftrightarrow$ \fl VIIsus2 se repite 31 veces. El 59\,\% de los cambios va por quintas, pero
 el 9\,\% es microtonal. Según los ejes de Lendvai, el 24\,\% de los cambios de la partitura queda dentro del eje de tónica
 (I $\leftrightarrow$ \fl III), una sustitución y no un movimiento por quintas. Los centros por tramo muestran por qué el
-centro es difícil: los tramos B giran sobre Re (\fl7) y el C sobre Sol (\fl3), y Mi solo ocupa el 6\,\% de los tramos. Es
+centro es difícil: los tramos B quedan dudosos, sobre Sol (\fl3) y Sol\sh{} (3), el C gira sobre Re (\fl7), y Mi solo ocupa el 6\,\% del
+tiempo. Es
 la canción con menos compases confiables (58\,\%) y con la armonía menos acertada (57.5\,\%).
 
 \paragraph{Melodía.} Tiene la mayor proporción de cuartos de tono (25.3\,\%) pero la menor concentración (48\,\%):
@@ -617,14 +624,14 @@ La figura~\ref{fig:yor_zarad-tarjeta} reúne la tarjeta y la tira de ciclos; la 
   \begin{subfigure}[c]{0.55\textwidth}\centering
     \includegraphics[width=\linewidth]{yor_zarad_tira_de_ciclos.png}\caption{Ciclos repetidos.}
   \end{subfigure}
-  \caption{Yor Zarad: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Sol, modo \fl2+, 3, \fl6+, \fl7; compases confiables: 75.2\,\%; acierto F 36.8 en la melodía.}\label{fig:yor_zarad-tarjeta}
+  \caption[Yor Zarad: tarjeta y tira de ciclos.]{Yor Zarad: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Sol, modo \fl2+, 3, \fl6+, \fl7; compases confiables: 75.2\,\%; acierto F 36.8 en la melodía.}\label{fig:yor_zarad-tarjeta}
 \end{figure}
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.75\textwidth]{yor_zarad_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{yor_zarad_mapa_ciclos.png}
-  \caption{Yor Zarad: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:yor}
+  \caption[Yor Zarad: una página del tabroll24 (arriba) y el mapa de ciclos (abajo).]{Yor Zarad: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:yor}
 \end{figure}
 
 \paragraph{Armonía.} La fundamental está en I el 85\,\% del tiempo y en \fl2+ el 13\,\%: los 11 cambios entre compases
@@ -650,14 +657,14 @@ La figura~\ref{fig:utzp-tarjeta} reúne la tarjeta y la tira de ciclos; la figur
   \begin{subfigure}[c]{0.55\textwidth}\centering
     \includegraphics[width=\linewidth]{utzp_tira_de_ciclos.png}\caption{Ciclos repetidos.}
   \end{subfigure}
-  \caption{Utzp: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Mi, modo \fl2+, \fl3, \fl6+, \fl7; compases confiables: 82.2\,\%.}\label{fig:utzp-tarjeta}
+  \caption[Utzp: tarjeta y tira de ciclos.]{Utzp: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Mi, modo \fl2+, \fl3, \fl6+, \fl7; compases confiables: 82.2\,\%.}\label{fig:utzp-tarjeta}
 \end{figure}
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.75\textwidth]{utzp_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{utzp_mapa_ciclos.png}
-  \caption{Utzp: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:utzp}
+  \caption[Utzp: una página del tabroll24 (arriba) y el mapa de ciclos (abajo).]{Utzp: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:utzp}
 \end{figure}
 
 \paragraph{Armonía.} Otro pedal: I el 96\,\% del tiempo (sus4 el 52\,\% y quinta sola el 31\,\%) y \fl VII el 4\,\%. De los
@@ -684,22 +691,24 @@ La figura~\ref{fig:angor-tarjeta} reúne la tarjeta y la tira de ciclos; la figu
   \begin{subfigure}[c]{0.55\textwidth}\centering
     \includegraphics[width=\linewidth]{angor_tira_de_ciclos.png}\caption{Ciclos repetidos.}
   \end{subfigure}
-  \caption{Angor: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Sol, modo \fl2+, \fl3, 6, \fl7; compases confiables: 88.1\,\%.}\label{fig:angor-tarjeta}
+  \caption[Angor: tarjeta y tira de ciclos.]{Angor: tarjeta y tira de ciclos; misma lectura que la figura~\ref{fig:fabienk-tarjeta}. Centro Sol, modo \fl2+, \fl3, 6, \fl7; compases confiables: 88.1\,\%.}\label{fig:angor-tarjeta}
 \end{figure}
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.75\textwidth]{angor_tabroll24.png}\\[0.5em]
   \includegraphics[width=\textwidth]{angor_mapa_ciclos.png}
-  \caption{Angor: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:angor}
+  \caption[Angor: una página del tabroll24 (arriba) y el mapa de ciclos (abajo).]{Angor: una página del tabroll24 (arriba) y el mapa de ciclos (abajo); misma lectura que la figura~\ref{fig:mata}.}\label{fig:angor}
 \end{figure}
 
 \paragraph{Armonía.} Un pedal casi absoluto: la fundamental está en I el 99.5\,\% del tiempo (i el 66\,\% y I5 el 31\,\%), sin
 cambios entre compases confiables. En el test por bloques su armonía es idéntica a la de «Flying Microtonal Banana» de King
 Gizzard, también un pedal sobre I.
 
-\paragraph{Melodía.} Solo el 5\,\% de la melodía está en cuartos de tono, por debajo del piso de ruido, así que no cuenta
-como evidencia. Aun así, \fl2+ aparece en el 92\,\% de las vueltas.
+\paragraph{Melodía.} Solo el 5\,\% de la melodía está en cuartos de tono, menos de lo que la herramienta marca por error
+en Primus, así que es la evidencia más débil del álbum. Aun así, \fl2+ aparece en el 92\,\% de las vueltas, la
+concentración es del 58\,\% y el bajo y la voz aguda evitan mezclar campos, por lo que pasa el filtro del bloque de
+cuartos de tono.
 
 \paragraph{Metro.} La voz aguda repite un ciclo de 14.5~s y el mejor periodo es de 24 corcheas ($R = 0.83$); la voz grave no
 tiene ciclos. Sin vecino en metro. Angor no tiene referencia de oído, así que sus cifras no se pueden evaluar.

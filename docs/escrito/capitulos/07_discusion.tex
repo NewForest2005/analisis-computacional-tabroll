@@ -1,4 +1,4 @@
-\chapter{Discusión y limitaciones}\label{cap:discusion}
+\chapter{Discusión y limitaciones}\label{cap:discusion}\solotitulo
 
 \section{Qué se puede afirmar}
 
@@ -45,7 +45,7 @@ y~\ref{fig:tarjetas2}).
 
 \begin{table}[ht]
   \centering\small
-  \caption{La banda frente a los repertorios comparados. \cuarto{} de tono: porcentaje medio de la melodía en cuartos de
+  \caption[La banda frente a los repertorios comparados.]{La banda frente a los repertorios comparados. \cuarto{} de tono: porcentaje medio de la melodía en cuartos de
   tono (rango entre paréntesis). Concentración: porcentaje de los cuartos de tono en los dos grados más usados. $R$: media
   del mejor periodo de repetición. «Existente»: canciones con veredicto «estilo existente».}\label{tab:repertorios}
   \begin{tabular}{@{}lrlllr@{}}
@@ -69,14 +69,14 @@ concentraciones altas (hasta 87\,\% en «Playing the Game» y 82\,\% en «Discip
 (1.0 y 0.1\,\%). Ahí la concentración describe unos pocos errores de medición, no una escala. En Zappa y Gentle Giant el
 tiempo en cuartos de tono queda incluso por debajo del de Primus. Lo que distingue a la banda es tener a la vez mucho tiempo
 en cuartos de tono, por encima del piso de ruido, y concentrado en pocos grados; por eso el test por bloques solo cuenta la concentración cuando hay al menos 10~s de
-melodía en cuarto de tono. El perfil de la figura~\ref{fig:perfil}
+melodía en cuarto de tono y la prueba de campos lo confirma (sección~\ref{sec:comparacion}). El perfil de la figura~\ref{fig:perfil}
 lo muestra frente a Primus y King Gizzard: en cuartos de tono en la melodía, la banda tiene la mediana más alta y King
 Gizzard la dispersión más amplia, mientras que Primus, sin cuartos de tono reales, se queda en el piso de ruido.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{g_perfil.png}
-  \caption{Perfil estructural: la banda (azul) frente a Primus (verde, control) y King Gizzard (naranja). Cada punto es una canción; la raya vertical, la mediana del grupo.}\label{fig:perfil}
+  \caption[Perfil estructural: la banda (azul) frente a Primus (verde, control) y King Gizzard (naranja).]{Perfil estructural: la banda (azul) frente a Primus (verde, control) y King Gizzard (naranja). Cada punto es una canción; la raya vertical, la mediana del grupo.}\label{fig:perfil}
 \end{figure}
 
 \paragraph{King Gizzard es el vecino más cercano, y comparte dos de los tres rasgos.} Es el único repertorio con cuartos
@@ -92,15 +92,15 @@ y luego en conjunto, con los tres temas de Primus como referencia.
   \centering
   \includegraphics[width=\textwidth]{g_comparar_kg.png}\\[1em]
   \includegraphics[width=\textwidth]{g_comparar_zappa.png}
-  \caption{Distancia de Jensen-Shannon de cada canción de la banda (filas, con sus dos grados en cuarto de tono más usados) a King Gizzard (arriba) y Zappa (abajo), con Primus como control. Izquierda: solo cuartos de tono; derecha: armonía, cuartos de tono y metro. 0 = iguales; más oscuro = más cerca. Bajo cada tema, sus dos grados en cuarto de tono más usados; en negrita, el tema más cercano a cada canción.}\label{fig:comparar-kg}
+  \caption[Distancia de Jensen-Shannon de cada canción de la banda (filas, con sus dos grados en cuarto de tono más usados) a King Gizzard (arriba) y Zappa (abajo), con Primus como control.]{Distancia de Jensen-Shannon de cada canción de la banda (filas, con sus dos grados en cuarto de tono más usados) a King Gizzard (arriba) y Zappa (abajo), con Primus como control. Izquierda: solo cuartos de tono; derecha: armonía, cuartos de tono y metro. 0 = iguales; más oscuro = más cerca. Bajo cada tema, sus dos grados en cuarto de tono más usados; en negrita, el tema más cercano a cada canción.}\label{fig:comparar-kg}
 \end{figure}
 
 \paragraph{El rock progresivo tampoco es un «estilo existente» para estos corpus.} Ninguna canción de Gentle Giant recibe el
 veredicto «estilo existente»: todas quedan sin vecino en metro o en armonía, por la misma razón que la banda, que es que
 los corpus con compás no tienen piezas con compás cambiante. Por eso el veredicto «sin vecino en metro» no basta, por sí
 solo, para afirmar que la banda es nueva: dice que el rock progresivo y el math rock no están representados en los corpus
-disponibles. La conclusión del trabajo se apoya, en cambio, en la armonía (fuera de todos los corpus, con la calibración
-que lo respalda) y en la melodía (cuartos de tono fijos por encima del piso de ruido, con una familia que ningún corpus ni
+disponibles. La conclusión del trabajo se apoya, en cambio, en la armonía (lejos del centro de todos los corpus, y sin vecinos
+en ninguno para Sarniezz y Fabienk, con la calibración que lo respalda) y en la melodía (cuartos de tono fijos por encima del piso de ruido, con una familia que ningún corpus ni
 repertorio tiene).
 
 Los ciclos de los repertorios refuerzan esta lectura. Las canciones de Zappa, King Crimson y Gentle Giant tienen periodos
@@ -112,7 +112,7 @@ del looper, no. La figura~\ref{fig:comparar-gg} da las mismas distancias frente 
   \centering
   \includegraphics[width=\textwidth]{g_comparar_kc.png}\\[1em]
   \includegraphics[width=\textwidth]{g_comparar_gg.png}
-  \caption{Las mismas distancias frente a King Crimson (arriba) y Gentle Giant (abajo); misma lectura que la figura~\ref{fig:comparar-kg}.}\label{fig:comparar-gg}
+  \caption[Las mismas distancias frente a King Crimson (arriba) y Gentle Giant (abajo).]{Las mismas distancias frente a King Crimson (arriba) y Gentle Giant (abajo); misma lectura que la figura~\ref{fig:comparar-kg}.}\label{fig:comparar-gg}
 \end{figure}
 
 \section{¿Es 24-EDO la rejilla adecuada?}
@@ -125,7 +125,7 @@ La figura~\ref{fig:edos} lo muestra grado por grado.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_equivalencias_edo.png}
-  \caption{Error al llevar cada grado de la melodía de 24-EDO a otro sistema (cents; blanco = sin error, azul oscuro = 25 o más). Entre paréntesis, los campos de quintas de cada sistema; abajo, el uso de cada grado en el álbum.}\label{fig:edos}
+  \caption[Error al llevar cada grado de la melodía de 24-EDO a otro sistema (cents; blanco = sin error, azul oscuro = 25 o más).]{Error al llevar cada grado de la melodía de 24-EDO a otro sistema (cents; blanco = sin error, azul oscuro = 25 o más). Entre paréntesis, los campos de quintas de cada sistema; abajo, el uso de cada grado en el álbum.}\label{fig:edos}
 \end{figure}
 
 \begin{table}[ht]
@@ -166,8 +166,8 @@ El modo de cada canción, descrito por los grados 2, 3, 6 y 7, permite una compa
 Utzp (\fl2+, \fl3, \fl6+, \fl7) tiene exactamente el mismo modo que «Nuclear Fusion», «Sleep Drifter» y «Billabong
 Valley» de King Gizzard; «Rattlesnake» y «Doom City» comparten la segunda neutra \fl2+ sobre un frigio. Ninguna canción de
 King Gizzard tiene el modo de Mata Zyklek y Yor Zarad (\fl2+, 3, \fl6+, \fl7), con tercera mayor, ni el dórico con
-cuartos de tono en la melodía de Fabienk y Sarniezz. El parentesco con King Gizzard es, por tanto, real pero parcial: comparten
-la familia frigia, no las otras dos.
+cuartos de tono en la melodía de Fabienk y Sarniezz. El parentesco con King Gizzard es, por tanto, real pero parcial: comparte
+el modo de Utzp y la familia frigia, pero no el modo de Mata Zyklek y Yor Zarad ni la familia dórica.
 
 \section{Límites de la herramienta}
 

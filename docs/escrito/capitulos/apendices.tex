@@ -1,4 +1,4 @@
-\chapter{Análisis melódico detallado}\label{ap:melodico}
+\chapter{Análisis melódico detallado}\label{ap:melodico}\solotitulo
 
 \section{Figuras melódicas}
 
@@ -10,16 +10,17 @@ canción.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Figuras melódicas de la voz aguda.}\label{tab:figuras}
+  \caption{Figuras melódicas de la voz aguda (\% de los intervalos, del tiempo o de las notas; corrida final).}\label{tab:figuras}
   \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
     Canción & \shortstack{Grado\\conjunto} & Saltos & Repetidas & \shortstack{Int.\\microtonales} & \shortstack{Espectro\\en \cuarto{}} & \shortstack{Notas\\extrañas} \\
     \midrule
-    Sarniezz & 46 & 33 & 21 & 48 & 25 & 52 \\
-    Mata Zyklek & 56 & 14 & 30 & 45 & 24 & 43 \\
-    Fabienk & 43 & 33 & 24 & 23 & 14 & 39 \\
-    Utzp & 42 & 24 & 34 & 25 & 12 & 37 \\
-    Yor Zarad & 48 & 27 & 25 & 29 & 17 & 50 \\
+    Fabienk & 43 & 34 & 23 & 25 & 14 & 40 \\
+    Mata Zyklek & 58 & 13 & 29 & 46 & 24 & 46 \\
+    Sarniezz & 46 & 33 & 21 & 48 & 25 & 56 \\
+    Utzp & 41 & 24 & 36 & 24 & 11 & 36 \\
+    Yor Zarad & 48 & 27 & 25 & 30 & 17 & 49 \\
+    Angor & 13 & 15 & 73 & 11 & 5 & 17 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -27,8 +28,10 @@ canción.
 Aunque las notas sueltas coinciden con la partitura solo en el 46--67\,\% de los casos, los repartos coinciden: en
 Sarniezz los intervalos microtonales son el 50\,\% en la herramienta y el 51\,\% en la partitura; en Mata Zyklek, 48 y
 51\,\%; en Fabienk, 20 y 22\,\%. Los cuartos de tono son parte del lenguaje melódico: la partitura también tiene la mitad
-de los intervalos microtonales en Sarniezz y Mata Zyklek. La nota extraña más común es la inflexión de cuarto de tono de
-una nota del acorde; en Mata Zyklek y Utzp, la bordadura.
+de los intervalos microtonales en Sarniezz y Mata Zyklek. Sin contar las notas extrañas libres (las que no siguen ningún patrón), la más
+común es la inflexión de cuarto de tono de una nota del acorde; en Mata Zyklek y Utzp, la bordadura. Angor es otra cosa:
+el 73\,\% de sus intervalos son notas repetidas, porque su voz aguda insiste sobre la tónica del pedal (Sol ocupa el
+60\,\% del tiempo), y solo el 5\,\% del tiempo está en cuartos de tono.
 
 \section{Patrones de ciclo}
 
@@ -43,8 +46,8 @@ notas): la variación entre vueltas es real, no solo error de transcripción.
 
 \section{Centros por tramo}
 
-La canción se corta en tramos de al menos cuatro compases, y en cada uno se mide el centro con la misma regla que el de la
-canción (tabla~\ref{tab:tramos}).
+La canción se corta en tramos de al menos cuatro compases, y en cada uno se mide el centro con la medida en tres partes
+(\texttt{center24\_by\_layer}, sección~\ref{sec:pasos}) (tabla~\ref{tab:tramos}).
 
 \begin{table}[ht]
   \centering\small
@@ -53,11 +56,13 @@ canción (tabla~\ref{tab:tramos}).
     \toprule
     Canción & Centro & Lo que muestran los tramos \\
     \midrule
-    Sarniezz & Mi & Los tramos B giran sobre Re (\fl7) y el C sobre Sol (\fl3); Mi solo ocupa el 6\,\% de los tramos \\
+    Fabienk & Mi & Mi hasta 2:51; el tramo C (2:52--6:16) queda dudoso, inclinado a La (margen 0.08) \\
     Mata Zyklek & Sol & La introducción está centrada en Sol\sh+ (\fl2+); el tramo C va a Re y vuelve a Sol por quinta \\
-    Fabienk & Mi & Sin centro claro por tramo \\
+    Sarniezz & Mi & Los tramos B quedan dudosos, sobre Sol (\fl3) y Sol\sh{} (3), y el C gira sobre Re (\fl7); Mi solo
+    ocupa el 6\,\% del tiempo \\
     Utzp & Mi & La introducción está sobre Si (5) y entra a Mi por quinta abajo \\
     Yor Zarad & Sol & Desde 4:56 hasta el final el centro está en Sol\sh+ (\fl2+) \\
+    Angor & Sol & Los cuatro tramos quedan en Sol, todos seguros; \fl2+ aparece en el modo de dos de ellos \\
     \bottomrule
   \end{tabularx}
 \end{table}

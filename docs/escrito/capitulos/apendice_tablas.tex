@@ -1,10 +1,11 @@
-\chapter{Tablas completas}\label{ap:tablas}
+\chapter{Tablas completas}\label{ap:tablas}\solotitulo
 
 \section{Test por bloques: percentiles de la banda}
 
 La tabla~\ref{tab:bloques-completa} da el percentil de tipicidad por vecinos de cada canción en cada bloque y corpus
 (A armonía, E escala en 12 notas, ¼ cuartos de tono, M metro). Los corpus marcados con $^*$ tienen menos de 100 piezas y no
-cuentan para el veredicto.
+cuentan para el veredicto (el pop entra al test con 91 piezas; por eso el 11.0 de Fabienk y Sarniezz en armonía no les da
+vecino).
 
 \begin{table}[ht]
   \centering\scriptsize
@@ -12,7 +13,7 @@ cuentan para el veredicto.
   \setlength{\tabcolsep}{3.2pt}
   \begin{tabular}{@{}lrrrrrrrrrrr@{}}
     \toprule
-    Canción & A rock & A pop & A jazz & A clás.$^*$ & E rock & E radif & E ind.$^*$ & ¼ radif & ¼ ind.$^*$ & M rock & M jazz \\
+    Canción & A rock & A pop$^*$ & A jazz & A clás.$^*$ & E rock & E radif & E ind.$^*$ & ¼ radif & ¼ ind.$^*$ & M rock & M jazz \\
     \midrule
     Mata Zyklek & 79.5 & 51.6 & 73.0 & 82.6 & 5.7 & 9.6 & 58.0 & 13.5 & 0.0 & 1.8 & 0.3 \\
     Fabienk & 0.0 & 11.0 & 2.2 & 0.0 & 9.3 & 3.5 & 52.0 & 0.4 & 30.0 & 0.2 & 0.3 \\

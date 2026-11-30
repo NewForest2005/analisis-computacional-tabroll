@@ -36,8 +36,8 @@ tono hasta una posición $k_0$ y de semitono a partir de ella,
     f(k_0) \cdot 2^{(k - k_0)/12}, & k > k_0,
   \end{cases}
 \]
-inspirada en el instrumento de Khn: la guitarra tiene 30 trastes de cuarto de tono seguidos de 6 de semitono, y el bajo,
-24 de cuarto de tono seguidos de 6 de semitono. \pv[: número de trastes de cada instrumento] El método final no presupone
+inspirada en el instrumento de Khn: en el concierto de KEXP \citep{kexpvideo2026} se cuentan, en la guitarra, 30 trastes
+de cuarto de tono seguidos de 6 de semitono, y en el bajo, 24 de cuarto de tono seguidos de 6 de semitono. El método final no presupone
 esa división: mide cada nota en la rejilla completa de 24-EDO.
 
 El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como piano roll en un primer cuaderno de Python
@@ -46,7 +46,7 @@ El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{cuaderno_original_sarniezz.png}
-  \caption{Primer cuaderno: la partitura de Sarniezz en piano roll (primeras 64 negras). Aún no se medía el audio.}
+  \caption[Primer cuaderno: la partitura de Sarniezz en piano roll (primeras 64 negras).]{Primer cuaderno: la partitura de Sarniezz en piano roll (primeras 64 negras). Aún no se medía el audio.}
   \label{fig:primer-cuaderno}
 \end{figure}
 
@@ -96,18 +96,20 @@ El cuaderno empezó en Google Colab y pasó a un repositorio de GitHub cuando la
 
 Al estudiar la armonía de Primus se encontró el formato de Hooktheory \citep{hooktheory}: fragmentos de canciones transcritos a mano en un
 piano roll dividido por compases, con la melodía arriba y el acorde de cada compás abajo. Hooktheory tiene una sola
-canción de la banda, el riff de Fabienk, en doce notas por octava.
+canción de la banda: el riff de Fabienk, transcrito en doce notas por octava sobre el video de KEXP
+\citep{hooktheoryfabienk}.
 
 El \emph{tabroll} recrea esa idea con dos cambios: 24 filas por octava, para que los cuartos de tono tengan su lugar, y
 generación automática desde el audio oficial de cualquier canción, sin transcribir nada a mano
-(figura~\ref{fig:tabroll}). En el tramo de Fabienk de 4:42 a 4:52 (la melodía «Fabien»), la voz aguda del tabroll da la
+(figura~\ref{fig:tabroll}; la figura pone lado a lado los dos formatos, con el riff en Hooktheory y la melodía «Fabien» en
+el tabroll). En el tramo de Fabienk de 4:42 a 4:52 (la melodía «Fabien»), la voz aguda del tabroll da la
 misma nota que la partitura corregida el 78\,\% del tiempo, y 6 de sus 8 cuartos de tono están en la partitura.
 
 \begin{figure}[htbp]
   \centering
   \begin{subfigure}{0.44\textwidth}\centering
     \includegraphics[width=\linewidth]{hooktheory_fabienk.png}
-    \caption{Hooktheory (a mano): Mi dórico, 4/4, 12 notas.}
+    \caption{Hooktheory (a mano): el riff, en Mi dórico, 4/4 y 12 notas.}
   \end{subfigure}\hfill
   \begin{subfigure}{0.53\textwidth}\centering
     \includegraphics[width=\linewidth]{tabroll_fabienk.png}
@@ -115,6 +117,47 @@ misma nota que la partitura corregida el 78\,\% del tiempo, y 6 de sus 8 cuartos
   \end{subfigure}
   \caption{De Hooktheory al tabroll: Fabienk en 12 notas y en 24.}\label{fig:tabroll}
 \end{figure}
+
+\paragraph{El riff del minuto 3.} La sección de Hooktheory es el riff de Fabienk: 14 tiempos en Mi dórico, a 127 BPM,
+con el acorde de \fl III (Sol) como el más usado \citep{hooktheoryfabienk}. En la grabación oficial ese riff entra a las
+2:51 en el bajo solo, sigue debajo de la melodía «Sébastien» y desde las 3:30 lo dobla la guitarra 2. Para comparar, cada
+nota de Hooktheory se leyó de la captura de la sección, y en cada vuelta del riff se buscó, en la misma posición y a
+$\pm\tfrac14$ de tiempo, la nota de la referencia corregida de oído y la de la herramienta. La octava no cuenta, porque
+Hooktheory escribe el bajo una octava arriba (\texttt{scripts/comparacion/hooktheory\_fabienk.py};
+tabla~\ref{tab:hooktheory} y figura~\ref{fig:hooktheory}).
+
+\begin{table}[ht]
+  \centering\small
+  \caption[El riff de Fabienk: Hooktheory y la herramienta frente a la referencia corregida.]{El riff de Fabienk: notas de Hooktheory que coinciden en clase de altura con la referencia corregida de oído,
+  y notas de la herramienta que coinciden con la referencia en las mismas posiciones.}\label{tab:hooktheory}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Tramo de la grabación oficial & Vueltas & Notas & Hooktheory & Herramienta \\
+    \midrule
+    2:51--3:10, bajo solo & 3 & 75 & 84\,\% & 60\,\% \\
+    3:10--3:30, bajo debajo de «Sébastien» & 3 & 75 & 84\,\% & 91\,\% \\
+    3:30--4:03, guitarra 2 y bajo & 5 & 125 & 84\,\% & 92\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
+  \caption[Una vuelta del riff de Fabienk en las tres fuentes.]{Una vuelta del riff de Fabienk en las tres fuentes. Eje $x$: tiempos desde el inicio de la vuelta; eje $y$:
+  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
+  Sol\sh; la referencia y la herramienta lo leen como La+, La\sh, La+, La.}\label{fig:hooktheory}
+\end{figure}
+
+Todas las notas de Hooktheory caen sobre una nota de la referencia: el ritmo es el mismo, y la versión en vivo y la del
+disco tocan el mismo riff. En la altura, Hooktheory coincide con la referencia en el 84\,\% de las notas, igual en los tres
+tramos. La diferencia principal está en el paso cromático de los tiempos 2.5 a 4. La referencia tiene La+, La\sh, La+, La,
+un descenso por cuartos de tono; Hooktheory, que solo dispone de doce notas, escribe La, La\sh, La, Sol\sh, y sus dos
+acordes fuera de la escala (sol menor y sol\sh{} disminuido) caen justo ahí. La herramienta lee el pasaje como la
+referencia. Cuando la guitarra 2 dobla al bajo, o cuando el bajo suena debajo de la melodía, coincide con la referencia
+en el 91--92\,\% de las notas, más que Hooktheory. Con el bajo solo baja al 60\,\%: en 20 de las 75 posiciones no tiene
+ninguna nota a $\pm\tfrac14$ de tiempo. En la armonía, las dos lecturas coinciden en que el acorde principal del riff es
+\fl III (Sol), con i y \fl VII; la herramienta da un acorde por compás, y Hooktheory, nueve en doce tiempos.
 
 \section{Las primeras comparaciones con estilos}\label{sec:primeras-comparaciones}
 
@@ -144,13 +187,13 @@ La comparación con estilos también pasó por varias versiones antes del test p
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.5\textwidth]{mata_zyklek_tarjeta.png}
-  \caption{Tarjeta de Mata Zyklek. Arriba, centro, modo, tempo, compases, ámbito y acorde más usado; abajo, seis métricas en valores crudos (0--100 o \% del tiempo; no son percentiles). Compases confiables: 78.3\,\% del tiempo; acierto contra la referencia: F 66.5 en la melodía y 95.4 en la fundamental.}\label{fig:tarjeta-mata}
+  \caption[Tarjeta de Mata Zyklek.]{Tarjeta de Mata Zyklek. Arriba, centro, modo, tempo, compases, ámbito y acorde más usado; abajo, seis métricas en valores crudos (0--100 o \% del tiempo; no son percentiles). Compases confiables: 78.3\,\% del tiempo; acierto contra la referencia antes del arbitraje a ciegas: F 66.5 en la melodía y 95.4 en la fundamental.}\label{fig:tarjeta-mata}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{mata_zyklek_radar_estilos.png}
-  \caption{Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre). Izquierda: armonía; derecha: melodía. Cada punta es un estilo en escala de 0 a 100: más lejos del centro, más parecido.}\label{fig:radar-mata}
+  \caption[Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre).]{Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre). Izquierda: armonía; derecha: melodía. Cada punta es un estilo en escala de 0 a 100: más lejos del centro, más parecido.}\label{fig:radar-mata}
 \end{figure}
 
 También la lectura de los cuartos de tono cambió. La primera versión medía solo la \emph{cantidad} de tiempo en cuartos
@@ -216,7 +259,7 @@ compara con los estilos. La tabla~\ref{tab:parametros} da los parámetros, que v
 \section{Cada paso en detalle}\label{sec:pasos}
 
 Esta sección describe cada celda del cuaderno con su ecuación. El audio se analiza a $f_s = 22\,050$~Hz, con ventanas de
-$N = 4096$ muestras (186~ms) y saltos de $H = 512$ muestras (23.2~ms): cada «cuadro» de las descripciones siguientes dura
+$N = 4096$ muestras (186~ms) y saltos de $\Delta = 512$ muestras (23.2~ms): cada «cuadro» de las descripciones siguientes dura
 23.2~ms.
 
 \subsection{Espectro armónico}
@@ -273,13 +316,13 @@ repite.
   \begin{subfigure}[b]{0.37\textwidth}\centering
     \includegraphics[width=\linewidth]{g_ciclo_grave_mata.png}\caption{Bajo, ciclo A (5 pulsos).}
   \end{subfigure}
-  \caption{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada fila es un grado y cada rectángulo, una nota que se repite en todas las vueltas. «Beats»: pulsos.}\label{fig:patron-ciclo}
+  \caption[Patrones de ciclo de Mata Zyklek en 24-EDO.]{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada fila es un grado y cada rectángulo, una nota que se repite en todas las vueltas. «Beats»: pulsos.}\label{fig:patron-ciclo}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{mata_zyklek_tira_de_ciclos.png}
-  \caption{Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7). Cada fila es un ciclo; cada círculo, la fundamental de un compás, con el color de su grado. A la derecha, número de vueltas ($\times$) y duración de cada vuelta.}\label{fig:tira-mata}
+  \caption[Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7).]{Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7). Cada fila es un ciclo; cada círculo, la fundamental de un compás, con el color de su grado. A la derecha, número de vueltas ($\times$) y duración de cada vuelta.}\label{fig:tira-mata}
 \end{figure}
 
 \subsection{Consenso entre vueltas y atracción al registro}\label{sec:met-consenso}
@@ -337,7 +380,7 @@ $\rho_L(i)$ entre los ataques alrededor del pulso $i$ y los de $L$ pulsos despu�
 \[
   \sum_k \Bigl[ e_{s_k} + \log \pi(L_k) + L_k\, \rho_{L_k}(s_k) \Bigr] - 0.8\, \#\{k : L_k \ne L_{k-1}\},
 \]
-donde $s_k$ es el pulso en que empieza el compás $k$ y $\pi$ es una distribución previa de longitudes (4: 0.45; 7: 0.15;
+donde $s_k$ es el pulso en que empieza el compás $k$ y $\pi$ da pesos previos a las longitudes (4: 0.45; 7: 0.15;
 3: 0.12; 2, 6 y 8: 0.08; 5: 0.06). El último término penaliza cambiar de compás. Es un problema de Viterbi sobre los
 estados «compás de longitud $L$ que termina en el pulso $j$», y se resuelve con la proposición~\ref{prop:viterbi}.
 
@@ -385,20 +428,31 @@ La figura~\ref{fig:tabroll-armonia} muestra el resultado en Sarniezz: cada colum
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{g_tabroll_armonia_sarniezz.png}
-  \caption{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO; debajo de cada compás, el acorde leído: grado, calidad, función y nombre. «Beats»: pulsos del compás.}\label{fig:tabroll-armonia}
+  \caption[Tabroll con armonía (Sarniezz).]{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO; debajo de cada compás, el acorde leído: grado, calidad, función y nombre. «Beats»: pulsos del compás.}\label{fig:tabroll-armonia}
 \end{figure}
 
 \subsection{Centro, modo y funciones}
 
-\paragraph{Centro.} \texttt{center24\_by\_layer} calcula en cada capa tres repartos sobre las 24 clases: el tiempo que
-suena cada clase ($T$), cuántas veces abre o cierra una vuelta del ciclo ($B$) y cuántas veces vuelve después de al menos
-dos notas distintas ($R$). Cada reparto se normaliza a suma 1 y el puntaje de la capa es su promedio,
+\paragraph{Centro de la canción.} La tónica sale de la celda de tonalidad, \texttt{detect\_key}. Con el histograma
+$h$ de 12 clases (la mitad de las notas de la línea y la mitad del cromagrama), elige la tónica $t$ y el modo $M$ que
+maximizan
+\[
+  \sum_{s \in M} h_{t+s} \;+\; 0.35\,\bigl(h_t + 0.5\, h_{t+7} + 0.3\, h_{t+M_3}\bigr),
+\]
+con $M_3$ la tercera del modo: el conjunto de siete notas que mejor cubre lo que suena, con un premio a la tónica, su
+quinta y su tercera. Entre los modos que tienen esas mismas siete notas, la tónica final es la que mejor reposa en el bajo:
+la que maximiza el mismo premio (tónica, quinta y tercera) calculado sobre el histograma del bajo.
+
+\paragraph{Centro en 24-EDO.} \texttt{center24\_by\_layer} calcula además, en cada capa, tres repartos sobre las 24
+clases: el tiempo que suena cada clase ($T$), cuántas veces abre o cierra una vuelta del ciclo ($B$) y cuántas veces
+vuelve después de al menos dos notas distintas ($R$). Cada reparto se normaliza a suma 1 y el puntaje de la capa es su promedio,
 $\tfrac13 (T + B + R)$. El puntaje de la canción pesa el bajo el doble:
 \[
   Z = \frac{2 Z^{\mathrm{bajo}} + Z^{\mathrm{aguda}}}{3}, \qquad
   \text{margen} = \frac{Z_{(1)} - Z_{(2)}}{Z_{(1)}},
 \]
-donde $Z_{(1)}$ y $Z_{(2)}$ son los dos mayores. Un margen menor que 0.1 marca un centro dudoso.
+donde $Z_{(1)}$ y $Z_{(2)}$ son los dos mayores. Un margen menor que 0.1 marca un centro dudoso. Esta medida se informa
+y se usa para el centro de cada tramo, pero no como centro de la canción (sección~\ref{sec:armonia-metodo}).
 
 \paragraph{Modo.} \texttt{mode24} suma los perfiles de los compases confiables (bajo con peso 1 y voz aguda con 0.6),
 los cuenta desde el centro y, para cada uno de los grados 2, 3, 6 y 7, elige entre su versión rebajada, neutra o natural
@@ -451,8 +505,8 @@ adoptaba si mejoraba en las tres (tabla~\ref{tab:hipotesis}).
 \paragraph{Notas sueltas.} Por cada nota de la melodía principal, la herramienta detectaba 1.3 a 1.5 notas: unas eran de
 otras capas del looper y la mayoría, pedazos cortos de una nota partida en cada ataque o cambio de altura. La regla
 adoptada quita las notas de menos de 80~ms que no reaparecen a la misma altura una vuelta antes y una vuelta después;
-entre esas notas solo el 6 a 24\,\% eran aciertos. La melodía principal pasó de 63.7 a 66.8 en Mata Zyklek, de 43.4 a
-46.2 en Sarniezz y de 44.0 a 45.4 en Fabienk; el bajo, de 78.7 a 82.9, de 75.3 a 78.7 y de 63.8 a 69.3.
+entre esas notas solo el 6 a 24\,\% eran aciertos. Con la versión del cuaderno y la referencia de ese momento, la melodía principal pasó de 63.7 a 66.8 en Mata Zyklek, de 43.4 a
+46.2 en Sarniezz y de 44.0 a 45.4 en Fabienk; el bajo, de 78.7 a 82.9, de 75.3 a 78.7 y de 63.8 a 69.3. Las cifras finales, después del arbitraje a ciegas, están en la tabla~\ref{tab:acierto}.
 
 \paragraph{El looper y la melodía.} REPET \citep{rafii2013} aplicado a la vuelta del looper no sirve: la melodía se
 repite en cada vuelta igual que el riff. Elegir la capa más nueva funcionaría con una transcripción perfecta, pero sobre
@@ -491,11 +545,12 @@ fundamental elegida frente a las otras 23, el acuerdo entre las vueltas del cicl
 del compás tiene notas). Un compás es confiable si $\kappa \ge 0.5$. En canciones sin looper, como las de Primus, los
 compases fuera de ciclo no se castigan.
 
-\paragraph{Centro.} Se adapta la medida en tres partes de Piston para música sin dominante. En cada capa (bajo y voz
-aguda) se suman, con el mismo peso, la nota que más tiempo suena, la que más aparece al principio y al final de cada vuelta
-y la que más vuelve después de alejarse; el bajo pesa el doble. Elegir el centro solo por el bajo se descartó, porque en
-Sarniezz y Fabienk el bajo descansa en \fl VII. El centro usado coincide con la tónica de oído en las cinco canciones
-evaluadas (Mata Zyklek Sol, Sarniezz Mi, Fabienk Mi, Utzp Mi, Yor Zarad Sol).
+\paragraph{Centro.} El centro de la canción es la tónica de la celda de tonalidad, que coincide con la tónica de oído en
+las cinco canciones evaluadas (Mata Zyklek Sol, Sarniezz Mi, Fabienk Mi, Utzp Mi, Yor Zarad Sol). La adaptación de la
+medida en tres partes de Piston para música sin dominante (en cada capa, la nota que más tiempo suena, la que más aparece
+al principio y al final de cada vuelta y la que más vuelve después de alejarse; el bajo pesa el doble) se probó como
+centro de la canción y se descartó: en Sarniezz y Fabienk da Re (\fl VII). Se conserva para medir el centro de cada tramo
+y su margen como indicador de duda. Ninguna canción del álbum tiene el centro fijado a mano.
 
 \paragraph{Grado, función y progresión.} Cada acorde se cifra en números romanos sobre el centro, con «+» para el cuarto
 de tono y «n» para la tercera neutra, y recibe su función (sección~\ref{sec:armonia-teoria}) y su eje de Lendvai. Cada
@@ -551,7 +606,7 @@ celda es un percentil: 50 es una pieza típica del estilo y 0, una más rara que
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.6\textwidth]{g_matriz_rock_pop.png}
-  \caption{Matriz de verosimilitud frente a rock (RS~200) y pop (Hooktheory). Cada celda es un percentil: 50 = típica del estilo; 0 = más rara que todo el corpus. Junto al nombre, el tiempo con la fundamental en cuarto de tono.}\label{fig:matriz-rock-pop}
+  \caption[Matriz de verosimilitud frente a rock (RS~200) y pop (Hooktheory).]{Matriz de verosimilitud frente a rock (RS~200) y pop (Hooktheory). Cada celda es un percentil: 50 = típica del estilo; 0 = más rara que todo el corpus. Junto al nombre, el tiempo con la fundamental en cuarto de tono.}\label{fig:matriz-rock-pop}
 \end{figure}
 
 \subsection{Test por bloques}
@@ -567,8 +622,14 @@ Cada canción se resume en cuatro bloques de rasgos, y cada bloque se compara co
 \end{itemize}
 
 La tipicidad de un bloque se mide con el percentil por vecinos ($k = 5$). Una canción solo pasa al bloque de cuartos de
-tono si la concentración de sus cuartos de tono (sección~\ref{sec:metodo-cuartos}) supera a la de los controles por al
-menos dos desviaciones estándar; si no, se trata como una canción de 12 notas.
+tono si cumple tres condiciones: la concentración de sus cuartos de tono (sección~\ref{sec:metodo-cuartos}) supera a
+la de los controles por al menos dos desviaciones estándar; tiene al menos 10~s de melodía en cuarto de tono (con menos,
+la concentración describe unos pocos errores); y la prueba de campos de la sección~\ref{sec:res-haba} muestra que el bajo
+y la voz aguda evitan sonar en campos distintos al menos un 30\,\% más que el azar, con $p < 0.01$. La tercera condición
+quita falsos positivos que la concentración sola deja pasar: en «Red» de King Crimson, la distorsión da un 25\,\% del
+tiempo «en cuarto de tono» sin que haya cuartos de tono. Un error de medición cae al azar entre el bajo y la guitarra; un
+cuarto de tono fijo vive en una voz de forma estable. Por eso la prueba de campos es a la vez un resultado y parte del
+filtro. Si una canción no cumple las tres, se trata como una canción de 12 notas.
 
 \paragraph{Modelo de medición.} La herramienta marca entre 9 y 13\,\% de cuartos de tono en música que no los tiene y lee
 mal algunos compases de un 4/4. Para comparar en igualdad, cada pieza de corpus pasa por el mismo error: en la altura, una
