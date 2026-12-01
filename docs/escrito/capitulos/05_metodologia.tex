@@ -74,7 +74,7 @@ Las tres pruebas mostraron límites (figura~\ref{fig:primer-algoritmo}):
   \begin{subfigure}{\textwidth}\centering
     \includegraphics[width=0.8\linewidth]{original_pyin.png}
     \caption{pYIN da una sola altura por instante: no ve acordes.}
-  \end{subfigure}\\[0.6em]
+  \end{subfigure}\\[1.6em]
   \begin{subfigure}{0.6\textwidth}\centering
     \includegraphics[width=\linewidth]{original_cents.png}
     \caption{La desviación del semitono nunca pasa de $\pm50$ cents: el cuarto de tono queda ambiguo.}
@@ -146,12 +146,12 @@ tabla~\ref{tab:hooktheory} y figura~\ref{fig:hooktheory}).
   \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
   \caption[Una vuelta del riff de Fabienk en las tres fuentes.]{Una vuelta del riff de Fabienk en las tres fuentes. Eje $x$: tiempos desde el inicio de la vuelta; eje $y$:
   altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
-  Sol\sh; la referencia y la herramienta lo leen como La+, La\sh, La+, La.}\label{fig:hooktheory}
+  Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
 \end{figure}
 
 Todas las notas de Hooktheory caen sobre una nota de la referencia: el ritmo es el mismo, y la versión en vivo y la del
 disco tocan el mismo riff. En la altura, Hooktheory coincide con la referencia en el 84\,\% de las notas, igual en los tres
-tramos. La diferencia principal está en el paso cromático de los tiempos 2.5 a 4. La referencia tiene La+, La\sh, La+, La,
+tramos. La diferencia principal está en el paso cromático de los tiempos 2.5 a 4. La referencia tiene La\qt{}, La\sh, La\qt{}, La,
 un descenso por cuartos de tono; Hooktheory, que solo dispone de doce notas, escribe La, La\sh, La, Sol\sh, y sus dos
 acordes fuera de la escala (sol menor y sol\sh{} disminuido) caen justo ahí. La herramienta lee el pasaje como la
 referencia. Cuando la guitarra 2 dobla al bajo, o cuando el bajo suena debajo de la melodía, coincide con la referencia
@@ -411,7 +411,7 @@ Sea un compás con el bajo siempre en Mi ($b_{\mathrm{Mi}} = 1$) y la voz aguda 
 Mi en la clase 8, Sol en la 14 y Si en la 22, se tiene $C = (b + 0.6\, m)/1.6$, es decir, $C_8 = (1 + 0.2)/1.6 = 0.75$ y
 $C_{14} = C_{22} = 0.2/1.6 = 0.125$. Para la fundamental Mi y la calidad m ($I = \{0, 6, 14\}$, que sobre Mi da las clases
 8, 14 y 22), $S = 1.5 \cdot 1 - 0.5 + 0.5 \cdot 1 - 0.02 = 1.48$. Para la calidad 5 ($I = \{0, 14\}$), el ajuste solo
-cubre $0.875$ y $S = 1.5 \cdot 0.875 - 0.5 + 0.5 = 1.3125$. Gana Mi menor. Si la voz aguda tocara Sol+ (clase 15) en vez de
+cubre $0.875$ y $S = 1.5 \cdot 0.875 - 0.5 + 0.5 = 1.3125$. Gana Mi menor. Si la voz aguda tocara Sol\qt{} (clase 15) en vez de
 Sol, la tercera neutra ($I = \{0, 7, 14\}$) obtendría el puntaje 1.48 y el acorde se leería como Mi con tercera neutra.
 \end{ejemplo}
 
@@ -423,7 +423,8 @@ con $a$ el acuerdo medio entre vueltas del bajo y de la voz aguda (o 1 si la can
 queda fuera de ellos en una canción que sí los tiene) y la cobertura, la fracción del compás con notas.
 
 La figura~\ref{fig:tabroll-armonia} muestra el resultado en Sarniezz: cada columna es un compás con el acorde leído en
-24-EDO debajo (grado, calidad y nombre), y el color de la franja inferior indica la confianza.
+24-EDO debajo (grado, calidad, función y nombre). Las barras de color de la franja dan el grado de la fundamental, la
+función va en su color, y los acordes de compases poco confiables ($\kappa < 0.5$) van entre paréntesis.
 
 \begin{figure}[htbp]
   \centering
@@ -476,8 +477,8 @@ momento, es la \emph{columna principal}, que el tabroll marca con anillos dorado
 
 \section{Mejorar la melodía: hipótesis que se prueban}\label{sec:melodia-hipotesis}
 
-Para mejorar la melodía se probaron varias ideas. Cada cambio se midió en las tres canciones con referencia y solo se
-adoptaba si mejoraba en las tres (tabla~\ref{tab:hipotesis}).
+Para mejorar la melodía se probaron varias ideas. Cada cambio se midió en las tres canciones con referencia abierta
+(Yor Zarad quedó reservada para la prueba ciega) y solo se adoptaba si mejoraba en las tres (tabla~\ref{tab:hipotesis}).
 
 \begin{table}[ht]
   \centering\small

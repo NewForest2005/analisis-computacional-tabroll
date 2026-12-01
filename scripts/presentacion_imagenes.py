@@ -7,7 +7,7 @@ Uso:
   (la crea `make graficas-diapositivas`).
 - Los tabroll de ejemplo son páginas de Sarniezz y Fabienk de la corrida más reciente con Demucs (sin «_roformer»).
   La de Fabienk (diapositiva 10, 4:42-4:52) se recorta al registro de la guitarra (Re♯3+ a Mi4+), con las filas al doble de alto y
-  la columna de notas rehecha con letra grande: notas regulares a la izquierda, cuartos de tono («+», en azul) a la
+  la columna de notas rehecha con letra grande: notas regulares a la izquierda, cuartos de tono (subíndice 1/4, en azul) a la
   derecha y el grado de Mi dórico en color. En la diapositiva la página entera quedaba a una quinta parte de su tamaño.
 Las imágenes que no salen de este repositorio se ponen a mano en presentacion/img/: la captura de Hooktheory
 (hooktheory_fabienk.png) y las figuras del primer cuaderno, que dibuja scripts/comparacion/figuras_cuaderno_original.py:
@@ -26,10 +26,24 @@ TABROLLS = [("_sarniezz_", "tabroll24_p08.png", "tabroll_sarniezz.png"),      # 
             ("fabienk_official", "tabroll24_p32.png", "tabroll_fabienk.png")]   # 4:42-4:52: melodía «Fabien», la que más acierta
 
 
-# Geometría del tabroll de 24-EDO (render_song_graphic): filas de 11 px; en las páginas de Fabienk la fila de Mi3 está
-# centrada en y = 571 y la de Mi4 en y = 307 (sus líneas de octava, grises, en y = 576 y 312). La rejilla va de y = 70 a
-# y = 1140; los compases empiezan en x = 117, con 64 px por pulso y 4 px entre compases.
+# Geometría del tabroll de 24-EDO (render_song_graphic): los compases empiezan en x = 117, con 64 px por pulso y 4 px
+# entre compases. El alto de fila (ROW_H del cuaderno: 11 px hasta el 30 de noviembre, 15 desde entonces) y la altura de
+# Mi3 y Mi4 se miden en cada página con medir_geometria(): las líneas de octava son grises y están a 24 filas una de otra.
 FILA, Y_MI3, Y_LINEAS, X_COMPAS, PX_PULSO, HUECO = 11, 571, (312, 576), 117, 64, 4
+
+
+def medir_geometria(im) -> tuple[int, int, tuple[int, int]]:
+    """(alto de fila, centro de la fila de Mi3, líneas de octava de Mi4 y Mi3) de una página del tabroll: las dos primeras
+    líneas grises de octava de arriba abajo en x = 470, que están a 24 filas una de otra."""
+    import numpy as np
+    a = np.asarray(im.convert("RGB")).astype(int)[:, 470]
+    gris = [y for y in range(len(a)) if a[y].sum() >= 250 and a[y].max() - a[y].min() < 12]
+    for i in range(len(gris) - 2):
+        d1, d2 = gris[i + 1] - gris[i], gris[i + 2] - gris[i + 1]
+        if d1 == d2 and d1 % 24 == 0 and d1 >= 24 * 8:
+            fila = d1 // 24
+            return fila, gris[i + 1] - fila // 2, (gris[i], gris[i + 1])
+    raise SystemExit("No encontré las líneas de octava del tabroll; revisa la geometría de la página")
 PULSOS_POR_PAGINA = 21                                                  # BEATS_PER_PAGE del cuaderno
 NOTAS = ["E", "F", "F♯", "G", "G♯", "A", "A♯", "B", "C", "C♯", "D", "D♯"]
 GRADOS = {"E": (1, "#ba9169"), "F♯": (2, "#c1b773"), "G": (3, "#95c574"), "A": (4, "#7eb1cb"),
@@ -71,9 +85,8 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
     _sys.path.insert(0, str(RAIZ / "src"))
     from tabroll.cells.harmony_labels import harmony_labels
     im = Image.open(origen).convert("RGB")
-    for y in Y_LINEAS:                                                   # comprueba que la geometría sea la esperada
-        if sum(im.getpixel((470, y))) < 250:
-            raise SystemExit(f"{origen.name}: la línea de octava no está en y = {y}; revisa la geometría del tabroll")
+    global FILA, Y_MI3, Y_LINEAS
+    FILA, Y_MI3, Y_LINEAS = medir_geometria(im)                          # alto de fila y altura de Mi3 de esta página
     inicios, x = [], X_COMPAS
     for c in compases:
         inicios.append(x)
@@ -84,8 +97,9 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
     y0, y1 = Y_MI3 - FILA * hasta - FILA // 2 - 1, Y_MI3 - FILA * desde + FILA // 2 + 1
     rejilla = im.crop((x0, y0, x1, y1))
     for yr in (Y_MI3 - 24 * FILA, Y_MI3):                                 # borra los rótulos «E3» y «E4» de la rejilla
-        if y0 <= yr - 8 and yr + 6 <= y1:
-            rejilla.paste(rejilla.crop((150 - x0, yr - 8 - y0, 176 - x0, yr + 6 - y0)), (122 - x0, yr - 8 - y0))
+        arriba, abajo = int(0.8 * FILA), int(0.65 * FILA)
+        if y0 <= yr - arriba and yr + abajo <= y1:
+            rejilla.paste(rejilla.crop((156 - x0, yr - arriba - y0, 188 - x0, yr + abajo - y0)), (122 - x0, yr - arriba - y0))
     rejilla = rejilla.resize((rejilla.width, rejilla.height * estirar), Image.NEAREST)
 
     margen, alto_fila, alto_cab, alto_acordes = 240, FILA * estirar, 84, 200
@@ -94,7 +108,7 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
     out.paste(rejilla, (margen, alto_cab))
     fuentes = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
     f = lambda nombre, t: ImageFont.truetype(str(fuentes / nombre), t)
-    grande, chica = f("DejaVuSans-Bold.ttf", 34), f("DejaVuSans.ttf", 27)
+    grande, chica, mini = f("DejaVuSans-Bold.ttf", 34), f("DejaVuSans.ttf", 27), f("DejaVuSans.ttf", 17)
     d = ImageDraw.Draw(out)
 
     # notas de la izquierda: grado, nota regular y cuarto de tono
@@ -102,7 +116,9 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
         y = alto_cab + (hasta - n) * alto_fila + alto_fila // 2 + estirar
         nota, octava = NOTAS[(n // 2) % 12], 3 + (n // 2 + 4) // 12   # Mi3 = n 0; la octava cambia en Do
         if n % 2:
-            d.text((margen - 12, y), f"{nota}+", font=chica, fill="#5aa0ff", anchor="rm")
+            sub = "1/4"                                                # como en el tabroll: la nota con subíndice ¼
+            d.text((margen - 12, y + 9), sub, font=mini, fill="#5aa0ff", anchor="rm")
+            d.text((margen - 14 - d.textlength(sub, font=mini), y), nota, font=chica, fill="#5aa0ff", anchor="rm")
         else:
             d.text((margen - 92, y), nota + (str(octava) if nota in ("E", "C") else ""), font=grande, fill="#e8e8ea", anchor="rm")
             if nota in GRADOS:

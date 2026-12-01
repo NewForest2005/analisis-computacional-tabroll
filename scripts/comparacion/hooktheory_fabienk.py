@@ -44,7 +44,9 @@ NOMBRES = ["Do", "Do+", "Do♯", "Do♯+", "Re", "Re+", "Re♯", "Re♯+", "Mi",
 
 
 def nombre(m: float) -> str:
-    return NOMBRES[int(round(2 * m)) % 24]
+    """Nombre de la clase en 24-EDO; el cuarto de tono, con subíndice 1/4 como en el tabroll (La$_{1/4}$)."""
+    n = NOMBRES[int(round(2 * m)) % 24]
+    return n[:-1] + "$_{1/4}$" if n.endswith("+") else n
 
 
 def dist(a: float, b: float) -> float:

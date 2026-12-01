@@ -131,6 +131,8 @@ def main() -> int:
         h = harmony(corrida_cuaderno(a.cuaderno, CLAVE_CUADERNO[s]))
         pares[f"{s}_tabroll24.png"] = h / f"tabroll24_p{PAGINAS[s]:02d}.png"
         pares[f"{s}_mapa_ciclos.png"] = h / "mapa_ciclos.png"
+        if s == "sarniezz":                                  # figura de la armonía en el tabroll (sección 5.6.7)
+            pares["g_tabroll_armonia_sarniezz.png"] = h / "tabroll24_p08.png"
         if s == "mata_zyklek":
             pares["g_ciclo_aguda_mata.png"] = h / "ciclo_aguda_A.png"
             pares["g_ciclo_grave_mata.png"] = h / "ciclo_grave_A.png"

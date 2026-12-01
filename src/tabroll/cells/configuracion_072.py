@@ -9,7 +9,7 @@ for old in OUTPUT_DIR.glob('*.png'): old.unlink()                               
 
 view_scale = fine_scale(scale, tonic_midi) if FINE_ROWS else scale
 view_chords = [replace(c, numeral=c.numeral or label_chord(c, scale)[0], name=c.name or label_chord(c, scale)[1]) for c in chords]
-ROW_H = 11 if FINE_ROWS else 18
+ROW_H = 15 if FINE_ROWS else 18
 
 _n = view_scale.n
 _row_of = lambda nt: view_scale.locate(nt.cents)[0]
