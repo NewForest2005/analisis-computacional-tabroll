@@ -15,18 +15,18 @@ por dos. Para medir distancias de manera lineal se usa el \emph{cent}.
 
 \begin{definicion}[Cents]
 La distancia en cents entre una frecuencia $f$ y una frecuencia de referencia $f_0$ es
-\[
+\begin{equation}
   c(f, f_0) = 1200 \log_2\!\left(\frac{f}{f_0}\right).
-\]
+\end{equation}
 Una octava mide 1200 cents y un semitono del temperamento de doce notas, 100.
 \end{definicion}
 
 \begin{definicion}[$q$-EDO]
 En el sistema $q$-EDO (\emph{equal divisions of the octave}) la octava se divide en $q$ pasos iguales. Cada paso mide
 $1200/q$ cents y corresponde a la razón de frecuencias
-\[
+\begin{equation}
   \rho_q = 2^{1/q}, \qquad f_j = f_{\mathrm{ref}}\, 2^{j/q}.
-\]
+\end{equation}
 \end{definicion}
 
 Para $q = 12$ se obtiene el temperamento igual usual. Para $q = 24$ cada paso mide 50 cents, un cuarto de tono, y la razón
@@ -37,15 +37,15 @@ cerca de un 2.93\,\%. Esta rejilla es la que forma las filas del tabroll.
 
 El estándar MIDI numera las teclas del piano con enteros y asigna el número 69 al La de 440~Hz \citep{midi1996}. Su
 extensión continua permite números fraccionarios:
-\[
+\begin{equation}
   M(f) = 69 + 12 \log_2\!\left(\frac{f}{440}\right).
-\]
+\end{equation}
 Así, el Mi de la nota 52 subido 50 cents queda en $M = 52.5$: un cuarto de tono sobre Mi, que un sistema de doce notas
 redondearía a Mi o a Fa. La clase de altura en 24-EDO se obtiene redondeando al medio semitono y reduciendo módulo la
 octava:
-\[
+\begin{equation}
   \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24}.
-\]
+\end{equation}
 Una altura cae en una casilla de 24-EDO si está a menos de 25 cents de su centro. Las clases pares son los doce grados
 regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono, que se escriben, como en las filas del tabroll, con el subíndice 1/4
 (Do\qt{} y Re\qt{} son un cuarto de tono sobre Do y sobre Re). Los grados se cuentan desde la tónica de la
@@ -236,9 +236,9 @@ las notas se detecten ligeramente antes de su ataque real (sección~\ref{sec:cir
 Una nota de guitarra no es una sola frecuencia: tiene una fundamental $f$ y armónicos en $2f, 3f, \dots$. La
 \emph{saliencia armónica} estima, para cada altura candidata $p$ y cada instante $t$, cuánta evidencia hay de que esa
 altura suene, sumando la energía de sus armónicos con pesos decrecientes:
-\[
+\begin{equation}
   \Sigma(t, p) = \sum_{h=1}^{H} \beta^{\,h-1}\, \bigl| X\bigl(t,\, h f_p\bigr) \bigr|,
-\]
+\end{equation}
 con $H = 10$ armónicos, $\beta = 0.82$ y una altura candidata cada 25 cents, la mitad de un paso de 24-EDO. A diferencia
 de un estimador de una sola voz, la saliencia mira todas las alturas a la vez, lo que permite seguir la melodía en una
 textura polifónica \citep{salamon2012}.
@@ -255,15 +255,14 @@ El algoritmo de Viterbi \citep{viterbi1967} encuentra, en una sucesión de estad
 transición, la sucesión de puntaje máximo. Sea $\{1, \dots, N\}$ el conjunto de estados (las alturas candidatas), $e_t(j)$
 el puntaje de estar en el estado $j$ en el instante $t$ y $c(i, j) \ge 0$ el costo de pasar de $i$ a $j$. El puntaje de un
 camino $x = (x_1, \dots, x_T)$ es
-\[
+\begin{equation}
   J(x) = \sum_{t=1}^{T} e_t(x_t) - \sum_{t=2}^{T} c(x_{t-1}, x_t).
-\]
-
+\end{equation}
 \begin{proposicion}[Principio de optimalidad]\label{prop:viterbi}
 Sea $\delta_1(j) = e_1(j)$ y, para $t \ge 2$,
-\[
+\begin{equation}
   \delta_t(j) = e_t(j) + \max_{i} \bigl[\delta_{t-1}(i) - c(i, j)\bigr].
-\]
+\end{equation}
 Entonces $\delta_t(j)$ es el máximo de $J$ sobre los caminos de longitud $t$ que terminan en $j$, y
 $\max_x J(x) = \max_j \delta_T(j)$. El camino óptimo se recupera guardando en cada paso el $i$ que realiza el máximo.
 \end{proposicion}
@@ -286,9 +285,9 @@ estado sin altura cuesta 1. El contorno resultante sigue la altura con más evid
 El mismo principio sirve para el ritmo. \citet{ellis2007} plantea el seguimiento del pulso como la búsqueda de una
 sucesión de instantes $t_1 < t_2 < \dots$ que caigan sobre ataques fuertes y estén separados aproximadamente por el
 periodo $\tau_0$ del tempo:
-\[
+\begin{equation}
   C(t) = o(t) + \max_{\tau \in [\tau_0/2,\, 2\tau_0]} \Bigl[ C(t - \tau) - \alpha \log^2\!\bigl(\tau/\tau_0\bigr) \Bigr],
-\]
+\end{equation}
 donde $o(t)$ es la envolvente de ataques y $\alpha$ controla qué tan rígido es el tempo. Por la
 proposición~\ref{prop:viterbi}, el máximo de $C$ se obtiene en una pasada y los pulsos se recuperan hacia atrás. La
 división en compases se resuelve igual, sobre la sucesión de pulsos (sección~\ref{sec:met-compases}).
@@ -438,10 +437,10 @@ Lendvai.
 
 Una canción, o un compás, se resume en un perfil que dice qué fracción del tiempo suena cada clase. Si la nota $j$ ocupa
 el intervalo $[a_j, b_j)$ y cae en la clase $r$,
-\[
+\begin{equation}
   h_r = \sum_{j:\, \operatorname{pc}_{24}(j) = r} (b_j - a_j), \qquad
   v_r = \frac{h_r}{\sum_{s=0}^{23} h_s}, \qquad v \in \mathbb{R}^{24},\ v_r \ge 0,\ \textstyle\sum_r v_r = 1.
-\]
+\end{equation}
 El mismo procedimiento, aplicado a las fundamentales de los acordes por compás y contado desde la tónica, da el
 \emph{reparto de fundamentales} de una canción.
 
@@ -458,15 +457,15 @@ proyecciones, según el bloque:
 \subsection{Divergencias de Kullback-Leibler y de Jensen-Shannon}
 
 La divergencia de Kullback-Leibler entre dos distribuciones $P$ y $Q$ es
-\[
+\begin{equation}
   D_{\mathrm{KL}}(P \,\|\, Q) = \sum_i P_i \log_2 \frac{P_i}{Q_i}.
-\]
+\end{equation}
 No es simétrica y puede ser infinita si $Q_i = 0$; por
 eso se usa la divergencia de Jensen-Shannon \citep{lin1991}:
-\[
+\begin{equation}
   D_{\mathrm{JS}}(P, Q) = \tfrac12 D_{\mathrm{KL}}(P \,\|\, M) + \tfrac12 D_{\mathrm{KL}}(Q \,\|\, M),
   \qquad M = \tfrac12 (P + Q).
-\]
+\end{equation}
 Con logaritmos en base 2, $0 \le D_{\mathrm{JS}} \le 1$: vale 0 si las distribuciones coinciden y 1 si no comparten
 masa. Su raíz cuadrada es una métrica. Por ejemplo, el reparto de fundamentales de «My Name Is Mud» (Primus) queda a
 0.15 del centro del rock (figura~\ref{fig:formulas}).
@@ -502,10 +501,10 @@ solo si $P = Q$.
 
 \begin{proof}
 Sea $I = \{i : P_i > 0\}$. Como $\log_2$ es cóncava, la desigualdad de Jensen da
-\[
+\begin{equation}
   -D_{\mathrm{KL}}(P \,\|\, Q) = \sum_{i \in I} P_i \log_2 \frac{Q_i}{P_i}
   \le \log_2 \sum_{i \in I} P_i \frac{Q_i}{P_i} = \log_2 \sum_{i \in I} Q_i \le \log_2 1 = 0.
-\]
+\end{equation}
 La igualdad en Jensen exige que $Q_i / P_i$ sea constante en $I$, y la segunda, que $\sum_{i \in I} Q_i = 1$; juntas
 implican $P = Q$.
 \end{proof}
@@ -543,13 +542,13 @@ las distancias de las propias piezas del corpus.
 \begin{definicion}[Percentil de tipicidad respecto del centro]
 Sea $C$ un corpus, $c$ su centro (el reparto promedio) y $d(x) = D_{\mathrm{JS}}(x, c_{-x})$ la distancia de cada pieza
 al centro de las demás. Para una canción $s$,
-\[
+\begin{equation}
   p(s) = 100 \cdot \frac{\#\{x \in C : d(x) \ge d(s)\}}{|C|}.
-\]
+\end{equation}
 \end{definicion}
 
 Un valor de 50 corresponde a una pieza típica del estilo; 0, a una canción más rara que todas las piezas del corpus.
-«My Name Is Mud» da 37 en el rock y «Jerry Was a Race Car Driver», 2.2. Esta versión se usa en la matriz de armonía.
+«My Name Is Mud» da 37.2 en el rock y «Jerry Was a Race Car Driver», 2.2. Esta versión se usa en la matriz de armonía.
 
 Un estilo puede tener varias zonas: un corpus con 93\,\% de piezas en 4 y 7\,\% en 3 tiene un promedio «en 4 con un poco
 de 3» que no se parece a ninguna pieza. Por eso, en el test por bloques, la tipicidad se mide con vecinos.
@@ -557,9 +556,9 @@ de 3» que no se parece a ninguna pieza. Por eso, en el test por bloques, la tip
 \begin{definicion}[Percentil de tipicidad por vecinos]
 Sea $d_k(s)$ la distancia de $s$ a su $k$-ésima pieza más cercana del corpus ($k = 5$). Para cada pieza $x \in C$ se
 calcula $d_k(x)$ sin contarse a sí misma (ni a otra versión de la misma canción). Entonces
-\[
+\begin{equation}
   p_k(s) = 100 \cdot \frac{\#\{x \in C : d_k(x) \ge d_k(s)\}}{|C|}.
-\]
+\end{equation}
 \end{definicion}
 
 \subsection{Percentil y significancia}
@@ -569,9 +568,9 @@ El percentil de tipicidad se puede leer como un valor $p$ empírico, y eso justi
 \begin{proposicion}\label{prop:percentil}
 Sea $C = \{x_1, \dots, x_n\}$ un corpus y $s$ una pieza nueva. Si $d(s), d(x_1), \dots, d(x_n)$ son intercambiables (por
 ejemplo, si $s$ y las piezas del corpus provienen del mismo estilo) y no hay empates, entonces, para todo $u \in [0, 100]$,
-\[
+\begin{equation}
   \Pr\bigl[p(s) \le u\bigr] \le \frac{\lfloor u n / 100 \rfloor + 1}{n + 1} \approx \frac{u}{100}.
-\]
+\end{equation}
 \end{proposicion}
 
 \begin{proof}
@@ -593,9 +592,9 @@ principales sobre la raíz cuadrada de cada reparto. La raíz tiene una justific
 \begin{proposicion}\label{prop:hellinger}
 La aplicación $P \mapsto \sqrt{P} = (\sqrt{P_1}, \dots, \sqrt{P_n})$ lleva el símplex de distribuciones a la esfera
 unitaria de $\mathbb{R}^n$, y
-\[
+\begin{equation}
   \bigl\| \sqrt{P} - \sqrt{Q} \bigr\|_2^2 = 2 \Bigl(1 - \sum_i \sqrt{P_i Q_i}\Bigr) = 2\, d_{\mathrm{H}}^2(P, Q),
-\]
+\end{equation}
 donde $d_{\mathrm{H}}(P, Q)$ es la distancia de Hellinger. Es decir, la distancia euclidiana entre las raíces es (salvo el factor
 $\sqrt2$) una distancia entre distribuciones, que además da más peso relativo a las diferencias en los grados poco usados
 que la distancia euclidiana entre las distribuciones mismas.
@@ -631,9 +630,9 @@ indican en la figura.
 
 Para encontrar el ciclo métrico se compara la música consigo misma $\ell$ corcheas después. Si $c_t$ es la clase de
 altura de la voz aguda en la corchea $t$ y $a_t \in [0,1]$ la intensidad de ataque,
-\[
+\begin{equation}
   R(\ell) = 0.7\, \Pr\!\left[c_t = c_{t+\ell}\right] + 0.3 \left(1 - \overline{|a_t - a_{t+\ell}|}\right).
-\]
+\end{equation}
 Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas da picos en $L$ y en
 sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4.
 
@@ -642,8 +641,8 @@ sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 co
 Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $P$ es la
 fracción de notas detectadas que son correctas y la \emph{exhaustividad} $E$, la fracción de notas de la referencia que se
 encontraron. La medida F es su media armónica \citep{vanrijsbergen1979}:
-\[
+\begin{equation}
   F = \frac{2PE}{P + E}.
-\]
+\end{equation}
 En este trabajo, una nota es correcta si su ataque cae a $\pm 75$~ms del de la referencia y su altura en la misma casilla
 de 24-EDO ($\pm 25$ cents).
