@@ -33,6 +33,11 @@
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
+% Aire entre flotantes y entre un flotante y el texto (las figuras seguidas no quedan pegadas).
+\setlength{\floatsep}{20pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{24pt plus 4pt minus 4pt}
+\setlength{\intextsep}{20pt plus 4pt minus 2pt}
+\captionsetup[subfigure]{skip=4pt}
 \setlist{itemsep=2pt,topsep=4pt}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parskip}{0.35em}
@@ -41,6 +46,7 @@
 \newcommand{\fl}{\ensuremath{\flat}}
 \newcommand{\sh}{\ensuremath{\sharp}}
 \newcommand{\cuarto}{\ensuremath{\tfrac14}}
+\newcommand{\qt}{\ensuremath{_{1/4}}}   % nota un cuarto de tono arriba, como en el tabroll: La\qt{}
 \newcommand{\edo}[1]{#1\nobreakdash-EDO}
 \newcommand{\pv}[1][]{\textcolor{red!70!black}{\,[por verificar#1]}}
 \newcommand{\pendiente}[1]{\textcolor{orange!80!black}{[Pendiente: #1]}}

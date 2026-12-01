@@ -99,13 +99,13 @@ def render(song: Song, path: Optional[str] = None, view: Optional[tuple[float, f
 
         ax.add_collection(LineCollection(segs, colors=[(*to_rgb(GOLD), a) for a in al], linewidths=2.6, zorder=7))
 
-        ax.text(xa + 16, 52, f"{m.beats:g} beats", color="white", fontsize=13, fontweight="bold", va="center", zorder=7)
+        ax.text(xa + 16, 52, f"{m.beats:g} beats", color="white", fontsize=16, fontweight="bold", va="center", zorder=7)
 
     # etiquetas de octava (E4, E3...): primer panel visible, debajo de las notas
     if first_panel_x is not None:
         for r in range(lo, hi + 1):
             if r % n == 0:
-                ax.text(first_panel_x + 6, ymid(r), f"{sc.tonic_name}{sc.tonic_octave + r // n}", color="#a7a7ab", fontsize=10.5, fontweight="bold", va="center", zorder=1.5)
+                ax.text(first_panel_x + 6, ymid(r), f"{sc.tonic_name}{sc.tonic_octave + r // n}", color="#a7a7ab", fontsize=13, fontweight="bold", va="center", zorder=1.5)
 
     # notas (melodia)
     for nt in song.notes:
@@ -173,10 +173,10 @@ def render(song: Song, path: Optional[str] = None, view: Optional[tuple[float, f
 
             if ch.annot:                                                 # debajo del cifrado, sobre la barra inferior
                 ax.text(cx, strip_top + st.strip_h - st.bar_h - 7, ch.annot, color=ch.annot_color or "#9a9aa0",
-                        fontsize=max(5.5, min(8.0, 1.6 * w / max(len(ch.annot), 1))), fontweight="bold", ha="center",
+                        fontsize=max(7.0, min(11.0, 2.0 * w / max(len(ch.annot), 1))), fontweight="bold", ha="center",
                         va="center", zorder=8)
 
-            nfs = max(6.5, min(15.0, 1.0 * w / max(_plain_len(name), 1)))
+            nfs = max(8.0, min(18.0, 1.15 * w / max(_plain_len(name), 1)))
             label = f"$\\mathsf{{{name}}}$" if re.search(r"[_^]\{", name) else name
             ax.text(cx, panel_bot + 26, label, color="#ececee", fontsize=nfs, ha="center", va="center", zorder=8)
 

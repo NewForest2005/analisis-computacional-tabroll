@@ -1,7 +1,8 @@
 \chapter{Marco teórico}\label{cap:marco}
 
 Este capítulo reúne las herramientas que usa el trabajo. La sección~\ref{sec:altura} define cómo se mide la altura en
-24-EDO y la estructura algebraica de sus clases. La sección~\ref{sec:senal} resume el procesamiento de señales que lleva
+24-EDO y la estructura algebraica de sus clases. La sección~\ref{sec:contexto-musical} presenta los modos, la
+microtonalidad de otras tradiciones y el looper. La sección~\ref{sec:senal} resume el procesamiento de señales que lleva
 del audio a las alturas. La sección~\ref{sec:armonia-teoria} presenta la teoría armónica que se extiende a 24-EDO, y la
 sección~\ref{sec:estadistica}, las medidas con que se comparan canciones y estilos.
 
@@ -46,8 +47,9 @@ octava:
   \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24}.
 \]
 Una altura cae en una casilla de 24-EDO si está a menos de 25 cents de su centro. Las clases pares son los doce grados
-regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono, que se escriben con «+»: Do+, Re+,
-etc. Los grados se cuentan desde la tónica de la canción; por ejemplo, \fl2+ es el segundo grado rebajado un semitono y
+regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono, que se escriben, como en las filas del tabroll, con el subíndice 1/4
+(Do\qt{} y Re\qt{} son un cuarto de tono sobre Do y sobre Re). Los grados se cuentan desde la tónica de la
+canción y, como en el cifrado del tabroll, el cuarto de tono se marca con «+»: por ejemplo, \fl2+ es el segundo grado rebajado un semitono y
 subido un cuarto de tono.
 
 Contar los grados desde la tónica $t$ equivale a aplicar la transposición $T_{-t}$, con $T_k(y) = y + k$ en
@@ -443,7 +445,8 @@ el intervalo $[a_j, b_j)$ y cae en la clase $r$,
 El mismo procedimiento, aplicado a las fundamentales de los acordes por compás y contado desde la tónica, da el
 \emph{reparto de fundamentales} de una canción.
 
-Los corpus de estilos están en doce notas, así que hay que llevar los perfiles de 24 clases a 12. Se usan dos
+Los corpus de armonía y casi todos los de escala están en doce notas (solo el radif tiene cuartos de tono), así que
+hay que llevar los perfiles de 24 clases a 12. Se usan dos
 proyecciones, según el bloque:
 \begin{itemize}
   \item En la armonía, la fundamental en cuarto de tono se lleva al grado de abajo, y la fracción de tiempo en que eso
@@ -477,7 +480,7 @@ masa. Su raíz cuadrada es una métrica. Por ejemplo, el reparto de fundamentale
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_percentil.png}
     \caption[Percentil.]{Percentil. Gris: distancias de las piezas de rock a su centro; verde: las más lejanas que «My Name Is Mud» ($p=37.2$).}
-  \end{subfigure}\\[0.8em]
+  \end{subfigure}\\[1.6em]
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_repeticion.png}
     \caption{Repetición: $R(\ell)$ de «Jerry Was a Race Car Driver»; el pico en 8 corcheas es un compás de 4/4.}
