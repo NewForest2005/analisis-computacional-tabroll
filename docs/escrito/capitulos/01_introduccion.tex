@@ -60,7 +60,7 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
   al rock turco y que siguen escuchando rock turco y música de Medio Oriente; que usa los cuartos de tono con un fraseo
   «más cubista, más a lo Zappa»; y que la armonía de casi todos sus temas se compara con el \emph{Überjam} de John
   Scofield o con «So What» de Miles Davis. Klek dice que su banda favorita es Gentle Giant
-  \citep{noize}. En el podcast \emph{Aucard de Tours}, Khn describe una música construida sobre loops, con la
+  \citep{noize}. En el podcast \emph{Aucard de Tours}, Khn describe una música construida sobre bucles, con la
   repetición del techno en la estructura y no en el timbre, y con la idea de que la gente baile «en 5 y en 7»
   \citep{aucard2026}.
   \item \textbf{Lo que dicen los analistas.} Mathémusique (Paul Lascabettes) pone como precedente a King Gizzard and the
@@ -72,20 +72,36 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
 \end{itemize}
 
 Cada influencia apunta a una dimensión que se puede medir: el rock turco y el maqam a la escala; Zappa y Gentle Giant a
-la melodía y la métrica; Scofield y Miles Davis a la armonía; el techno y los loops a la forma en ciclos; y la
+la melodía y la métrica; Scofield y Miles Davis a la armonía; el techno y los bucles a la forma en ciclos; y la
 declaración «en 5 y en 7» al metro. Así la pregunta general se descompone en preguntas que se contrastan dimensión por
 dimensión.
 
 \section{Hipótesis}
+
+La hipótesis general del trabajo es:
 
 \begin{quote}
 La banda puede ser típica en cada dimensión (armonía, melodía y ritmo) de un estilo distinto, pero atípica en la
 combinación: una recombinación nueva de lenguajes existentes.
 \end{quote}
 
+Para que se pueda contrastar, se descompone en cuatro hipótesis, cada una con un criterio fijado antes de comparar
+(capítulo~\ref{cap:metodologia}):
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[H1. Armonía] La armonía de cada canción tiene vecinos en algún corpus de armonía: su percentil por vecinos es de
+  al menos 5 en un corpus de 100 piezas o más.
+  \item[H2. Melodía] Los cuartos de tono de la banda son grados fijos de la escala y no error de medición: su
+  concentración en dos grados supera la de los controles en al menos dos desviaciones estándar, con al menos 10~s de
+  melodía en cuarto de tono, y la guitarra y el bajo evitan sonar en campos distintos al menos un 30\,\% más que el azar
+  ($p < 0.01$).
+  \item[H3. Metro] Los ciclos del looper corresponden a compases de 5 y de 7 tiempos, como declara la banda: el mejor
+  periodo de repetición es de 20 o de 28 corcheas.
+  \item[H4. Combinación] Ningún corpus explica todos los bloques de una canción a la vez.
+\end{description}
+
 La hipótesis nula correspondiente es que, una vez descontado el error de medición de la herramienta, el álbum no se
-distingue del rock. La calibración del método con piezas reales de rock (capítulo~\ref{cap:resultados}) es lo que
-permite rechazarla o no.
+distingue del rock: la fracción de canciones con algún bloque sin vecino no es mayor en la banda que en piezas reales de
+rock sometidas al mismo procedimiento. La calibración del método (capítulo~\ref{cap:resultados}) da esa fracción de referencia.
 
 \section{Objetivos}
 
@@ -122,4 +138,6 @@ describe los datos: el álbum, las referencias, los controles y los corpus. El c
 cómo evolucionó el método y describe el algoritmo final, su evaluación y la comparación con estilos, y el
 capítulo~\ref{cap:herramienta}, cómo está construida la herramienta y qué garantiza su reproducibilidad. El
 capítulo~\ref{cap:resultados} presenta los resultados, el capítulo~\ref{cap:discusion} discute sus límites y el
-capítulo~\ref{cap:conclusiones} cierra con las conclusiones y el trabajo futuro.
+capítulo~\ref{cap:conclusiones} cierra con las conclusiones y el trabajo futuro. Los apéndices reúnen el análisis
+canción por canción, la evolución del método, los experimentos de detalle, las tablas completas, la galería de gráficas,
+lo necesario para reproducir el trabajo y el glosario.

@@ -230,50 +230,55 @@ def dibujar(r: dict, salida: Path, titulo: str, seccion: str | None, hook: dict 
     abajo = [("Complejidad de acordes", r["complejidad_acordes"], "CC"), ("Complejidad melódica", r["complejidad_melodica"], "MC"),
              ("Tensión acorde-melodía", r["tension_acorde_melodia"], "CMT"), ("Novedad de la progresión", r["novedad_progresion"], "CPN"),
              ("Cuartos de tono: melodía", r["cuartos_de_tono_melodia"], None), ("Cuartos de tono: acordes", r["cuartos_de_tono_acordes"], None)]
-    pie = f"Compases confiables: {r['tiempo_confiable']:g} % del tiempo"
+    pie = f"Confiables: {r['tiempo_confiable']:g} % del tiempo"
     if r.get("precision_melodia") is not None:
-        pie += f" · melodía contra la referencia: F {r['precision_melodia']:g}"
+        pie += f" · melodía: F {r['precision_melodia']:g}"
     if r.get("precision_fundamental") is not None:
         pie += f" · fundamental: {r['precision_fundamental']:g} %"
-    filas = len(arriba) + len(abajo)
-    alto = 1.55 + 0.36 * filas + 0.75
-    fig = plt.figure(figsize=(6.4, alto), facecolor=fondo)
+    # Letra grande y tarjeta angosta: en el escrito se imprime a unos 9.5 cm y su letra debe quedar cerca de la del texto.
+    # Un valor largo (p. ej. el compás) pasa al renglón siguiente, alineado a la derecha.
+    fs, paso = 12.5, 0.44
+    largo = lambda nombre, valor: len(nombre) + len(str(valor)) > 40
+    filas = len(arriba) + len(abajo) + sum(largo(n, v) for n, v in arriba)
+    alto = 1.7 + paso * filas + 0.95
+    fig = plt.figure(figsize=(5.8, alto), facecolor=fondo)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, alto)
     ax.axis("off")
     ax.add_patch(FancyBboxPatch((0.04, 0.12), 0.92, alto - 0.24, boxstyle="round,pad=0,rounding_size=0.04", fc=panel, ec=linea, lw=1))
     y = alto - 0.62
-    ax.text(0.09, y, "DATOS DE LA CANCIÓN", fontsize=11.5, fontweight="bold", color=tinta, va="center")
-    ax.text(0.91, y, titulo + (f" · {seccion}" if seccion else ""), fontsize=10.5, color=gris, va="center", ha="right")
-    y -= 0.3
+    ax.text(0.09, y, "DATOS DE LA CANCIÓN", fontsize=14, fontweight="bold", color=tinta, va="center")
+    ax.text(0.91, y, titulo + (f" · {seccion}" if seccion else ""), fontsize=12.5, color=gris, va="center", ha="right")
+    y -= 0.34
     ax.plot([0.09, 0.91], [y, y], color=linea, lw=1)
     for nombre, valor in arriba:
-        y -= 0.36
-        ax.text(0.09, y, nombre, fontsize=10.5, color=gris, va="center")
-        ax.text(0.91, y, valor, fontsize=10.5, fontweight="bold", color=tinta, va="center", ha="right")
-    y -= 0.26
+        y -= paso
+        ax.text(0.09, y, nombre, fontsize=fs, color=gris, va="center")
+        if largo(nombre, valor):
+            y -= paso
+        ax.text(0.91, y, valor, fontsize=fs, fontweight="bold", color=tinta, va="center", ha="right")
+    y -= 0.3
     ax.plot([0.09, 0.91], [y, y], color=linea, lw=1)
-    x_h = 0.91 if not hook else 0.74
+    x_h = 0.91 if not hook else 0.72
     if hook:
-        ax.text(0.74, y - 0.14, "cuaderno", fontsize=8, color=gris, ha="right", va="center")
-        ax.text(0.91, y - 0.14, "Hooktheory", fontsize=8, color=gris, ha="right", va="center")
-        y -= 0.12
+        ax.text(0.72, y - 0.16, "cuaderno", fontsize=10, color=gris, ha="right", va="center")
+        ax.text(0.91, y - 0.16, "Hooktheory", fontsize=10, color=gris, ha="right", va="center")
+        y -= 0.14
     for nombre, valor, sigla in abajo:
-        y -= 0.36
-        ax.text(0.09, y, nombre, fontsize=10.5, color=gris, va="center")
+        y -= paso
+        ax.text(0.09, y, nombre, fontsize=fs, color=gris, va="center")
         if sigla == "CPN":
             texto = "sin corpus" if r.get("novedad_progresion_pop") is None else "sin cambios" if valor is None else f"{valor:g} bits (pop {r['novedad_progresion_pop']:g})"
         else:
             texto = fmt(valor)
-        ax.text(x_h, y, texto, fontsize=10.5, fontweight="bold", color=tinta,
-                va="center", ha="right")
+        ax.text(x_h, y, texto, fontsize=fs, fontweight="bold", color=tinta, va="center", ha="right")
         if hook and sigla:
-            ax.text(0.91, y, fmt(hook.get(sigla)), fontsize=10.5, color=gris, va="center", ha="right")
-    y -= 0.34
-    ax.text(0.09, y, pie, fontsize=8.5, color=gris, va="center")
-    ax.text(0.09, y - 0.2, "Valores crudos de 0 a 100 (% del tiempo), no percentiles." + (" Hooktheory: percentiles suyos." if hook else ""),
-            fontsize=8.5, color=gris, va="center")
+            ax.text(0.91, y, fmt(hook.get(sigla)), fontsize=fs, color=gris, va="center", ha="right")
+    y -= 0.42
+    ax.text(0.09, y, pie, fontsize=10, color=gris, va="center")
+    ax.text(0.09, y - 0.25, "Valores crudos de 0 a 100 (% del tiempo), no percentiles." + (" Hooktheory: percentiles." if hook else ""),
+            fontsize=10, color=gris, va="center")
     fig.savefig(salida, dpi=200, facecolor=fondo)
     plt.close(fig)
 

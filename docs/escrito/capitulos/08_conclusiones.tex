@@ -14,16 +14,73 @@ cada canción. Son notas fijas de la escala, no adornos, y forman dos familias. 
 el radif persa y en King Gizzard. La dórica (7+, 6+, \fl3+) no aparece en ningún corpus medido.
 
 \paragraph{Metro y síntesis: un híbrido.} Hay ciclos de 5 y de 7 tiempos, como dice la banda; la armonía se parece a la del rock
-modal; los cuartos de tono se reparten como en el radif; y el vecino más cercano es King Gizzard. En el conjunto de los cuatro bloques, el 37.5\,\% de los casos
-queda sin vecino, frente al 5.2\,\% de las piezas reales de rock.
+modal; los cuartos de tono se reparten como en el radif; y el vecino más cercano es King Gizzard. Cinco de las seis canciones tienen al
+menos un bloque sin vecino, frente al 5.2\,\% de las piezas reales de rock.
 
 \medskip
-La respuesta a la pregunta del trabajo es que la música de Angine de Poitrine no corresponde a un estilo existente. Es una
-combinación nueva de lenguajes que ya existían, con un elemento propio: los cuartos de tono como notas fijas de la escala.
+La respuesta a la pregunta del trabajo es:
+
+\begin{quote}
+\itshape La música de Angine de Poitrine no corresponde a un estilo existente. Es una combinación nueva de lenguajes que
+ya existían, con un elemento propio: los cuartos de tono como notas fijas de la escala.
+\end{quote}
 
 Además del resultado, el trabajo deja una herramienta abierta que transcribe y analiza en 24-EDO desde el audio, y un
 método de comparación con corpus que aplica a los corpus el error de la propia herramienta y está calibrado para no
 exagerar la novedad.
+
+\section{Hipótesis y objetivos}
+
+La tabla~\ref{tab:hipotesis-resultado} contrasta cada hipótesis de la introducción con su criterio y su resultado, y la
+tabla~\ref{tab:objetivos} indica dónde se cumple cada objetivo específico.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Hipótesis, criterio y resultado.}\label{tab:hipotesis-resultado}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.3cm}>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}p{2.4cm}@{}}
+    \toprule
+    Hipótesis & Criterio & Resultado & Veredicto \\
+    \midrule
+    H1. Armonía & Percentil por vecinos $\ge 5$ en algún corpus de 100 piezas o más & Mata Zyklek, Utzp, Yor Zarad y Angor tienen
+      vecinos en el rock (69.8 a 100); Sarniezz y Fabienk, en ningún corpus & Se cumple en 4 de 6 \\
+    \addlinespace
+    H2. Melodía & Concentración $\ge 2$ desviaciones sobre el control, $\ge 10$~s en cuarto de tono y campos evitados
+      $\ge 30$\,\% con $p < 0.01$ & Las seis canciones cumplen las tres condiciones (concentración de 3.7 a 11.3 desviaciones;
+      de 13.5 a 66.2~s; campos evitados del 40 al 65\,\%) & Se cumple en 6 de 6 \\
+    \addlinespace
+    H3. Metro & Mejor periodo de 20 o 28 corcheas & Mata Zyklek (20), Fabienk y Yor Zarad (28); Sarniezz y Utzp van en 4 y
+      Angor en 6 & Se cumple en 3 de 6 \\
+    \addlinespace
+    H4. Combinación & Ningún corpus explica todos los bloques & Ninguna canción recibe el veredicto «estilo existente» &
+      Se cumple en 6 de 6 \\
+    \addlinespace
+    H0. Nula & Igual fracción de canciones con algún bloque sin vecino que el rock (5.2\,\%) & 5 de 6 canciones ($p = 2.2
+      \times 10^{-6}$) & Se rechaza \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Objetivos específicos y dónde se cumplen.}\label{tab:objetivos}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright}X l@{}}
+    \toprule
+    Objetivo & Resultado & Dónde \\
+    \midrule
+    1. Transcribir melodía, bajo, compases y acordes en 24-EDO & El tabroll, generado desde el audio de cualquier
+      canción & Caps.~\ref{cap:metodologia} y~\ref{cap:herramienta} \\
+    \addlinespace
+    2. Medir ciclos y cuartos de tono con un control & Ciclos de 20 y 28 corcheas; cuartos de tono como grados fijos,
+      contrastados con Primus & Secs.~\ref{sec:res-melodia} y~\ref{sec:res-metro} \\
+    \addlinespace
+    3. Evaluar contra referencias de oído, a ciegas & Fundamental: 85\,\% en confiables y 90.2\,\% a ciegas, por encima de
+      cuatro líneas base; melodía: 49\,\% & Sec.~\ref{sec:res-acierto} \\
+    \addlinespace
+    4. Comparar con corpus en un veredicto calibrado & Test por bloques con tasa de error medida (5.2\,\%) y estable ante
+      cambios de umbral & Secs.~\ref{sec:res-sintesis} y~\ref{sec:sensibilidad} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Trabajo futuro}
 

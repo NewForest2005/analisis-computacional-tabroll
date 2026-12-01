@@ -5,8 +5,8 @@ timbre, y resulta especialmente útil frente a músicas que desafían los modelo
 microtonalidad, el uso de intervalos menores que el semitono, es uno de esos casos: la notación occidental y la mayoría
 de las herramientas de análisis no representan con precisión las alturas que caen entre los semitonos.
 
-Este trabajo toma elementos de seis líneas de investigación. La tabla~\ref{tab:estado} resume, para cada una, qué
-resuelve, qué le falta para esta música y qué se usa aquí.
+Este trabajo toma elementos de ocho líneas de investigación. La tabla~\ref{tab:estado} resume, para cada una, qué
+resuelve, qué le falta para esta música y qué se usa aquí; las secciones siguientes las discuten.
 
 \begin{table}[ht]
   \centering\small
@@ -20,6 +20,10 @@ resuelve, qué le falta para esta música y qué se usa aquí.
       Saliencia armónica y consenso entre vueltas del looper \\
     Separación de fuentes & \citet{rouard2023}; \citet{lu2024} & Aislar bajo, guitarra y batería &
       No transcriben: solo preparan la señal & Demucs para guitarra y bajo \\
+    Acordes desde el audio & \citet{fujishima1999}; \citet{mcvicar2014} & Fundamental y calidad de cada acorde &
+      Vocabulario de 12 notas; la tercera neutra no existe & Ocho calidades en 24-EDO, por compás y entre vueltas \\
+    Estructura y repetición & \citet{foote2000}; \citet{paulus2010} & Secciones y repeticiones de una grabación &
+      Buscan secciones, no las capas de un looper & Ciclos por autocorrelación de clases de altura \\
     MIR microtonal & \citet{bozkurt2008}; \citet{gedik2010} & Histogramas de altura finos para el makam turco &
       Música de una sola voz, sin acordes ni looper & Rejilla de 24-EDO con casillas de $\pm25$ cents \\
     Armonía funcional & \citet{riemann1893}; \citet{lendvai1971}; \citet{piston1987} &
@@ -40,13 +44,34 @@ una línea monofónica y entregan alturas continuas que pueden expresarse como M
 modelos de redes neuronales, como CREPE \citep{kim2018}, mejoran la estimación en una sola voz. Para música polifónica, la
 extracción de melodía basada en contornos de saliencia \citep{salamon2012} y los transcriptores multinota, como Basic Pitch
 \citep{bittner2022}, entregan varias notas a la vez, pero cuantizadas a doce notas: un cuarto de tono les sale como una
-nota desafinada.
+nota desafinada. Los estimadores continuos sí conservan el cuarto de tono, pero no separan las voces; los transcriptores
+multinota separan las voces, pero lo borran. Ninguno aprovecha que, con un looper, la misma frase suena muchas veces.
 
 \section{Separación de fuentes}
 
 Demucs \citep{rouard2023} y BS-RoFormer \citep{lu2024} separan una mezcla en pistas de instrumentos (bajo, batería, voz,
-guitarra y otros). Son un paso previo útil, pero no transcriben. REPET \citep{rafii2013} separa lo que se repite de lo
-que no, una idea cercana al funcionamiento de un looper.
+guitarra y otros). Son un paso previo útil, pero no transcriben, y separan instrumentos distintos, no capas del mismo
+instrumento. REPET \citep{rafii2013} separa lo que se repite de lo que no, una idea cercana al funcionamiento de un
+looper; en una canción construida por capas, sin embargo, también la melodía se repite.
+
+\section{Acordes desde el audio}
+
+El reconocimiento de acordes desde el audio parte de \citet{fujishima1999}, que resume cada instante en un vector de
+croma de doce clases y lo compara con plantillas de acordes. Los sistemas posteriores agregan modelos de secuencia y
+redes neuronales, pero conservan el vocabulario de doce notas; la revisión de \citet{mcvicar2014} muestra que el
+problema se plantea siempre sobre fundamentales del temperamento igual y calidades mayor, menor y sus variantes. Un
+acorde con tercera neutra, o con la fundamental en cuarto de tono, no tiene nombre en ese vocabulario. Este trabajo
+extiende las calidades a 24-EDO y usa el método de plantillas de Fujishima como línea base
+(sección~\ref{sec:lineas-base}).
+
+\section{Estructura y repetición}
+
+El análisis de estructura busca las partes de una grabación que se repiten. \citet{foote2000} propuso la matriz de
+autosimilitud y la novedad que marca los cambios de sección; \citet{paulus2010} resumen los métodos basados en
+repetición, homogeneidad y novedad. Esos métodos buscan secciones (estrofa, estribillo) de varios segundos o minutos. En
+una canción con looper la repetición es otra: una frase corta que vuelve sin cambios mientras otras capas entran y salen.
+Este trabajo mide esa repetición con la autocorrelación de clases de altura en ventanas (sección~\ref{sec:met-ciclos}) y
+la usa para promediar entre vueltas antes de decidir cada nota.
 
 \section{MIR microtonal}
 
@@ -59,14 +84,18 @@ del área se construyeron sobre la música occidental y tienden a llevar ese ses
 \section{Armonía funcional}
 
 Las teorías de \citet{riemann1893}, \citet{lendvai1971} y \citet{piston1987} clasifican los acordes por su función
-tonal. Todas están pensadas para doce notas, y Piston excluye explícitamente las escalas microtonales.
+tonal. Todas están pensadas para doce notas, y Piston excluye explícitamente las escalas microtonales. La extensión a
+24-EDO de los ejes de Lendvai que propone este trabajo (sección~\ref{sec:armonia-teoria}) se apoya en la estructura de
+grupo de las clases de altura, en la línea de \citet{crans2009} y \citet{flynn2025}.
 
 \section{Estilo con corpus}
 
 Los estudios de corpus describen estadísticamente la armonía de un estilo: el rock \citep{declercq2011,temperley2013},
 la práctica común \citep{temperley2009} y el jazz \citep{broze2013,shanahan2012}. La comparación de distribuciones con
 medidas de teoría de la información tiene base en la cognición musical \citep{krumhansl1990,huron2006,pearce2018}. Todos
-estos corpus son simbólicos y están en doce notas.
+estos corpus son simbólicos y están en doce notas, y comparan un estilo con otro; no ofrecen un procedimiento para decir
+si una pieza nueva cabe en un estilo, con una tasa de error conocida. Este trabajo agrega ese procedimiento: un percentil
+por vecinos y su calibración con piezas reales (sección~\ref{sec:comparacion}).
 
 \section{Métrica irregular}
 
@@ -74,7 +103,17 @@ El seguimiento de compases no occidentales desde el audio, como los usul turcos 
 modelos bayesianos \citep{holzapfel2014,srinivasamurthy2016}, y el seguimiento de pulsos por programación dinámica es un
 método clásico \citep{ellis2007}. Estos trabajos no incorporan la dimensión de altura.
 
+\section{Evaluación de transcripciones}
+
+La evaluación estándar de transcripciones compara notas detectadas y de referencia con tolerancias fijas; la biblioteca
+\emph{mir\_eval} \citep{raffel2014} fija por defecto $\pm50$~ms en el ataque y $\pm50$~cents en la altura. Este trabajo
+usa una tolerancia de $\pm75$~ms en el ataque, porque la referencia se alinea a la grabación por secciones, y una más
+estricta en la altura: la misma casilla de 24-EDO ($\pm25$~cents), para que un cuarto de tono mal leído cuente como
+error (sección~\ref{sec:evaluacion}).
+
 \section{El vacío}
 
 Ningún trabajo consultado reúne a la vez audio polifónico, 24-EDO, armonía funcional y comparación con corpus. Este
-trabajo une las seis líneas para estudiar una banda de rock con cuartos de tono y looper.
+trabajo une esas líneas para estudiar una banda de rock con cuartos de tono y looper: transcribe en 24-EDO guiado por la
+repetición del looper, extiende la armonía funcional a los cuartos de tono y compara con corpus de estilos con un
+procedimiento calibrado.

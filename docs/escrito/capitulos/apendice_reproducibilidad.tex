@@ -1,0 +1,116 @@
+\chapter{Reproducibilidad y procedencia de los datos}\label{ap:reproducibilidad}
+
+Este apéndice reúne lo necesario para repetir el trabajo: el entorno, las corridas de las que salen las cifras, los
+comandos que regeneran cada resultado, la correspondencia entre los pasos del método y las celdas del cuaderno, y la
+procedencia de los datos.
+
+\section{Entorno}
+
+Todas las cifras se obtuvieron con el entorno de la tabla~\ref{tab:entorno}, en un computador portátil con procesador
+Intel Core i9-9880H (8 núcleos, 2.3~GHz) y 16~GB de memoria, sin GPU, con macOS. El código está en
+\url{https://github.com/NewForest2005/analisis-computacional-tabroll}; la versión que acompaña este documento es la del
+commit \texttt{0970021} (30 de noviembre de 2026) más los cambios de este apéndice.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Versiones del software.}\label{tab:entorno}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Componente & Versión \\
+    \midrule
+    Python & 3.12.16 \\
+    librosa & 0.10.2.post1 \\
+    NumPy · SciPy · Numba & 1.26.4 · 1.14.1 · 0.62.1 \\
+    Matplotlib & 3.9.4 \\
+    PyTorch & 2.2.2 \\
+    Demucs (\texttt{demucs-infer}, modelo \texttt{htdemucs\_6s}) & 4.4.0 \\
+    audio-separator (BS-RoFormer SW, entorno aparte) & 0.48.0 \\
+    JupyterLab & 4.6.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Corridas de referencia}
+
+Cada corrida guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
+acierto salen de las corridas de la tabla~\ref{tab:corridas}; las figuras y la comparación con estilos usan, para cada
+canción, la corrida indicada en la última columna. Las dos corridas de una misma canción usan el mismo audio (las mismas
+huellas) y dan la misma armonía por compás. Algunas corridas se hicieron con cambios del cuaderno aún sin registrar en el
+repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a correr con el código registrado, y dieron
+las mismas notas y la misma armonía por compás.
+
+\begin{table}[ht]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \caption[Corridas de referencia y huellas del audio.]{Corridas de referencia y huellas del audio (primeros 12
+  caracteres del SHA-256 de la mezcla). Las corridas están en \texttt{outputs/}.}\label{tab:corridas}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Canción & SHA-256 de la mezcla & Corrida del acierto & Corrida de las figuras \\
+    \midrule
+    Mata Zyklek & \texttt{f9aeef7daeef} & \texttt{2026-11-13\_082545} & \texttt{2026-11-13\_114526} \\
+    Fabienk & \texttt{6c1afb184319} & \texttt{2026-11-13\_083857} & \texttt{2026-11-13\_114938} \\
+    Sarniezz & \texttt{923ef441e2fc} & \texttt{2026-11-13\_081553} & \texttt{2026-11-21\_131354} \\
+    Yor Zarad & \texttt{38dfe543edf4} & \texttt{2026-11-13\_091146} & \texttt{2026-11-13\_091146} \\
+    Utzp & \texttt{cc2cf7a6c436} & — & \texttt{2026-11-13\_115440} \\
+    Angor & \texttt{56df26144391} & — & \texttt{2026-11-16\_140013} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Cómo regenerar los resultados}
+
+\begin{enumerate}
+  \item \texttt{make install} y \texttt{make demucs} crean el entorno.
+  \item \texttt{python scripts/run\_song.py <canción>} corre el cuaderno completo sobre una canción; si no existen las
+  pistas de guitarra y bajo, las crea con Demucs (semilla 0).
+  \item \texttt{make graficas} corre la comparación con estilos, la prueba de campos y el test por bloques sobre las 36
+  canciones.
+  \item \texttt{python scripts/comparacion/lineas\_base.py} calcula las líneas base y los intervalos de confianza
+  (sección~\ref{sec:lineas-base}); \texttt{python scripts/comparacion/sensibilidad\_bloques.py <bloques.json>}, el análisis
+  de sensibilidad (sección~\ref{sec:sensibilidad}).
+  \item \texttt{scripts/escrito/preparar\_figuras.py} y \texttt{scripts/escrito/limpiar\_figuras.py} copian y recortan las
+  figuras; \texttt{make escrito} compila este documento.
+  \item \texttt{make test} corre las pruebas automáticas.
+\end{enumerate}
+
+\section{Del método al código}
+
+La tabla~\ref{tab:celdas} da la celda del cuaderno que implementa cada paso del capítulo~\ref{cap:metodologia}. Cada
+celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Pasos del método y celdas del cuaderno.}\label{tab:celdas}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Paso & Celda \\
+    \midrule
+    Espectro armónico y saliencia de la voz aguda & \texttt{harmonic\_part}, \texttt{stereo\_salience},
+      \texttt{add\_guitar\_stem}, \texttt{pitch\_salience} \\
+    Ciclos del looper & \texttt{find\_cycles} \\
+    Notas y limpieza & \texttt{extract\_notes}, \texttt{tuning\_offset}, \texttt{drop\_loose\_notes} \\
+    Tempo, pulso y compases & \texttt{estimate\_tempo}, \texttt{track\_beats}, \texttt{meter\_cue}, \texttt{segment\_bars} \\
+    Perfiles por compás y acorde & \texttt{fold\_bar\_profiles}, \texttt{chord24} \\
+    Centro, modo, funciones y progresiones & \texttt{detect\_key}, \texttt{center24\_by\_layer}, \texttt{mode24},
+      \texttt{chord\_roles}, \texttt{chord\_progressions} \\
+    Columnas melódicas & \texttt{melodic\_columns} \\
+    Patrones de ciclo & \texttt{cycle\_patterns} \\
+    Círculo armónico & \texttt{harmony\_circle}, \texttt{draw\_harmony\_circle} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Procedencia de los datos}
+
+\paragraph{Audio.} Las seis canciones se analizaron desde el audio oficial del álbum, en MP3; la tabla~\ref{tab:corridas}
+identifica cada archivo por su huella. Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
+Giant) se analizaron igual, desde grabaciones publicadas de cada artista, en MP3. El audio no se distribuye con el repositorio.
+
+\paragraph{Referencias.} Las referencias de Sarniezz y Fabienk parten de partituras de Guitar Pro y MuseScore; la de Mata
+Zyklek, de la transcripción de la sesión de KEXP; la de Yor Zarad, de la tablatura y los audios por pista que exporta Guitar
+Pro. El protocolo de corrección y de arbitraje se describe en las secciones~\ref{sec:referencias} y~\ref{sec:evaluacion}, y
+el detalle de cada ronda en el apéndice~\ref{ap:arbitraje}. Las referencias corregidas, las correcciones y los clips del
+arbitraje están en \texttt{references/} del repositorio.
+
+\paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (tabla~\ref{tab:corpus}); el repositorio publica solo
+agregados y los scripts que los producen cuando la licencia no permite redistribuir los datos.

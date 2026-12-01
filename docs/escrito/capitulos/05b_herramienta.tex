@@ -18,7 +18,7 @@ los módulos no coinciden. Así el cuaderno siempre manda.
 
 Un script corre todas las celdas del cuaderno sobre una canción, de punta a punta, sin abrir Jupyter, y guarda todo en una
 carpeta con la fecha, la hora y el nombre de la canción (tabla~\ref{tab:salidas}). Si las pistas de guitarra y bajo no
-existen junto al audio, Demucs las crea. Los ajustes que se pasen en la línea de comandos solo afectan esa corrida; el
+existen junto al audio, Demucs las crea \citep{rouard2023}. Los ajustes que se pasen en la línea de comandos solo afectan esa corrida; el
 cuaderno no se modifica.
 
 \begin{table}[ht]
@@ -45,14 +45,14 @@ se mide.
 
 \section{Reproducibilidad}
 
-\paragraph{Corridas congeladas.} Las cifras de acierto del trabajo vienen de corridas congeladas del 13 de noviembre de
-2026, marcadas con un sufijo propio, que no se vuelven a ejecutar. Las mismas pistas dan las mismas notas: entre 8 y 12
+\paragraph{Corridas congeladas.} Las cifras de acierto del trabajo vienen de corridas de referencia que no se vuelven a
+ejecutar; el apéndice~\ref{ap:reproducibilidad} identifica cada una, con la versión del cuaderno y las huellas del audio. Las mismas pistas dan las mismas notas: entre 8 y 12
 corridas de cada canción, con distintas versiones del cuaderno, dieron la misma medida F y la misma tabla por compás. El 30 de noviembre, después de cambiar solo las
 figuras, las seis canciones del álbum se volvieron a correr con las mismas pistas y dieron la misma armonía por
 compás y las mismas notas, nota por nota.
 
 \paragraph{Semilla y huellas.} Demucs desplaza el audio entre 0 y 0.5~s antes de separar, al azar, y eso cambiaba el
-resultado (57.2 frente a 61.6 en Mata Zyklek). La semilla quedó fija en 0, y cada corrida guarda la huella de la mezcla y de
+resultado (57.2 frente a 61.6 en Mata Zyklek). La semilla quedó fija en 0, y cada corrida guarda la huella SHA-256 \citep{nist2015} de la mezcla y de
 las dos pistas. Dos corridas con las mismas huellas usaron exactamente el mismo audio.
 
 \paragraph{El separador alternativo.} Para BS-RoFormer, que no publica autor ni licencia de sus pesos, se fijó todo lo que

@@ -8,7 +8,7 @@ y~\ref{fig:circulos2} los reúnen, con el centro, el modo y el tipo de movimient
 \begin{figure}[htbp]
   \centering
   \begin{subfigure}{0.48\textwidth}\centering
-    \includegraphics[width=\linewidth]{mata_zyklek_circulo_armonico.png}\caption{Mata Zyklek: centro Sol, modo \fl2+, 3, \fl6+, \fl7; 78\,\% confiable; sin cambios.}
+    \includegraphics[width=\linewidth]{mata_zyklek_circulo_armonico.png}\caption{Mata Zyklek: centro Sol, modo \fl2+, 3, \fl6+, \fl7; 78\,\% confiable; sin cambios entre compases confiables seguidos.}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{fabienk_circulo_armonico.png}\caption{Fabienk: centro Mi, modo 2, \fl3, 6, \fl7; 85\,\% confiable; movimientos fuertes 53\,\%, débiles 22\,\%, de color 25\,\%.}
@@ -28,7 +28,7 @@ y~\ref{fig:circulos2} los reúnen, con el centro, el modo y el tipo de movimient
     \includegraphics[width=\linewidth]{utzp_circulo_armonico.png}\caption{Utzp: centro Mi, modo \fl2+, \fl3, \fl6+, \fl7; 82\,\% confiable; fuertes 25\,\%, de color 75\,\%.}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\textwidth}\centering
-    \includegraphics[width=\linewidth]{angor_circulo_armonico.png}\caption{Angor: centro Sol, modo \fl2+, \fl3, 6, \fl7; 88\,\% confiable; sin cambios.}
+    \includegraphics[width=\linewidth]{angor_circulo_armonico.png}\caption{Angor: centro Sol, modo \fl2+, \fl3, 6, \fl7; 88\,\% confiable; sin cambios entre compases confiables seguidos.}
   \end{subfigure}
   \caption[Círculos armónicos (II).]{Círculos armónicos (II); misma lectura que la figura~\ref{fig:circulos1}.}\label{fig:circulos2}
 \end{figure}
@@ -46,7 +46,7 @@ y~\ref{fig:circulos2} los reúnen, con el centro, el modo y el tipo de movimient
   \item[MIDI fraccionario] Número de nota continuo: $69 + 12\log_2(f/440)$. 52.5 es un cuarto de tono sobre Mi.
   \item[Campo] Cada una de las dos órbitas del ciclo de quintas en 24-EDO: grados regulares y grados en cuarto de tono.
   \item[Tercera neutra] Tercera de 350 cents, entre la menor y la mayor; solo existe con cuartos de tono.
-  \item[Grado fijo] Nota de la escala que vuelve en cada vuelta del loop, a diferencia de un adorno de paso.
+  \item[Grado fijo] Nota de la escala que vuelve en cada vuelta del bucle, a diferencia de un adorno de paso.
   \item[Inflexión] Cuarto de tono breve que llega o sale por un paso de cuarto de tono hacia un grado regular: un bend, un
   slide o una nota de paso.
   \item[Piso de ruido] Tiempo en cuartos de tono que la herramienta marca en música sin cuartos de tono (Primus, 9--13\,\%).
@@ -63,7 +63,9 @@ y~\ref{fig:circulos2} los reúnen, con el centro, el modo y el tipo de movimient
   \item[Separación de fuentes] Extracción de la pista de cada instrumento a partir de la mezcla (Demucs, BS-RoFormer).
   \item[SDR] \emph{Signal-to-distortion ratio}: qué tan limpia sale una pista separada, en decibeles.
   \item[Looper] Dispositivo que graba una frase y la repite en bucle mientras se toca encima.
+  \item[Bucle] La frase que el looper graba y repite.
   \item[Ciclo] Tramo en que una voz repite un patrón con un periodo fijo; cada ciclo distinto recibe una letra.
+  \item[Vuelta] Cada repetición de un ciclo; su duración es el periodo.
   \item[Consenso entre vueltas] Promedio de la saliencia en los instantes equivalentes de vueltas vecinas del ciclo.
   \item[Piano roll] Gráfica con el tiempo en el eje horizontal y la altura en el vertical.
   \item[Tabroll] El piano roll de este trabajo: 24 filas por octava, compases y un acorde por compás, generado desde el

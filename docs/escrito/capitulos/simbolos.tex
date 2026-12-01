@@ -1,0 +1,45 @@
+\chapter*{Lista de símbolos}
+\addcontentsline{toc}{chapter}{Lista de símbolos}
+
+\begin{longtable}{@{}p{2.6cm}p{11.4cm}@{}}
+  \toprule
+  Símbolo & Significado \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \multicolumn{2}{@{}l}{\emph{Altura}} \\
+  $c(f, f_0)$ & Distancia en cents entre las frecuencias $f$ y $f_0$ \\
+  $M(f)$ & Número MIDI fraccionario de la frecuencia $f$ \\
+  $\mathbb{Z}_{24}$, $\operatorname{pc}_{24}$ & Clases de altura de 24-EDO y clase de una altura \\
+  $T_k$, $I_n$ & Transposición $y \mapsto y + k$ e inversión $y \mapsto n - y$ en $\mathbb{Z}_{24}$ \\
+  $\langle a \rangle$ & Subgrupo de $\mathbb{Z}_{24}$ generado por $a$; $\langle 2 \rangle$ es el campo regular \\
+  $\iota$ & Inclusión de $\mathbb{Z}_{12}$ en $\mathbb{Z}_{24}$, $\iota(r) = 2r$ \\
+  \fl2+, 7+, \dots & Grado un cuarto de tono por encima de \fl2, 7, \dots \\
+  Do\qt{}, Sol\sh\qt{}, \dots & Nota un cuarto de tono por encima de Do, Sol\sh, \dots \\[0.4em]
+  \multicolumn{2}{@{}l}{\emph{Señal y transcripción}} \\
+  $f_s$, $N$, $\Delta$ & Frecuencia de muestreo, tamaño de ventana y salto, en muestras \\
+  $X(m, k)$, $S(m, k)$ & Transformada de Fourier de tiempo corto y espectrograma \\
+  $\Sigma(t, p)$, $\hat\Sigma(t, p)$ & Saliencia de la altura $p$ en el instante $t$, y su promedio entre vueltas \\
+  $w(p)$ & Atracción al registro de la melodía \\
+  $e_t(j)$, $c(i, j)$, $\delta_t(j)$ & Puntaje local, costo de transición y puntaje acumulado de Viterbi \\
+  $P$ & Periodo de un ciclo del looper \\
+  $A(\ell)$ & Autocorrelación de clases de altura a distancia $\ell$ cuadros \\[0.4em]
+  \multicolumn{2}{@{}l}{\emph{Armonía}} \\
+  $P^b$, $P^m$ & Perfiles de 24 clases del bajo y de la voz aguda en un compás \\
+  $C$ & Perfil combinado, $(b + 0.6\, m)$ normalizado \\
+  $S(r, q)$ & Puntaje del acorde de fundamental $r$ y calidad $q$ \\
+  $I_q$ & Conjunto de intervalos de la calidad $q$ \\
+  $\kappa$ & Confianza del compás; confiable si $\kappa \ge 0.5$ \\[0.4em]
+  \multicolumn{2}{@{}l}{\emph{Comparación y evaluación}} \\
+  $v$ & Perfil o reparto normalizado (suma 1) \\
+  $H(P)$ & Entropía de Shannon de $P$, en bits \\
+  $D_{\mathrm{KL}}$, $D_{\mathrm{JS}}$ & Divergencias de Kullback-Leibler y de Jensen-Shannon \\
+  $d_{\mathrm{H}}$ & Distancia de Hellinger \\
+  $p(s)$, $p_k(s)$ & Percentil de tipicidad de $s$ respecto del centro y por vecinos ($k = 5$) \\
+  $u$ & Umbral del veredicto (5) \\
+  $\varepsilon$, $\eta$ & Error de medición aplicado a los corpus en altura y en metro \\
+  $R(\ell)$ & Repetición a distancia $\ell$ corcheas \\
+  $V$ & Mezcla vertical de campos \\
+  $P$, $E$, $F$ & Precisión, exhaustividad y medida F \\
+\end{longtable}
