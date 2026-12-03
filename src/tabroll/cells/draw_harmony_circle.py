@@ -25,7 +25,7 @@ def draw_harmony_circle(circle, path, title=None, clave=True):
         if b[k] > 0:
             ax.add_patch(Wedge((0, 0), 1.0, a - w / 2, a + w / 2, width=0.35 * b[k] / bm, color=BASS, lw=0))
         ax.text(1.62 * np.cos(ang(k)), 1.62 * np.sin(ang(k)), circle['posiciones'][k], ha='center', va='center',
-                fontsize=12.5 if k % 2 == 0 else 10, color=INK if k % 2 == 0 else MUTED)
+                fontsize=15 if k % 2 == 0 else 12, color=INK if k % 2 == 0 else MUTED)
     T = np.asarray(circle['transiciones'])
     if T.max() > 0:
         for i, j in zip(*np.nonzero(T)):
@@ -33,6 +33,10 @@ def draw_harmony_circle(circle, path, title=None, clave=True):
             p1 = 0.6 * np.array([np.cos(ang(j)), np.sin(ang(j))])
             ax.add_patch(PathPatch(MPath([p0, 0.25 * (p0 + p1), p1], [MPath.MOVETO, MPath.CURVE3, MPath.CURVE3]), fill=False,
                                    color=TRANS, lw=0.5 + 3.5 * T[i, j] / T.max(), alpha=0.35 + 0.5 * T[i, j] / T.max()))
+    for x, largo, valor, color in ((1.3, 0.45, fm, ROOT), (1.68, 0.35, bm, BASS)):   # escala: la cuña más larga, en % del tiempo
+        ax.plot([x, x], [-1.7, -1.7 + largo], color=color, lw=6, solid_capstyle='butt')
+        ax.plot([x + 0.04, x + 0.08], [-1.7 + largo] * 2, color=INK, lw=0.8)
+        ax.text(x + 0.1, -1.7 + largo, f'{100 * valor:.0f} %', fontsize=11, color=INK, va='center')
     ax.set_xlim(-1.9, 1.9)
     ax.set_ylim(-2.05, 1.95)
     ax.set_aspect('equal')

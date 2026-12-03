@@ -66,9 +66,10 @@ def dibujar(filas: list[dict], grupos: list[str], medidas: list[tuple[str, str]]
     import matplotlib.pyplot as plt
     from estilo_figuras import FONDO, GRIS, REJILLA, TINTA, partir
 
-    ancho_panel = 3.1
+    L = estilo_figuras.ESCALA_LETRA            # con letra más grande, filas y paneles crecen con ella
+    ancho_panel = 3.1 * L ** 0.65
     fig, cuerpo = estilo_figuras.figura(
-        2.4 + ancho_panel * len(medidas), 0.2 * len(filas) + 1.4,
+        2.4 * L + ancho_panel * len(medidas), 0.2 * L * len(filas) + 1.4 * L,
         "Comparación de métricas estructurales entre canciones",
         subtitulo="Complejidad, tensión, novedad, microtonalidad y confiabilidad de la medición en la banda y sus "
                   "repertorios de referencia. Los valores son medidas directas del análisis; no son percentiles.",
@@ -89,8 +90,8 @@ def dibujar(filas: list[dict], grupos: list[str], medidas: list[tuple[str, str]]
         ax.set_xlim(0, tope * 1.45)
         ax.set_xticks([t for t in ax.get_xticks() if 0 <= t <= tope * 1.1])
         ax.set_ylim(-0.6, len(filas) - 0.4)
-        ax.set_title(partir(titulo, ancho_panel - 0.2, 10), fontsize=10, fontweight="bold", color=TINTA)
-        ax.set_xlabel(partir(EJES[m], ancho_panel - 0.2, 8.5), fontsize=8.5, color=GRIS)
+        ax.set_title(partir(titulo, ancho_panel - 0.2, 10 * L), fontsize=10, fontweight="bold", color=TINTA)
+        ax.set_xlabel(partir(EJES[m], ancho_panel - 0.2, 8.5 * L), fontsize=8.5, color=GRIS)
         ax.set_facecolor(FONDO)
         ax.tick_params(colors=GRIS, length=0, labelsize=7.5)
         ax.grid(axis="x", color=REJILLA, lw=0.8)

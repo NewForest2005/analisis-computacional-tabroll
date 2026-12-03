@@ -178,8 +178,11 @@ def figura_matriz(filas: list[dict], est: list[str], textos: bool = True):
     from estilo_figuras import GRIS, TINTA
 
     M = np.array([[f[f"percentil_{e}"] for e in est] for f in filas])
+    ancho = max(9.0, 3.6 + 1.9 * len(est)) if len(est) > 2 else 6.6
+    if len(filas) > 12:                  # nombres largos de los repertorios: más ancho si la letra crece (escrito)
+        ancho *= estilo_figuras.ESCALA_LETRA ** 0.7
     fig, cuerpo = estilo_figuras.figura(
-        max(9.0, 3.6 + 1.9 * len(est)) if len(est) > 2 else 6.6, 0.42 * len(filas) + 1.2, "Verosimilitud de la armonía por canción y estilo",
+        ancho, 0.42 * len(filas) + 1.2, "Verosimilitud de la armonía por canción y estilo",
         subtitulo="Escala: % de piezas del estilo igual o más alejadas que la canción; 50 = pieza típica y 0 = más rara que todas."
         if textos else "",
         nota="Corpus: " + ", ".join(CITA[e] for e in est) + ".\n«¼ %»: tiempo con la fundamental en cuarto de tono, que "

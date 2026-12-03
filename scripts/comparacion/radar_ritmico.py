@@ -172,7 +172,9 @@ def agrupar_por_artista(filas: list[dict]) -> list[dict]:
     return perfiles
 
 
-def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str) -> None:
+def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str, escrito: bool = False) -> None:
+    """Radar de los rasgos rítmicos. Con escrito=True, solo el radar (sin título, notas ni leyenda, que van en la
+    leyenda del documento) y con la imagen ajustada al dibujo, para que la letra se lea a 9 cm de ancho."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -211,6 +213,10 @@ def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str) -> None:
         ha = "center" if abs(math.sin(a)) < 0.2 else "left" if math.sin(a) > 0 else "right"
         va = "bottom" if math.cos(a) > 0.5 else "top" if math.cos(a) < -0.5 else "center"
         ax.text(a, 108, n, ha=ha, va=va, fontsize=10, color=tinta, fontweight="bold", linespacing=1.1)
+    if escrito:
+        fig.savefig(salida, dpi=200, facecolor=fondo, bbox_inches="tight", pad_inches=0.15)
+        plt.close(fig)
+        return
     if not una:
         fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.04, 0.84),
                    frameon=False, fontsize=9.5, title="Color por banda", title_fontsize=10)
@@ -231,6 +237,8 @@ def main() -> None:
     ap.add_argument("corridas", nargs="+", type=Path)
     ap.add_argument("--titulo")
     ap.add_argument("--salida", type=Path, help="imagen comparada (por defecto outputs/radar_ritmico_comparado.png)")
+    ap.add_argument("--escrito", action="store_true",
+                    help="solo la figura comparada, sin textos ni leyenda (para el escrito); no toca las corridas")
     a = ap.parse_args()
     filas = []
     for run in a.corridas:
@@ -239,6 +247,8 @@ def main() -> None:
             continue
         r = medir(run)
         filas.append(r)
+        if a.escrito:
+            continue
         limpio = {k.replace("\n", " "): v for k, v in r["rasgos"].items()}
         (run / "radar_ritmico.json").write_text(json.dumps({**r, "rasgos": limpio}, ensure_ascii=False, indent=1), encoding="utf-8")
         titulo = a.titulo if a.titulo and len(a.corridas) == 1 else nombre(run.name)
@@ -246,7 +256,8 @@ def main() -> None:
         print(run.name + ": " + json.dumps(limpio, ensure_ascii=False))
     if len(filas) > 1:
         sal = a.salida or (a.corridas[0].parent / "radar_ritmico_comparado.png")
-        dibujar(filas, sal, a.titulo or "Estructura rítmica comparada", "Comparación de perfiles rítmicos por banda")
+        dibujar(filas, sal, a.titulo or "Estructura rítmica comparada", "Comparación de perfiles rítmicos por banda",
+                escrito=a.escrito)
         print(f"comparado: {sal}")
 
 

@@ -57,6 +57,11 @@ def unicas(lista: list[Path]) -> list[Path]:
     return list(por.values())
 
 
+# --escrito: versiones para el documento, sin títulos, subtítulos, notas ni leyendas (van en la leyenda de la figura),
+# con la letra que pide ESCALA_LETRA (estilo_figuras) y el reparto ajustado al contenido.
+ESCRITO = False
+
+
 def orden_banda(n: str) -> int:
     n = n.lower()
     return next((i for i, o in enumerate(ORDEN) if n.startswith(o)), len(ORDEN))
@@ -288,7 +293,8 @@ def fig_perfil(runs: dict, salida: str) -> None:
             datos[grupo].append((nombre(r.name), t))
     if not datos.get("banda"):
         return
-    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 3.0 * len(medidas) + 3.2), facecolor=FONDO)
+    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 2.3 * len(medidas) if ESCRITO else 3.0 * len(medidas) + 3.2),
+                             facecolor=FONDO)
     etiqueta = {"banda": "Angine de Poitrine", "comparar": "King Gizzard", "control": "Primus (control)"}
     filas_y = {"control": 0, "comparar": 1, "banda": 2}
     for ax, (k, titulo, unidad) in zip(ejes, medidas):
@@ -303,8 +309,16 @@ def fig_perfil(runs: dict, salida: str) -> None:
         ax.set_yticks([0, 1, 2], ["Primus", "King Gizzard", "Angine de Poitrine"], fontsize=8.5, color=TINTA)
         ax.set_ylim(-0.6, 2.9)
         ax.set_title(f"{titulo} ({unidad})", loc="center", fontsize=12, fontweight="bold", color=TINTA, pad=14)
-        ax.set_xlabel(f"Eje horizontal: valor de {titulo.lower()} en {unidad}; cada punto = una canción; raya = mediana del grupo.",
-                      fontsize=9, color=GRIS, labelpad=13)
+        if ESCRITO:
+            ax.set_title("", loc="center")
+            ax.set_title(f"{titulo} ({unidad})", loc="left", fontsize=11, fontweight="bold", color=TINTA, pad=6)
+        else:
+            ax.set_xlabel(f"Eje horizontal: valor de {titulo.lower()} en {unidad}; cada punto = una canción; raya = mediana del grupo.",
+                          fontsize=9, color=GRIS, labelpad=13)
+    if ESCRITO:
+        fig.tight_layout(h_pad=1.0)
+        guardar(fig, salida + "_b_perfil.png")
+        return
     fig.suptitle("Perfil estructural del álbum frente a Primus y King Gizzard", x=0.5, y=0.98, ha="center",
                  fontsize=16, fontweight="bold", color=TINTA)
     fig.text(0.5, 0.925, "Compara cinco medidas directas de las canciones de Angine de Poitrine con Primus y King Gizzard.\n"
@@ -395,6 +409,25 @@ def fig_circulo(runs: list[Path], salida: str, diapositiva: bool = False) -> Non
     datos = [(nombre(r.name), *reparto(r)) for r in rs]
     alt_tot = sum(a / a.sum() for _, a, _ in datos if a.sum())
     tr_tot = sum(t for _, _, t in datos)
+    if diapositiva and ESCRITO:
+        # Escrito (16 cm de ancho): el álbum a la izquierda y las seis canciones en dos filas de tres, con el nombre y
+        # el porcentaje en dos líneas, y debajo del álbum la clave del área de los puntos.
+        fig = plt.figure(figsize=(11, 6.2), facecolor=FONDO)
+        gs = fig.add_gridspec(2, 4, width_ratios=[4.2, 2.6, 2.6, 2.6], wspace=0.08, hspace=0.32,
+                              left=0.005, right=0.995, top=0.93, bottom=0.02)
+        dibujar_circulo(fig.add_subplot(gs[:, 0]), alt_tot, tr_tot, "Vol. II completo\n(media de las canciones)", True,
+                        tam_grado=10, tam_titulo=10, escala=0.9)
+        for i, (n, a, t) in enumerate(datos[:6]):
+            dibujar_circulo(fig.add_subplot(gs[i // 3, 1 + i % 3]), a, t, n, False, tam_grado=7, tam_titulo=9,
+                            escala=0.8, lim=1.3)
+        esc = 2600 * 0.9
+        h = [plt.scatter([], [], s=12 * 0.9 + esc * q, color=CAMPO_REG, edgecolor=FONDO, label=f"{100 * q:g} %")
+             for q in (0.05, 0.15, 0.30)]
+        fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False, fontsize=8,
+                   title="Área del punto: tiempo en el grado", title_fontsize=8, columnspacing=2.4,
+                   handletextpad=1.0, borderaxespad=0.2)
+        guardar(fig, salida + "_c_circulo_haba.png")
+        return
     if diapositiva:
         # Proporción del recuadro de la diapositiva (912 × 392 px) y figura más chica en pulgadas: los textos se ven
         # más grandes al escalarla. El álbum a la izquierda; las seis canciones en dos filas de tres.
@@ -474,17 +507,28 @@ def fig_campos_tiempo(compases: list[dict], salida: str) -> None:
                 m = float(c["mezcla"])
                 ax.add_patch(plt.Rectangle((t0, 0.68), t1 - t0, 0.32 * min(m / 0.5, 1), color=TINTA, lw=0, alpha=0.75))
         ax.set_ylim(0, 1.02)
-        ax.set_yticks([])
+        # escala de las barras negras a la derecha: base = 0 %, alto completo = 50 % o más de mezcla de campos
+        ax.yaxis.tick_right()
+        ax.set_yticks([0.68, 1.0], ["0", "50 %"], fontsize=7, color=GRIS)
+        ax.tick_params(axis="y", length=2.5, width=0.6, colors=GRIS, pad=2)
+        ax.spines["right"].set_visible(True)
+        ax.spines["right"].set_bounds(0.68, 1.0)
+        ax.spines["right"].set_color(MUTED)
         ax.set_ylabel(n, rotation=0, ha="right", va="center", fontsize=9, color=TINTA)
+        ax.yaxis.set_label_position("left")
         ax.spines["left"].set_visible(False)
     ejes[-1, 0].set_xlabel("minuto", fontsize=9, color=GRIS)
     ejes[-1, 0].set_xlim(0, max(float(c["fin_s"]) for v in por.values() for c in v) / 60)
     sm = ScalarMappable(cmap=cmap)
     sm.set_clim(0, 60)
     cb = fig.colorbar(sm, ax=ejes[:, 0], orientation="horizontal", fraction=0.025, pad=0.12, aspect=50)
-    cb.set_label("% del compás con cuarto de tono (franja de color); barra negra = mezcla vertical de campos (alto = 50 % o más)", fontsize=8, color=GRIS)
+    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "60 % o más"])
+    cb.set_label("Franja de color: % del compás en cuarto de tono" if ESCRITO else
+                 "% del compás con cuarto de tono (franja de color); barra negra = mezcla vertical de campos (alto = 50 % o más)",
+                 fontsize=8, color=GRIS)
     cb.ax.tick_params(labelsize=7.5, colors=GRIS)
-    fig.suptitle("Uso temporal de cuartos de tono y mezcla de campos", x=0.01, ha="left", fontsize=11, color=TINTA)
+    if not ESCRITO:
+        fig.suptitle("Uso temporal de cuartos de tono y mezcla de campos", x=0.01, ha="left", fontsize=11, color=TINTA)
     guardar(fig, salida + "_d_campos_tiempo.png")
 
 
@@ -502,8 +546,8 @@ def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
                ("dif", "¼ en el pulso − regulares en el pulso (puntos)", "p_pulso")]
     grupos = [("banda", "Vol. II"), ("comparar", "King Gizzard"), ("control", "Primus")]
     alto = max(4.6, 1.9 + 0.2 * len(filas))                 # una fila de letra por canción, sin montarse
-    fig, ejes = plt.subplots(1, 3, figsize=(13, alto), facecolor=FONDO)
-    for ax, (k, titulo, pk) in zip(ejes, paneles):
+    fig, ejes = plt.subplots(1, 3, figsize=(13, alto), facecolor=FONDO, sharey=ESCRITO)
+    for i_ax, (ax, (k, titulo, pk)) in enumerate(zip(ejes, paneles)):
         estilo(ax, grid_x=True)
         piso = [num(f[k]) if k in ("paso_cuarto",) else f[k] for f in filas if f["grupo"] == "control"]
         piso = [x for x in piso if x is not None]
@@ -520,17 +564,25 @@ def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
                 p = num(f.get(pk)) if pk else None
                 lleno = pk is None or (p is not None and p < alfa)
                 ax.scatter([x], [y], s=42, color=GRUPO_COLOR[g] if lleno else FONDO, edgecolor=GRUPO_COLOR[g], linewidth=1.6, zorder=3)
-                ticks.append((y, f["cancion"][:18]))
+                ticks.append((y, f["cancion"] if ESCRITO else f["cancion"][:18]))
                 y += 1
             y += 0.8
         ax.set_yticks([t for t, _ in ticks], [n for _, n in ticks], fontsize=7.5, color=TINTA)
-        ax.invert_yaxis()
-        ax.set_title(titulo, loc="left", fontsize=9.5, color=TINTA)
+        if ESCRITO and i_ax:                         # los nombres, solo en el primer panel
+            ax.tick_params(axis="y", labelleft=False)
+        if not ESCRITO or not i_ax:
+            ax.invert_yaxis()
+        corto = {"reduccion": "Mezcla evitada (%)", "paso_cuarto": "Pasos de ¼ entre ¼ (%)", "dif": "¼ − regulares (puntos)"}
+        ax.set_title(corto[k] if ESCRITO else titulo, loc="left", fontsize=9.5, color=TINTA)
         if k == "dif":
             ax.axvline(0, color=MUTED, lw=1)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="", color=GRUPO_COLOR[g], label=et) for g, et in grupos] + \
         [Line2D([], [], marker="o", ls="", markerfacecolor=FONDO, markeredgecolor=GRIS, label=f"no significativo (p ≥ {alfa:g})")]
+    if ESCRITO:
+        fig.tight_layout()
+        guardar(fig, salida + "_e_campos_resumen.png")
+        return
     fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.01, 0.94), ncol=4, fontsize=8, frameon=False)
     fig.suptitle("Separación de los campos de Hába: tres pruebas frente al control", x=0.01, ha="left",
                  fontsize=11, color=TINTA)
@@ -546,12 +598,14 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
         por[f["cancion"]].append(f)
     canciones = sorted([n for n in por if orden_banda(n) < len(ORDEN)], key=orden_banda) + \
         [n for n in por if any(n.lower().startswith(e.lower()) for e in extra)]
+    if ESCRITO:                                      # sin paneles vacíos (ningún compás con fase)
+        canciones = [n for n in canciones if any(f["fase"] != "" for f in por[n])]
     if not canciones:
         return
     col_pulsos = {3: "#1baf7a", 4: "#2a78d6", 5: "#e87ba4", 6: "#eda100", 7: "#eb6834", 8: "#6250d6"}
     nc = 2
     nr = (len(canciones) + 1) // 2
-    fig, ejes = plt.subplots(nr, nc, figsize=(13.5, 3.6 * nr + 3.0), facecolor=FONDO, squeeze=False)
+    fig, ejes = plt.subplots(nr, nc, figsize=(13.5, 2.7 * nr if ESCRITO else 3.6 * nr + 3.0), facecolor=FONDO, squeeze=False)
     for ax, n in zip(ejes.flat, canciones):
         estilo(ax, grid_y=True)
         L = int(por[n][0]["bucle_corcheas"])
@@ -559,7 +613,7 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
             if f["fase"] == "":
                 continue
             p = int(f["pulsos"])
-            ax.scatter(float(f["inicio_s"]) / 60, int(f["fase"]) / L, s=14, color=col_pulsos.get(p, MUTED), lw=0)
+            ax.scatter(float(f["inicio_s"]) / 60, int(f["fase"]) / L, s=30 if ESCRITO else 14, color=col_pulsos.get(p, MUTED), lw=0)
         ax.set_ylim(-0.05, 1.05)
         ax.set_yticks([0, 0.5, 1], ["0", "½", "1"], fontsize=7.5)
         ax.set_title(f"{n} · bucle de {L} corcheas ({L / 2:g} pulsos)", loc="center", fontsize=10.5, fontweight="bold", color=TINTA, pad=12)
@@ -567,6 +621,22 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
         ax.set_xlabel("Tiempo desde el inicio de la canción (min)", fontsize=8.5, color=GRIS, labelpad=12)
     for ax in list(ejes.flat)[len(canciones):]:
         ax.axis("off")
+    if ESCRITO:
+        from matplotlib.lines import Line2D
+        libres = list(ejes.flat)[len(canciones):]
+        if libres:                                   # la clave de colores, en el hueco que queda
+            h = [Line2D([], [], marker="o", ls="", markersize=8, color=c, label=f"{p} pulsos") for p, c in col_pulsos.items()]
+            libres[0].legend(handles=h, loc="center", ncol=2, frameon=False, fontsize=9.5,
+                             title="Color: pulsos del compás", title_fontsize=9.5)
+        for ax in ejes.flat:
+            ax.set_title(ax.get_title().replace(" · bucle de", ": bucle de"), fontsize=10.5, fontweight="bold",
+                         color=TINTA, pad=6)
+            if ax.get_ylabel():
+                ax.set_ylabel("Fase / bucle", fontsize=8.5, color=GRIS, labelpad=4)
+                ax.set_xlabel("Minuto", fontsize=8.5, color=GRIS, labelpad=4)
+        fig.tight_layout(h_pad=1.2, w_pad=2.0)
+        guardar(fig, salida + "_f_bucle_compas.png")
+        return
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="", color=c, label=f"compás de {p}") for p, c in col_pulsos.items()]
     fig.suptitle("Fase del riff al inicio de cada compás", x=0.5, y=0.98, ha="center",

@@ -228,7 +228,9 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
                     fontweight="bold" if pocas else "normal")
         ax.set_title(n, loc="left", fontsize=8.5 * L, color=TINTA, pad=2 * L, fontweight="bold" if pocas else "normal")
         ax.set_ylim(0, 1.25)
-        ax.set_yticks([0, 0.5, 1])
+        ax.set_yticks([0, 0.5, 1] if pocas else [0, 1])   # paneles bajos: dos marcas, que no se monten
+        if k % columnas == 0:                              # el eje vertical se nombra en la primera columna
+            ax.set_ylabel("R(ℓ)", fontsize=8.5 * L, color=GRIS, labelpad=2)
         ax.set_xlim(0, lags[-1] + 0.5)
         ax.set_xticks(ticks)
         ax.set_facecolor(FONDO)

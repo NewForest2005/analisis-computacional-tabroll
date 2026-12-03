@@ -102,7 +102,7 @@ def medir(run: Path) -> dict:
                 escala24={GRADOS24[g]: round(100 * tiempo[g] / total, 2) for g in range(24)})
 
 
-def dibujar(filas: list[dict], salida: str, diapositiva: bool = False) -> None:
+def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: bool = False) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -127,14 +127,17 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False) -> None:
     ax.set_xlabel("% del tiempo de la melodía en cuartos de tono", color=gris, fontsize=12.5 if diapositiva else 9,
                   labelpad=8 if diapositiva else 4)
     ax.set_xlim(0, max(f["cuartos_de_tono"] for f in filas) * 1.75)
-    ax.set_title("Uso estructural de los cuartos de tono en la melodía", loc="left", color=tinta,
-                 **({"fontsize": 15, "fontweight": "bold", "pad": 34} if diapositiva else {"fontsize": 12}))
-    if not diapositiva:   # en la diapositiva, sin leyenda
+    if not escrito:       # en el escrito, título y colores van en la leyenda del documento
+        ax.set_title("Uso estructural de los cuartos de tono en la melodía", loc="left", color=tinta,
+                     **({"fontsize": 15, "fontweight": "bold", "pad": 34} if diapositiva else {"fontsize": 12}))
+    if not diapositiva and not escrito:   # en la diapositiva, sin leyenda
         ax.legend(frameon=False, fontsize=9, loc="lower right")
     ax.set_facecolor(fondo)
     ax.tick_params(colors=gris, length=0)
     if diapositiva:
         ax.tick_params(axis="x", labelsize=12)
+    if escrito and len(filas) > 12:   # escala arriba y abajo: en el escrito la figura larga se parte en dos
+        ax.tick_params(axis="x", labeltop=True)
     ax.grid(axis="x", color=rejilla, lw=0.8)
     ax.set_axisbelow(True)
     for s in ax.spines.values():
@@ -147,8 +150,10 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False) -> None:
     n = len(filas)
     cols = min(n, 4)
     filas_g = (n + cols - 1) // cols
-    fig = plt.figure(figsize=(4.2 * cols, 6.3 * filas_g + 1.8), facecolor=fondo)
+    fig = plt.figure(figsize=(4.2 * cols, 5.0 * filas_g + 1.8), facecolor=fondo)
     ang = np.linspace(0, 2 * np.pi, 24, endpoint=False)
+    # escala radial común a todas las canciones (raíz del % del tiempo), con dos círculos de referencia: 5 % y 25 %
+    tope = max(np.sqrt(max(f["escala24"][g] for g in GRADOS24)) for f in filas) * 1.05
     for k, f in enumerate(filas):
         ax = fig.add_subplot(filas_g, cols, k + 1, polar=True)
         ax.set_theta_offset(np.pi / 2)
@@ -156,21 +161,26 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False) -> None:
         v = np.array([f["escala24"][g] for g in GRADOS24])
         ax.bar(ang, np.sqrt(v), width=2 * np.pi / 24 * 0.85, color=[naranja if i % 2 else azul for i in range(24)], alpha=0.9)
         ax.set_xticks(ang, [g if i % 2 == 0 else "" for i, g in enumerate(GRADOS24)], fontsize=12, color=tinta)
-        ax.set_yticks([])
+        ax.set_ylim(0, tope)
+        ax.set_yticks([np.sqrt(5), np.sqrt(25)], ["5 %", "25 %"] if k % cols == 0 else ["", ""], fontsize=9, color=gris)
+        ax.set_rlabel_position(190)
         ax.set_facecolor(fondo)
         ax.spines["polar"].set_color(rejilla)
         ax.grid(color=rejilla, lw=0.6)
-        titulo = textwrap.fill(f"{f['cancion']} · centro {f.get('centro') or '—'}", width=15)
+        nombre_c = estilo_figuras.titulo_cancion(f["cancion"]).replace(": ", ":\n", 1)   # «King Gizzard:» en su línea
+        titulo = "\n".join(textwrap.fill(parte, width=18) for parte in nombre_c.split("\n")) + f"\ncentro {f.get('centro') or '—'}"
         ax.set_title(titulo, fontsize=14, color=tinta, pad=18, linespacing=1.02)
-    fig.suptitle("Escalas melódicas en 24-EDO: distribución temporal por grado", x=0.5, y=0.98,
+    H = fig.get_size_inches()[1]                       # el encabezado, a distancias fijas en pulgadas desde arriba
+    fig.suptitle("Escalas melódicas en 24-EDO: distribución temporal por grado", x=0.5, y=1 - 0.25 / H,
                  ha="center", fontsize=17, fontweight="bold", color=tinta)
-    fig.text(0.48, 0.925, "Radio = raíz del porcentaje de tiempo en cada grado; azul = grado regular y naranja = cuarto de tono.",
+    fig.text(0.48, 1 - 0.8 / H, "Radio = raíz del porcentaje de tiempo en cada grado; azul = grado regular y naranja = cuarto de tono.",
              fontsize=10.5, color=gris, ha="right", va="top")
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(facecolor=azul, label="Grado regular"), Patch(facecolor=naranja, label="Cuarto de tono")],
-               loc="upper right", bbox_to_anchor=(0.98, 0.95), ncol=1, frameon=False, fontsize=10,
+               loc="upper right", bbox_to_anchor=(0.98, 1 - 0.55 / H), ncol=1, frameon=False, fontsize=10,
                title="Paleta", title_fontsize=10.5)
-    fig.tight_layout(rect=(0.02, 0.04, 0.98, 0.82), h_pad=5.5, w_pad=5.0)
+    alto_fig = fig.get_size_inches()[1]
+    fig.tight_layout(rect=(0.02, 0.04, 0.98, 1 - 1.6 / alto_fig), h_pad=5.5, w_pad=5.0)   # encabezado de 1.6 in
     fig.savefig(salida + "_escalas.png", dpi=200, facecolor=fondo)
     plt.close(fig)
 
@@ -180,6 +190,7 @@ def main() -> None:
     ap.add_argument("corridas", nargs="+", type=Path)
     ap.add_argument("--salida", default="outputs/microtonal")
     ap.add_argument("--diapositiva", action="store_true", help="título grande y en negrita (versión para presentación)")
+    ap.add_argument("--escrito", action="store_true", help="la figura de uso sin título ni leyenda (van en el escrito)")
     a = ap.parse_args()
     filas = []
     for run in a.corridas:
@@ -195,7 +206,7 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=campos, extrasaction="ignore")
         w.writeheader()
         w.writerows(filas)
-    dibujar(filas, a.salida, a.diapositiva)
+    dibujar(filas, a.salida, a.diapositiva, a.escrito)
 
 
 if __name__ == "__main__":
