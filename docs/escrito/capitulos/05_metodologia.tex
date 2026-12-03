@@ -200,7 +200,7 @@ tolerancia, a la misma altura una vuelta antes y una vuelta después.
 \subsection{Tempo, pulso y compases}\label{sec:met-compases}
 
 \paragraph{Tempo.} El tempo sale de la autocorrelación $a(\ell)$ de la envolvente de ataques: para
-cada tempo candidato entre 60 y 200 BPM, con periodo $\ell(b)$, se calcula el puntaje
+cada tempo candidato entre 60 y 200 pulsos por minuto (BPM), con periodo $\ell(b)$, se calcula el puntaje
 \begin{equation}
   s(b) = \Bigl[a(\ell) + \tfrac12 a(2\ell) + \tfrac14 a(4\ell)\Bigr] \exp\!\Bigl(-\tfrac12 \bigl(\tfrac{\log_2(b/120)}{0.8}
   \bigr)^2\Bigr),
@@ -405,7 +405,8 @@ eje, en el mismo eje neutro o microtonal).
 
 \paragraph{Medidas.} Se usa la medida F de notas, con el ataque a $\pm75$~ms y la altura en la misma casilla de 24-EDO.
 Se mide para tres referencias: la \emph{melodía principal} de cada sección, elegida por el autor por criterio musical
-(la voz que uno cantaría) y nunca mirando qué guitarra sigue la herramienta; la \emph{nota más aguda} de todas las
+(la línea que un oyente silbaría o tararearía al recordar la pieza, que es la definición usual en la
+extracción de melodía \citep{salamon2012}) y nunca mirando qué guitarra sigue la herramienta; la \emph{nota más aguda} de todas las
 guitarras, más exigente; y el \emph{bajo}. Las versiones «sin octava» aceptan la misma clase en cualquier octava. Para la
 armonía se mide la fundamental por compás, ponderada por su duración, en todos los compases y en los confiables.
 
@@ -425,20 +426,20 @@ referencia de Fabienk unas notas de la guitarra 1 que no suenan en la grabación
 que el autor oyó y que la altura medida en la pista de guitarra confirmó (apéndice~\ref{ap:arbitraje}).
 
 \paragraph{Prueba ciega.} Yor Zarad se reservó sin abrir ninguna salida de la herramienta, y su referencia se armó a
-ciegas (sección~\ref{sec:referencias}). La medida se hizo una sola vez, sobre la corrida congelada.
+ciegas (sección~\ref{sec:referencias}). La medida se hizo una sola vez, sobre la ejecución congelada.
 
-\paragraph{Reproducibilidad.} Con las mismas pistas, la herramienta da el mismo resultado: entre 8 y 12 corridas por
+\paragraph{Reproducibilidad.} Con las mismas pistas, la herramienta da el mismo resultado: entre 8 y 12 ejecuciones por
 canción dieron las mismas notas, la misma F y la misma tabla por compás. Demucs era el único paso al azar (desplaza el
 audio entre 0 y 0.5~s antes de separar): con el mismo código, Mata Zyklek dio 57.2 con unas pistas y 61.6 con otras.
-Desde entonces la semilla queda fija, y cada corrida guarda la huella SHA-256 \citep{nist2015} de la mezcla y de las dos
-pistas, de modo que dos corridas con las mismas huellas usaron exactamente el mismo audio. Un hallazgo solo cuenta si se
+Desde entonces la semilla queda fija, y cada ejecución guarda la huella SHA-256 \citep{nist2015} de la mezcla y de las dos
+pistas, de modo que dos ejecuciones con las mismas huellas usaron exactamente el mismo audio. Un hallazgo solo cuenta si se
 mantiene con las dos separaciones. Ninguna celda del cuaderno lee la partitura ni nombra una canción.
 
 \section{Comparación con estilos}\label{sec:comparacion}
 
 \subsection{Matriz de verosimilitud armónica}
 
-Cada estilo se resume por el centro de su corpus en dos cosas: qué fundamentales suenan y cuánto tiempo (12 grados
+Cada estilo se resume por el centro de su corpus en dos aspectos: qué fundamentales suenan y cuánto tiempo (12 grados
 respecto de la tónica) y cómo se cambia de fundamental (intervalo del cambio y grado de llegada, $12 \times 12$). La
 verosimilitud de una canción en un estilo es el percentil de tipicidad respecto del centro, promediado entre esas dos
 partes; con menos de tres cambios de acorde, solo cuenta la de las fundamentales. Las fundamentales de la canción se
@@ -520,6 +521,6 @@ de pulsos y se buscan patrones de compases que se repiten.
 \section{Implementación}
 
 El método está escrito en Python con \texttt{librosa} \citep{mcfee2015}, en un cuaderno de Jupyter que es la fuente de
-verdad del análisis; el capítulo~\ref{cap:herramienta} describe cómo se organiza el código, cómo se corre y qué
+verdad del análisis; el capítulo~\ref{cap:herramienta} describe cómo se organiza el código, cómo se ejecuta y qué
 garantiza que los resultados se reproduzcan. El código es público en
 \url{https://github.com/NewForest2005/analisis-computacional-tabroll}.

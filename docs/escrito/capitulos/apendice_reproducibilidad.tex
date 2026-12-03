@@ -1,6 +1,6 @@
 \chapter{Reproducibilidad y procedencia de los datos}\label{ap:reproducibilidad}
 
-Este apéndice reúne lo necesario para repetir el trabajo: el entorno, las corridas de las que salen las cifras, los
+Este apéndice reúne lo necesario para repetir el trabajo: el entorno, las ejecuciones de las que salen las cifras, los
 comandos que regeneran cada resultado, la correspondencia entre los pasos del método y las celdas del cuaderno, y la
 procedencia de los datos.
 
@@ -30,22 +30,22 @@ commit \texttt{0970021} (30 de noviembre de 2026) más los cambios de este apén
   \end{tabular}
 \end{table}
 
-\section{Corridas de referencia}
+\section{Ejecuciones de referencia}
 
-Cada corrida guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
-acierto salen de las corridas de la tabla~\ref{tab:corridas}; las figuras y la comparación con estilos usan, para cada
-canción, la corrida indicada en la última columna. Las dos corridas de una misma canción usan el mismo audio (las mismas
-huellas) y dan la misma armonía por compás. Algunas corridas se hicieron con cambios del cuaderno aún sin registrar en el
-repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a correr con el código registrado, y dieron
+Cada ejecución guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
+acierto salen de las ejecuciones de la tabla~\ref{tab:ejecuciones}; las figuras y la comparación con estilos usan, para cada
+canción, la ejecución indicada en la última columna. Las dos ejecuciones de una misma canción usan el mismo audio (las mismas
+huellas) y dan la misma armonía por compás. Algunas ejecuciones se hicieron con cambios del cuaderno aún sin registrar en el
+repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a ejecutar con el código registrado, y dieron
 las mismas notas y la misma armonía por compás.
 
 \begin{table}[ht]
   \centering\footnotesize\setlength{\tabcolsep}{4pt}
-  \caption[Corridas de referencia y huellas del audio.]{Corridas de referencia y huellas del audio (primeros 12
-  caracteres del SHA-256 de la mezcla). Las corridas están en \texttt{outputs/}.}\label{tab:corridas}
+  \caption[Ejecuciones de referencia y huellas del audio.]{Ejecuciones de referencia y huellas del audio (primeros 12
+  caracteres del SHA-256 de la mezcla). Las ejecuciones están en \texttt{outputs/}.}\label{tab:ejecuciones}
   \begin{tabular}{@{}llll@{}}
     \toprule
-    Canción & SHA-256 de la mezcla & Corrida del acierto & Corrida de las figuras \\
+    Canción & SHA-256 de la mezcla & Ejecución del acierto & Ejecución de las figuras \\
     \midrule
     Mata Zyklek & \texttt{f9aeef7daeef} & \texttt{2026-11-13\_082545} & \texttt{2026-11-13\_114526} \\
     Fabienk & \texttt{6c1afb184319} & \texttt{2026-11-13\_083857} & \texttt{2026-11-13\_114938} \\
@@ -61,16 +61,16 @@ las mismas notas y la misma armonía por compás.
 
 \begin{enumerate}
   \item \texttt{make install} y \texttt{make demucs} crean el entorno.
-  \item \texttt{python scripts/run\_song.py <canción>} corre el cuaderno completo sobre una canción; si no existen las
+  \item \texttt{python scripts/run\_song.py <canción>} ejecuta el cuaderno completo sobre una canción; si no existen las
   pistas de guitarra y bajo, las crea con Demucs (semilla 0).
-  \item \texttt{make graficas} corre la comparación con estilos, la prueba de campos y el test por bloques sobre las 36
+  \item \texttt{make graficas} ejecuta la comparación con estilos, la prueba de campos y el test por bloques sobre las 36
   canciones.
   \item \texttt{python scripts/comparacion/lineas\_base.py} calcula las líneas base y los intervalos de confianza
   (sección~\ref{sec:lineas-base}); \texttt{python scripts/comparacion/sensibilidad\_bloques.py <bloques.json>}, el análisis
   de sensibilidad (sección~\ref{sec:sensibilidad}).
   \item \texttt{scripts/escrito/preparar\_figuras.py} y \texttt{scripts/escrito/limpiar\_figuras.py} copian y recortan las
   figuras; \texttt{make escrito} compila este documento.
-  \item \texttt{make test} corre las pruebas automáticas.
+  \item \texttt{make test} ejecuta las pruebas automáticas.
 \end{enumerate}
 
 \section{Del método al código}
@@ -102,7 +102,7 @@ celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
 
 \section{Procedencia de los datos}
 
-\paragraph{Audio.} Las seis canciones se analizaron desde el audio oficial del álbum, en MP3; la tabla~\ref{tab:corridas}
+\paragraph{Audio.} Las seis canciones se analizaron desde el audio oficial del álbum, en MP3; la tabla~\ref{tab:ejecuciones}
 identifica cada archivo por su huella. Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
 Giant) se analizaron igual, desde grabaciones publicadas de cada artista, en MP3. El audio no se distribuye con el repositorio.
 
