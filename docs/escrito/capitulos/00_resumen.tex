@@ -6,39 +6,32 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
-Este proyecto presenta un análisis computacional de la identidad musical de Angine de Poitrine, un dúo de Saguenay
-(Quebec) que toca con guitarra y bajo de trastes de cuarto de tono, construye sus canciones con un looper y usa compases
-poco comunes. El estudio se centra en la microtonalidad, la armonía, la melodía y la estructura rítmica del álbum
-\emph{Vol.~II}, y utiliza grabaciones de audio, transcripciones simbólicas y datos de referencia asociados a las obras
-analizadas. Las alturas se representan mediante MIDI fraccionario, cents y una rejilla de 24-EDO (veinticuatro divisiones
-iguales de la octava), con pasos equivalentes a cuartos de tono. A partir de estas representaciones se estiman
-frecuencias fundamentales, perfiles de altura, funciones armónicas, progresiones, ciclos y patrones métricos. El
-procesamiento incorpora separación de fuentes, detección de altura, autocorrelación y descriptores espectrales, y se
-reúne en una herramienta abierta cuya salida principal es el \emph{tabroll}, un piano roll de 24 filas por octava con
-los acordes de cada compás debajo.
+Las herramientas de recuperación de información musical suponen casi siempre una rejilla de 12 notas, de modo que un
+cuarto de tono queda como desafinación. Angine de Poitrine, un dúo de Saguenay (Quebec), toca con guitarra y bajo de
+trastes de cuarto de tono, construye sus canciones con un looper y usa compases poco comunes. Este trabajo presenta un
+análisis computacional de su álbum \emph{Vol.~II} para responder qué rasgos de su lenguaje (armonía, melodía,
+microtonalidad y metro) comparte con otros repertorios y cuáles le son propios.
 
-La herramienta se evaluó contra partituras corregidas de oído: la fundamental del acorde acierta en promedio el
-85\,\% en los compases confiables, y el 90\,\% en la canción reservada para una prueba a ciegas; la melodía, más
-difícil de separar entre las capas del looper, alcanza una medida F de 49. Las características obtenidas se organizan en cuatro bloques
-(armonía, escala, cuartos de tono y metro), y cada bloque se compara con corpus de rock, práctica común, jazz y pop, y
-con dos tradiciones modales con microtonos, el radif persa y la música indostánica. La similitud entre canciones y
-corpus se cuantifica mediante distribuciones normalizadas, la divergencia de Jensen-Shannon, percentiles y vecinos
-estadísticos. Primus se emplea como control para estimar el error de medición en la identificación de cuartos de tono y
-de rasgos métricos, y ese error se aplica a los corpus antes de comparar. King Gizzard and the Lizard Wizard, Frank
-Zappa, King Crimson y Gentle Giant se incluyen como repertorios comparativos de rock microtonal y rock progresivo.
+Para ello se construyó una herramienta abierta que transcribe el audio en 24-EDO (veinticuatro divisiones iguales de la
+octava) a partir de pistas separadas, apoyándose en la repetición del looper, y lee el acorde de cada compás; su salida
+principal es el \emph{tabroll}, un piano roll de 24 filas por octava con los acordes debajo. La herramienta se evaluó
+contra partituras corregidas de oído. Las canciones se comparan en cuatro bloques (armonía, escala, cuartos de tono y
+metro) con corpus de rock, práctica común, jazz y pop, y con dos tradiciones modales con microtonos, el radif persa y la
+música indostánica, mediante la divergencia de Jensen-Shannon y percentiles de vecinos. El error de la herramienta,
+medido con Primus como control, se aplica a los corpus antes de comparar.
 
-Los resultados muestran que Angine de Poitrine tiene afinidades parciales con distintos corpus según la dimensión, y un
-rasgo que no aparece en ninguno. En melodía, dos grados en cuarto de tono concentran entre el 48 y el 82\,\% de los
-cuartos de tono de cada canción, muy por encima del 28--37\,\% del control: son grados fijos de la escala, no adornos, y
-forman dos familias, frigia y dórica; la dórica no aparece en ningún corpus medido. Además, la guitarra y el bajo evitan
-sonar en campos distintos de 24-EDO, como proponía Alois Hába. En metro, los ciclos del looper de tres canciones tienen periodos de 20 y 28
-corcheas, compases de 5 y de 7 tiempos, como dice la banda. En armonía es rock modal: cuatro de las seis canciones
-encuentran vecinos en el rock, aunque ninguna es típica frente al centro de un corpus (máximo 17.7, cuando una pieza
-típica da 50), y Sarniezz y Fabienk caen en una zona que ningún corpus ocupa. Con el mismo procedimiento, cinco de las seis canciones tienen al menos un bloque sin vecino, frente al 5.2\,\% de las
-piezas reales de rock ($p < 10^{-5}$); la herramienta, además, supera en armonía a cuatro líneas base, entre ellas decir
-siempre «tónica». La armonía, la microtonalidad melódica, la repetición cíclica y la métrica irregular no convergen en una única
-categoría estilística. En consecuencia, el proyecto propone interpretar la identidad de la banda como una síntesis
-particular de lenguajes musicales existentes, con un rasgo propio: los cuartos de tono como grados fijos de la escala.
+La fundamental del acorde acierta en promedio en el 85\,\% de los compases confiables (90\,\% en la canción reservada
+para una prueba a ciegas) y supera a cuatro líneas base; la melodía, más difícil de separar entre las capas del looper,
+alcanza una medida F de 49. En melodía, dos grados en cuarto de tono concentran entre el 48 y el 82\,\% de los cuartos
+de tono de cada canción, frente al 28--37\,\% del control: son grados fijos de la escala, no adornos, y forman dos
+familias, frigia y dórica; la dórica no aparece en ningún corpus medido. La guitarra y el bajo evitan sonar en campos
+distintos de 24-EDO, como proponía Alois Hába. Los ciclos del looper de tres canciones duran 20 y 28 corcheas, compases
+de 5 y de 7 tiempos. En armonía es rock modal: cuatro de las seis canciones tienen vecinos en el rock, aunque ninguna es
+típica de un corpus. Cinco de las seis tienen al menos un bloque sin vecino, frente al 5.2\,\% de las piezas reales de
+rock ($p < 10^{-5}$).
+
+Ninguna categoría de estilo reúne todos estos rasgos. La identidad de la banda se lee mejor como una síntesis particular
+de lenguajes existentes, con un rasgo propio: los cuartos de tono como grados fijos de la escala.
 
 \textbf{Palabras clave:} microtonalidad, 24-EDO, transcripción automática, recuperación de información musical,
 armonía funcional, corpus de estilos, divergencia de Jensen-Shannon, Angine de Poitrine.
@@ -46,38 +39,31 @@ armonía funcional, corpus de estilos, divergencia de Jensen-Shannon, Angine de 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-This project presents a computational analysis of the musical identity of Angine de Poitrine, a duo from Saguenay
-(Quebec) who play a guitar and a bass with quarter-tone frets, build their songs with a looper and use uncommon meters.
-The study focuses on the microtonality, harmony, melody and rhythmic structure of the album \emph{Vol.~II}, and draws on
-audio recordings, symbolic transcriptions and reference data associated with the works analysed. Pitch is represented as
-fractional MIDI, cents and a 24-EDO grid (twenty-four equal divisions of the octave), whose steps are quarter tones. From
-these representations the study estimates fundamental frequencies, pitch profiles, harmonic functions, progressions,
-cycles and metric patterns. The processing combines source separation, pitch detection, autocorrelation and spectral
-descriptors, and is gathered in an open tool whose main output is the \emph{tabroll}, a piano roll with 24 rows per
-octave and the chord of each bar underneath.
+Music information retrieval tools almost always assume a 12-note grid, so a quarter tone is treated as mistuning.
+Angine de Poitrine, a duo from Saguenay (Quebec), plays a guitar and a bass with quarter-tone frets, builds its songs
+with a looper and uses uncommon meters. This work presents a computational analysis of its album \emph{Vol.~II} to ask
+which features of its language (harmony, melody, microtonality and meter) it shares with other repertoires and which
+are its own.
 
-The tool was evaluated against scores corrected by ear: the chord root is correct on average in 85\,\% of the reliable
-bars, and in 90\,\% of the song kept aside for a blind test; the melody, harder to separate from the other looper
-layers, reaches an F-measure of 49. The extracted features are organised into four blocks (harmony, scale, quarter tones and
-meter), and each block is compared with corpora of rock, common-practice, jazz and pop music, and with two modal
-traditions that use microtones, the Persian radif and Hindustani music. Similarity between songs and corpora is
-quantified with normalised distributions, the Jensen-Shannon divergence, percentiles and statistical neighbours. Primus
-serves as a control to estimate the measurement error in identifying quarter tones and metric features, and that error is
-applied to the corpora before comparing. King Gizzard and the Lizard Wizard, Frank Zappa, King Crimson and Gentle Giant
-are included as comparison repertoires of microtonal and progressive rock.
+To this end, an open tool was built that transcribes the audio in 24-EDO (twenty-four equal divisions of the octave)
+from separated stems, relying on the repetition of the looper, and reads the chord of each bar; its main output is the
+\emph{tabroll}, a piano roll with 24 rows per octave and the chords underneath. The tool was evaluated against scores
+corrected by ear. The songs are compared in four blocks (harmony, scale, quarter tones and meter) with corpora of rock,
+common-practice, jazz and pop music, and with two modal traditions that use microtones, the Persian radif and
+Hindustani music, using the Jensen-Shannon divergence and nearest-neighbour percentiles. The tool's error, measured with
+Primus as a control, is applied to the corpora before comparing.
 
-The results show that Angine de Poitrine has partial affinities with different corpora depending on the dimension, and
-one feature found in none. In melody, two quarter-tone degrees account for 48 to 82\,\% of each song's quarter tones,
-well above the 28--37\,\% of the control: they are fixed scale degrees, not ornaments, and they form two families,
-Phrygian and Dorian; the Dorian one appears in none of the corpora measured. Guitar and bass also avoid sounding in
-different 24-EDO fields, as Alois Hába proposed. In meter, the looper cycles of three songs last 20 and 28 eighth notes, bars of 5 and 7
-beats, as the band says. In harmony it is modal rock: four of the six songs find neighbours in rock, although none is
-typical with respect to the centre of a corpus (at most 17.7, where a typical piece scores 50), and Sarniezz and Fabienk
-lie in a region no corpus occupies. Under the same procedure, five of the six songs have at least one block
-with no neighbour, against 5.2\,\% of real rock pieces ($p < 10^{-5}$); the tool also outperforms four harmonic
-baselines, including always answering ``tonic''. Harmony, melodic microtonality, cyclic repetition and irregular
-meter do not converge on a single stylistic category. The project therefore proposes to read the band's identity as a
-particular synthesis of existing musical languages, with a feature of its own: quarter tones as fixed scale degrees.
+The chord root is correct on average in 85\,\% of the reliable bars (90\,\% in the song kept aside for a blind test) and
+outperforms four baselines; the melody, harder to separate from the other looper layers, reaches an F-measure of 49. In
+melody, two quarter-tone degrees account for 48 to 82\,\% of each song's quarter tones, against 28--37\,\% for the
+control: they are fixed scale degrees, not ornaments, and they form two families, Phrygian and Dorian; the Dorian one
+appears in none of the corpora measured. Guitar and bass avoid sounding in different 24-EDO fields, as Alois Hába
+proposed. The looper cycles of three songs last 20 and 28 eighth notes, bars of 5 and 7 beats. In harmony it is modal
+rock: four of the six songs have neighbours in rock, although none is typical of a corpus. Five of the six have at least
+one block with no neighbour, against 5.2\,\% of real rock pieces ($p < 10^{-5}$).
+
+No single style category gathers all these features. The band's identity is better read as a particular synthesis of
+existing musical languages, with a feature of its own: quarter tones as fixed scale degrees.
 
 \textbf{Keywords:} microtonality, 24-EDO, automatic transcription, music information retrieval, functional
 harmony, style corpora, Jensen-Shannon divergence, Angine de Poitrine.

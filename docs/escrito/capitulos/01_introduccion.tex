@@ -25,6 +25,16 @@ programa que lee la información contenida en su registro. La obra musical es un
 registros existen en contextos concretos: una grabación, una partitura, un archivo. El programa permite reconstruir de
 manera empírica, y repetible, el fundamento técnico de esos registros.
 
+Este tipo de análisis pertenece a la recuperación de información musical (MIR, por sus siglas en inglés), un campo
+interdisciplinario que reúne el procesamiento de señales, la informática, la musicología y la psicología de la música
+\citep{downie2003,casey2008}. \citet{downie2003} describe la información musical como multifacética: altura, tiempo,
+armonía, timbre y tres facetas externas al sonido (editorial, textual y bibliográfica). Este trabajo se ocupa de las
+cuatro primeras. Las fuentes se dividen en simbólicas, como la partitura o el MIDI, y de audio \citep{orio2006}: aquí la
+banda se mide desde el audio, y los corpus con que se compara son simbólicos. Entre los descriptores de bajo nivel, que se
+calculan directamente de la señal (el espectro), y los de alto nivel, que un músico reconocería (un acorde, un modo, un
+estilo), hay una distancia que la literatura llama brecha semántica \citep{casey2008,schedl2014}. Buena parte del método
+consiste en cruzarla por pasos: del espectro a la altura, de la altura al acorde y del acorde a la comparación de estilos.
+
 La entrada de un análisis así es siempre una representación, y ninguna representación es única. Un mismo audio en WAV y
 en FLAC no contiene el mismo flujo de datos; un MP3 de baja calidad pierde información que un formato sin compresión
 conserva; MusicXML y MIDI hacen explícitos los compases y las alturas, pero solo los que alguien decidió escribir. La
