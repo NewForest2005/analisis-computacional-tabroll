@@ -97,7 +97,7 @@
  "pitch_salience.py": "21b16c463018d34b6dd88599e127cb064d8342aced6af88d7b7ab88ba5413305",
  "place_notes.py": "51ce0fee130d3d882f5e472c1738a4327f0ca8539a596280b587d8c9b337c8fc",
  "plot_cycle_map.py": "3cdacaa73690ad10dff7913cecb87ee25e82c52ac697c54544d3b0daa14dbc26",
- "render.py": "7c4a9813110212b7f33b9804ff77e59e28935fc692ec82fdac53cd9fa65ae906",
+ "render.py": "93cd61e2c7bc8a723bd44f4e84dae201b9fc690796002e6678eba1ea36b9e737",
  "render_cycles.py": "f2c2ebf313818aeb1a5199d0906941eded3edb629540dd70e7ecafedf52e1187",
  "render_song_graphic.py": "a0aa2f9c9b82f4f91bb9b5872768d71ceccaf17bb468925129f0ac424ac5321a",
  "roles_summary.py": "e5b85a3bf7b5738fcbc1d017da040f02f38f0a841129e5ff8d44c0df40adca6d",

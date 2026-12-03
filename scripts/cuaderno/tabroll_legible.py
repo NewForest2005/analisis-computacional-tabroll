@@ -7,7 +7,7 @@ Uso:
 
 - Filas de 24-EDO de 15 píxeles en vez de 11 (ROW_H con FINE_ROWS). La letra de los nombres de las notas y de los
   grados es 0.68 del alto de la fila, así que pasa de 7.5 a 10.2 puntos sin montarse.
-- `render`: la cabecera «N beats» pasa de 13 a 16 puntos; los rótulos de octava (E3, E4…), de 10.5 a 13; el nombre del
+- `render`: la cabecera «N beats» pasa de 13 a 16 puntos y a decir «N pulsos»; los rótulos de octava (E3, E4…), de 10.5 a 13; el nombre del
   acorde bajo la franja, de 6.5–15 a 8–18 puntos, y la función bajo el cifrado, de 5.5–8 a 7–11 (los dos siguen
   limitados por el ancho del compás).
 Cambia la geometría de las páginas: scripts/presentacion_imagenes.py la mide en cada imagen (líneas de octava).
@@ -28,7 +28,7 @@ EDITS = {
     ),
     "def render(song: Song": (
         ('ax.text(xa + 16, 52, f"{m.beats:g} beats", color="white", fontsize=13, fontweight="bold", va="center", zorder=7)',
-         'ax.text(xa + 16, 52, f"{m.beats:g} beats", color="white", fontsize=16, fontweight="bold", va="center", zorder=7)'),
+         'ax.text(xa + 16, 52, f"{m.beats:g} pulsos", color="white", fontsize=16, fontweight="bold", va="center", zorder=7)'),
         ('color="#a7a7ab", fontsize=10.5, fontweight="bold", va="center", zorder=1.5)',
          'color="#a7a7ab", fontsize=13, fontweight="bold", va="center", zorder=1.5)'),
         ("nfs = max(6.5, min(15.0, 1.0 * w / max(_plain_len(name), 1)))",
