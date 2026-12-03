@@ -8,7 +8,7 @@ import os,sys,numpy as np
 from PIL import Image
 OUT="docs/escrito/figuras/limpias"; os.makedirs(OUT,exist_ok=True)
 def path(n):
-    for d in ("presentacion/img","docs/escrito/figuras"):
+    for d in ("docs/escrito/figuras","presentacion/img"):   # primero las versiones del escrito (letra para 16 cm)
         if os.path.exists(f"{d}/{n}"): return f"{d}/{n}"
 def bgcol(a): return np.median(np.concatenate([a[0],a[-1],a[:,0],a[:,-1]]),axis=0).astype(int)
 def inkmask(a,bg): return (np.abs(a.astype(int)-bg).sum(2)>40)
@@ -65,38 +65,38 @@ spec={
  "formula_js.png":dict(drop=[0]), "formula_percentil.png":dict(drop=[0]),
  "acierto_herramienta.png":dict(drop=[3,4]),
  "1a_armonia_matriz_verosimilitud.png":dict(drop=[0]),
- "1b_armonia_mapa_fundamentales.png":dict(drop=[0],xmax=0.62),
- "2a_melodia_uso_cuartos_de_tono.png":dict(drop=[0]),
- "2b_melodia_circulo_24edo.png":dict(drop=[0]),
- "3a_sintesis_ciclos_metricos.png":dict(drop=[0]),
+ "1b_armonia_mapa_fundamentales.png":dict(drop=[0]),   # título; la leyenda se queda
+ "2a_melodia_uso_cuartos_de_tono.png":dict(),   # microtonal.py --escrito: sin título ni leyenda
+ "2b_melodia_circulo_24edo.png":dict(),   # figuras_album --escrito: sin título
+ "3a_sintesis_ciclos_metricos.png":dict(drop=[0]),   # título
  "3c_sintesis_corpus_por_bloque.png":dict(drop=[0,1]),
- "g_campos_tiempo.png":dict(drop=[0],drop_last=3),   # título; barra de color y su rótulo
- "g_campos_resumen.png":dict(drop=[0,1]),
+ "g_campos_tiempo.png":dict(),   # --escrito: sin título; la barra de color se queda (escala de la franja)
+ "g_campos_resumen.png":dict(),
  "g_ciclos_metricos.png":dict(drop=[0,1,2,13]),
- "g_radar_ritmico.png":dict(drop=[0,1,9],rects=[(2,300,560,630)]),
- "bucle_compas.png":dict(drop=[0,1],drop_last=3),
- "g_clasificacion_detalle.png":dict(drop=[0,4,5,6]),
- "g_equivalencias_edo.png":dict(drop=[0,1,4]),
- "g_matriz_rock_pop.png":dict(drop=[0]),
- "g_perfil.png":dict(drop=[0,1,4,7,10,13,16,17,18]),
- "g_tarjetas_1.png":dict(drop=[0,1,2],drop_last=1),   # título, subtítulo, clave de colores; nota
- "g_tarjetas_2.png":dict(drop=[0,1,2],drop_last=1),
+ "g_radar_ritmico.png":dict(),   # radar_ritmico.py --escrito: ya sin textos ni leyenda
+ "bucle_compas.png":dict(),     # --escrito: la clave de colores va en el hueco de la cuadrícula
+ "g_clasificacion_detalle.png":dict(drop=[0]),   # título; la barra de color (escala del percentil) se queda
+ "g_equivalencias_edo.png":dict(),   # equivalencias_edo.py --escrito
+ "g_matriz_rock_pop.png":dict(drop=[0,1]),   # título en dos líneas
+ "g_perfil.png":dict(),
+ "g_tarjetas_1.png":dict(drop=[0,1],drop_last=1),   # título y subtítulo; nota. La clave de colores se queda
+ "g_tarjetas_2.png":dict(drop=[0,1],drop_last=1),
  "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1),
- "g_verosimilitud_mapa.png":dict(drop=[0,1,5],xmax=0.715),
- "g_distancias_estilos.png":dict(top_lines=1,rects=[(1480,5060,1873,5190)]),
- "g_veredictos_estilos_1.png":dict(drop=[0,1,2]),
- "g_veredictos_estilos_2.png":dict(drop_last=1),
- "g_microtonal_uso.png":dict(top_lines=1,rects=[(1550,4440,1974,4525)]),
- "g_microtonal_escalas_1.png":dict(drop=[0,1,2]),
- "g_bloques.png":dict(drop=[0,1,3,4,5]),  # la fila n= se monta con el rótulo del eje
- "g_bloques_sintesis.png":dict(drop=[0,1,2,3,4]),
+ "g_verosimilitud_mapa.png":dict(drop=[0,1,4]),   # título, subtítulo y nota; la leyenda se queda
+ "g_distancias_estilos.png":dict(),   # pruebas_de_estilo.py --escrito
+ "g_veredictos_estilos_1.png":dict(),   # --escrito: una cifra por casilla
+ "g_veredictos_estilos_2.png":dict(),   # la clave de colores se queda
+ "g_microtonal_uso.png":dict(),   # microtonal.py --escrito
+ "g_microtonal_escalas_1.png":dict(drop=[0]),   # título, subtítulo y clave (una franja)
+ "g_bloques.png":dict(),   # verosimilitud_por_bloques.py --escrito
+ "g_bloques_sintesis.png":dict(),   # --escrito; la clave de colores se queda
 }
-for g in ("kg","zappa","kc","gg"): spec[f"g_comparar_{g}.png"]=dict(drop=[0],drop_last=1)   # título; nota al pie
+for g in ("kg","zappa","kc","gg"): spec[f"g_comparar_{g}.png"]=dict()   # comparar_repertorio.py --escrito: sin título ni nota
 for s in ["mata_zyklek","fabienk","sarniezz","yor_zarad","utzp"]: spec[f"{s}_radar_estilos.png"]=dict(drop=[0,1,5])
 for s in SONGS:
     spec[f"{s}_tira_de_ciclos.png"]=dict(drop=[0,1])
     spec[f"{s}_circulo_armonico.png"]=dict(drop=[0],drop_last=1)   # título y pie; ya viene sin clave de colores
-spec["sarniezz_mapa_ciclos.png"]=dict(drop=[0])
+for s in ["mata_zyklek","fabienk","sarniezz","yor_zarad","utzp","angor"]: spec[f"{s}_mapa_ciclos.png"]=dict(drop=[0])   # el título va en la leyenda
 only=sys.argv[1:]
 for n,kw in spec.items():
     if only and n not in only: continue

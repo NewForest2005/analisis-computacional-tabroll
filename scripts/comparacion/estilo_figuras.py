@@ -18,6 +18,7 @@ barras de color y leyendas («outside …») antes de ubicarlos.
 """
 from __future__ import annotations
 
+import os
 import textwrap
 
 TINTA, GRIS, MUTED, FONDO, REJILLA = "#0b0b0b", "#52514e", "#8a8984", "#fcfcfb", "#e4e3de"
@@ -47,6 +48,10 @@ _ANCHO_LETRA = 0.56        # ancho medio de una letra de DejaVu Sans, en «em»
 
 
 ESCALA_EJES = 1.25         # letra de marcas, rótulos de ejes y barras de color, respecto de la que pide cada gráfica
+# Letra de toda la figura (marcas, rótulos, títulos, leyendas y textos sobre los datos). Las figuras del escrito se
+# ven a 16 cm de ancho, mucho menos que su tamaño en pulgadas: con ESCALA_LETRA=1.6 (variable de entorno) toda la
+# letra crece 1.6 veces y el reparto «constrained» le hace sitio. Sin la variable, 1.
+ESCALA_LETRA = float(os.environ.get("ESCALA_LETRA", "1") or 1)
 
 
 def agrandar_ejes(fig, factor: float | None = None) -> None:
@@ -56,7 +61,11 @@ def agrandar_ejes(fig, factor: float | None = None) -> None:
     if getattr(fig, "_ejes_agrandados", False):
         return
     fig._ejes_agrandados = True
+    titulos_visibles(fig)
     factor = ESCALA_EJES if factor is None else factor
+    if ESCALA_LETRA != 1:
+        _agrandar_textos(fig, ESCALA_LETRA)
+        factor *= ESCALA_LETRA
     if factor == 1:
         return
     pendientes, ejes = [fig], []
@@ -76,6 +85,95 @@ def agrandar_ejes(fig, factor: float | None = None) -> None:
             rotulo = eje.label
             if rotulo.get_text():
                 rotulo.set_fontsize(rotulo.get_fontsize() * factor)
+
+
+# Títulos de las canciones como se escriben en el texto. Los scripts arman los nombres desde la carpeta de cada corrida
+# («Mata zyklek», «King gizzard doom city», «Tommy the cat 2013 mix») y los usan como claves; aquí solo se corrige lo
+# que se dibuja, al guardar la figura (ver titulos_visibles).
+_CANCIONES = {
+    None: ["Mata Zyklek", "Fabienk", "Utzp", "Yor Zarad", "Angor", "Sarniezz"],
+    "Primus": ["Tommy the Cat", "My Name Is Mud", "Jerry Was a Race Car Driver"],
+    "King Gizzard": ["Flying Microtonal Banana", "Melting", "Nuclear Fusion", "Open Water", "Rattlesnake",
+                     "Billabong Valley", "Anoxia", "Doom City", "Sleep Drifter"],
+    "Frank Zappa": ["G-Spot Tornado", "Inca Roads", "Peaches en Regalia", "The Black Page 1", "The Black Page 2",
+                    "Zomby Woof"],
+    "King Crimson": ["Discipline", "Fracture", "Frame by Frame", "Larks' Tongues in Aspic", "Level Five", "Red"],
+    "Gentle Giant": ["The Advent of Panurge", "Experience", "Free Hand", "Just the Same", "Playing the Game",
+                     "The Runaway"],
+}
+_VARIANTES = {"G-Spot Tornado": r"g[ -]spot tornado", "Larks' Tongues in Aspic": r"larks'? tongues in aspic(?: part)?",
+              "The Advent of Panurge": r"(?:the )?advent of panurge(?: official)?"}
+_SUFIJO = r"(?: \d{4} (?:mix|remaster(?:ed)?))?"
+
+
+def _reglas_titulos():
+    import re
+    reglas = []
+    for banda, canciones in _CANCIONES.items():
+        for c in canciones:
+            cuerpo = _VARIANTES.get(c, re.escape(c.lower()).replace(r"\ ", " "))
+            if banda:
+                # con el prefijo de la banda («King gizzard doom city» → «King Gizzard: Doom City»)
+                reglas.append((re.compile(rf"(?i)\b{re.escape(banda.split()[-1] if banda == 'Frank Zappa' else banda.lower())} {cuerpo}{_SUFIJO}\b"),
+                               f"{banda}: {c}"))
+            if " " in c or banda is None or c != c.capitalize():
+                reglas.append((re.compile(rf"(?i)\b{cuerpo}{_SUFIJO}\b"), c))
+            else:                                       # una sola palabra («Red»): solo con mayúscula inicial
+                reglas.append((re.compile(rf"\b{re.escape(c)}{_SUFIJO}\b"), c))
+    return reglas
+
+
+_REGLAS = None
+
+
+def titulo_cancion(texto: str) -> str:
+    """Corrige mayúsculas y sufijos de los nombres de canciones dentro de `texto`."""
+    global _REGLAS
+    if _REGLAS is None:
+        _REGLAS = _reglas_titulos()
+    for patron, bueno in _REGLAS:
+        texto = patron.sub(bueno, texto)
+    return texto
+
+
+def titulos_visibles(fig) -> None:
+    """Aplica titulo_cancion a todos los textos de la figura, también a las marcas de los ejes con nombres fijos."""
+    from matplotlib.text import Text
+    from matplotlib.ticker import FixedFormatter, FuncFormatter
+    for t in fig.findobj(Text):
+        s = t.get_text()
+        if s and any(ch.isalpha() for ch in s):
+            nuevo = titulo_cancion(s)
+            if nuevo != s:
+                t.set_text(nuevo)
+    for ax in fig.get_axes():
+        for eje in (ax.xaxis, ax.yaxis):
+            f = eje.get_major_formatter()
+            if isinstance(f, FixedFormatter):
+                f.seq = [titulo_cancion(str(s)) for s in f.seq]
+            elif (isinstance(f, FuncFormatter) or type(f).__name__ == "StrCategoryFormatter") and not getattr(f, "_titulos", False):
+                # nombres fijos (set_yticks con etiquetas da un FuncFormatter) o categorías de texto
+                nuevo = FuncFormatter(lambda x, pos=None, o=f: titulo_cancion(str(o(x, pos))))
+                nuevo._titulos = True
+                eje.set_major_formatter(nuevo)
+
+
+def _agrandar_textos(fig, escala: float) -> None:
+    """Multiplica por `escala` la letra de todos los textos de la figura que no son marcas ni rótulos de ejes (esos
+    los agranda agrandar_ejes) ni textos ya escalados al crearse (encabezado y pie de figura())."""
+    from matplotlib.text import Text
+
+    de_ejes = set()
+    for ax in fig.get_axes():
+        for eje in (ax.xaxis, ax.yaxis):
+            de_ejes.add(id(eje.label))
+            for t in eje.get_major_ticks() + eje.get_minor_ticks():
+                de_ejes.update({id(t.label1), id(t.label2)})
+    for t in fig.findobj(Text):
+        if id(t) in de_ejes or getattr(t, "_escalado", False):
+            continue
+        t.set_fontsize(t.get_fontsize() * escala)
+        t._escalado = True
 
 
 def _se_sale(fig) -> bool:
@@ -138,6 +236,7 @@ def figura(ancho: float, alto_cuerpo: float, titulo: str, subtitulo: str = "", n
     """Figura de `ancho` pulgadas con encabezado y pie de alto fijo; devuelve (figura, subfigura del cuerpo)."""
     import matplotlib.pyplot as plt
 
+    titulo_pt, texto_pt = titulo_pt * ESCALA_LETRA, texto_pt * ESCALA_LETRA
     util = ancho - 2 * _MARGEN_IN
     titulo = partir(titulo, util, titulo_pt)
     subtitulo = partir(subtitulo, util, texto_pt)
@@ -150,14 +249,16 @@ def figura(ancho: float, alto_cuerpo: float, titulo: str, subtitulo: str = "", n
     for s in (cab, cuerpo, pie):
         s.set_facecolor(FONDO)
     y = 1 - _MARGEN_IN / h_cab
-    cab.text(0.5, y, titulo, ha="center", va="top", fontsize=titulo_pt, fontweight="bold", color=TINTA,
-             linespacing=1.15)
+    textos = [cab.text(0.5, y, titulo, ha="center", va="top", fontsize=titulo_pt, fontweight="bold", color=TINTA,
+                       linespacing=1.15)]
     if subtitulo:
         y -= (_alto(titulo, titulo_pt) + 0.12) / h_cab
-        cab.text(0.5, y, subtitulo, ha="center", va="top", fontsize=texto_pt, color=GRIS, linespacing=1.25)
+        textos.append(cab.text(0.5, y, subtitulo, ha="center", va="top", fontsize=texto_pt, color=GRIS, linespacing=1.25))
     if nota:
-        pie.text(_MARGEN_IN / ancho, 1 - 0.15 / h_pie, nota, ha="left", va="top", fontsize=texto_pt, color=GRIS,
-                 linespacing=1.25)
+        textos.append(pie.text(_MARGEN_IN / ancho, 1 - 0.15 / h_pie, nota, ha="left", va="top", fontsize=texto_pt,
+                               color=GRIS, linespacing=1.25))
+    for t in textos:
+        t._escalado = True                               # ya con ESCALA_LETRA
     return fig, cuerpo
 
 

@@ -240,7 +240,50 @@ def nombre(corrida: str) -> str:
     return n.replace("_", " ").strip().capitalize()
 
 
-def dibujar(filas: list[dict], salida: str) -> None:
+# Versión del escrito: una cifra por casilla, la que decide el veredicto, con su unidad en el encabezado.
+CIFRA = [("Rock modal\n(JS rock)", lambda r: f"{r['distancia_rock']:.2f}"),
+         ("Práctica común\n(V→I, %)", lambda r: f"{r['antes_de_la_tonica'].get('V', 0.0):.0f}"),
+         ("Jazz\n(4.ª asc., %)", lambda r: f"{r['cuarta_ascendente']:.0f}"),
+         ("Pentatónica\n(% fund.)", lambda r: f"{max(r['pentatonica_menor'], r['pentatonica_mayor']):.0f}"),
+         ("Tonos enteros\n(% mel.)", lambda r: f"{r['tonos_enteros']:.0f}"),
+         ("Dodecafonismo\n(bits)", lambda r: f"{r['entropia_melodia_bits']:.2f}"),
+         ("Minimalismo\n(% en ciclos)", lambda r: f"{r['tiempo_en_ciclos']:.0f}"),
+         ("Microtonal\n(% en ¼)", lambda r: f"{r['cuartos_de_tono_melodia']:.0f}")]
+
+
+def dibujar_escrito(filas: list[dict], salida: str) -> None:
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    import estilo_figuras
+    tinta, gris, fondo = "#0b0b0b", "#52514e", "#fcfcfb"
+    tono = {"encaja": "#2a78d6", "en parte": "#a9c8ef", "no encaja": "#eeede8", "sin datos": fondo}
+    letra = {"encaja": "#ffffff", "en parte": tinta, "no encaja": gris, "sin datos": gris}
+    nf, nc = len(filas), len(ESTILOS)
+    fig, ax = plt.subplots(figsize=(0.95 * nc, 0.4 * nf), facecolor=fondo)
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set_xlim(-0.5, nc - 0.5)
+    ax.set_ylim(nf - 0.5, -0.5)
+    ax.axis("off")
+    for i, r in enumerate(filas):
+        ax.text(-0.6, i, estilo_figuras.titulo_cancion(nombre(r["corrida"])), ha="right", va="center", fontsize=9.5, color=tinta)
+        for j, (e, (_, cifra)) in enumerate(zip(ESTILOS, CIFRA)):
+            v = r["veredictos"][e]["veredicto"]
+            ax.add_patch(plt.Rectangle((j - 0.46, i - 0.42), 0.92, 0.84, fc=tono[v], ec="#d9d8d2" if v == "sin datos" else "none", ls="--", lw=1))
+            ax.text(j, i, "—" if v == "sin datos" else cifra(r), ha="center", va="center", fontsize=9,
+                    fontweight="bold" if v == "encaja" else "normal", color=letra[v])
+    for j, (cab, _) in enumerate(CIFRA):
+        ax.text(j - 0.25, -0.62, cab.replace("\n", " "), ha="left", va="bottom", fontsize=8.5, fontweight="bold", color=tinta,
+                rotation=40, rotation_mode="anchor")
+    paleta = [Patch(facecolor=tono["encaja"], label="encaja"), Patch(facecolor=tono["en parte"], label="en parte"),
+              Patch(facecolor=tono["no encaja"], label="no encaja"),
+              Patch(facecolor=tono["sin datos"], edgecolor="#d9d8d2", linestyle="--", label="sin datos (—)")]
+    ax.legend(handles=paleta, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=9.5,
+              title="Color: veredicto", title_fontsize=9.5)
+    fig.savefig(salida + "_veredictos.png", dpi=200, facecolor=fondo, bbox_inches="tight")
+    plt.close(fig)
+
+
+def dibujar(filas: list[dict], salida: str, escrito: bool = False) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -284,6 +327,8 @@ def dibujar(filas: list[dict], salida: str) -> None:
     fig.subplots_adjust(left=0.18, right=0.995, top=0.78, bottom=0.13)
     fig.savefig(salida + "_veredictos.png", dpi=200, facecolor=fondo)
     plt.close(fig)
+    if escrito:
+        dibujar_escrito(filas, salida)
 
     # distancias de las fundamentales a cada referencia
     refs = [("distancia_rock", "Rock (100 canciones)", "#2a78d6"), ("distancia_practica_comun", "Práctica común", "#eb6834")]
@@ -298,8 +343,13 @@ def dibujar(filas: list[dict], salida: str) -> None:
             ax.text(r[campo] + 0.008, y, f"{r[campo]:.2f}", va="center", fontsize=8.5, color=tinta)
     ax.set_yticks(range(nf), [nombre(r["corrida"]) for r in filas][::-1], fontsize=10)
     ax.set_xlim(0, max(max(r[c] for r in filas) for c, _, _ in refs) * 1.18)
-    ax.set_xlabel("Distancia de Jensen-Shannon entre las fundamentales de la canción y las del estilo (0 = iguales)", fontsize=9, color=gris)
-    ax.set_title("Distancia armónica de cada canción respecto a los estilos", loc="left", fontsize=12, color=tinta)
+    if escrito:   # sin título; escala arriba y abajo, porque en el escrito la figura se parte en dos
+        ax.set_xlabel("Distancia de Jensen-Shannon de las fundamentales (0 = iguales)", fontsize=9, color=gris)
+        ax.tick_params(axis="x", labeltop=True)
+        ax.set_yticks(range(nf), [estilo_figuras.titulo_cancion(nombre(r["corrida"])) for r in filas][::-1], fontsize=10)
+    else:
+        ax.set_xlabel("Distancia de Jensen-Shannon entre las fundamentales de la canción y las del estilo (0 = iguales)", fontsize=9, color=gris)
+        ax.set_title("Distancia armónica de cada canción respecto a los estilos", loc="left", fontsize=12, color=tinta)
     ax.legend(frameon=False, fontsize=9, loc="lower right")
     ax.set_facecolor(fondo)
     ax.tick_params(colors=gris, length=0)
@@ -316,6 +366,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("corridas", nargs="+", type=Path)
     ap.add_argument("--salida", default="outputs/pruebas_de_estilo")
+    ap.add_argument("--escrito", action="store_true", help="versiones para el documento (una cifra por casilla; sin título)")
     a = ap.parse_args()
     filas = []
     for run in a.corridas:
@@ -330,7 +381,7 @@ def main() -> None:
         w.writerow(planos + ESTILOS)
         for r in filas:
             w.writerow([r.get(k) for k in planos] + [r["veredictos"][e]["veredicto"] for e in ESTILOS])
-    dibujar(filas, a.salida)
+    dibujar(filas, a.salida, a.escrito)
     for r in filas:
         print(json.dumps({k: v for k, v in r.items() if k != "veredictos"}, ensure_ascii=False))
         print("   " + " | ".join(f"{e}: {r['veredictos'][e]['veredicto']}" for e in ESTILOS))

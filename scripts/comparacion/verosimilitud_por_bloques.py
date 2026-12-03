@@ -337,6 +337,7 @@ def main() -> None:
                     help="p máximo de la separación de campos (campos_haba.py) para contar como grado fijo; 1 = no se exige")
     ap.add_argument("--permutaciones-campos", type=int, default=500)
     ap.add_argument("--salida", default="outputs/bloques")
+    ap.add_argument("--escrito", action="store_true", help="figuras sin títulos ni notas, con proporciones para el documento")
     a = ap.parse_args()
 
     archivos = sorted(BLOQUES_DIR.glob("*.json"))
@@ -499,11 +500,16 @@ def main() -> None:
         for f in filas:
             w.writerow([f["cancion"], f["control"], f["veredicto"], f["cuartos_de_tono"], f["concentracion"], f["z_concentracion"]] + [f["percentiles"][n].get(b, "") for n, b in cols] +
                        ["" if f["conjunto"][n] is None else f["conjunto"][n] for n in corpora])
-    dibujar(filas, corpora, calib, a.umbral, eps, float(error_metro.sum()), a.salida, (media, de))
+    dibujar(filas, corpora, calib, a.umbral, eps, float(error_metro.sum()), a.salida, (media, de), a.escrito)
 
 
 # ───────────────────────── gráficas ─────────────────────────
-def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float, eta: float, salida: str, ctl: tuple) -> None:
+NOMBRE_CORPUS = {"clasica": "práctica común", "hindustani": "indostánico"}
+LETRA_BLOQUE = {"Armonía": "A", "Escala (12 notas)": "E", "Cuartos de tono": "¼", "Metro": "M"}
+
+
+def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float, eta: float, salida: str, ctl: tuple,
+            escrito: bool = False) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -519,10 +525,13 @@ def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float,
             x = f["conjunto"].get(n) if g == "conjunto" else f["percentiles"][n].get(g)
             if x is not None:
                 M[i, j] = x
-    fig, ax = plt.subplots(figsize=(2.8 + 0.95 * len(cols), 3.6 + 0.55 * len(filas)), facecolor=fondo)
+    if escrito:   # celdas más compactas: al reducir la figura al ancho de la página, la letra queda más grande
+        fig, ax = plt.subplots(figsize=(0.74 * len(cols), 0.42 * len(filas)), facecolor=fondo)
+    else:
+        fig, ax = plt.subplots(figsize=(2.8 + 0.95 * len(cols), 3.6 + 0.55 * len(filas)), facecolor=fondo)
     imagen = ax.imshow(np.nan_to_num(M, nan=0), cmap=cmap, vmin=0, vmax=100, aspect="auto")
     barra = fig.colorbar(imagen, ax=ax, fraction=0.018, pad=0.025, shrink=0.88, anchor=(0.0, 0.78), ticks=[0, 25, 50, 75, 100])
-    barra.set_label("Verosimilitud / percentil (%)", color=gris, fontsize=9, labelpad=10)
+    barra.set_label("Percentil de tipicidad (%)" if escrito else "Verosimilitud / percentil (%)", color=gris, fontsize=9, labelpad=10)
     barra.ax.tick_params(labelsize=8, colors=gris)
     for i in range(len(filas)):
         for j in range(len(cols)):
@@ -536,20 +545,30 @@ def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float,
     x0 = 0
     for g, ns in grupos:
         if ns:
-            ax.text(x0 + (len(ns) - 1) / 2, -1.25, TITULO.get(g, "Conjunto"), ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=tinta)
+            if escrito:   # el bloque va abajo, debajo de la fila n=; arriba quedan los corpus rotados
+                ax.text(x0 + (len(ns) - 1) / 2, len(filas) + 2.4, {"escala": "Escala\n(12 notas)", "microtono": "Cuartos\nde tono"}.get(g, TITULO.get(g, "Conjunto")),
+                        ha="center", va="top", fontsize=10.5, fontweight="bold", color=tinta)
+            else:
+                ax.text(x0 + (len(ns) - 1) / 2, -1.25, TITULO.get(g, "Conjunto"), ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=tinta)
             if x0:
                 ax.axvline(x0 - .5, color=fondo, lw=4)
         x0 += len(ns)
+    CLAVE = {"armonia": "fundamentales", "escala": "altura", "microtono": "altura", "metro": "metro"}
+
     def cobertura(c, bloque: str) -> int:
-        if bloque == "conjunto":
-            return sum(all(p.get(b) for b in BLOQUES if b in c.bloques()) for p in c.P)
-        clave = {"armonia": "fundamentales", "escala": "altura", "microtono": "altura", "metro": "metro"}[bloque]
-        return sum(bool(p.get(clave)) and (bloque != "microtono" or c.micro) for p in c.P)
+        if bloque == "conjunto":   # piezas con datos en todos los bloques que tiene el corpus
+            return sum(all(p.get(CLAVE[b]) for b in BLOQUES if b in c.bloques()) for p in c.P)
+        return sum(bool(p.get(CLAVE[bloque])) and (bloque != "microtono" or c.micro) for p in c.P)
 
     # Fila inferior alineada con cada columna: cobertura real del corpus para ese bloque.
     for j, (g, n) in enumerate(cols):
-        ax.text(j, len(filas) + 0.58, f"n={cobertura(corpora[n], g)}", ha="center", va="top", fontsize=8.5, color=gris)
-    ax.set_xticks(range(len(cols)), [n + ("*" if corpora[n].n < 100 else "") for g, n in cols], fontsize=8.5, color=tinta, rotation=0)
+        ax.text(j, len(filas) + 0.58, f"{cobertura(corpora[n], g)}" if escrito else f"n={cobertura(corpora[n], g)}", ha="center", va="top",
+                fontsize=8.5, color=gris, rotation=90 if escrito else 0)
+    if escrito:
+        ax.set_xticks(range(len(cols)), [NOMBRE_CORPUS.get(n, n) + ("*" if corpora[n].n < 100 else "") for g, n in cols],
+                      fontsize=8.5, color=tinta, rotation=55, ha="left", rotation_mode="anchor")
+    else:
+        ax.set_xticks(range(len(cols)), [n + ("*" if corpora[n].n < 100 else "") for g, n in cols], fontsize=8.5, color=tinta, rotation=0)
     ax.set_yticks(range(len(filas)), [MARCA[f["grupo"]] + f["cancion"] for f in filas], fontsize=10, color=tinta)
     for i, f in enumerate(filas):
         if i and f["grupo"] != filas[i - 1]["grupo"]:
@@ -558,6 +577,12 @@ def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float,
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
+    if escrito:
+        ax.text(-0.6, len(filas) + 0.58, "piezas", ha="right", va="top", fontsize=8.5, color=gris)
+        fig.savefig(salida + "_bloques.png", dpi=200, facecolor=fondo, bbox_inches="tight")
+        plt.close(fig)
+        _sintesis_escrito(filas, corpora, u, salida, tinta, gris, fondo)
+        return
     ax.set_xlabel("Bloque de rasgo y corpus de comparación", color=gris, fontsize=11, labelpad=28)
     ax.set_ylabel("Canción", color=gris, fontsize=10, labelpad=8)
     fig.suptitle("Verosimilitud por bloque de rasgos y conjunta", x=0.5, y=0.98, ha="center",
@@ -650,5 +675,64 @@ def dibujar(filas: list[dict], corpora: dict, calib: dict, u: float, eps: float,
     plt.close(fig)
 
 
+
+def _sintesis_escrito(filas: list[dict], corpora: dict, u: float, salida: str, tinta: str, gris: str, fondo: str) -> None:
+    """Síntesis para el escrito: coordenadas en pulgadas (x) y filas (y), sin título ni notas; veredicto abreviado."""
+    import matplotlib.pyplot as plt
+    import estilo_figuras
+    nombre_w, caja, paso = 4.3, 1.3, 1.55
+    xs = {b: nombre_w + paso * (k + 0.5) for k, b in enumerate(["armonia", "escala", "microtono", "metro"])}
+    x_conj = nombre_w + paso * 4 + 0.75
+    x_ver = x_conj + 0.75
+    ancho = x_ver + 2.3
+    fig, ax = plt.subplots(figsize=(ancho, 0.42 * (len(filas) + 1.6)), facecolor=fondo)
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set_xlim(0, ancho)
+    ax.set_ylim(len(filas) - 0.4, -1.4)
+    ax.axis("off")
+    for b, x in xs.items():
+        ax.text(x, -0.9, TITULO[b].replace(" (12 notas)", "\n(12 notas)"), ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
+    ax.text(x_conj, -0.9, "Conjunto", ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
+    ax.text(x_ver, -0.9, "Veredicto", ha="left", va="center", fontsize=10, fontweight="bold", color=tinta)
+    for i, f in enumerate(filas):
+        if i and f["grupo"] != filas[i - 1]["grupo"]:
+            ax.axhline(i - .5, color="#d9d8d2", lw=1)
+        ax.text(nombre_w - 0.1, i, MARCA[f["grupo"]] + estilo_figuras.titulo_cancion(f["cancion"]), ha="right", va="center",
+                fontsize=9.5, color=tinta)
+        for b, x in xs.items():
+            m = f["mejor_por_bloque"].get(b)
+            if b == "microtono" and not m:
+                if f["microtonal"]:
+                    ax.add_patch(plt.Rectangle((x - caja / 2, i - 0.32), caja, 0.64, facecolor=fondo,
+                                               edgecolor=FAMILIA_COLOR["microtonal"], lw=1.4, ls="--"))
+                    ax.text(x, i, f"fijo (z {f['z_concentracion']:g})", ha="center", va="center", fontsize=8.5, color=tinta)
+                else:
+                    ax.text(x, i, f"control (z {f['z_concentracion']:g})", ha="center", va="center", fontsize=8.5, color=gris)
+                continue
+            if not m:
+                ax.text(x, i, "—", ha="center", va="center", color=gris)
+                continue
+            col = FAMILIA_COLOR.get(corpora[m["corpus"]].familia, "#6250d6")
+            ok = m["percentil"] >= u
+            ax.add_patch(plt.Rectangle((x - caja / 2, i - 0.32), caja, 0.64, facecolor=col if ok else fondo, edgecolor=col, lw=1.4))
+            ax.text(x, i, f"{m['corpus']} {m['percentil']:g}", ha="center", va="center", fontsize=8.5,
+                    color="#ffffff" if ok else tinta, fontweight="bold" if ok else "normal")
+        cm = f["conjunto_mejor"]
+        ax.text(x_conj, i, "—" if cm["percentil"] is None else f"{cm['corpus']} {cm['percentil']:g}", ha="center", va="center",
+                fontsize=8.5, color=tinta, fontweight="bold" if (cm["percentil"] or 0) >= u else "normal")
+        v = f["veredicto"].replace(" (conjunto con menos bloques: ningún corpus los tiene todos)", "")
+        if v.startswith("rasgo sin vecino: "):
+            v = "sin vecino: " + ", ".join(LETRA_BLOQUE.get(x.strip(), x.strip()) for x in v[len("rasgo sin vecino: "):].split(","))
+        v = v.replace("síntesis de lenguajes existentes", "síntesis").replace("variante atípica de ", "variante atípica: ")
+        ax.text(x_ver, i, v, ha="left", va="center", fontsize=8.5, color=tinta)
+    fams = sorted({c.familia for c in corpora.values()})
+    ax.legend(handles=[plt.Line2D([0], [0], color=FAMILIA_COLOR.get(fam, "#6250d6"), lw=8, label=NOMBRE_CORPUS.get(fam, fam))
+                       for fam in fams], loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=len(fams), frameon=False, fontsize=9.5,
+              title="Color: familia del corpus más parecido (relleno: percentil ≥ 5)", title_fontsize=9.5)
+    fig.savefig(salida + "_sintesis.png", dpi=200, facecolor=fondo, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     main()
+

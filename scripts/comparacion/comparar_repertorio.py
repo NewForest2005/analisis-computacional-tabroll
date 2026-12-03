@@ -58,6 +58,8 @@ def main() -> None:
     ap.add_argument("--control", nargs="*", type=Path, default=[])
     ap.add_argument("--nombre", default="King Gizzard")
     ap.add_argument("--salida", default="outputs/comparar_repertorio")
+    ap.add_argument("--escrito", action="store_true",
+                    help="figura traspuesta para el escrito (temas comparados en filas, canciones de la banda en columnas)")
     a = ap.parse_args()
 
     # sin el nombre del grupo delante (King Gizzard, King Crimson, Gentle Giant…)
@@ -111,7 +113,7 @@ def main() -> None:
         w.writerows(filas)
     Path(a.salida + ".json").write_text(json.dumps(dict(filas=filas, escala=escala, grados={corto(r): dict(top=R[r]["top"], concentracion=round(R[r]["conc"], 1))
                                                                                           for r in R}), ensure_ascii=False, indent=1), encoding="utf-8")
-    dibujar(a, R, filas, escala, corto)
+    (dibujar_escrito if a.escrito else dibujar)(a, R, filas, escala, corto)
 
 
 def dibujar(a, R, filas, escala, corto) -> None:
@@ -153,6 +155,49 @@ def dibujar(a, R, filas, escala, corto) -> None:
              fontsize=7.5, color=gris)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(a.salida + ".png", dpi=200, facecolor=fondo)
+    plt.close(fig)
+
+
+def dibujar_escrito(a, R, filas, escala, corto) -> None:
+    """Versión para el escrito (16 cm de ancho): una sola tabla con los temas comparados en filas y las canciones de la
+    banda en columnas, dos veces: primero la distancia solo de cuartos de tono y luego la conjunta. Sin título ni notas,
+    que van en la leyenda del documento. En negrita, el tema comparado más cercano a cada canción de la banda."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    tinta, gris, fondo = "#0b0b0b", "#52514e", "#fcfcfb"
+    cmap = LinearSegmentedColormap.from_list("cerca", ["#0d3c78", "#2a78d6", "#a9c8ef", "#f1f0ea"])
+    otras = a.repertorio + a.control
+    nb, no = len(a.banda), len(otras)
+    M = np.array([[[next(f[k] for f in filas if f["cancion"] == corto(b) and f["comparada"] == corto(c)) for k in ("cuartos", "todo")]
+                   for b in a.banda] for c in otras])                       # (otra, canción de la banda, medida)
+    T = np.concatenate([M[:, :, 0], M[:, :, 1]], axis=1)                    # columnas: ¼ de tono | todo
+    fig, ax = plt.subplots(figsize=(3.4 + 0.62 * 2 * nb, 1.9 + 0.36 * no), facecolor=fondo)
+    ax.imshow(T, cmap=cmap, vmin=0, vmax=0.8, aspect="auto")
+    nr = len(a.repertorio)
+    for j in range(T.shape[1]):
+        i0 = int(np.argmin(T[:nr, j]))
+        for i in range(T.shape[0]):
+            ax.text(j, i, f"{T[i, j]:.2f}", ha="center", va="center", fontsize=8.5,
+                    color="#ffffff" if T[i, j] < 0.3 else tinta, fontweight="bold" if i == i0 else "normal")
+    ax.axvline(nb - 0.5, color=fondo, lw=6)
+    if a.control:
+        ax.axhline(nr - 0.5, color=fondo, lw=6)
+    columnas = [f"{corto(b)} ({' '.join(R[b]['top'])})" for b in a.banda] * 2
+    ax.set_xticks(range(2 * nb), columnas, rotation=50, ha="left", rotation_mode="anchor", fontsize=8.5, color=tinta)
+    filas_y = [f"{corto(c)} ({' '.join(R[c]['top'])})" for c in a.repertorio] + \
+              [f"Primus: {corto(c)} ({' '.join(R[c]['top'])})" for c in a.control]
+    ax.set_yticks(range(no), filas_y, fontsize=8.5, color=tinta)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    for x, titulo in (((nb - 1) / 2, "Solo cuartos de tono"), (nb + (nb - 1) / 2, "Armonía, ¼ de tono y metro")):
+        ax.text(x, no - 0.5 + 0.35, titulo, ha="center", va="top", fontsize=9.5, color=gris, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(a.salida + ".png", dpi=200, facecolor=fondo, bbox_inches="tight", pad_inches=0.1)
     plt.close(fig)
 
 

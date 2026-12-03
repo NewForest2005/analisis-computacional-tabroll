@@ -25,39 +25,49 @@ La matriz y el mapa de las figuras~\ref{fig:g-matriz} y~\ref{fig:g-mapa} amplía
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.495\textwidth]{g_distancias_estilos_a.png}\hfill
-  \includegraphics[width=0.495\textwidth]{g_distancias_estilos_b.png}
-  \caption[Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales.]{Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales. Las canciones siguen en la columna derecha. Versión con reglas, descartada.}
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_distancias_estilos_a.png}
+  \caption[Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales.]{Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales. Versión con reglas, descartada. Canciones 1--18: la banda, Primus y King Gizzard.}
   \label{fig:g-distancias}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_distancias_estilos_b.png}
+  \caption[Distancia de Jensen-Shannon de las fundamentales (II).]{Distancia de Jensen-Shannon de las fundamentales (II): Zappa, King Crimson y Gentle Giant; misma lectura que la figura~\ref{fig:g-distancias}.}\label{fig:g-distancias2}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_veredictos_estilos_1.png}
-  \caption[Pruebas de estilo con reglas, canciones 1--15 (versión descartada).]{Pruebas de estilo con reglas, canciones 1--15 (versión descartada). Azul oscuro: encaja; azul claro: encaja en parte; gris: no encaja; blanco: sin datos.}\label{fig:g-veredictos1}
+  \caption[Pruebas de estilo con reglas, canciones 1--16 (versión descartada).]{Pruebas de estilo con reglas, canciones 1--16 (versión descartada). Cada casilla da la cifra que decide el veredicto, con su unidad en el encabezado: distancia de Jensen-Shannon al rock, \% de llegadas a la tónica desde V, \% de cambios por cuarta ascendente, \% de fundamentales en una pentatónica, \% de la melodía en una escala de tonos enteros, entropía de la melodía (máximo 3.58 bits), \% del tiempo en ciclos y \% de la melodía en cuartos de tono. Color: azul oscuro, encaja; azul claro, en parte; gris, no encaja; raya, sin datos (menos de 8 cambios de acorde).}\label{fig:g-veredictos1}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_veredictos_estilos_2.png}
-  \caption[Pruebas de estilo con reglas, canciones 16--36.]{Pruebas de estilo con reglas, canciones 16--36; misma lectura que la figura~\ref{fig:g-veredictos1}.}\label{fig:g-veredictos2}
+  \caption[Pruebas de estilo con reglas, canciones 17--36.]{Pruebas de estilo con reglas, canciones 17--36; misma lectura que la figura~\ref{fig:g-veredictos1}.}\label{fig:g-veredictos2}
 \end{figure}
 
 \section{Melodía}
 
-La figura~\ref{fig:g-uso} amplía la figura~\ref{fig:uso} a las 36 canciones, y las figuras~\ref{fig:g-escalas1} y~\ref{fig:g-escalas2} muestran la escala de cada una.
+Las figuras~\ref{fig:g-uso} y~\ref{fig:g-uso2} amplían la figura~\ref{fig:uso} a las 36 canciones, y las figuras~\ref{fig:g-escalas1} y~\ref{fig:g-escalas2} muestran la escala de cada una.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.495\textwidth]{g_microtonal_uso_a.png}\hfill
-  \includegraphics[width=0.495\textwidth]{g_microtonal_uso_b.png}
-  \caption[Cuartos de tono en la melodía de las 36 canciones.]{Cuartos de tono en la melodía de las 36 canciones. Naranja oscuro: como grado; claro: como adorno; franja gris: piso de ruido (9--13\,\%). Junto a cada barra, el total y la fracción en los dos grados más usados. Las canciones siguen en la columna derecha.}\label{fig:g-uso}
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_uso_a.png}
+  \caption[Cuartos de tono en la melodía de las 36 canciones (I).]{Cuartos de tono en la melodía de las 36 canciones (I): la banda, Primus y King Gizzard. Naranja oscuro: como grado; claro: como adorno; franja gris: piso de ruido (9--13\,\%). Junto a cada barra, el total y la fracción en los dos grados más usados.}\label{fig:g-uso}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_uso_b.png}
+  \caption[Cuartos de tono en la melodía (II).]{Cuartos de tono en la melodía (II): Zappa, King Crimson y Gentle Giant; misma lectura que la figura~\ref{fig:g-uso}.}\label{fig:g-uso2}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_escalas_1.png}
-  \caption[Escala de cada canción en 24-EDO respecto de su centro (I).]{Escala de cada canción en 24-EDO respecto de su centro (I). Largo del pétalo: tiempo en el grado; azul: grado regular; rojo: cuarto de tono.}\label{fig:g-escalas1}
+  \caption[Escala de cada canción en 24-EDO respecto de su centro (I).]{Escala de cada canción en 24-EDO respecto de su centro (I). Largo del pétalo: raíz del porcentaje de tiempo en el grado, en la misma escala para todas las canciones (círculos de 5 y 25\,\%, rotulados en la primera columna); azul: grado regular; rojo: cuarto de tono.}\label{fig:g-escalas1}
 \end{figure}
 
 \begin{figure}[!htbp]
@@ -72,14 +82,14 @@ Las figuras~\ref{fig:g-bloques} y~\ref{fig:g-bloques-sintesis} dan el test por b
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_bloques.png}
-  \caption[Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico).]{Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico). Símbolos: círculo, la banda; rombo, Primus; triángulo, repertorio comparado. Columnas agrupadas por bloque (armonía, escala en 12 notas, cuartos de tono, metro y conjunto). Asterisco: corpus de menos de 100 piezas (los tamaños están en la tabla~\ref{tab:corpus}); raya: sin datos. Las piezas de corpus pasan por el error de la herramienta ($\varepsilon = 0.11$ en altura, $\eta = 0.07$ en metro).}\label{fig:g-bloques}
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{g_bloques.png}
+  \caption[Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico).]{Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico). Símbolos: estrella, la banda; rombo, Primus; triángulo, repertorio comparado. Arriba, el corpus de cada columna; abajo, el bloque (armonía, escala en 12 notas, cuartos de tono, metro y conjunto) y el número de piezas del corpus con datos para ese bloque. En negrita, percentil de 5 o más. Asterisco: corpus de menos de 100 piezas; raya: sin datos. Las piezas de corpus pasan por el error de la herramienta ($\varepsilon = 0.11$ en altura, $\eta = 0.07$ en metro).}\label{fig:g-bloques}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{g_bloques_sintesis.png}
-  \caption[Corpus más probable por bloque y veredicto de cada canción.]{Corpus más probable por bloque y veredicto de cada canción. Color: naranja, práctica común; verde, jazz; rosa, microtonal; azul, rock o pop. Casilla vacía: hay datos, pero el percentil queda bajo el umbral; raya: sin datos comparables; «como el control»: concentración que no supera la de Primus. En cuartos de tono, la concentración de la banda se compara con la de Primus ($32 \pm 4$\,\%); si no la supera, no se lee como escala microtonal.}\label{fig:g-bloques-sintesis}
+  \caption[Corpus más probable por bloque y veredicto de cada canción.]{Corpus más probable por bloque y veredicto de cada canción. Cada casilla da el corpus más parecido y su percentil; el color es la familia del corpus (clave al pie) y la casilla va rellena si el percentil es de 5 o más. Raya: sin datos comparables. En cuartos de tono, la concentración de la canción se compara con la de Primus ($32 \pm 4$\,\%): «control (z)» indica que no la supera y no se lee como escala microtonal. Veredicto: «sin vecino» lista los bloques sin corpus parecido (A, armonía; E, escala; \cuarto, cuartos de tono; M, metro); «síntesis», cada bloque tiene vecino pero en corpus distintos.}\label{fig:g-bloques-sintesis}
 \end{figure}
 
 \section{Métricas estructurales}

@@ -59,6 +59,7 @@ def main() -> None:
     ap.add_argument("corridas", nargs="+", type=Path)
     ap.add_argument("--edo", nargs="+", type=int, default=[12, 19, 22, 24, 31, 36, 53, 72])
     ap.add_argument("--salida", default="outputs/equivalencias_edo")
+    ap.add_argument("--escrito", action="store_true", help="tabla traspuesta y sin textos, para el escrito")
     a = ap.parse_args()
 
     runs = sorted(unicas(a.corridas), key=lambda r: orden_banda(nombre(r.name)))
@@ -136,6 +137,28 @@ def main() -> None:
     from matplotlib.colors import LinearSegmentedColormap
     usados = [d for d in range(24) if uso[d] > 0.005]
     M = np.array([[err_grado[n][d] for d in usados] for n in a.edo])
+    if a.escrito:                    # traspuesta (grados en filas) y sin textos: para 16 cm de ancho en el escrito
+        cmap = LinearSegmentedColormap.from_list("e", ["#f1f0ea", "#9ec5f4", "#3987e5", "#184f95", "#0d366b"])
+        fig, ax = plt.subplots(figsize=(3.0 + 1.0 * len(a.edo), 0.9 + 0.3 * len(usados)), facecolor="#fcfcfb")
+        imagen = ax.imshow(M.T, cmap=cmap, vmin=0, vmax=25, aspect="auto")
+        barra = fig.colorbar(imagen, ax=ax, fraction=0.04, pad=0.03, ticks=[0, 5, 10, 15, 20, 25])
+        barra.set_label("Error de afinación (cents)", color="#52514e", fontsize=9, labelpad=8)
+        barra.ax.tick_params(labelsize=8, colors="#52514e")
+        for i in range(M.shape[1]):
+            for j in range(M.shape[0]):
+                ax.text(j, i, f"{M[j, i]:.0f}", ha="center", va="center", fontsize=8, color="#ffffff" if M[j, i] > 12 else "#0b0b0b")
+        ax.set_xticks(range(len(a.edo)), [f"{n}-EDO\n{t['campos']} campo{'s' if t['campos'] > 1 else ''}" for n, t in zip(a.edo, tabla)],
+                      fontsize=8.5)
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(len(usados)), [f"{grado24(d)}  ({100 * uso[d]:.0f} %)" for d in usados], fontsize=8.5)
+        ax.tick_params(length=0)
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.set_ylabel("Grado de la melodía en 24-EDO (uso en el álbum)", color="#52514e", fontsize=9, labelpad=8)
+        fig.tight_layout()
+        fig.savefig(a.salida + ".png", dpi=200, facecolor="#fcfcfb", bbox_inches="tight", pad_inches=0.1)
+        print(f"→ {a.salida}.md/.json/.png")
+        return
     fig, ax = plt.subplots(figsize=(2.4 + 0.62 * len(usados), 3.0 + 0.45 * len(a.edo)), facecolor="#fcfcfb")
     cmap = LinearSegmentedColormap.from_list("e", ["#f1f0ea", "#9ec5f4", "#3987e5", "#184f95", "#0d366b"])
     imagen = ax.imshow(M, cmap=cmap, vmin=0, vmax=25, aspect="auto")
