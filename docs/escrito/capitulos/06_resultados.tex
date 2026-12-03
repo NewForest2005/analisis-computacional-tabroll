@@ -217,7 +217,8 @@ el apéndice (figura~\ref{fig:g-matriz}).
   \label{fig:matriz}
 \end{figure}
 
-El método no exagera la novedad. Calibrado con 388 piezas reales de rock, comparadas contra las demás, da «estilo
+El método no exagera la novedad. Calibrado con 388 análisis reales de rock del RS~200 (los que tienen al menos tres bloques), cada uno comparado
+contra los demás, da «estilo
 existente» el 92.3\,\% de las veces y «sin vecino» solo el 5.2\,\%. En la banda, cinco de las seis canciones tienen al
 menos un bloque sin vecino. Si la banda fuera rock y cada canción tuviera esa misma probabilidad del 5.2\,\%, ver cinco o
 más de seis tendría una probabilidad binomial de $2.2 \times 10^{-6}$: la hipótesis nula se rechaza. Contados por
@@ -237,7 +238,7 @@ $(-0.21,\ -0.63)$. Angor cae en el mismo punto que «Flying Microtonal Banana» 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1b_armonia_mapa_fundamentales.png}
-  \caption[Mapa de fundamentales.]{Mapa de fundamentales. Puntos del fondo: rock (azul, RS~200, 400 piezas), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
+  \caption[Mapa de fundamentales.]{Mapa de fundamentales. Puntos del fondo: rock (azul, RS~200, 400 análisis), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
 \end{figure}
 
 Frente al pop de Hooktheory, la banda queda a una distancia de Jensen-Shannon de 0.40 a 0.59, cuando los nueve álbumes de
@@ -272,8 +273,6 @@ de progresiones de Piston.
 
 \section{Melodía: cuartos de tono como grados fijos}\label{sec:res-melodia}
 
-La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran cómo usa cada canción los cuartos de tono.
-
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{2a_melodia_uso_cuartos_de_tono.png}
@@ -299,6 +298,7 @@ La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran cómo usa cada can
   \end{tabular}
 \end{table}
 
+La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran cómo usa cada canción los cuartos de tono.
 Entre el 48 y el 82\,\% de los cuartos de tono de cada canción caen en solo dos grados, que vuelven en cada vuelta del
 bucle; en Primus están repartidos (28--37\,\%). Son grados de la escala, no adornos: la mayor parte del tiempo en cuarto de
 tono es como grado sostenido. Angor es el caso más débil: su 5\,\% queda por debajo de lo que la herramienta marca por
@@ -356,7 +356,9 @@ nunca «vertical», en los acordes, como proponía Hába \citep{mcclain2026,benn
 \emph{mezcla vertical} $V$: en una rejilla de 20~ms, la fracción del tiempo en que suenan a la vez la voz aguda y el bajo
 y están en campos distintos (sección~\ref{sec:campos}). El modelo nulo desplaza el bajo en bloque un tiempo al azar (al
 menos 2~s, de forma circular), lo que conserva cuántos cuartos de tono tiene cada voz y su ritmo, pero rompe su
-coordinación; $p$ es la fracción de desplazamientos con una mezcla igual o menor que la observada.
+coordinación; $p$ es la fracción de 500 desplazamientos con una mezcla igual o menor que la observada. Por eso
+«$< 0.002$» quiere decir que ninguno la igualó, y dos tandas de desplazamientos pueden diferir en unas milésimas: Angor
+da 0.006 aquí y 0.002 en el test por bloques, que repite la prueba.
 
 \begin{table}[ht]
   \centering
@@ -394,8 +396,9 @@ El círculo de la figura~\ref{fig:circulo} ya separaba los dos campos: el anillo
 el de cuarto de tono, y la mayoría de los pasos melódicos frecuentes quedan dentro de un mismo campo. La
 figura~\ref{fig:campos-tiempo} añade el tiempo: los cuartos de tono no se reparten de forma pareja, sino que se agrupan en
 tramos de cada canción, y la mezcla de campos entre guitarra y bajo aparece en muchos compases, pero baja: casi siempre ocupa una parte
-pequeña del compás, con pocos picos. La
-figura~\ref{fig:campos-resumen} compara las tres pruebas (mezcla evitada, pasos de cuarto de tono entre las notas que ya
+pequeña del compás, con pocos picos.
+
+La figura~\ref{fig:campos-resumen} compara las tres pruebas (mezcla evitada, pasos de cuarto de tono entre las notas que ya
 tocan uno y presencia en el pulso) en la banda, los repertorios comparados y Primus. En la primera, las seis canciones de
 la banda evitan la mezcla entre un 40 y un 65\,\%, lejos del rango del control; los repertorios se reparten a ambos lados,
 y algunos llegan al nivel de la banda: «Open Water» y «Flying Microtonal Banana» de King Gizzard, «The Black Page \#1»
