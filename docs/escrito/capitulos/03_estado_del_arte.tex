@@ -1,4 +1,4 @@
-\chapter{Estado del arte}\label{cap:estado}\solotitulo
+\chapter{Estado del arte}\label{cap:estado}
 
 El análisis computacional de la música ofrece un marco cuantificable para estudiar la melodía, la armonía, el ritmo y el
 timbre, y resulta especialmente útil frente a músicas que desafían los modelos teóricos convencionales. La
@@ -45,7 +45,8 @@ resuelve, qué le falta para esta música y qué se usa aquí; las secciones sig
 
 \section{Altura desde el audio}
 
-Los estimadores de frecuencia fundamental como YIN \citep{decheveigne2002} y pYIN \citep{mauch2014} siguen con precisión
+\citet{byrd2002} señalaron que pocos proyectos de MIR trataban música polifónica, y que buscar solo por la altura, que
+basta para una línea de una sola voz, es inadecuado cuando suenan varias a la vez. Los estimadores de frecuencia fundamental como YIN \citep{decheveigne2002} y pYIN \citep{mauch2014} siguen con precisión
 una línea monofónica y entregan alturas continuas que pueden expresarse como MIDI fraccionario o desviación en cents. Los
 modelos de redes neuronales, como CREPE \citep{kim2018}, mejoran la estimación en una sola voz. Para música polifónica, la
 extracción de melodía basada en contornos de saliencia \citep{salamon2012} y los transcriptores multinota, como Basic Pitch
@@ -76,7 +77,9 @@ El análisis de estructura busca las partes de una grabación que se repiten. \c
 autosimilitud y la novedad que marca los cambios de sección; \citet{paulus2010} resumen los métodos basados en
 repetición, homogeneidad y novedad. Esos métodos buscan secciones (estrofa, estribillo) de varios segundos o minutos. En
 una canción con looper la repetición es otra: una frase corta que vuelve sin cambios mientras otras capas entran y salen.
-Este trabajo mide esa repetición con la autocorrelación de clases de altura en ventanas (sección~\ref{sec:met-ciclos}) y
+Hallar unidades con sentido, el equivalente musical de las palabras, es
+para \citet{byrd2002} uno de los problemas de fondo del campo; con un looper, el ciclo ofrece esa unidad. Este trabajo
+mide esa repetición con la autocorrelación de clases de altura en ventanas (sección~\ref{sec:met-ciclos}) y
 la usa para promediar entre vueltas antes de decidir cada nota.
 
 \section{MIR microtonal}
@@ -102,6 +105,12 @@ medidas de teoría de la información tiene base en la cognición musical \citep
 estos corpus son simbólicos y están en doce notas, y comparan un estilo con otro; no ofrecen un procedimiento para decir
 si una pieza nueva cabe en un estilo, con una tasa de error conocida. Este trabajo agrega ese procedimiento: un percentil
 por vecinos y su calibración con piezas reales (sección~\ref{sec:comparacion}).
+
+El problema de comparar una pieza medida desde el audio con corpus simbólicos ya lo estudiaron \citet{tzanetakis2003}:
+calcularon histogramas de altura, parientes de los perfiles de \citet{krumhansl1990}, desde archivos MIDI y desde el
+audio sintetizado a partir de esos mismos MIDI, y midieron cuánto bajaba la clasificación por género con los errores de
+la detección de alturas. Los errores la degradan, pero el perfil sigue llevando información del estilo. Este trabajo
+hace el camino inverso: en lugar de pasar los corpus a audio, les aplica el error medido de la herramienta.
 
 \section{Métrica irregular}
 
