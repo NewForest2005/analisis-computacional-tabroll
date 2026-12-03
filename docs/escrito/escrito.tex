@@ -40,6 +40,11 @@
 \setlength{\textfloatsep}{24pt plus 4pt minus 4pt}
 \setlength{\intextsep}{20pt plus 4pt minus 2pt}
 \captionsetup[subfigure]{skip=4pt}
+% Aire entre filas de las tablas. Las de texto (tabularx, longtable), cuyas celdas son párrafos de varias líneas,
+% llevan más, para que cada fila se distinga de la siguiente.
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{tabularx}{\renewcommand{\arraystretch}{1.55}}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.45}}
 \setlist{itemsep=2pt,topsep=4pt}
 \captionsetup{font=small,labelfont=bf}
 % Párrafos sin sangría, separados por un poco de aire. El margen elástico (plus/minus) deja que LaTeX ajuste
