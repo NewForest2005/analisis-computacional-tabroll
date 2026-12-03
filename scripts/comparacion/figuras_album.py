@@ -93,6 +93,9 @@ def fig_clasificacion(bloques: dict, salida: str, textos: bool = True) -> None:
 
 
 LETRA_BLOQUE = {"armonia": "A", "escala": "E", "microtono": "¼", "metro": "M"}
+# nombres de los corpus en las figuras (las claves internas no llevan tildes ni espacios)
+NOMBRE_CORPUS = {"rock": "Rock", "pop": "Pop", "jazz": "Jazz", "clasica": "Práctica común", "radif": "Radif",
+                 "hindustani": "Indostánico"}
 ORDEN_BLOQUE = ["armonia", "escala", "microtono", "metro"]
 
 
@@ -215,8 +218,8 @@ def _mapa_clasificacion(arriba, M, nb, corpora, filas, pred, info: dict | None =
                     color="#ffffff" if claro else TINTA,
                     fontweight="bold" if (det is not None or (i == len(filas) and corpora[j] in pred)) else "normal")   # diapositiva: todo en negrilla
     ax.axhline(len(filas) - 0.5, color=FONDO, lw=4)
-    ax.set_yticks(range(M.shape[0]), [f["cancion"] for f in filas] + ["Álbum (media)"], fontsize=9.5 * L, color=TINTA)
-    rotulos = [f"{c}*" if ch else c for c, ch in zip(corpora, chico)]
+    ax.set_yticks(range(M.shape[0]), [f["cancion"].title() for f in filas] + ["Álbum (media)"], fontsize=9.5 * L, color=TINTA)
+    rotulos = [f"{NOMBRE_CORPUS.get(c, c)}*" if ch else NOMBRE_CORPUS.get(c, c) for c, ch in zip(corpora, chico)]
     rotulos = [f"{r}\n{info[c]['piezas']} piezas" if c in info else r for r, c in zip(rotulos, corpora)]
     ax.set_xticks(range(len(corpora)), rotulos, fontsize=9 * L, color=TINTA)
     for etiqueta, ch in zip(ax.get_xticklabels(), chico):

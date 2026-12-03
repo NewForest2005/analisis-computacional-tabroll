@@ -121,7 +121,7 @@ Demucs.
 \subsection{Saliencia}
 
 La saliencia se calcula sobre el espectro comprimido, $L = \log(1 + 20 M)$, al que se resta su media local en frecuencia
-(48 bandas), para que cuenten los picos y no el nivel general. Sobre ese espectro blanqueado $W$ calcula, para cada altura
+(48 bandas), para que cuenten los picos y no el nivel general. Sobre ese espectro blanqueado, $W$, se calcula, para cada altura
 candidata $p$ (de MIDI 26 a 100, cada 25 cents),
 \begin{equation}
   \Sigma(t, p) = \sum_{h=1}^{10} 0.82^{\,h-1}\, W\bigl(t,\, h f_p\bigr) \;-\; \gamma\, g(p) \min\bigl\{W(t, \tfrac12 f_p),
@@ -159,7 +159,7 @@ vuelta, y cuántas veces se repite.
   \begin{subfigure}[b]{0.37\textwidth}\centering
     \includegraphics[width=\linewidth]{g_ciclo_grave_mata.png}\caption{Bajo, ciclo A (5 pulsos).}
   \end{subfigure}
-  \caption[Patrones de ciclo de Mata Zyklek en 24-EDO.]{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada fila es un grado y cada rectángulo, la nota que aparece en esa posición en al menos la mitad de las vueltas. «Beats»: pulsos.}\label{fig:patron-ciclo}
+  \caption[Patrones de ciclo de Mata Zyklek en 24-EDO.]{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada fila es un grado y cada rectángulo, la nota que aparece en esa posición en al menos la mitad de las vueltas.}\label{fig:patron-ciclo}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -231,7 +231,7 @@ estados «compás de longitud $L$ que termina en el pulso $j$», y se resuelve c
 
 \paragraph{Perfiles.} Para cada compás se calcula el tiempo que suena cada una de las 24 clases en el bajo, $P^b$, y en la
 voz aguda, $P^m$ (sin las notas de menos de un cuarto de pulso). Los perfiles se suman sobre todas las
-vueltas del ciclo que contiene al compás y mide el \emph{acuerdo} entre vueltas como el coseno medio entre el perfil de
+vueltas del ciclo que contiene al compás, y el \emph{acuerdo} se mide entre vueltas como el coseno medio entre el perfil de
 cada vuelta y el perfil sumado.
 
 \paragraph{Acorde.} Con $b = P^b / \|P^b\|_1$ y $m = P^m / \|P^m\|_1$, se forma el perfil combinado
@@ -271,13 +271,13 @@ función va en su color, y los acordes de compases poco confiables ($\kappa < 0.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{g_tabroll_armonia_sarniezz.png}
-  \caption[Tabroll con armonía (Sarniezz).]{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO; debajo de cada compás, el acorde leído: grado, calidad, función y nombre. «Beats»: pulsos del compás.}\label{fig:tabroll-armonia}
+  \caption[Tabroll con armonía (Sarniezz).]{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO; debajo de cada compás, el acorde leído: grado, calidad, función y nombre.}\label{fig:tabroll-armonia}
 \end{figure}
 
 \subsection{Centro, modo y funciones}
 
 \paragraph{Centro de la canción.} La tónica sale de la detección de tonalidad. Con el histograma
-$h$ de 12 clases (la mitad de las notas de la línea y la mitad del cromagrama), elige la tónica $t$ y el modo $M$ que
+$h$ de 12 clases (la mitad de las notas de la línea y la mitad del cromagrama), se eligen la tónica $t$ y el modo $M$ que
 maximizan
 \begin{equation}
   \sum_{s \in M} h_{t+s} \;+\; 0.35\,\bigl(h_t + 0.5\, h_{t+7} + 0.3\, h_{t+M_3}\bigr),
@@ -310,10 +310,10 @@ compases confiables y se cuentan las progresiones más frecuentes y los \emph{va
 En cada pulso se elige la nota de la voz aguda más importante, a la manera de la reducción de
 \citet{lerdahl1983}. Cada nota recibe el peso
 \begin{equation}
-  \omega = 0.30\, \mu + 0.35\, \alpha + 0.20 \min\{1, d/\text{pulso}\} + 0.15\, \chi,
+  \omega = 0.30\, \mu + 0.35\, \psi + 0.20 \min\{1, d/\text{pulso}\} + 0.15\, \chi,
 \end{equation}
 donde $\mu$ es la posición métrica del ataque (primer pulso 1, mitad del compás 0.85, otro pulso 0.7, corchea 0.45, resto
-0.3), $\alpha$ indica si la nota pertenece al acorde (1; a un cuarto de tono, 0.7; fuera, 0.2), $d$ es su duración y
+0.3), $\psi$ indica si la nota pertenece al acorde (1; a un cuarto de tono, 0.7; fuera, 0.2), $d$ es su duración y
 $\chi$ si es un punto alto o bajo del contorno. La nota de más peso del compás, junto con el bajo que suena en ese
 momento, es la \emph{columna principal}, que el tabroll marca con anillos dorados.
 
@@ -419,9 +419,10 @@ autor juzgó de oído, sin saber cuál era cuál. Cada clip tiene la pista de gu
 sintetizada en el otro, en tres versiones en orden al azar: la nota escrita, un cuarto de tono arriba y un cuarto de tono
 abajo. La regla se fijó antes de escuchar: una nota cambia si al menos dos clips eligen la misma altura distinta de la
 partitura, con seguridad media o alta. En la primera ronda (21 clips, 3 de ellos controles, todos correctos) la partitura
-tenía razón en la mitad de los casos decididos: un desacuerdo no basta para corregirla, porque la herramienta también se
-equivoca en cuartos de tono. La segunda ronda (21 clips, 2 de ellos controles, también correctos) corrigió tres notas de Sarniezz, una pista de Fabienk y añadió
-una nota de Mata Zyklek.
+tenía razón en tres de los cinco casos decididos: un desacuerdo no basta para corregirla, porque la herramienta también se
+equivoca en cuartos de tono. La segunda ronda (21 clips, 2 de ellos controles, también correctos) cambió tres notas de Sarniezz y quitó de la
+referencia de Fabienk unas notas de la guitarra 1 que no suenan en la grabación. Aparte, se añadió a Mata Zyklek una nota
+que el autor oyó y que la altura medida en la pista de guitarra confirmó (apéndice~\ref{ap:arbitraje}).
 
 \paragraph{Prueba ciega.} Yor Zarad se reservó sin abrir ninguna salida de la herramienta, y su referencia se armó a
 ciegas (sección~\ref{sec:referencias}). La medida se hizo una sola vez, sobre la corrida congelada.
@@ -478,7 +479,7 @@ filtro. Si una canción no cumple las tres, se trata como una canción de 12 not
 mal algunos compases de un 4/4. Para comparar en igualdad, cada pieza de corpus pasa por el mismo error: en la altura, una
 fracción $\varepsilon$ del tiempo de cada grado se reparte entre sus dos vecinos a un cuarto de tono; en el metro, una
 fracción $\eta$ pasa a las familias de compás en que la herramienta se equivoca. Ambas se miden en los controles de
-Primus ($\varepsilon = 0.113$).
+Primus ($\varepsilon = 0.113$ y $\eta = 0.07$).
 
 \paragraph{Veredicto.} Con un umbral $u = 5$\,\%, como un contraste a una cola:
 \begin{itemize}
@@ -516,9 +517,7 @@ de pulsos y se buscan patrones de compases que se repiten.
 
 \section{Implementación}
 
-El cuaderno de Jupyter es la fuente de verdad del análisis. Un script lo divide en un módulo por celda y guarda la huella
-de cada uno; si un módulo se edita a mano, la extracción se detiene en lugar de borrar el cambio. Otro script corre todas
-las celdas sobre una canción, de punta a punta, y guarda el tabroll, la armonía, los ciclos y un resumen con las huellas
-del audio usado. El repositorio incluye las referencias, la documentación, las pruebas automáticas y la presentación. Está
-escrito en Python con \texttt{librosa} \citep{mcfee2015}. El código es público en
+El método está escrito en Python con \texttt{librosa} \citep{mcfee2015}, en un cuaderno de Jupyter que es la fuente de
+verdad del análisis; el capítulo~\ref{cap:herramienta} describe cómo se organiza el código, cómo se corre y qué
+garantiza que los resultados se reproduzcan. El código es público en
 \url{https://github.com/NewForest2005/analisis-computacional-tabroll}.

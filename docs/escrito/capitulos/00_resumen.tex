@@ -1,3 +1,8 @@
+% El resumen y el abstract deben caber en una página cada uno: aquí los párrafos llevan menos aire que en el resto.
+\begingroup
+\setlength{\parskip}{0.4em plus 0.1em}
+\makeatletter\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{}{}{}\makeatother   % sin el espacio sobre el título
+
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
@@ -14,7 +19,7 @@ los acordes de cada compás debajo.
 
 La herramienta se evaluó contra partituras corregidas de oído: la fundamental del acorde acierta en promedio el
 85\,\% en los compases confiables, y el 90\,\% en la canción reservada para una prueba a ciegas; la melodía, más
-difícil de separar entre las capas del looper, acierta el 49\,\%. Las características obtenidas se organizan en cuatro bloques
+difícil de separar entre las capas del looper, alcanza una medida F de 49. Las características obtenidas se organizan en cuatro bloques
 (armonía, escala, cuartos de tono y metro), y cada bloque se compara con corpus de rock, práctica común, jazz y pop, y
 con dos tradiciones modales con microtonos, el radif persa y la música indostánica. La similitud entre canciones y
 corpus se cuantifica mediante distribuciones normalizadas, la divergencia de Jensen-Shannon, percentiles y vecinos
@@ -26,17 +31,16 @@ Los resultados muestran que Angine de Poitrine tiene afinidades parciales con di
 rasgo que no aparece en ninguno. En melodía, dos grados en cuarto de tono concentran entre el 48 y el 82\,\% de los
 cuartos de tono de cada canción, muy por encima del 28--37\,\% del control: son grados fijos de la escala, no adornos, y
 forman dos familias, frigia y dórica; la dórica no aparece en ningún corpus medido. Además, la guitarra y el bajo evitan
-sonar en campos distintos de 24-EDO, como proponía Alois Hába. En metro, los ciclos del looper tienen periodos de 20 y 28
+sonar en campos distintos de 24-EDO, como proponía Alois Hába. En metro, los ciclos del looper de tres canciones tienen periodos de 20 y 28
 corcheas, compases de 5 y de 7 tiempos, como dice la banda. En armonía es rock modal: cuatro de las seis canciones
 encuentran vecinos en el rock, aunque ninguna es típica frente al centro de un corpus (máximo 17.7, cuando una pieza
-típica da 50), y Sarniezz y Fabienk ocupan una zona que ningún corpus ocupa. Con el mismo procedimiento, cinco de las seis canciones tienen al menos un bloque sin vecino, frente al 5.2\,\% de las
+típica da 50), y Sarniezz y Fabienk caen en una zona que ningún corpus ocupa. Con el mismo procedimiento, cinco de las seis canciones tienen al menos un bloque sin vecino, frente al 5.2\,\% de las
 piezas reales de rock ($p < 10^{-5}$); la herramienta, además, supera en armonía a cuatro líneas base, entre ellas decir
 siempre «tónica». La armonía, la microtonalidad melódica, la repetición cíclica y la métrica irregular no convergen en una única
 categoría estilística. En consecuencia, el proyecto propone interpretar la identidad de la banda como una síntesis
 particular de lenguajes musicales existentes, con un rasgo propio: los cuartos de tono como grados fijos de la escala.
 
-\medskip
-\noindent\textbf{Palabras clave:} microtonalidad, 24-EDO, transcripción automática, recuperación de información musical,
+\textbf{Palabras clave:} microtonalidad, 24-EDO, transcripción automática, recuperación de información musical,
 armonía funcional, corpus de estilos, divergencia de Jensen-Shannon, Angine de Poitrine.
 
 \chapter*{Abstract}
@@ -54,7 +58,7 @@ octave and the chord of each bar underneath.
 
 The tool was evaluated against scores corrected by ear: the chord root is correct on average in 85\,\% of the reliable
 bars, and in 90\,\% of the song kept aside for a blind test; the melody, harder to separate from the other looper
-layers, in 49\,\%. The extracted features are organised into four blocks (harmony, scale, quarter tones and
+layers, reaches an F-measure of 49. The extracted features are organised into four blocks (harmony, scale, quarter tones and
 meter), and each block is compared with corpora of rock, common-practice, jazz and pop music, and with two modal
 traditions that use microtones, the Persian radif and Hindustani music. Similarity between songs and corpora is
 quantified with normalised distributions, the Jensen-Shannon divergence, percentiles and statistical neighbours. Primus
@@ -66,15 +70,16 @@ The results show that Angine de Poitrine has partial affinities with different c
 one feature found in none. In melody, two quarter-tone degrees account for 48 to 82\,\% of each song's quarter tones,
 well above the 28--37\,\% of the control: they are fixed scale degrees, not ornaments, and they form two families,
 Phrygian and Dorian; the Dorian one appears in none of the corpora measured. Guitar and bass also avoid sounding in
-different 24-EDO fields, as Alois Hába proposed. In meter, the looper cycles last 20 and 28 eighth notes, bars of 5 and 7
+different 24-EDO fields, as Alois Hába proposed. In meter, the looper cycles of three songs last 20 and 28 eighth notes, bars of 5 and 7
 beats, as the band says. In harmony it is modal rock: four of the six songs find neighbours in rock, although none is
 typical with respect to the centre of a corpus (at most 17.7, where a typical piece scores 50), and Sarniezz and Fabienk
 lie in a region no corpus occupies. Under the same procedure, five of the six songs have at least one block
 with no neighbour, against 5.2\,\% of real rock pieces ($p < 10^{-5}$); the tool also outperforms four harmonic
-baselines, including always answering «tonic». Harmony, melodic microtonality, cyclic repetition and irregular
+baselines, including always answering ``tonic''. Harmony, melodic microtonality, cyclic repetition and irregular
 meter do not converge on a single stylistic category. The project therefore proposes to read the band's identity as a
 particular synthesis of existing musical languages, with a feature of its own: quarter tones as fixed scale degrees.
 
-\medskip
-\noindent\textbf{Keywords:} microtonality, 24-EDO, automatic transcription, music information retrieval, functional
+\textbf{Keywords:} microtonality, 24-EDO, automatic transcription, music information retrieval, functional
 harmony, style corpora, Jensen-Shannon divergence, Angine de Poitrine.
+
+\endgroup

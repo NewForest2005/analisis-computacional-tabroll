@@ -99,7 +99,7 @@ def render(song: Song, path: Optional[str] = None, view: Optional[tuple[float, f
 
         ax.add_collection(LineCollection(segs, colors=[(*to_rgb(GOLD), a) for a in al], linewidths=2.6, zorder=7))
 
-        ax.text(xa + 16, 52, f"{m.beats:g} beats", color="white", fontsize=16, fontweight="bold", va="center", zorder=7)
+        ax.text(xa + 16, 52, f"{m.beats:g} pulsos", color="white", fontsize=16, fontweight="bold", va="center", zorder=7)
 
     # etiquetas de octava (E4, E3...): primer panel visible, debajo de las notas
     if first_panel_x is not None:
