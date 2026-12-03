@@ -1,7 +1,12 @@
 \chapter{Resultados}\label{cap:resultados}
 
-Las cifras de acierto de este capítulo vienen de las corridas de referencia de cada canción, con las pistas de Demucs de
-semilla 0; el apéndice~\ref{ap:reproducibilidad} identifica cada corrida, las versiones del software y las huellas del
+El capítulo presenta primero qué tan bien mide la herramienta (sección~\ref{sec:res-acierto}) y si la medida depende
+del separador (sección~\ref{sec:res-separacion}). Después muestra lo que esas medidas dicen de la banda en armonía,
+melodía, campos de 24-EDO y metro (secciones~\ref{sec:res-armonia} a~\ref{sec:res-metro}), y cierra con la síntesis
+frente a los corpus (sección~\ref{sec:res-sintesis}) y un resumen por canción (sección~\ref{sec:por-cancion}).
+
+Las cifras de acierto de este capítulo vienen de las ejecuciones de referencia de cada canción, con las pistas de Demucs de
+semilla 0; el apéndice~\ref{ap:reproducibilidad} identifica cada ejecución, las versiones del software y las huellas del
 audio.
 
 \section{Qué detecta la herramienta}\label{sec:res-acierto}
@@ -49,13 +54,13 @@ La armonía acierta más que la melodía por diseño, no por casualidad. Cuatro 
 \end{enumerate}
 
 Un experimento aparte lo confirma: al dar más peso a la capa más nueva del looper en la voz aguda (tres valores), la
-melodía cambió (Fabienk de 40.8 a 44.2, Sarniezz de 46.0 a 47.9), pero la fundamental quedó idéntica en las tres corridas
-(82.3 y 72.3); en Mata Zyklek solo cambió con el valor más bajo (apéndice~\ref{ap:experimentos}). Esas corridas son de
+melodía cambió (Fabienk de 40.8 a 44.2, Sarniezz de 46.0 a 47.9), pero la fundamental quedó idéntica en las tres ejecuciones
+(82.3 y 72.3); en Mata Zyklek solo cambió con el valor más bajo (apéndice~\ref{ap:experimentos}). Esas ejecuciones son de
 una versión anterior del cuaderno, así que lo que se cita es la invariancia, no los valores absolutos.
 
 \subsection{La prueba ciega}
 
-Yor Zarad, medida una sola vez sobre la corrida congelada y sin haber abierto antes ninguna salida, confirma la armonía:
+Yor Zarad, medida una sola vez sobre la ejecución congelada y sin haber abierto antes ninguna salida, confirma la armonía:
 la fundamental acierta el 87.8\,\% en 99 compases (90.2\,\% en los confiables), la segunda mejor de las cuatro canciones evaluadas, con el
 mismo centro (Sol) que la partitura; el bajo del acorde acierta el 94.2\,\% y la fundamental con su calidad, el
 43.0\,\%. La melodía principal acierta 36.8 (47.7 sin contar la octava) y el bajo, 68.6. El fallo principal es

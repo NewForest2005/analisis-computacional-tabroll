@@ -1,9 +1,9 @@
 \chapter{La herramienta}\label{cap:herramienta}\solotitulo
 
 Este capítulo describe cómo está construida la herramienta y qué garantiza que sus resultados se puedan reproducir.
-Interesa por dos razones: un análisis computacional solo es verificable si otra persona puede correrlo y obtener lo
+Interesa por dos razones: un análisis computacional solo es verificable si otra persona puede ejecutarlo y obtener lo
 mismo, y varias decisiones de diseño (la semilla, las huellas, la prohibición de leer la partitura) son condiciones para
-que la evaluación del capítulo~\ref{cap:resultados} sea honesta.
+que la evaluación del capítulo~\ref{cap:resultados} no quede sesgada.
 
 \section{Del cuaderno al repositorio}
 
@@ -14,16 +14,16 @@ y reutilizar cada paso por separado, un script lo divide en módulos de Python, 
 siguiente extracción lo detecta y se detiene, en lugar de borrar el cambio. Una prueba automática falla si el cuaderno y
 los módulos no coinciden. Así el cuaderno siempre manda.
 
-\section{Una corrida}
+\section{Una ejecución}
 
-Un script corre todas las celdas del cuaderno sobre una canción, de punta a punta, sin abrir Jupyter, y guarda todo en una
+Un script ejecuta todas las celdas del cuaderno sobre una canción, de punta a punta, sin abrir Jupyter, y guarda todo en una
 carpeta con la fecha, la hora y el nombre de la canción (tabla~\ref{tab:salidas}). Si las pistas de guitarra y bajo no
-existen junto al audio, Demucs las crea \citep{rouard2023}. Los ajustes que se pasen en la línea de comandos solo afectan esa corrida; el
+existen junto al audio, Demucs las crea \citep{rouard2023}. Los ajustes que se pasen en la línea de comandos solo afectan esa ejecución; el
 cuaderno no se modifica.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Lo que guarda cada corrida.}\label{tab:salidas}
+  \caption{Lo que guarda cada ejecución.}\label{tab:salidas}
   \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
     \toprule
     Archivo & Contenido \\
@@ -39,7 +39,7 @@ cuaderno no se modifica.
 \end{table}
 
 \paragraph{La evaluación está separada del análisis.} El módulo de evaluación compara la salida con la referencia
-\emph{después} de la corrida. Ninguna celda del cuaderno lee la partitura ni nombra una canción, salvo la que elige el
+\emph{después} de la ejecución. Ninguna celda del cuaderno lee la partitura ni nombra una canción, salvo la que elige el
 audio; una prueba automática lo verifica. Esto impide que la herramienta se ajuste, sin querer, a las canciones con las que
 se mide.
 
@@ -47,17 +47,17 @@ se mide.
 
 En el campo, muchas evaluaciones usan colecciones privadas y poco descritas, lo que impide repetirlas y juzgar su validez
 \citep{schedl2014}. Aquí cada audio queda identificado por su huella, y el código y las referencias están en el repositorio,
-de modo que cualquiera con las mismas grabaciones puede repetir las corridas.
+de modo que cualquiera con las mismas grabaciones puede repetir las ejecuciones.
 
-\paragraph{Corridas congeladas.} Las cifras de acierto del trabajo vienen de corridas de referencia que no se vuelven a
+\paragraph{Ejecuciones congeladas.} Las cifras de acierto del trabajo vienen de ejecuciones de referencia que no se vuelven a
 ejecutar; el apéndice~\ref{ap:reproducibilidad} identifica cada una, con la versión del cuaderno y las huellas del audio. Las mismas pistas dan las mismas notas: entre 8 y 12
-corridas de cada canción, con distintas versiones del cuaderno, dieron la misma medida F y la misma tabla por compás. El 30 de noviembre y otra vez el 3 de diciembre, después de cambiar solo las
-figuras, las seis canciones del álbum se volvieron a correr con las mismas pistas y dieron la misma armonía por
+ejecuciones de cada canción, con distintas versiones del cuaderno, dieron la misma medida F y la misma tabla por compás. El 30 de noviembre y otra vez el 3 de diciembre, después de cambiar solo las
+figuras, las seis canciones del álbum se volvieron a ejecutar con las mismas pistas y dieron la misma armonía por
 compás y las mismas notas, nota por nota.
 
 \paragraph{Semilla y huellas.} Demucs desplaza el audio entre 0 y 0.5~s antes de separar, al azar, y eso cambiaba el
-resultado (57.2 frente a 61.6 en Mata Zyklek). La semilla quedó fija en 0, y cada corrida guarda la huella SHA-256 \citep{nist2015} de la mezcla y de
-las dos pistas. Dos corridas con las mismas huellas usaron exactamente el mismo audio.
+resultado (57.2 frente a 61.6 en Mata Zyklek). La semilla quedó fija en 0, y cada ejecución guarda la huella SHA-256 \citep{nist2015} de la mezcla y de
+las dos pistas. Dos ejecuciones con las mismas huellas usaron exactamente el mismo audio.
 
 \paragraph{El separador alternativo.} Para BS-RoFormer, que no publica autor ni licencia de sus pesos, se fijó todo lo que
 puede cambiar el resultado (tabla~\ref{tab:roformer}). Dos separaciones del mismo fragmento salieron idénticas bit a bit.
