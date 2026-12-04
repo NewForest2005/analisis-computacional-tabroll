@@ -60,6 +60,8 @@ def main() -> None:
     ap.add_argument("--salida", default="outputs/comparar_repertorio")
     ap.add_argument("--escrito", action="store_true",
                     help="figura traspuesta para el escrito (temas comparados en filas, canciones de la banda en columnas)")
+    ap.add_argument("--barra", action="store_true",
+                    help="en el escrito, añade debajo la barra de color de la distancia (una vez por par de figuras)")
     a = ap.parse_args()
 
     # sin el nombre del grupo delante (King Gizzard, King Crimson, Gentle Giant…)
@@ -185,8 +187,10 @@ def dibujar_escrito(a, R, filas, escala, corto) -> None:
     ax.axvline(nb - 0.5, color=fondo, lw=6)
     if a.control:
         ax.axhline(nr - 0.5, color=fondo, lw=6)
-    columnas = [f"{corto(b)} ({' '.join(R[b]['top'])})" for b in a.banda] * 2
-    ax.set_xticks(range(2 * nb), columnas, rotation=50, ha="left", rotation_mode="anchor", fontsize=8.5, color=tinta)
+    # nombres en vertical, en dos renglones (canción y sus dos grados en cuarto de tono), centrados sobre su columna
+    columnas = [f"{corto(b)}\n({' '.join(R[b]['top'])})" for b in a.banda] * 2
+    ax.set_xticks(range(2 * nb), columnas, rotation=90, ha="center", va="bottom", fontsize=8.5, color=tinta,
+                  linespacing=1.15)
     filas_y = [f"{corto(c)} ({' '.join(R[c]['top'])})" for c in a.repertorio] + \
               [f"Primus: {corto(c)} ({' '.join(R[c]['top'])})" for c in a.control]
     ax.set_yticks(range(no), filas_y, fontsize=8.5, color=tinta)
@@ -196,7 +200,18 @@ def dibujar_escrito(a, R, filas, escala, corto) -> None:
         s.set_visible(False)
     for x, titulo in (((nb - 1) / 2, "Solo cuartos de tono"), (nb + (nb - 1) / 2, "Armonía, ¼ de tono y metro")):
         ax.text(x, no - 0.5 + 0.35, titulo, ha="center", va="top", fontsize=9.5, color=gris, fontweight="bold")
-    fig.tight_layout()
+    if a.barra:                                      # escala de color: de 0 (iguales, azul oscuro) a 0.8 o más (claro)
+        from matplotlib.cm import ScalarMappable
+        from matplotlib.colors import Normalize
+        fig.tight_layout()
+        p = ax.get_position()
+        H = fig.get_figheight()                      # bajo los títulos de los dos bloques, a 0.75 in del cuadro
+        cax = fig.add_axes([p.x0 + p.width * 0.3, p.y0 - 0.8 / H, p.width * 0.4, 0.13 / H])
+        cb = fig.colorbar(ScalarMappable(norm=Normalize(0, 0.8), cmap=cmap), cax=cax, orientation="horizontal")
+        cb.set_ticks([0, 0.2, 0.4, 0.6, 0.8], labels=["0", "0.2", "0.4", "0.6", "0.8"])   # solo las marcas: la lectura va en la leyenda
+        cb.ax.tick_params(labelsize=9, colors=tinta, length=3, width=0.6)
+        cb.outline.set_linewidth(0.4)
+    fig.tight_layout() if not a.barra else None
     fig.savefig(a.salida + ".png", dpi=200, facecolor=fondo, bbox_inches="tight", pad_inches=0.1)
     plt.close(fig)
 
