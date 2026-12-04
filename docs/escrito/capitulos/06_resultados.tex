@@ -24,7 +24,7 @@ intervino en el ajuste de la herramienta. La melodía principal, en cambio, obti
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{acierto_herramienta.png}
-  \caption[Acierto de la herramienta por canción, contra la referencia corregida de oído.]{Acierto de la herramienta por canción, contra la referencia corregida de oído. Gris: melodía principal; verde claro: bajo; verde oscuro: fundamental del acorde; amarillo: fundamental en compases confiables, cuya media (línea punteada) es del 85\,\%.}\label{fig:acierto}
+  \caption[Acierto de la herramienta por canción, contra la referencia corregida de oído.]{Acierto de la herramienta por canción, contra la referencia corregida de oído. Diagrama de barras horizontales, cuatro por canción. Gris: melodía principal; verde claro: bajo; verde oscuro: fundamental del acorde; amarillo: fundamental en compases confiables, cuya media (línea punteada) es del 85\,\%.}\label{fig:acierto}
 \end{figure}
 
 \begin{table}[ht]
@@ -153,6 +153,14 @@ las plantillas de croma, la ventaja asciende a 37.4 puntos (de 27.6 a 47.3), y f
 puntos. Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
 error.
 
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
+  \caption[Una repetición del riff de Fabienk en las tres fuentes.]{Una repetición del riff de Fabienk en las tres fuentes. Cada panel es un \emph{piano roll}. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
+  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
+  Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
+\end{figure}
+
 Las líneas base fallan precisamente en los aspectos en que reside la aportación de la herramienta. El croma en doce
 notas no puede nombrar una fundamental en cuarto de tono, y la nota más intensa del bajo resulta insuficiente cuando la
 fundamental la aporta la guitarra o cuando el bajo suena desafinado, como en Sarniezz, cuyo Mi suena un cuarto de tono
@@ -165,14 +173,6 @@ Una segunda validación procede de una transcripción externa, realizada por ter
 en Hooktheory. La sección disponible corresponde a un riff de 14 tiempos en Mi dórico, a 127 BPM, con el acorde de
 \fl III (Sol) como el más frecuente \citep{hooktheoryfabienk}. En la grabación oficial, ese riff entra en el minuto 2:51
 con el bajo solo, continúa bajo la melodía «Sébastien» y, desde el minuto 3:30, lo dobla la guitarra 2.
-
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
-  \caption[Una repetición del riff de Fabienk en las tres fuentes.]{Una repetición del riff de Fabienk en las tres fuentes. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
-  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
-  Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
-\end{figure}
 
 Para la comparación, cada nota de Hooktheory se leyó en la captura de la sección y, en cada repetición del riff, se
 buscó, en la misma posición y con un margen de $\pm\tfrac14$ de tiempo, la nota correspondiente de la referencia
@@ -264,7 +264,7 @@ canción. La matriz con las 36 canciones medidas, incluidos los repertorios de c
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1a_armonia_matriz_verosimilitud.png}
-  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Percentil: 50 corresponde a una pieza típica, y 0, a una canción más alejada del centro que todas las piezas del corpus. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
+  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Mapa de calor: cada celda es un percentil, donde 50 corresponde a una pieza típica, y 0, a una canción más alejada del centro que todas las piezas del corpus. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
   \label{fig:matriz}
 \end{figure}
 
@@ -296,7 +296,7 @@ mismo punto que «Flying Microtonal Banana» de King Gizzard.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1b_armonia_mapa_fundamentales.png}
-  \caption[Mapa de fundamentales.]{Mapa de fundamentales. Puntos del fondo: rock (azul, RS~200, 400 análisis), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
+  \caption[Mapa de fundamentales.]{Mapa de fundamentales, en un diagrama de dispersión. Puntos del fondo: rock (azul, RS~200, 400 análisis), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Estrellas: la banda; rombos: Primus. Puntos cercanos tienen repartos de fundamentales parecidos; los ejes son componentes principales (entre paréntesis, los grados que más pesan).}\label{fig:mapa}
 \end{figure}
 
 \begin{table}[ht]
@@ -336,7 +336,7 @@ entre I y \fl II+, fuera de la tabla de progresiones de Piston.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{2a_melodia_uso_cuartos_de_tono.png}
-  \caption[Cuartos de tono en la melodía (\% del tiempo).]{Cuartos de tono en la melodía (\% del tiempo). Tono oscuro: uso como grado sostenido; tono claro: uso como inflexión. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
+  \caption[Cuartos de tono en la melodía (\% del tiempo).]{Cuartos de tono en la melodía (\% del tiempo). Barras horizontales apiladas; tono oscuro: uso como grado sostenido; tono claro: uso como inflexión. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
 \end{figure}
 
 \begin{table}[ht]
@@ -381,7 +381,7 @@ agrupan en dos familias:
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{2b_melodia_circulo_24edo.png}
-  \caption[Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción.]{Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción. Anillo amarillo: campo regular; anillo azul: campo de cuarto de tono. Área del punto: tiempo melódico en el grado (clave de 5, 15 y 30\,\% en la figura); líneas grises: pasos dentro de un campo; azules: pasos entre campos.}\label{fig:circulo}
+  \caption[Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción.]{Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción, en diagramas circulares. Anillo amarillo: campo regular; anillo azul: campo de cuarto de tono. Área del punto: tiempo melódico en el grado (clave de 5, 15 y 30\,\% en la figura); líneas grises: pasos dentro de un campo; azules: pasos entre campos.}\label{fig:circulo}
 \end{figure}
 
 La comparación de esas familias con los corpus (\textbf{Tabla~\ref{tab:familias}}) muestra que la familia frigia no es
@@ -470,7 +470,7 @@ Fabienk, además, los cuartos de tono coinciden con el pulso con menor frecuenci
   \centering
   \includegraphics[width=\textwidth]{g_campos_tiempo.png}
   \caption[Cuartos de tono y mezcla de campos a lo largo de cada canción.]{Cuartos de tono y mezcla de campos a lo largo
-  de cada canción. En cada bloque, la franja inferior indica el porcentaje de cada compás en cuarto de tono, de blanco
+  de cada canción. Cada bloque combina un diagrama de barras con una franja de color: la franja inferior indica el porcentaje de cada compás en cuarto de tono, de blanco
   (0\,\%) a azul oscuro (60\,\% o más), según la barra de color; las barras superiores, el porcentaje del compás en que
   guitarra y bajo suenan en campos distintos (eje vertical, de 0 a 50\,\% o más). Eje horizontal: tiempo en minutos.}\label{fig:campos-tiempo}
 \end{figure}
@@ -533,11 +533,8 @@ compás de 4, con picos en 32 corcheas. Los ciclos de la banda son, además, muc
 \begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{g_campos_resumen.png}
-  \caption[Tres pruebas de separación de campos, una canción por fila.]{Tres pruebas de separación de campos, una
-  canción por fila. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre notas
-  que ya están en cuarto de tono (\%); derecha: diferencia, en puntos, entre los cuartos de tono y las notas regulares
-  que caen en el pulso, con una línea vertical en 0, donde ambas proporciones se igualan. En cada panel, la franja verde
-  abarca el rango de Primus, el control. Azul: la banda; naranja: repertorios comparados; verde: Primus. Círculo vacío:
+  \caption[Tres pruebas de separación de campos, una canción por fila.]{Tres pruebas de separación de campos, una canción por fila, en un diagrama de puntos. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre notas
+  que ya están en cuarto de tono (\%); derecha: diferencia, en puntos, entre los cuartos de tono y las notas regulares que caen en el pulso (línea vertical en 0: igualdad). Franja verde: rango de Primus, el control. Azul: la banda; naranja: repertorios comparados; verde: Primus. Círculo vacío:
   no significativo ($p \ge 0.003$).}\label{fig:campos-resumen}
 \end{figure}
 
@@ -551,7 +548,7 @@ compás de 83 de sus 113 compases; dado que Angor carece de referencia de oído,
   \centering
   \includegraphics[width=0.75\textwidth]{3a_sintesis_ciclos_metricos.png}
   \caption[Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas.]{Repetición $R(\ell)$ en
-  Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. Un pico alto y aislado indica un ciclo largo y estable: 20
+  Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. En este diagrama de barras, un pico alto y aislado indica un ciclo largo y estable: 20
   corcheas en Mata Zyklek y 28 en Fabienk.}
   \label{fig:ciclos}
 \end{figure}
@@ -559,7 +556,7 @@ compás de 83 de sus 113 compases; dado que Angor carece de referencia de oído,
 \begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{g_ciclos_metricos.png}
-  \caption[Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1).]{Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant. Las cifras sobre las barras son los mejores periodos.}\label{fig:ciclos-todos}
+  \caption[Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1).]{Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1). Un diagrama de barras por canción; color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant. Las cifras sobre las barras son los mejores periodos.}\label{fig:ciclos-todos}
 \end{figure}
 
 La figura~\ref{fig:ciclos-todos} extiende la figura~\ref{fig:ciclos} a las 36 canciones. Las de la banda presentan
@@ -570,7 +567,7 @@ Primus y las de los repertorios de rock progresivo, en cambio, presentan picos m
   \centering
   \includegraphics[width=0.7\textwidth]{g_radar_ritmico.png}
   \caption[Perfil rítmico por grupo (mediana de sus canciones, de 0 a 100).]{Perfil rítmico por grupo (mediana de sus
-  canciones, de 0 a 100). Cada punto marca el valor mediano de un rasgo en un grupo, y la línea que une los puntos del
+  canciones, de 0 a 100). Diagrama de radar: cada punto marca el valor mediano de un rasgo en un grupo, y la línea que une los puntos del
   mismo color delimita su perfil: cuanto más lejos del centro, más presente el rasgo. Verde azulado: la banda (5
   canciones); azul: Fabienk, aparte; naranja: Primus; amarillo: King Gizzard; rosa: Zappa; violeta: King Crimson; verde:
   Gentle Giant.}\label{fig:radar-ritmico}
@@ -588,16 +585,6 @@ compases cuyo número de pulsos difiere del anterior; y el compás de 4, el porc
 pulsos. El \emph{ostinato} mide la proporción del tiempo que transcurre dentro de ciclos repetidos, y los ciclos de largo
 desigual, cuántos ciclos de duración distinta suenan simultáneamente (uno equivale a 0, y tres o más, a 100).
 
-\begin{figure}[tp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{bucle_compas.png}
-  \caption[Fase del riff al inicio de cada compás.]{Fase del riff al inicio de cada compás; cada punto representa un
-  compás (eje horizontal: minuto; eje vertical: fase, como fracción del bucle). Una fase fija indica que compás y bucle
-  coinciden; una progresión en escalera, que tienen duraciones distintas; un salto aislado, que el riff vuelve a entrar
-  tras un silencio. Color: número de pulsos del compás. El último panel corresponde a «Doom City», de King Gizzard;
-  «Flying Microtonal Banana» se omite porque no tiene ningún compás con fase definida.}\label{fig:bucle}
-\end{figure}
-
 Los tres rasgos restantes describen la textura y la regularidad del pulso. Las capas cuentan las entradas de nuevos
 patrones de ciclo por minuto, de modo que cuatro entradas por minuto equivalen a 100; la síncopa es el porcentaje de
 ataques de la voz aguda en posición débil que se prolongan sobre la siguiente posición fuerte sin un nuevo ataque en
@@ -610,6 +597,16 @@ bucle cae su primer tiempo, esto es, la rotación de la plantilla del bucle que 
 se denomina \emph{fase}. Si la duración del compás es igual a la del bucle o la divide, la fase permanece fija; en caso
 contrario, avanza en escalera, compás a compás, y un salto aislado tras un silencio indica que el riff volvió a entrar
 por otro punto (\textbf{Figura~\ref{fig:bucle}}).
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{bucle_compas.png}
+  \caption[Fase del riff al inicio de cada compás.]{Fase del riff al inicio de cada compás, en diagramas de dispersión; cada punto representa un
+  compás (eje horizontal: minuto; eje vertical: fase, como fracción del bucle). Una fase fija indica que compás y bucle
+  coinciden; una progresión en escalera, que tienen duraciones distintas; un salto aislado, que el riff vuelve a entrar
+  tras un silencio. Color: número de pulsos del compás. El último panel corresponde a «Doom City», de King Gizzard;
+  «Flying Microtonal Banana» se omite porque no tiene ningún compás con fase definida.}\label{fig:bucle}
+\end{figure}
 
 \begin{table}[ht]
   \centering\small
@@ -652,7 +649,7 @@ del tiempo sobre I y 6\,\% sobre V), reparto entre tónica y dominante presente 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g_clasificacion_detalle.png}
-  \caption[Clasificación del álbum por corpus.]{Clasificación del álbum por corpus. Color: percentil medio de tipicidad, de blanco (atípica) a azul oscuro (muy típica). En cada casilla, la media y el percentil de cada bloque (A armonía, E escala, \cuarto{} cuartos de tono, M metro). Asterisco y rayado: corpus de menos de 100 piezas, fuera del veredicto.}\label{fig:clasificacion}
+  \caption[Clasificación del álbum por corpus.]{Clasificación del álbum por corpus, en un mapa de calor. Color: percentil medio de tipicidad, de blanco (atípica) a azul oscuro (muy típica). En cada casilla, la media y el percentil de cada bloque (A armonía, E escala, \cuarto{} cuartos de tono, M metro). Asterisco y rayado: corpus de menos de 100 piezas, fuera del veredicto.}\label{fig:clasificacion}
 \end{figure}
 
 Las mismas medidas para las 36 canciones, bloque por bloque, se presentan en el apéndice
@@ -666,7 +663,7 @@ veredicto de cada canción.
   \centering
   \includegraphics[width=0.85\textwidth]{3c_sintesis_corpus_por_bloque.png}
   \caption[Corpus más cercano en cada bloque, en número de canciones.]{Corpus más cercano en cada bloque, en número de
-  canciones. Azul: radif (7 bloques); naranja: rock (8); gris: sin vecino, es decir, ningún corpus alcanza el percentil 5
+  canciones. Diagrama de barras horizontales apiladas. Azul: radif (7 bloques); naranja: rock (8); gris: sin vecino, es decir, ningún corpus alcanza el percentil 5
   (9).}
   \label{fig:ganadores}
 \end{figure}
