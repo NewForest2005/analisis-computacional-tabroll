@@ -55,8 +55,11 @@
 % Aire entre filas de las tablas. Las de texto (tabularx, longtable), cuyas celdas son párrafos de varias líneas,
 % llevan más, para que cada fila se distinga de la siguiente.
 \renewcommand{\arraystretch}{1.25}
-\AtBeginEnvironment{tabularx}{\renewcommand{\arraystretch}{1.55}}
+\newcommand{\estiramientox}{1.55}   % una tabla de cifras puede reducirlo dentro de su entorno table
+\AtBeginEnvironment{tabularx}{\renewcommand{\arraystretch}{\estiramientox}}
 \AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.45}}
+% Encabezado de columna centrado en horizontal y en vertical, de una o de varias líneas.
+\newcommand{\encab}[1]{\multicolumn{1}{c}{{\renewcommand{\arraystretch}{1}\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}}}
 \setlist{itemsep=2pt,topsep=4pt}
 \captionsetup{font=small,labelfont=bf}
 % Párrafos sin sangría, separados por un poco de aire. El margen elástico (plus/minus) deja que LaTeX ajuste
@@ -99,11 +102,15 @@
 \newtheorem{corolario}[definicion]{Corolario}
 \newtheorem{ejemplo}[definicion]{Ejemplo}
 % Definiciones y proposiciones en un recuadro fino, como en la plantilla; los ejemplos y las demostraciones, sin recuadro.
-\tcbset{recuadro/.style={enhanced jigsaw, breakable, sharp corners, colback=white, colframe=black!80, boxrule=0.5pt,
+% Los recuadros no se parten entre dos páginas: si no caben, pasan enteros a la siguiente.
+\tcbset{recuadro/.style={enhanced, sharp corners, colback=white, colframe=black!80, boxrule=0.5pt,
   left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=12pt, after skip=12pt}}
 \tcolorboxenvironment{definicion}{recuadro}
 \tcolorboxenvironment{proposicion}{recuadro}
 \tcolorboxenvironment{corolario}{recuadro}
+% Ejemplos y demostraciones, sin recuadro pero también indivisibles.
+\tcolorboxenvironment{ejemplo}{blank, before skip=8pt, after skip=8pt}
+\tcolorboxenvironment{proof}{blank, before skip=6pt, after skip=8pt}
 
 % Títulos de capítulo como en la plantilla: sin la palabra «Capítulo», con el número separado por una barra.
 \newcommand{\barra}{\rule[-0.22em]{1.6pt}{1.15em}}

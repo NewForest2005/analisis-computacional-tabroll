@@ -192,7 +192,7 @@ def _mapa_clasificacion(arriba, M, nb, corpora, filas, pred, info: dict | None =
     from matplotlib.patches import Rectangle
     info = info or {}
     chico = [info.get(c, {}).get("piezas", minimo) < minimo for c in corpora]
-    L = 1.0 if rotulo else 1.3
+    L = 1.0 if rotulo else (1.12 if ESCRITO else 1.3)   # en el escrito, toda la letra algo menor
     ax = arriba.subplots()
     cmap = LinearSegmentedColormap.from_list("seq", SEQ)
     imagen = ax.imshow(np.nan_to_num(M, nan=0), cmap=cmap, vmin=0, vmax=100, aspect="auto", interpolation="nearest")   # el percentil va de 0 a 100
@@ -235,7 +235,11 @@ def _mapa_clasificacion(arriba, M, nb, corpora, filas, pred, info: dict | None =
                         f"* Corpus con menos de {minimo} piezas: rayados, no cuentan para el veredicto (en uno chico casi todo parece típico)",
                         fontsize=8.5, color=GRIS, labelpad=5)
     ax.xaxis.tick_top()
-    ax.tick_params(length=0)
+    # en el escrito, los nombres de las filas y de las columnas se apartan de la tabla
+    ax.tick_params(length=0, pad=10 if ESCRITO and not rotulo else 4)
+    if ESCRITO and not rotulo:
+        for etiqueta in ax.get_xticklabels():
+            etiqueta.set_linespacing(1.25)
     for s in ax.spines.values():
         s.set_visible(False)
 
@@ -259,11 +263,12 @@ def _barras_clasificacion(abajo, bl, cuenta, filas, u, resumen, sin_v, titulo: b
             if n:
                 ax2.barh(i, n, left=x, color=color[c], height=0.6, edgecolor=FONDO, linewidth=2)
                 x += n
-    ax2.set_yticks(range(len(bl)), [titulo_b.get(b, b) for b in bl], fontsize=9 * L, color=TINTA,
+    m = 0.5 if ESCRITO and not leyenda else 1.0        # escrito: marcas de los dos ejes a la mitad del tamaño
+    ax2.set_yticks(range(len(bl)), [titulo_b.get(b, b) for b in bl], fontsize=9 * L * m, color=TINTA,
                    fontweight="bold" if L > 1 else "normal")
     ax2.set_xlim(0, len(filas))
-    ax2.tick_params(axis="x", labelsize=8 * L)
-    ax2.set_xlabel("Canciones del disco", fontsize=9.5 * L, color=GRIS, labelpad=4 * L)
+    ax2.tick_params(axis="x", labelsize=8 * L * m)
+    ax2.set_xlabel("Canciones del disco", fontsize=9.5 * L * (0.55 if m < 1 else 1), color=GRIS, labelpad=4 * L)
     ax2.set_title(f"Percentil ≥ {u:g}: {resumen}; sin vecino: {sin_v}", fontsize=9 * L, color=GRIS, pad=6 * L)
     ax2.invert_yaxis()
     n_c = {c: sum(cuenta[b][c] for b in bl) for c in todos}
@@ -365,7 +370,7 @@ def angulo(d: int) -> float:
 
 def dibujar_circulo(ax, alt: np.ndarray, tr: np.ndarray, titulo: str, grande: bool, letra: float = 1.0,
                     tam_grado: float | None = None, tam_titulo: float | None = None, escala: float = 1.0,
-                    una_linea: bool = False, lim: float = 1.3) -> None:
+                    una_linea: bool = False, lim: float = 1.3, grosor: float = 1.0) -> None:
     from matplotlib.patches import Circle
     ax.set_aspect("equal")
     ax.axis("off")
@@ -383,14 +388,17 @@ def dibujar_circulo(ax, alt: np.ndarray, tr: np.ndarray, titulo: str, grande: bo
                 continue
             cruza = (a % 2) != (b % 2)
             (x0, y0), (x1, y1) = pos[a], pos[b]
-            ax.plot([x0, x1], [y0, y1], color=CAMPO_Q if cruza else MUTED, lw=0.6 + 3 * tr[a, b] / mx, alpha=0.55, zorder=1)
+            ax.plot([x0, x1], [y0, y1], color=CAMPO_Q if cruza else MUTED, lw=(0.6 + 3 * tr[a, b] / mx) * grosor, alpha=0.55,
+                    zorder=1)
     esc = (2600 if grande else 1440) * escala
     for d in range(24):
         x, y = pos[d]
         ax.scatter([x], [y], s=12 * escala + esc * p[d], color=CAMPO_Q if d % 2 else CAMPO_REG, edgecolor=FONDO, linewidth=1.2, zorder=3,
                    alpha=0.95 if p[d] > 0.005 else 0.25)
         f = 1.17 if d % 2 == 0 else 0.80
-        ax.text(x * f, y * f, grado24(d), ha="center", va="center", fontsize=tam_grado or (10 if grande else 8.6) * letra,
+        # los grados del anillo interno, algo menores: el anillo es más corto y sus doce rótulos no deben tocarse
+        ax.text(x * f, y * f, grado24(d), ha="center", va="center",
+                fontsize=(tam_grado or (10 if grande else 8.6) * letra) * (0.86 if d % 2 else 1),
                 color=TINTA if p[d] >= 0.02 else MUTED, fontweight="bold" if p[d] >= 0.08 else "normal")
     cuartos = 100 * p[1::2].sum()
     ax.set_title(f"{titulo}{' · ' if una_linea else '\n'}¼ de tono {cuartos:.0f} %", fontsize=tam_titulo or (10.5 if grande else 8.5) * letra, color=TINTA,
@@ -412,16 +420,18 @@ def fig_circulo(runs: list[Path], salida: str, diapositiva: bool = False) -> Non
     if diapositiva and ESCRITO:
         # Escrito (16 cm de ancho): el álbum a la izquierda y las seis canciones en dos filas de tres, con el nombre y
         # el porcentaje en dos líneas, y debajo del álbum la clave del área de los puntos.
-        fig = plt.figure(figsize=(11, 6.2), facecolor=FONDO)
-        gs = fig.add_gridspec(2, 4, width_ratios=[4.2, 2.6, 2.6, 2.6], wspace=0.08, hspace=0.32,
-                              left=0.005, right=0.995, top=0.93, bottom=0.02)
+        # Los círculos de las canciones ocupan casi todo su recuadro, para que se lean los grados del anillo interno,
+        # y las líneas de los pasos son finas.
+        fig = plt.figure(figsize=(11, 7.6), facecolor=FONDO)
+        gs = fig.add_gridspec(2, 4, width_ratios=[3.3, 2.9, 2.9, 2.9], wspace=0.06, hspace=0.26,
+                              left=0.005, right=0.995, top=0.935, bottom=0.02)
         dibujar_circulo(fig.add_subplot(gs[:, 0]), alt_tot, tr_tot, "Vol. II completo\n(media de las canciones)", True,
-                        tam_grado=10, tam_titulo=10, escala=0.9)
+                        tam_grado=7.5, tam_titulo=10, escala=0.75, lim=1.3, grosor=0.6)
         for i, (n, a, t) in enumerate(datos[:6]):
             dibujar_circulo(fig.add_subplot(gs[i // 3, 1 + i % 3]), a, t, n, False, tam_grado=7, tam_titulo=9,
-                            escala=0.8, lim=1.3)
-        esc = 2600 * 0.9
-        h = [plt.scatter([], [], s=12 * 0.9 + esc * q, color=CAMPO_REG, edgecolor=FONDO, label=f"{100 * q:g} %")
+                            escala=0.8, lim=1.2, grosor=0.5)
+        esc = 2600 * 0.75
+        h = [plt.scatter([], [], s=12 * 0.75 + esc * q, color=CAMPO_REG, edgecolor=FONDO, label=f"{100 * q:g} %")
              for q in (0.05, 0.15, 0.30)]
         fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False, fontsize=8,
                    title="Área del punto: tiempo en el grado", title_fontsize=8, columnspacing=2.4,
@@ -496,6 +506,9 @@ def fig_campos_tiempo(compases: list[dict], salida: str) -> None:
     if not canciones:
         return
     cmap = LinearSegmentedColormap.from_list("seq", SEQ)
+    if ESCRITO:
+        _campos_tiempo_escrito(por, canciones, cmap, salida)
+        return
     fig, ejes = plt.subplots(len(canciones), 1, figsize=(12, 0.95 * len(canciones) + 1.3), sharex=True, facecolor=FONDO, squeeze=False)
     for ax, n in zip(ejes[:, 0], canciones):
         estilo(ax)
@@ -532,6 +545,68 @@ def fig_campos_tiempo(compases: list[dict], salida: str) -> None:
     guardar(fig, salida + "_d_campos_tiempo.png")
 
 
+def _campos_tiempo_escrito(por: dict, canciones: list[str], cmap, salida: str) -> None:
+    """Versión del escrito: cada canción en su propio bloque, separado de los demás, con el nombre encima, la mezcla
+    de campos en barras con su eje vertical (0 a 50 %), la franja de color debajo y el eje horizontal en minutos con
+    sus marcas. La barra de color de la franja va una sola vez, debajo de todas las canciones."""
+    import matplotlib.pyplot as plt
+    from matplotlib.cm import ScalarMappable
+    n = len(canciones)
+    fin = max(float(c["fin_s"]) for v in por.values() for c in v) / 60
+    fig = plt.figure(figsize=(11, 2.3 * n + 1.2), facecolor=FONDO)
+    alturas = []
+    for _ in canciones:
+        alturas += [1.0, 0.5, 1.35]                     # barras de mezcla, franja de color, aire hasta la siguiente
+    alturas[-1] = 1.05                                  # rótulo del eje horizontal y aire antes de la barra de color
+    alturas += [0.16]                                   # barra de color
+    gs = fig.add_gridspec(len(alturas), 1, height_ratios=alturas, hspace=0.0, left=0.085, right=0.985, top=0.975,
+                          bottom=0.065)
+    for k, nombre_c in enumerate(canciones):
+        ax_m = fig.add_subplot(gs[3 * k, 0])
+        ax_f = fig.add_subplot(gs[3 * k + 1, 0], sharex=ax_m)
+        for c in por[nombre_c]:
+            t0, t1 = float(c["inicio_s"]) / 60, float(c["fin_s"]) / 60
+            q = float(c["cuartos"] or 0)
+            ax_f.add_patch(plt.Rectangle((t0, 0), t1 - t0, 1, color=cmap(min(q / 0.6, 1)), lw=0))
+            if c["mezcla"] not in ("", None):
+                ax_m.add_patch(plt.Rectangle((t0, 0), t1 - t0, min(100 * float(c["mezcla"]), 50), color=TINTA, lw=0,
+                                             alpha=0.75))
+        ax_m.set_xlim(0, fin)
+        ax_m.set_ylim(0, 52)
+        ax_m.set_yticks([0, 25, 50], ["0", "25", "50"])
+        ax_m.set_ylabel("Mezcla (%)", fontsize=6.5, color=GRIS, labelpad=6)
+        ax_m.set_title(nombre_c, loc="left", fontsize=8.5, color=TINTA, pad=12)
+        ax_m.grid(axis="y", color=REJILLA, lw=0.6)
+        ax_m.set_axisbelow(True)
+        ax_m.tick_params(axis="x", labelbottom=False, length=0)
+        ax_m.tick_params(axis="y", labelsize=7, colors=GRIS, length=2.5, width=0.6)
+        ax_f.set_ylim(0, 1)
+        ax_f.set_yticks([])
+        ax_f.set_xticks(range(0, int(fin) + 1))
+        ax_f.tick_params(axis="x", labelsize=7, colors=GRIS, length=2.5, width=0.6, pad=3)
+        for ax in (ax_m, ax_f):
+            ax.set_facecolor(FONDO)
+            for s in ("top", "right"):
+                ax.spines[s].set_visible(False)
+            for s in ("left", "bottom"):
+                ax.spines[s].set_color(MUTED)
+                ax.spines[s].set_linewidth(0.6)
+        ax_m.spines["bottom"].set_visible(False)
+        if k == n - 1:
+            ax_f.set_xlabel("Tiempo (minutos)", fontsize=7, color=GRIS, labelpad=6)
+    sm = ScalarMappable(cmap=cmap)
+    sm.set_clim(0, 60)
+    cax = fig.add_subplot(gs[-1, 0])
+    pos = cax.get_position()
+    cax.set_position([pos.x0 + pos.width * 0.25, pos.y0, pos.width * 0.5, pos.height])
+    cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
+    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "60 % o más"])
+    cb.set_label("Franja de color: % del compás en cuarto de tono", fontsize=8, color=GRIS, labelpad=5)
+    cb.ax.tick_params(labelsize=7, colors=GRIS)
+    cb.outline.set_linewidth(0.5)
+    guardar(fig, salida + "_d_campos_tiempo.png")
+
+
 # ---------------------------------------------------------------- (e) resumen de las pruebas de campos
 def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
     import matplotlib.pyplot as plt
@@ -545,7 +620,8 @@ def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
                ("paso_cuarto", "Pasos de ¼ de tono entre los que tocan un ¼ (%)", None),
                ("dif", "¼ en el pulso − regulares en el pulso (puntos)", "p_pulso")]
     grupos = [("banda", "Vol. II"), ("comparar", "King Gizzard"), ("control", "Primus")]
-    alto = max(4.6, 1.9 + 0.2 * len(filas))                 # una fila de letra por canción, sin montarse
+    # una fila de letra por canción, sin montarse; en el escrito, con más aire entre filas
+    alto = max(4.6, 1.9 + (0.37 if ESCRITO else 0.2) * len(filas))
     fig, ejes = plt.subplots(1, 3, figsize=(13, alto), facecolor=FONDO, sharey=ESCRITO)
     for i_ax, (ax, (k, titulo, pk)) in enumerate(zip(ejes, paneles)):
         estilo(ax, grid_x=True)
@@ -568,9 +644,11 @@ def fig_campos_resumen(filas: list[dict], salida: str, alfa: float) -> None:
                 y += 1
             y += 0.8
         ax.set_yticks([t for t, _ in ticks], [n for _, n in ticks], fontsize=7.5, color=TINTA)
+        if ESCRITO:                                  # sin franjas vacías arriba y abajo de las filas
+            ax.set_ylim(y - 1.8 + 0.7, -0.7)         # la última fila es y - 1.8; la primera, 0 (arriba)
         if ESCRITO and i_ax:                         # los nombres, solo en el primer panel
             ax.tick_params(axis="y", labelleft=False)
-        if not ESCRITO or not i_ax:
+        if not ESCRITO:
             ax.invert_yaxis()
         corto = {"reduccion": "Mezcla evitada (%)", "paso_cuarto": "Pasos de ¼ entre ¼ (%)", "dif": "¼ − regulares (puntos)"}
         ax.set_title(corto[k] if ESCRITO else titulo, loc="left", fontsize=9.5, color=TINTA)
@@ -605,7 +683,7 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
     col_pulsos = {3: "#1baf7a", 4: "#2a78d6", 5: "#e87ba4", 6: "#eda100", 7: "#eb6834", 8: "#6250d6"}
     nc = 2
     nr = (len(canciones) + 1) // 2
-    fig, ejes = plt.subplots(nr, nc, figsize=(13.5, 2.7 * nr if ESCRITO else 3.6 * nr + 3.0), facecolor=FONDO, squeeze=False)
+    fig, ejes = plt.subplots(nr, nc, figsize=(13.5, 3.25 * nr if ESCRITO else 3.6 * nr + 3.0), facecolor=FONDO, squeeze=False)
     for ax, n in zip(ejes.flat, canciones):
         estilo(ax, grid_y=True)
         L = int(por[n][0]["bucle_corcheas"])
@@ -629,12 +707,12 @@ def fig_bucle(fases: list[dict], salida: str, extra: list[str]) -> None:
             libres[0].legend(handles=h, loc="center", ncol=2, frameon=False, fontsize=9.5,
                              title="Color: pulsos del compás", title_fontsize=9.5)
         for ax in ejes.flat:
-            ax.set_title(ax.get_title().replace(" · bucle de", ": bucle de"), fontsize=10.5, fontweight="bold",
-                         color=TINTA, pad=6)
+            ax.set_title(ax.get_title().replace(" · bucle de", ": bucle de"), fontsize=9.5, fontweight="bold",
+                         color=TINTA, pad=10)
             if ax.get_ylabel():
                 ax.set_ylabel("Fase / bucle", fontsize=8.5, color=GRIS, labelpad=4)
                 ax.set_xlabel("Minuto", fontsize=8.5, color=GRIS, labelpad=4)
-        fig.tight_layout(h_pad=1.2, w_pad=2.0)
+        fig.tight_layout(h_pad=3.2, w_pad=4.0)        # aire entre las gráficas, en vertical y en horizontal
         guardar(fig, salida + "_f_bucle_compas.png")
         return
     from matplotlib.lines import Line2D

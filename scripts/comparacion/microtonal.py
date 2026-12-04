@@ -115,7 +115,9 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
     fig, ax = plt.subplots(figsize=(10, 1.6 + 0.6 * len(filas)), facecolor=fondo)
     y = list(range(len(filas)))[::-1]
     ax.axvspan(9, 13, color=rejilla, zorder=0)
-    ax.text(11, len(filas) - 0.35, "piso de ruido\n(9-13 %)", ha="center", va="bottom", fontsize=8, color=gris)
+    mitad = diapositiva and escrito      # figura del escrito: marcas y rótulos de los ejes a la mitad del tamaño
+    ax.text(11, len(filas) - 0.35, "piso de ruido\n(9-13 %)", ha="center", va="bottom", fontsize=9.5 if mitad else 8,
+            color=gris)
     ax.barh(y, [f["como_grado"] for f in filas], color=naranja, height=0.6, label="como grado (estructural)")
     ax.barh(y, [f["como_inflexion"] for f in filas], left=[f["como_grado"] for f in filas], color="#f5b48f", height=0.6,
             label="como inflexión (adorno)")
@@ -123,9 +125,9 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
         g2 = " y ".join(x["grado"] for x in f["grados_en_cuarto"][:2])
         ax.text(f["cuartos_de_tono"] + 0.5, yi, f"{f['cuartos_de_tono']:g} %  ·  {f['concentracion_dos_grados']:g} % en {g2}", va="center", fontsize=9,
                 color=tinta)
-    ax.set_yticks(y, [f["cancion"] for f in filas], fontsize=12.5 if diapositiva else 10)
-    ax.set_xlabel("% del tiempo de la melodía en cuartos de tono", color=gris, fontsize=12.5 if diapositiva else 9,
-                  labelpad=8 if diapositiva else 4)
+    ax.set_yticks(y, [f["cancion"] for f in filas], fontsize=6.25 if mitad else 12.5 if diapositiva else 10)
+    ax.set_xlabel("% del tiempo de la melodía en cuartos de tono", color=gris,
+                  fontsize=6.25 if mitad else 12.5 if diapositiva else 9, labelpad=8 if diapositiva else 4)
     ax.set_xlim(0, max(f["cuartos_de_tono"] for f in filas) * 1.75)
     if not escrito:       # en el escrito, título y colores van en la leyenda del documento
         ax.set_title("Uso estructural de los cuartos de tono en la melodía", loc="left", color=tinta,
@@ -135,7 +137,7 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
     ax.set_facecolor(fondo)
     ax.tick_params(colors=gris, length=0)
     if diapositiva:
-        ax.tick_params(axis="x", labelsize=12)
+        ax.tick_params(axis="x", labelsize=6 if mitad else 12)
     if escrito and len(filas) > 12:   # escala arriba y abajo: en el escrito la figura larga se parte en dos
         ax.tick_params(axis="x", labeltop=True)
     ax.grid(axis="x", color=rejilla, lw=0.8)

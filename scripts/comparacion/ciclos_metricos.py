@@ -206,15 +206,18 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
     curvas = sorted(curvas, key=lambda c: orden.index(c[2]) if c[2] in orden else len(orden))
     columnas = max(1, min(columnas, len(curvas)))
     filas = -(-len(curvas) // columnas)
-    alto_fila = 2.0 if diapositiva else 1.05
+    alto_fila = 2.0 if diapositiva else 1.65
     pocas = diapositiva and len(curvas) <= 2          # pocas canciones: paneles anchos y letra grande
     L = 1.6 if pocas else 1.0
+    m = 0.8 if pocas else 0.85                        # rótulos de los ejes algo menores que los títulos
     fig, cuerpo = estilo_figuras.figura(
         12 if diapositiva else 16, alto_fila * filas + 0.9, "Repetición musical según la distancia temporal",
         subtitulo="" if diapositiva else "Cada barra muestra cuánto se repiten ataques y alturas al separar la música ℓ "
                   "corcheas. Un pico estable ayuda a identificar ciclos métricos largos del repertorio.",
         nota="" if diapositiva else "Eje x: distancia en corcheas ℓ. Eje y: repetición en la canción completa (0 a 1). "
              "Las cifras sobre las barras son los mejores periodos detectados.")
+    # aire entre las filas de paneles, para que el título de una no toque el eje de la anterior
+    fig.get_layout_engine().set(hspace=0.11 if pocas else 0.1)
     ejes = cuerpo.subplots(filas, columnas, sharex=True, sharey=True, squeeze=False)
     ticks = np.arange(0, min(40, int(lags[-1])) + 1, 10)
     for k, ax in enumerate(ejes.flat):
@@ -223,16 +226,21 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
             continue
         n, R, grupo = curvas[k]
         ax.bar(lags, R, color=PALETA_ARTISTA[grupo], width=0.75)
-        for l, r in picos(R, lags):
-            ax.text(l, r + 0.03, str(l), ha="center", va="bottom", fontsize=6.5 * L, color=TINTA,
+        previo = None
+        for l, r in sorted(picos(R, lags)):
+            # dos picos vecinos (a menos de 3 corcheas): la segunda cifra sube un renglón, para que no se monten
+            alto = r + 0.03 + (0.3 if previo is not None and l - previo[0] < 3 and previo[1] < 0.2 else 0)
+            ax.text(l, alto, str(l), ha="center", va="bottom", fontsize=6.5 * L, color=TINTA,
                     fontweight="bold" if pocas else "normal")
-        ax.set_title(n, loc="left", fontsize=8.5 * L, color=TINTA, pad=2 * L, fontweight="bold" if pocas else "normal")
-        ax.set_ylim(0, 1.25)
+            previo = (l, alto - r - 0.03)
+        ax.set_title(n, loc="left", fontsize=8.5 * L, color=TINTA, pad=18 if pocas else 7,
+                     fontweight="bold" if pocas else "normal")
+        ax.set_ylim(0, 1.25 if pocas else 1.45)
         ax.set_yticks([0, 0.5, 1] if pocas else [0, 1])   # paneles bajos: dos marcas, que no se monten
         if k % columnas == 0:                              # el eje vertical se nombra en la primera columna
-            ax.set_ylabel("R(ℓ)", fontsize=8.5 * L, color=GRIS, labelpad=2)
+            ax.set_ylabel("R(ℓ)", fontsize=8.5 * L * m, color=GRIS, labelpad=2 if pocas else 7)
         ax.set_xlim(0, lags[-1] + 0.5)
-        ax.set_xticks(ticks)
+        ax.set_xticks(ticks, [""] + [str(t) for t in ticks[1:]])   # sin el 0 del eje x: se montaría con el del eje y
         ax.set_facecolor(FONDO)
         ax.grid(axis="y", color=REJILLA, lw=0.6)
         ax.set_axisbelow(True)
@@ -240,11 +248,11 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
             ax.spines[s_].set_visible(False)
         for s_ in ("left", "bottom"):
             ax.spines[s_].set_color(REJILLA)
-        ax.tick_params(labelsize=7.5 * L, colors=GRIS, length=0)
+        ax.tick_params(labelsize=7.5 * L * m, colors=GRIS, length=0, pad=3.5 if pocas else 4)
         if diapositiva or k >= len(curvas) - columnas:          # en la diapositiva, todas; si no, la última fila
             ax.xaxis.set_tick_params(labelbottom=True)
-            ax.set_xlabel("Distancia ℓ entre repeticiones (corcheas)" if diapositiva else "ℓ (corcheas)", fontsize=8.5 * L, color=GRIS,
-                          labelpad=6 if pocas else 4)
+            ax.set_xlabel("Distancia ℓ entre repeticiones (corcheas)" if diapositiva else "ℓ (corcheas)", fontsize=8.5 * L * m,
+                          color=GRIS, labelpad=6 if pocas else 8)
     presentes = [g for g in PALETA_ARTISTA if any(c[2] == g for c in curvas)]
     if not diapositiva:          # en la diapositiva, sin leyenda
         cuerpo.legend(handles=[Patch(facecolor=PALETA_ARTISTA[g], label=g) for g in presentes], loc="outside upper center",
