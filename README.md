@@ -15,7 +15,7 @@ Trabajo de grado · Facultad de Ciencias, Departamento de Matemáticas · Univer
 
 | Dimensión | Resultado |
 |---|---|
-| Armonía | 37.5 % de los casos sin vecino en ningún corpus, frente a 5.2 % en rock real |
+| Armonía | 5 de 6 canciones con algún bloque sin vecino (9 de 24 bloques), frente al 5.2 % de las piezas reales de rock |
 | Melodía | 2 grados en cuarto de tono concentran entre el 48 y el 82 % de los cuartos de tono de cada canción |
 | Metro | ciclos de dos compases de 5 y de 7 (picos en 20 y 28 corcheas) |
 | Acierto | fundamental del acorde: 85 % en compases confiables; melodía: 49 % (media de 4 canciones) |
@@ -141,6 +141,34 @@ detiene y lo lista: hay que pasar el cambio al notebook o descartarlo con `scrip
 El audio de la banda no se distribuye. Los corpus de `references/corpus/` conservan la licencia de su fuente: antes de
 redistribuirlos hay que revisarla (ver [`docs/corpus_estilos.md`](docs/corpus_estilos.md)). Los pesos de BS-RoFormer SW no
 declaran licencia y se usan solo con fines académicos.
+
+## Declaración de uso de inteligencia artificial
+
+En el desarrollo de este proyecto empleé Claude, de Anthropic, como asistente de apoyo técnico. Su uso no sustituyó el
+trabajo intelectual: la pregunta de investigación, las hipótesis, el diseño del método, la interpretación de los
+resultados y las conclusiones son de mi autoría y responsabilidad.
+
+**Mi trabajo**
+
+- El marco teórico del escrito.
+- El primer cuaderno de Python y el cuaderno de Jupyter en el que reside el análisis, y la organización de este repositorio.
+- La conducción del proyecto, incluida la corrección de oído de las referencias y su arbitraje a ciegas.
+- Las ideas, sugerencias y correcciones que depuraron el método (apéndice «Evolución del método» del escrito).
+
+**Apoyo del asistente**, siempre a partir de instrucciones que le formulé paso a paso:
+
+- corrección y depuración del código;
+- estilo de las gráficas y de las figuras;
+- organización y composición tipográfica del escrito, y revisión de su redacción según mis correcciones;
+- ejecución de simulaciones y pruebas, y corrección de los errores que revelaban.
+
+**Verificación.** Cada propuesta pasó por mi revisión antes de incorporarse: el código, mediante las pruebas automáticas
+(`make test`); las figuras, contra los datos que representan; y el texto, contra el rigor que exige un trabajo de grado.
+
+**Los resultados no provienen de la inteligencia artificial.** Todas las cifras, transcripciones y veredictos se
+obtienen mediante un procedimiento determinista y reproducible (ver [Reproducir los resultados](#reproducir-los-resultados))
+y se validan frente a referencias corregidas de oído. La declaración completa está en el escrito
+([`docs/escrito/`](docs/escrito)), a continuación del estado del arte.
 
 ## Cómo citar
 

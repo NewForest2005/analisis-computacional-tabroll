@@ -1,132 +1,142 @@
 \chapter{Galería de gráficas}\label{ap:galeria}
 
 Este apéndice reúne las gráficas completas que en el cuerpo del documento aparecen resumidas o recortadas a las seis
-canciones del álbum. Se ordenan por dimensión, en el mismo orden que el capítulo~\ref{cap:resultados}: armonía, melodía,
-síntesis y, al final, los radares de estilo de la primera versión de la comparación
-(\textit{Sección~\ref{sec:primeras-comparaciones}}). Salvo los radares, todas incluyen las 36 canciones medidas: las seis de la banda, los tres
-controles de Primus y los repertorios de King Gizzard, Zappa, King Crimson y Gentle Giant.
+canciones del álbum. Se ordenan por dimensión, en el mismo orden que los resultados
+(\textit{Capítulo~\ref{cap:resultados}}): armonía, melodía, síntesis y, al final, los radares de estilo de la primera
+versión de la comparación (\textit{Sección~\ref{sec:primeras-comparaciones}}). Salvo los radares, todas incluyen las 36
+canciones medidas: las seis de la banda, los tres controles de Primus y los repertorios de King Gizzard, Zappa, King
+Crimson y Gentle Giant. Las gráficas que, por su tamaño, se presentan en dos partes conservan en cada una sus ejes y su
+clave de colores, de modo que cada parte puede leerse por separado.
 
 \section{Armonía}
 
-La matriz y el mapa de las figuras~\ref{fig:g-matriz} y~\ref{fig:g-mapa} amplían las figuras~\ref{fig:matriz} y~\ref{fig:mapa} a las 36 canciones. Las figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2} son de la versión con reglas (\textit{Sección~\ref{sec:primeras-comparaciones}}).
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_verosimilitud_matriz.png}
-  \caption[Matriz de verosimilitud armónica de las 36 canciones frente a rock (RS~200, de Clercq y Temperley), práctica común (Kostka-Payne), jazz (iRealPro) y pop (9 álbumes de Hooktheory).]{Matriz de verosimilitud armónica de las 36 canciones frente a rock (RS~200, de Clercq y Temperley), práctica común (Kostka-Payne), jazz (iRealPro) y pop (9 álbumes de Hooktheory). Percentil: porcentaje de piezas del estilo tan o más alejadas que la canción (50 = típica). «¼\,\%»: tiempo con fundamental en cuarto de tono, llevada al grado de abajo.}\label{fig:g-matriz}
-\end{figure}
+El mapa de fundamentales y la matriz de verosimilitud se extienden aquí a las 36 canciones (\textbf{Figuras~\ref{fig:g-mapa}
+y~\ref{fig:g-matriz}}), a partir de sus versiones reducidas del cuerpo del documento (\textbf{Figuras~\ref{fig:mapa}
+y~\ref{fig:matriz}}). Las distancias y los veredictos que siguen corresponden a la versión con reglas, ya descartada
+(\textit{Sección~\ref{sec:primeras-comparaciones}}; \textbf{Figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{g_verosimilitud_mapa.png}
-  \caption[Mapa de fundamentales de las 36 canciones.]{Mapa de fundamentales de las 36 canciones. Puntos del fondo: rock (azul, RS~200, 400 análisis), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Símbolos: estrella negra, la banda; rombo violeta, Primus; triángulo rosa, King Gizzard; cuadrado turquesa, Zappa; cruz gris, King Crimson; aspa amarilla, Gentle Giant.}
+  \caption[Mapa de fundamentales de las 36 canciones.]{Mapa de fundamentales de las 36 canciones, en un diagrama de dispersión. Puntos del fondo: rock (azul, RS~200, 400 análisis), práctica común (rojo, Kostka-Payne, 46), jazz (verde, iRealPro, 1186) y pop (naranja, Hooktheory, 121). Símbolos: estrella negra, la banda; rombo violeta, Primus; triángulo rosa, King Gizzard; cuadrado turquesa, Zappa; cruz gris, King Crimson; aspa amarilla, Gentle Giant.}
   \label{fig:g-mapa}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_distancias_estilos_a.png}
-  \caption[Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales.]{Distancia de Jensen-Shannon de las fundamentales de cada canción a rock (azul, 100 canciones), práctica común (naranja) y pop (verde, 9 álbumes); 0 = iguales. Versión con reglas, descartada. Canciones 1--18: la banda, Primus y King Gizzard.}
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_verosimilitud_matriz.png}
+  \caption[Matriz de verosimilitud armónica de las 36 canciones frente a rock, práctica común, jazz y pop.]{Matriz de verosimilitud armónica de las 36 canciones frente a rock (RS~200, de Clercq y Temperley), práctica común (Kostka-Payne), jazz (iRealPro) y pop (9 álbumes de Hooktheory), en un mapa de calor. Cada casilla da el percentil: el porcentaje de piezas del estilo tan o más alejadas que la canción (50 = típica); el azul se intensifica cuanto mayor es el percentil. «¼\,\%»: tiempo con fundamental en cuarto de tono, llevada al grado de abajo.}\label{fig:g-matriz}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g_distancias_estilos_a.png}
+  \caption[Distancia de Jensen-Shannon de las fundamentales a tres estilos (I): la banda, Primus y King Gizzard.]{Distancia de Jensen-Shannon entre las fundamentales de cada canción y las de tres estilos (versión con reglas, descartada), parte I: la banda, Primus y King Gizzard. Barras horizontales agrupadas por canción: azul, rock (100 canciones); naranja, práctica común; verde, pop (9 álbumes). El eje horizontal va de 0, repartos iguales, a 1, y la cifra junto a cada barra da su valor.}
   \label{fig:g-distancias}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_distancias_estilos_b.png}
-  \caption[Distancia de Jensen-Shannon de las fundamentales (II).]{Distancia de Jensen-Shannon de las fundamentales (II): Zappa, King Crimson y Gentle Giant; misma lectura que la figura~\ref{fig:g-distancias}.}\label{fig:g-distancias2}
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g_distancias_estilos_b.png}
+  \caption[Distancia de Jensen-Shannon de las fundamentales a tres estilos (II): Zappa, King Crimson y Gentle Giant.]{Distancia de Jensen-Shannon entre las fundamentales de cada canción y las de tres estilos (versión con reglas, descartada), parte II: Zappa, King Crimson y Gentle Giant. Barras agrupadas por canción: azul, rock (100 canciones); naranja, práctica común; verde, pop (9 álbumes). Eje horizontal de 0 (repartos iguales) a 1, en la misma escala que la parte I (\textbf{Figura~\ref{fig:g-distancias}}).}\label{fig:g-distancias2}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_veredictos_estilos_1.png}
-  \caption[Pruebas de estilo con reglas, canciones 1--16 (versión descartada).]{Pruebas de estilo con reglas, canciones 1--16 (versión descartada). Cada casilla da la cifra que decide el veredicto, con su unidad en el encabezado: distancia de Jensen-Shannon al rock, \% de llegadas a la tónica desde V, \% de cambios por cuarta ascendente, \% de fundamentales en una pentatónica, \% de la melodía en una escala de tonos enteros, entropía de la melodía (máximo 3.58 bits), \% del tiempo en ciclos y \% de la melodía en cuartos de tono. Color: azul oscuro, encaja; azul claro, en parte; gris, no encaja; raya, sin datos (menos de 8 cambios de acorde).}\label{fig:g-veredictos1}
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g_veredictos_estilos_1.png}
+  \caption[Pruebas de estilo con reglas (I): la banda, Primus y King Gizzard (versión descartada).]{Pruebas de estilo con reglas (versión descartada), parte I: la banda, Primus y King Gizzard. Cada columna es una prueba, y su encabezado da la cifra que decide el veredicto, con su unidad: distancia de Jensen-Shannon al rock, \% de llegadas a la tónica desde V, \% de cambios por cuarta ascendente, \% de fundamentales en una pentatónica, \% de la melodía en una escala de tonos enteros, entropía de la melodía (máximo 3.58 bits), \% del tiempo en ciclos y \% de la melodía en cuartos de tono. Color de la casilla: azul oscuro, encaja; azul claro, encaja en parte; gris, no encaja; recuadro discontinuo con raya, sin datos (menos de 8 cambios de acorde).}\label{fig:g-veredictos1}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_veredictos_estilos_2.png}
-  \caption[Pruebas de estilo con reglas, canciones 17--36.]{Pruebas de estilo con reglas, canciones 17--36; misma lectura que la figura~\ref{fig:g-veredictos1}.}\label{fig:g-veredictos2}
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g_veredictos_estilos_2.png}
+  \caption[Pruebas de estilo con reglas (II): Zappa, King Crimson y Gentle Giant.]{Pruebas de estilo con reglas (versión descartada), parte II: Zappa, King Crimson y Gentle Giant. Las columnas son las ocho pruebas de la parte I, con la cifra decisiva y su unidad en el encabezado (\textbf{Figura~\ref{fig:g-veredictos1}}). Color de la casilla: azul oscuro, encaja; azul claro, encaja en parte; gris, no encaja; recuadro discontinuo con raya, sin datos.}\label{fig:g-veredictos2}
 \end{figure}
 
 \section{Melodía}
 
-Las figuras~\ref{fig:g-uso} y~\ref{fig:g-uso2} amplían la figura~\ref{fig:uso} a las 36 canciones, y las figuras~\ref{fig:g-escalas1} y~\ref{fig:g-escalas2} muestran la escala de cada una.
+El uso de los cuartos de tono en la melodía se extiende a las 36 canciones (\textbf{Figuras~\ref{fig:g-uso}
+y~\ref{fig:g-uso2}}), a partir de la versión del cuerpo del documento (\textbf{Figura~\ref{fig:uso}}); las escalas en
+24-EDO de cada canción completan la dimensión melódica (\textbf{Figuras~\ref{fig:g-escalas1} y~\ref{fig:g-escalas2}}).
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_uso_a.png}
-  \caption[Cuartos de tono en la melodía de las 36 canciones (I).]{Cuartos de tono en la melodía de las 36 canciones (I): la banda, Primus y King Gizzard. Naranja oscuro: como grado; claro: como adorno; franja gris: piso de ruido (9--13\,\%). Junto a cada barra, el total y la fracción en los dos grados más usados.}\label{fig:g-uso}
+  \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{g_microtonal_uso_a.png}
+  \caption[Cuartos de tono en la melodía de las 36 canciones (I): la banda, Primus y King Gizzard.]{Cuartos de tono en la melodía, parte I: la banda, Primus y King Gizzard. Barras horizontales apiladas con el porcentaje del tiempo de la melodía en cuartos de tono: naranja oscuro, como grado estructural; naranja claro, como inflexión o adorno. La franja gris marca el piso de ruido de la herramienta (9--13\,\%). Junto a cada barra, el total y la fracción concentrada en los dos grados más usados.}\label{fig:g-uso}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_uso_b.png}
-  \caption[Cuartos de tono en la melodía (II).]{Cuartos de tono en la melodía (II): Zappa, King Crimson y Gentle Giant; misma lectura que la figura~\ref{fig:g-uso}.}\label{fig:g-uso2}
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g_microtonal_uso_b.png}
+  \caption[Cuartos de tono en la melodía de las 36 canciones (II): Zappa, King Crimson y Gentle Giant.]{Cuartos de tono en la melodía, parte II: Zappa, King Crimson y Gentle Giant. Barras apiladas con el porcentaje del tiempo de la melodía en cuartos de tono, en la misma escala que la parte I (\textbf{Figura~\ref{fig:g-uso}}): naranja oscuro, como grado; naranja claro, como adorno; franja gris, piso de ruido (9--13\,\%). Junto a cada barra, el total y la fracción en los dos grados más usados.}\label{fig:g-uso2}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_escalas_1.png}
-  \caption[Escala de cada canción en 24-EDO respecto de su centro (I).]{Escala de cada canción en 24-EDO respecto de su centro (I). Largo del pétalo: raíz del porcentaje de tiempo en el grado, en la misma escala para todas las canciones (círculos de 5 y 25\,\%, rotulados en la primera columna); azul: grado regular; rojo: cuarto de tono.}\label{fig:g-escalas1}
+  \caption[Escala de cada canción en 24-EDO respecto de su centro (I).]{Escala de cada canción en 24-EDO respecto de su centro, parte I: la banda, Primus, King Gizzard y las dos primeras canciones de Zappa. Diagramas polares con un pétalo por grado, cuyo largo es la raíz del porcentaje de tiempo en ese grado, en la misma escala para todas las canciones (círculos de 5 y 25\,\%, rotulados en la primera columna). Azul: grado regular; naranja: cuarto de tono.}\label{fig:g-escalas1}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_microtonal_escalas_2.png}
-  \caption[Escala de cada canción en 24-EDO (II).]{Escala de cada canción en 24-EDO (II); misma lectura que la figura~\ref{fig:g-escalas1}.}\label{fig:g-escalas2}
+  \caption[Escala de cada canción en 24-EDO respecto de su centro (II).]{Escala de cada canción en 24-EDO respecto de su centro, parte II: el resto de Zappa, King Crimson y Gentle Giant. Diagramas polares con un pétalo por grado; su largo es la raíz del porcentaje de tiempo en el grado, en la misma escala que la parte I (círculos de 5 y 25\,\%, rotulados en la primera columna). Azul: grado regular; naranja: cuarto de tono.}\label{fig:g-escalas2}
 \end{figure}
 
 \section{Síntesis}
 
-Las figuras~\ref{fig:g-bloques} y~\ref{fig:g-bloques-sintesis} dan el test por bloques completo (\textit{Sección~\ref{sec:res-sintesis}}).
+El test por bloques completo (\textit{Sección~\ref{sec:res-sintesis}}) se presenta en dos vistas: los percentiles de cada
+canción en cada corpus y bloque, y el corpus más probable por bloque con el veredicto que de él resulta
+(\textbf{Figuras~\ref{fig:g-bloques} y~\ref{fig:g-bloques-sintesis}}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{g_bloques.png}
-  \caption[Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico).]{Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque (oscuro = típico). Símbolos: estrella, la banda; rombo, Primus; triángulo, repertorio comparado. Arriba, el corpus de cada columna; abajo, el bloque (armonía, escala en 12 notas, cuartos de tono, metro y conjunto) y el número de piezas del corpus con datos para ese bloque. En negrita, percentil de 5 o más. Asterisco: corpus de menos de 100 piezas; raya: sin datos. Las piezas de corpus pasan por el error de la herramienta ($\varepsilon = 0.11$ en altura, $\eta = 0.07$ en metro).}\label{fig:g-bloques}
+  \caption[Test por bloques de las 36 canciones: percentil de cada canción en cada corpus y bloque.]{Test por bloques de las 36 canciones, en un mapa de calor: percentil de tipicidad de cada canción en cada corpus y bloque; el azul se intensifica con el percentil, según la barra de la derecha (0--100). Símbolos: estrella, la banda; rombo, Primus; triángulo, repertorio comparado. Arriba, el corpus de cada columna; abajo, el bloque (armonía, escala en 12 notas, cuartos de tono, metro y conjunto) y el número de piezas del corpus con datos para ese bloque. En negrita, percentil de 5 o más. Asterisco: corpus de menos de 100 piezas; raya: sin datos. Las piezas de corpus pasan por el error de la herramienta ($\varepsilon = 0.11$ en altura, $\eta = 0.07$ en metro).}\label{fig:g-bloques}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{g_bloques_sintesis.png}
-  \caption[Corpus más probable por bloque y veredicto de cada canción.]{Corpus más probable por bloque y veredicto de cada canción. Cada casilla da el corpus más parecido y su percentil; el color es la familia del corpus (clave al pie) y la casilla va rellena si el percentil es de 5 o más. Raya: sin datos comparables. En cuartos de tono, la concentración de la canción se compara con la de Primus ($32 \pm 4$\,\%): «control (z)» indica que no la supera y no se lee como escala microtonal. Veredicto: «sin vecino» lista los bloques sin corpus parecido (A, armonía; E, escala; \cuarto, cuartos de tono; M, metro); «síntesis», cada bloque tiene vecino pero en corpus distintos.}\label{fig:g-bloques-sintesis}
+  \caption[Corpus más probable por bloque y veredicto de cada canción.]{Corpus más probable por bloque y veredicto de cada canción. Cada casilla da el corpus más parecido y su percentil, y su color indica la familia del corpus: naranja, práctica común; verde, jazz; rosa, microtonal (radif e indostánica); azul, rock y pop. La casilla va rellena si el percentil es de 5 o más, y solo con borde si es menor. Raya: sin datos comparables. En cuartos de tono, la concentración de la canción se compara con la de Primus ($32 \pm 4$\,\%): «control (z)» indica que no la supera y no se lee como escala microtonal. Veredicto: «sin vecino» lista los bloques sin corpus parecido (A, armonía; E, escala; \cuarto, cuartos de tono; M, metro); «síntesis», cada bloque tiene vecino, pero en corpus distintos.}\label{fig:g-bloques-sintesis}
 \end{figure}
 
 \section{Métricas estructurales}
 
-Las figuras~\ref{fig:tarjetas1} y~\ref{fig:tarjetas2} comparan las métricas crudas de las tarjetas para las 36
-canciones (\textit{Sección~\ref{sec:repertorios}}).
+Las seis métricas crudas de las tarjetas se comparan aquí para las 36 canciones, tres en cada figura
+(\textbf{Figuras~\ref{fig:tarjetas1} y~\ref{fig:tarjetas2}}), como complemento de la comparación con los repertorios
+afines (\textit{Sección~\ref{sec:repertorios}}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_tarjetas_1.png}
-  \caption[Métricas crudas de las 36 canciones (I): complejidad de acordes, complejidad melódica y tensión acorde-melodía (0--100).]{Métricas crudas de las 36 canciones (I): complejidad de acordes, complejidad melódica y tensión acorde-melodía (0--100). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant.}\label{fig:tarjetas1}
+  \caption[Métricas crudas de las 36 canciones (I): complejidad de acordes, complejidad melódica y tensión acorde-melodía.]{Métricas crudas de las 36 canciones (I), en barras horizontales: complejidad de acordes, complejidad melódica y tensión acorde-melodía, cada una en su escala de 0 a 100. Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant.}\label{fig:tarjetas1}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{g_tarjetas_2.png}
-  \caption[Métricas crudas (II): novedad de la progresión en bits (entre paréntesis, cambios distintos; con menos de 5 es poco estable), cuartos de tono en la melodía y compases confiables (\% del tiempo).]{Métricas crudas (II): novedad de la progresión en bits (entre paréntesis, cambios distintos; con menos de 5 es poco estable), cuartos de tono en la melodía y compases confiables (\% del tiempo). Mismos colores que la figura~\ref{fig:tarjetas1}.}
+  \caption[Métricas crudas de las 36 canciones (II): novedad de la progresión, cuartos de tono en la melodía y compases confiables.]{Métricas crudas de las 36 canciones (II), en barras horizontales: novedad de la progresión en bits (entre paréntesis, cambios distintos; con menos de 5 es poco estable), cuartos de tono en la melodía y compases confiables (\% del tiempo). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant.}
   \label{fig:tarjetas2}
 \end{figure}
 
 \section{Radares de estilo (primera versión)}
 
-Los radares de la figura~\ref{fig:radar-mata} (Mata Zyklek, en el \textit{Apéndice~\ref{ap:evolucion}}) y de las
-figuras~\ref{fig:radar-fab-sar} y~\ref{fig:radar-yor-utzp} son de la versión del 15 de noviembre de 2026, anterior
-al test por bloques; Angor no tenía todavía ejecución en esa versión. Se incluyen como registro del método, no como
-resultado.
+Los radares de esta sección pertenecen a la versión de la comparación del 15 de noviembre de 2026, anterior al test por
+bloques, y completan el de Mata Zyklek presentado en la evolución del método (\textbf{Figura~\ref{fig:radar-mata}};
+\textit{Apéndice~\ref{ap:evolucion}}). Angor no contaba todavía con una ejecución en esa versión. Se incluyen como registro
+del método, no como resultado (\textbf{Figuras~\ref{fig:radar-fab-sar} y~\ref{fig:radar-yor-utzp}}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{fabienk_radar_estilos.png}\\[1.8em]
   \includegraphics[width=\textwidth]{sarniezz_radar_estilos.png}
-  \caption[Radares de estilo (versión descartada): Fabienk (arriba) y Sarniezz (abajo).]{Radares de estilo (versión descartada): Fabienk (arriba) y Sarniezz (abajo). Misma lectura que la figura~\ref{fig:radar-mata}.}\label{fig:radar-fab-sar}
+  \caption[Radares de estilo (versión descartada): Fabienk y Sarniezz.]{Radares de estilo de la primera versión de la comparación (15 de noviembre de 2026, descartada): Fabienk, arriba, y Sarniezz, abajo. Cada canción tiene dos diagramas de radar con una punta por estilo, en escala de 0 a 100: cuanto más lejos del centro, mayor el parecido con ese estilo. A la izquierda, en azul, la estructura armónica (rock, pop, práctica común, jazz, pentatónica, minimalismo y microtonalidad); a la derecha, en naranja, la estructura melódica (modalidad, pentatónica, minimalismo, microtonalidad, pasos de un cuarto y de tres cuartos de tono, dodecafonismo y tonos enteros). La cifra junto a cada punto da su valor. Cada punta se medía en su propia escala, por lo que las puntas no son comparables entre sí; esa limitación motivó el paso a la verosimilitud (\textit{Sección~\ref{sec:primeras-comparaciones}}).}\label{fig:radar-fab-sar}
 \end{figure}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{yor_zarad_radar_estilos.png}\\[1.8em]
   \includegraphics[width=\textwidth]{utzp_radar_estilos.png}
-  \caption[Radares de estilo (versión descartada): Yor Zarad (arriba) y Utzp (abajo).]{Radares de estilo (versión descartada): Yor Zarad (arriba) y Utzp (abajo). Misma lectura que la figura~\ref{fig:radar-mata}.}\label{fig:radar-yor-utzp}
+  \caption[Radares de estilo (versión descartada): Yor Zarad y Utzp.]{Radares de estilo de la primera versión de la comparación (15 de noviembre de 2026, descartada): Yor Zarad, arriba, y Utzp, abajo. Cada canción tiene dos diagramas de radar con una punta por estilo, en escala de 0 a 100: cuanto más lejos del centro, mayor el parecido con ese estilo. A la izquierda, en azul, la estructura armónica; a la derecha, en naranja, la estructura melódica, con las mismas puntas que en Fabienk y Sarniezz (\textbf{Figura~\ref{fig:radar-fab-sar}}). La cifra junto a cada punto da su valor. Como cada punta se medía en su propia escala, las puntas no son comparables entre sí.}\label{fig:radar-yor-utzp}
 \end{figure}

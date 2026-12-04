@@ -72,7 +72,7 @@ spec={
  "3c_sintesis_corpus_por_bloque.png":dict(drop=[0,1]),
  "g_campos_tiempo.png":dict(),   # --escrito: sin título; la barra de color se queda (escala de la franja)
  "g_campos_resumen.png":dict(),
- "g_ciclos_metricos.png":dict(drop=[0,1,2,13]),
+ "g_ciclos_metricos.png":dict(drop=[0,1,2,13], gap=24),
  "g_radar_ritmico.png":dict(),   # radar_ritmico.py --escrito: ya sin textos ni leyenda
  "bucle_compas.png":dict(),     # --escrito: la clave de colores va en el hueco de la cuadrícula
  "g_clasificacion_detalle.png":dict(drop=[0]),   # título; la barra de color (escala del percentil) se queda
@@ -83,10 +83,12 @@ spec={
  "g_tarjetas_2.png":dict(drop=[0,1],drop_last=1),
  "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1),
  "g_verosimilitud_mapa.png":dict(drop=[0,1,4]),   # título, subtítulo y nota; la leyenda se queda
- "g_distancias_estilos.png":dict(),   # pruebas_de_estilo.py --escrito
+ "g_distancias_estilos_a.png":dict(),   # pruebas_de_estilo.py --escrito: dos mitades completas (eje y clave en cada una)
+ "g_distancias_estilos_b.png":dict(),
  "g_veredictos_estilos_1.png":dict(),   # --escrito: una cifra por casilla
  "g_veredictos_estilos_2.png":dict(),   # la clave de colores se queda
- "g_microtonal_uso.png":dict(),   # microtonal.py --escrito
+ "g_microtonal_uso_a.png":dict(),   # microtonal.py --escrito: dos mitades completas
+ "g_microtonal_uso_b.png":dict(),
  "g_microtonal_escalas_1.png":dict(drop=[0]),   # título, subtítulo y clave (una franja)
  "g_bloques.png":dict(),   # verosimilitud_por_bloques.py --escrito
  "g_bloques_sintesis.png":dict(),   # --escrito; la clave de colores se queda
@@ -122,5 +124,5 @@ def partir(n):
     for suf,parte in (("a",a[:y]),("b",a[y:])):
         Image.fromarray(autocrop(parte).astype(np.uint8)).save(f"{OUT}/{base}_{suf}.png")
     return y
-for n in ("g_distancias_estilos.png","g_microtonal_uso.png"):
+for n in ():   # las figuras largas ya salen partidas de sus scripts (--escrito), cada mitad con su eje y su clave
     if not only or n in only: print(n,"partida en y =",partir(n))

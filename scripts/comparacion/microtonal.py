@@ -112,41 +112,49 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
     tinta, gris, fondo, rejilla = "#0b0b0b", "#52514e", "#fcfcfb", "#e4e3df"
     azul, naranja = "#2a78d6", "#eb6834"
     # 1) uso: barras apiladas horizontales (inflexión / grado), con la franja del piso de ruido
-    fig, ax = plt.subplots(figsize=(10, 1.6 + 0.6 * len(filas)), facecolor=fondo)
-    y = list(range(len(filas)))[::-1]
-    ax.axvspan(9, 13, color=rejilla, zorder=0)
-    mitad = diapositiva and escrito      # figura del escrito: marcas y rótulos de los ejes a la mitad del tamaño
-    ax.text(11, len(filas) - 0.35, "piso de ruido\n(9-13 %)", ha="center", va="bottom", fontsize=9.5 if mitad else 8,
-            color=gris)
-    ax.barh(y, [f["como_grado"] for f in filas], color=naranja, height=0.6, label="como grado (estructural)")
-    ax.barh(y, [f["como_inflexion"] for f in filas], left=[f["como_grado"] for f in filas], color="#f5b48f", height=0.6,
-            label="como inflexión (adorno)")
-    for yi, f in zip(y, filas):
-        g2 = " y ".join(x["grado"] for x in f["grados_en_cuarto"][:2])
-        ax.text(f["cuartos_de_tono"] + 0.5, yi, f"{f['cuartos_de_tono']:g} %  ·  {f['concentracion_dos_grados']:g} % en {g2}", va="center", fontsize=9,
-                color=tinta)
-    ax.set_yticks(y, [f["cancion"] for f in filas], fontsize=6.25 if mitad else 12.5 if diapositiva else 10)
-    ax.set_xlabel("% del tiempo de la melodía en cuartos de tono", color=gris,
-                  fontsize=6.25 if mitad else 12.5 if diapositiva else 9, labelpad=8 if diapositiva else 4)
-    ax.set_xlim(0, max(f["cuartos_de_tono"] for f in filas) * 1.75)
-    if not escrito:       # en el escrito, título y colores van en la leyenda del documento
-        ax.set_title("Uso estructural de los cuartos de tono en la melodía", loc="left", color=tinta,
-                     **({"fontsize": 15, "fontweight": "bold", "pad": 34} if diapositiva else {"fontsize": 12}))
-    if not diapositiva and not escrito:   # en la diapositiva, sin leyenda
-        ax.legend(frameon=False, fontsize=9, loc="lower right")
-    ax.set_facecolor(fondo)
-    ax.tick_params(colors=gris, length=0)
-    if diapositiva:
-        ax.tick_params(axis="x", labelsize=6 if mitad else 12)
-    if escrito and len(filas) > 12:   # escala arriba y abajo: en el escrito la figura larga se parte en dos
-        ax.tick_params(axis="x", labeltop=True)
-    ax.grid(axis="x", color=rejilla, lw=0.8)
-    ax.set_axisbelow(True)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    fig.tight_layout()
-    fig.savefig(salida + "_uso.png", dpi=200, facecolor=fondo)
-    plt.close(fig)
+    def dibujar_uso(filas, archivo, tope, clave=False):
+        fig, ax = plt.subplots(figsize=(10, 1.6 + 0.6 * len(filas)), facecolor=fondo)
+        y = list(range(len(filas)))[::-1]
+        ax.axvspan(9, 13, color=rejilla, zorder=0)
+        mitad = diapositiva and escrito      # figura del escrito: marcas y rótulos de los ejes a la mitad del tamaño
+        ax.text(11, len(filas) - 0.35, "piso de ruido\n(9-13 %)", ha="center", va="bottom", fontsize=9.5 if mitad else 8,
+                color=gris)
+        ax.barh(y, [f["como_grado"] for f in filas], color=naranja, height=0.6, label="como grado (estructural)")
+        ax.barh(y, [f["como_inflexion"] for f in filas], left=[f["como_grado"] for f in filas], color="#f5b48f", height=0.6,
+                label="como inflexión (adorno)")
+        for yi, f in zip(y, filas):
+            g2 = " y ".join(x["grado"] for x in f["grados_en_cuarto"][:2])
+            ax.text(f["cuartos_de_tono"] + 0.5, yi, f"{f['cuartos_de_tono']:g} %  ·  {f['concentracion_dos_grados']:g} % en {g2}", va="center", fontsize=9,
+                    color=tinta)
+        ax.set_yticks(y, [f["cancion"] for f in filas], fontsize=6.25 if mitad else 12.5 if diapositiva else 10)
+        ax.set_xlabel("% del tiempo de la melodía en cuartos de tono", color=gris,
+                      fontsize=6.25 if mitad else 12.5 if diapositiva else 9, labelpad=8 if diapositiva else 4)
+        ax.set_xlim(0, tope)
+        if not escrito:       # en el escrito, título y colores van en la leyenda del documento
+            ax.set_title("Uso estructural de los cuartos de tono en la melodía", loc="left", color=tinta,
+                         **({"fontsize": 15, "fontweight": "bold", "pad": 34} if diapositiva else {"fontsize": 12}))
+        if not diapositiva and not escrito:   # en la diapositiva, sin leyenda
+            ax.legend(frameon=False, fontsize=9, loc="lower right")
+        ax.set_facecolor(fondo)
+        ax.tick_params(colors=gris, length=0)
+        if diapositiva:
+            ax.tick_params(axis="x", labelsize=6 if mitad else 12)
+        if clave:   # mitades del escrito: clave de colores encima de las barras
+            ax.legend(frameon=False, fontsize=9, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+        ax.grid(axis="x", color=rejilla, lw=0.8)
+        ax.set_axisbelow(True)
+        for s in ax.spines.values():
+            s.set_visible(False)
+        fig.tight_layout()
+        fig.savefig(archivo, dpi=200, facecolor=fondo)
+        plt.close(fig)
+
+    tope_uso = max(f["cuartos_de_tono"] for f in filas) * 1.75
+    dibujar_uso(filas, salida + "_uso.png", tope_uso)
+    if escrito and len(filas) > 12:   # en el escrito, dos mitades completas, con la misma escala, sus ejes y su clave
+        m = (len(filas) + 1) // 2
+        for k, parte in enumerate((filas[:m], filas[m:]), 1):
+            dibujar_uso(parte, salida + f"_uso_{k}.png", tope_uso, clave=True)
 
     # 2) escalas de 24 notas: un círculo por canción
     n = len(filas)

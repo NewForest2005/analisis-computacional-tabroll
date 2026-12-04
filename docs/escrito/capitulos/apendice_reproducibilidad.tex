@@ -6,7 +6,7 @@ procedencia de los datos.
 
 \section{Entorno}
 
-Todas las cifras se obtuvieron con el entorno de la tabla~\ref{tab:entorno}, en un computador portátil con procesador
+Todas las cifras se obtuvieron con el entorno descrito a continuación (\textbf{Tabla~\ref{tab:entorno}}), en un computador portátil con procesador
 Intel Core i9-9880H (8 núcleos, 2.3~GHz) y 16~GB de memoria, sin GPU, con macOS. El código está en
 \url{https://github.com/NewForest2005/analisis-computacional-tabroll}; la versión que acompaña este documento es la del
 commit \texttt{7ae0e53} (3 de diciembre de 2026) más los cambios posteriores del texto.
@@ -33,13 +33,14 @@ commit \texttt{7ae0e53} (3 de diciembre de 2026) más los cambios posteriores de
 \section{Ejecuciones de referencia}
 
 Cada ejecución guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
-acierto salen de las ejecuciones de la tabla~\ref{tab:ejecuciones}; las figuras y la comparación con estilos usan, para cada
+acierto provienen de las ejecuciones de referencia (\textbf{Tabla~\ref{tab:ejecuciones}}); las figuras y la comparación con estilos usan, para cada
 canción, la ejecución indicada en la última columna. Las dos ejecuciones de una misma canción usan el mismo audio (las mismas
 huellas) y dan la misma armonía por compás. Algunas ejecuciones se hicieron con cambios del cuaderno aún sin registrar en el
 repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a ejecutar con el código registrado, y dieron
 las mismas notas y la misma armonía por compás. El 3 de diciembre, después de cambiar solo las figuras, se
 volvieron a ejecutar otra vez con el mismo audio, con el mismo resultado; los mapas de ciclos y los círculos armónicos
-de los apéndices~\ref{ap:canciones} y~\ref{ap:circulos} salen de esas ejecuciones.
+de los apéndices de análisis por canción y de círculos armónicos provienen de esas ejecuciones
+(\textit{Apéndices~\ref{ap:canciones} y~\ref{ap:circulos}}).
 
 \begin{table}[ht]
   \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -77,8 +78,8 @@ de los apéndices~\ref{ap:canciones} y~\ref{ap:circulos} salen de esas ejecucion
 
 \section{Del método al código}
 
-La tabla~\ref{tab:celdas} da la celda del cuaderno que implementa cada paso del capítulo~\ref{cap:metodologia}. Cada
-celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
+Cada paso de la metodología (\textit{Capítulo~\ref{cap:metodologia}}) se implementa en una celda del cuaderno
+(\textbf{Tabla~\ref{tab:celdas}}). Cada celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
 
 \begin{table}[ht]
   \centering\small
@@ -104,14 +105,15 @@ celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
 
 \section{Procedencia de los datos}
 
-\paragraph{Audio.} Las seis canciones se analizaron desde el audio oficial del álbum, en MP3; la tabla~\ref{tab:ejecuciones}
-identifica cada archivo por su huella. Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
+\paragraph{Audio.} Las seis canciones se analizaron desde el audio oficial del álbum, en MP3, y cada archivo queda identificado por su
+huella (\textbf{Tabla~\ref{tab:ejecuciones}}). Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
 Giant) se analizaron igual, desde grabaciones publicadas de cada artista, en MP3. El audio no se distribuye con el repositorio.
 
 \paragraph{Referencias.} Las referencias de Sarniezz y Fabienk parten de partituras de Guitar Pro y MuseScore; la de Mata
 Zyklek, de la transcripción de la sesión de KEXP; la de Yor Zarad, de la tablatura y los audios por pista que exporta Guitar
-Pro. El protocolo de corrección y de arbitraje se describe en el capítulo~\ref{cap:datos} y en la sección~\ref{sec:evaluacion}, y
-el detalle de cada ronda en el apéndice~\ref{ap:arbitraje}. Las referencias corregidas, las correcciones y los clips del
+Pro. El protocolo de corrección y de arbitraje se describe en los datos y en la evaluación
+(\textit{Capítulo~\ref{cap:datos}} y \textit{Sección~\ref{sec:evaluacion}}), y el detalle de cada ronda, en el
+arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}). Las referencias corregidas, las correcciones y los clips del
 arbitraje están en \texttt{references/} del repositorio.
 
 \paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (\textbf{Tabla~\ref{tab:corpus}}); el repositorio publica solo

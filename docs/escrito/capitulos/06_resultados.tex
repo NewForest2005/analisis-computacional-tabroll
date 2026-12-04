@@ -84,7 +84,7 @@ partitura. El bajo del acorde se identifica correctamente en el 94.2\,\% del tie
 calidad (el tipo de acorde: mayor, menor, suspendido, entre otros), en el 43.0\,\%.
 
 En la melodía, la prueba ciega arroja resultados más modestos: la melodía principal obtiene una medida F de 36.8 (47.7
-cuando no se tiene en cuenta la octava), y el bajo, de 68.6. El error predominante consiste en que el riff grave se
+cuando no se tiene en cuenta la octava), y el bajo, de 68.6. El error predominante consiste en que el \emph{riff} grave se
 transcribe una octava por encima de su registro real, debido a que la voz aguda que sigue la herramienta nunca desciende
 por debajo de Si2. Una revisión a ciegas confirmó que, en ese punto, la referencia era correcta.
 
@@ -126,7 +126,7 @@ La fundamental de la herramienta se comparó, en los mismos compases y con la mi
 respuesta; plantillas de croma en doce notas sobre la mezcla, a la manera de \citet{fujishima1999}, con tríada mayor,
 menor y quinta sola; y la clase de altura más intensa del bajo separado por Demucs, en 12 y en 24 clases por octava.
 Los intervalos de confianza del 95\,\% se obtienen por \emph{bootstrap} por bloques de ocho compases consecutivos
-\citep{efron1993,kunsch1989}, que remuestrea bloques completos para respetar la dependencia entre compases vecinos.
+\citep{efron1993,kunsch1989}, que respeta la dependencia entre compases vecinos.
 
 \begin{table}[ht]
   \centering\small
@@ -156,7 +156,7 @@ error.
 \begin{figure}[p]
   \centering
   \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
-  \caption[Una repetición del riff de Fabienk en las tres fuentes.]{Una repetición del riff de Fabienk en las tres fuentes. Cada panel es un \emph{piano roll}. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
+  \caption[Una repetición del \emph{riff} de Fabienk en las tres fuentes.]{Una repetición del \emph{riff} de Fabienk en las tres fuentes. Cada panel es un \emph{piano roll}. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
   altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
   Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
 \end{figure}
@@ -164,24 +164,26 @@ error.
 Las líneas base fallan precisamente en los aspectos en que reside la aportación de la herramienta. El croma en doce
 notas no puede nombrar una fundamental en cuarto de tono, y la nota más intensa del bajo resulta insuficiente cuando la
 fundamental la aporta la guitarra o cuando el bajo suena desafinado, como en Sarniezz, cuyo Mi suena un cuarto de tono
-por debajo (2.2\,\% de acierto en 24 clases). En Yor Zarad, cuyo acorde más frecuente es Isus4 (Sol, Do y Re), las
+por debajo (2.2\,\% de acierto en 24 clases).
+
+Un caso análogo se observa en Yor Zarad: su acorde más frecuente es Isus4 (Sol, Do y Re), y las
 plantillas toman la cuarta como fundamental (Do5) y aciertan solo el 6.6\,\%; la herramienta, que determina la
 fundamental a partir del bajo y de su recurrencia a lo largo de las repeticiones del ciclo, evita esa confusión.
 
 \anclaseccion{sec:res-hooktheory}%
-Una segunda validación procede de una transcripción externa, realizada por terceros: la del riff de Fabienk publicada
-en Hooktheory. La sección disponible corresponde a un riff de 14 tiempos en Mi dórico, a 127 BPM, con el acorde de
-\fl III (Sol) como el más frecuente \citep{hooktheoryfabienk}. En la grabación oficial, ese riff entra en el minuto 2:51
+Una segunda validación procede de una transcripción externa, realizada por terceros: la del \emph{riff} de Fabienk publicada
+en Hooktheory. La sección disponible corresponde a un \emph{riff} de 14 tiempos en Mi dórico, a 127 BPM, con el acorde de
+\fl III (Sol) como el más frecuente \citep{hooktheoryfabienk}. En la grabación oficial, ese \emph{riff} entra en el minuto 2:51
 con el bajo solo, continúa bajo la melodía «Sébastien» y, desde el minuto 3:30, lo dobla la guitarra 2.
 
-Para la comparación, cada nota de Hooktheory se leyó en la captura de la sección y, en cada repetición del riff, se
+Para la comparación, cada nota de Hooktheory se leyó en la captura de la sección y, en cada repetición del \emph{riff}, se
 buscó, en la misma posición y con un margen de $\pm\tfrac14$ de tiempo, la nota correspondiente de la referencia
 corregida de oído y la de la herramienta. La octava no se tiene en cuenta, porque Hooktheory escribe el bajo una octava
 por encima de su registro real (\textbf{Tabla~\ref{tab:hooktheory}} y \textbf{Figura~\ref{fig:hooktheory}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption[El riff de Fabienk: Hooktheory y la herramienta frente a la referencia corregida.]{El riff de Fabienk: notas de Hooktheory que coinciden en clase de altura con la referencia corregida de oído,
+  \caption[El \emph{riff} de Fabienk: Hooktheory y la herramienta frente a la referencia corregida.]{El \emph{riff} de Fabienk: notas de Hooktheory que coinciden en clase de altura con la referencia corregida de oído,
   y notas de la herramienta que coinciden con la referencia en las mismas posiciones.}\label{tab:hooktheory}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
@@ -204,7 +206,7 @@ ajenos a la escala (sol menor y sol\sh{} disminuido) se sitúan precisamente en 
 La herramienta transcribe el pasaje del mismo modo que la referencia. Cuando la guitarra 2 dobla al bajo, o cuando el
 bajo acompaña a la melodía, coincide con la referencia en el 91--92\,\% de las notas, por encima de Hooktheory; con el
 bajo solo, el acierto desciende al 60\,\%, porque en 20 de las 75 posiciones no detecta ninguna nota dentro del margen
-de $\pm\tfrac14$ de tiempo. En el plano armónico, ambas transcripciones coinciden en que el acorde principal del riff es
+de $\pm\tfrac14$ de tiempo. En el plano armónico, ambas transcripciones coinciden en que el acorde principal del \emph{riff} es
 \fl III (Sol), acompañado de i y \fl VII; la diferencia reside en la resolución, pues la herramienta asigna un acorde
 por compás, y Hooktheory, nueve en doce tiempos.
 
@@ -251,8 +253,9 @@ tiempo de cómputo, Demucs se mantiene como separador por defecto.
 En el plano armónico, la banda se inscribe en un rock modal, esto es, en un rock cuyos acordes provienen de modos como el
 dórico o el frigio y no de la tonalidad mayor o menor. En el test por bloques (\textit{Sección~\ref{sec:res-sintesis}}),
 que mide la tipicidad de cada canción a partir de sus vecinos más cercanos en cada corpus, cuatro de las seis canciones
-encuentran piezas de rock de armonía semejante, mientras que Sarniezz y Fabienk se sitúan en una región que ningún
-corpus ocupa. Frente al \emph{centro} de cada corpus, en cambio, ninguna canción resulta típica: los estilos más
+encuentran piezas de rock de armonía semejante, mientras que Sarniezz y Fabienk se sitúan en una región que ningún corpus ocupa.
+
+Frente al \emph{centro} de cada corpus, en cambio, ninguna canción resulta típica: los estilos más
 próximos son el rock y el pop, pero ninguna supera el percentil 17.7 (Utzp frente al pop), cuando una pieza típica
 obtendría 50 (\textbf{Figura~\ref{fig:matriz}}).
 
@@ -524,7 +527,7 @@ cuartos de tono.
 \end{table}
 
 La medida de repetición $R(\ell)$ identifica en cada canción el periodo con que se repite su material
-(\textbf{Tabla~\ref{tab:ciclos}} y \textbf{Figura~\ref{fig:ciclos}}). El riff de Mata Zyklek se repite cada 20
+(\textbf{Tabla~\ref{tab:ciclos}} y \textbf{Figura~\ref{fig:ciclos}}). El \emph{riff} de Mata Zyklek se repite cada 20
 corcheas, es decir, cada dos compases de 10 corcheas o de 5/4, y el de Fabienk, cada 28, que equivalen a dos compases
 de 7/4: son los compases que menciona la banda y los que planteaba la hipótesis. Sarniezz y Utzp, en cambio, están en
 compás de 4, con picos en 32 corcheas. Los ciclos de la banda son, además, mucho más estables que los de Primus
@@ -579,11 +582,11 @@ repertorio, y Fabienk, que se muestra por separado, es la única canción con va
 desigual y en compás irregular y cambiante; el pulso constante, por su parte, es común a todos los grupos.
 
 Cada eje del radar corresponde a un rasgo rítmico medido de 0 a 100 sobre los compases y los ciclos que detecta la
-herramienta; el estilo indicado entre paréntesis en la figura es solo una referencia orientativa. El compás irregular
+herramienta; el estilo entre paréntesis es solo una referencia orientativa. El compás irregular
 es el porcentaje del tiempo en compases de 5, 7 u otro número impar de pulsos; el compás cambiante, el porcentaje de
 compases cuyo número de pulsos difiere del anterior; y el compás de 4, el porcentaje del tiempo en compases de cuatro
 pulsos. El \emph{ostinato} mide la proporción del tiempo que transcurre dentro de ciclos repetidos, y los ciclos de largo
-desigual, cuántos ciclos de duración distinta suenan simultáneamente (uno equivale a 0, y tres o más, a 100).
+desigual, cuántos ciclos de duración distinta suenan simultáneamente (uno vale 0, y tres o más, 100).
 
 Los tres rasgos restantes describen la textura y la regularidad del pulso. Las capas cuentan las entradas de nuevos
 patrones de ciclo por minuto, de modo que cuatro entradas por minuto equivalen a 100; la síncopa es el porcentaje de
@@ -591,19 +594,19 @@ ataques de la voz aguda en posición débil que se prolongan sobre la siguiente 
 ella; y el pulso constante disminuye con la variabilidad de la duración del pulso entre compases, pues equivale a 100
 menos diez veces su coeficiente de variación porcentual.
 
-La relación entre el compás y el ciclo del riff constituye el último aspecto de la organización métrica, puesto que el
+La relación entre el compás y el ciclo del \emph{riff} constituye el último aspecto de la organización métrica, puesto que el
 compás que identifica la herramienta y el bucle no siempre coinciden. Para cada compás se determina en qué punto del
 bucle cae su primer tiempo, esto es, la rotación de la plantilla del bucle que mejor se ajusta a lo que suena; ese punto
 se denomina \emph{fase}. Si la duración del compás es igual a la del bucle o la divide, la fase permanece fija; en caso
-contrario, avanza en escalera, compás a compás, y un salto aislado tras un silencio indica que el riff volvió a entrar
+contrario, avanza en escalera, compás a compás, y un salto aislado tras un silencio indica que el \emph{riff} volvió a entrar
 por otro punto (\textbf{Figura~\ref{fig:bucle}}).
 
 \begin{figure}[tp]
   \centering
   \includegraphics[width=0.92\textwidth]{bucle_compas.png}
-  \caption[Fase del riff al inicio de cada compás.]{Fase del riff al inicio de cada compás, en diagramas de dispersión; cada punto representa un
+  \caption[Fase del \emph{riff} al inicio de cada compás.]{Fase del \emph{riff} al inicio de cada compás, en diagramas de dispersión; cada punto representa un
   compás (eje horizontal: minuto; eje vertical: fase, como fracción del bucle). Una fase fija indica que compás y bucle
-  coinciden; una progresión en escalera, que tienen duraciones distintas; un salto aislado, que el riff vuelve a entrar
+  coinciden; una progresión en escalera, que tienen duraciones distintas; un salto aislado, que el \emph{riff} vuelve a entrar
   tras un silencio. Color: número de pulsos del compás. El último panel corresponde a «Doom City», de King Gizzard;
   «Flying Microtonal Banana» se omite porque no tiene ningún compás con fase definida.}\label{fig:bucle}
 \end{figure}
@@ -629,12 +632,12 @@ por otro punto (\textbf{Figura~\ref{fig:bucle}}).
 
 La tabla~\ref{tab:bucle} recoge, para cada canción, la proporción de compases cuya duración no encaja con la del bucle.
 En Mata Zyklek esa proporción alcanza el 93\,\%: la herramienta lee la mayor parte de la canción en compás de 4
-(compases de 8 corcheas), mientras que el riff dura 20 corcheas. En Sarniezz, en cambio, compás y bucle encajan
+(compases de 8 corcheas), mientras que el \emph{riff} dura 20 corcheas. En Sarniezz, en cambio, compás y bucle encajan
 siempre, porque toda la canción está en compás de 4.
 
 En Mata Zyklek, la fase avanza de cada compás al siguiente exactamente la duración del compás, sin saltos. El resultado
 es una escalera regular, como la que produciría un \emph{polímetro} (la superposición de dos métricas de distinta
-longitud), en este caso un riff de 5 sobre un pulso de 4, tal como propone Mathémusique \citep{mathemusique2026}. La
+longitud), en este caso un \emph{riff} de 5 sobre un pulso de 4, tal como propone Mathémusique \citep{mathemusique2026}. La
 explicación alternativa es que la herramienta identifique erróneamente el compás. Los datos disponibles no permiten
 decidir entre ambas, y la cuestión queda pendiente de una comprobación auditiva.
 

@@ -1,7 +1,8 @@
 \chapter{Evolución del método}\label{ap:evolucion}
 
-Este apéndice cuenta cómo se llegó al método del capítulo~\ref{cap:metodologia}: los supuestos iniciales, el primer
-algoritmo, las primeras versiones de la comparación con estilos y lo que el audio mostró en cada paso.
+El método descrito en la metodología (\textit{Capítulo~\ref{cap:metodologia}}) es el resultado de varias versiones
+sucesivas. Este apéndice reconstruye ese recorrido: los supuestos iniciales, el primer algoritmo, las primeras
+versiones de la comparación con estilos y lo que el audio mostró en cada paso.
 
 \section{La idea inicial y la evidencia del audio}\label{sec:idea-inicial}
 
@@ -40,7 +41,7 @@ de cuarto de tono seguidos de 6 de semitono, y en el bajo, 24 de cuarto de tono 
 esa división: mide cada nota con la resolución completa de 24-EDO.
 
 El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como \emph{piano roll} en un primer cuaderno de
-Python (\textbf{Figura~\ref{fig:primer-cuaderno}}, en la \textit{Sección~\ref{sec:evolucion-breve}}).
+Python (\textbf{Figura~\ref{fig:primer-cuaderno}}; \textit{Sección~\ref{sec:evolucion-breve}}).
 
 \section{El primer algoritmo y sus limitaciones}\label{sec:primer-algoritmo}
 
@@ -75,7 +76,7 @@ Las tres pruebas mostraron límites (\textbf{Figura~\ref{fig:primer-algoritmo}})
     \includegraphics[width=\linewidth]{original_secciones_mlp.png}
     \caption{Matriz de confusión de la red por sección: acierta 3 de 7.}
   \end{subfigure}
-  \caption{El primer algoritmo y sus limitaciones.}\label{fig:primer-algoritmo}
+  \caption[El primer algoritmo y sus limitaciones.]{El primer algoritmo y sus limitaciones, sobre el bajo de Sarniezz. (a) Serie de alturas de pYIN (verde) en hercios frente al tiempo en segundos. (b) Desviación de cada altura respecto del semitono más cercano, en cents (puntos azules); las líneas verdes discontinuas marcan $\pm50$ cents, el borde en que cae un cuarto de tono. (c) Matriz de confusión de la red: filas, sección real; columnas, sección predicha; las casillas verdes cuentan los fragmentos de prueba, y los recuadros negros marcan la diagonal de aciertos.}\label{fig:primer-algoritmo}
 \end{figure}
 
 Además, la partitura publicada resultó no ser un criterio fiable: también se equivoca, y la de Fabienk corresponde a la
@@ -97,7 +98,8 @@ La comparación con estilos también pasó por varias versiones antes del test p
   fundamentales de la banda caen casi por completo en la pentatónica menor (del 86 al 100\,\% del tiempo). Pero los umbrales de las reglas se fijaban a priori, sin calibración, y eso constituía una debilidad. Los veredictos y las distancias de esta versión
   están en el apéndice (\textbf{Figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}}).
   \item \textbf{Matriz de verosimilitud.} Para no depender de umbrales propios, se pasó a ubicar cada canción dentro de la
-  distribución real de cada estilo, con corpus: es la matriz de la sección~\ref{sec:comparacion}.
+  distribución real de cada estilo, con corpus: es la matriz de la comparación con estilos
+  (\textit{Sección~\ref{sec:comparacion}}).
   \item \textbf{Radares.} Una figura de radar con una punta por estilo, separada en armonía, melodía y ritmo, resumía el
   perfil de cada canción (\textbf{Figura~\ref{fig:radar-mata}}). La primera versión ponía cada punta en su propia escala, lo que
   impedía comparar puntas; se corrigió usando la verosimilitud.
@@ -108,13 +110,13 @@ La comparación con estilos también pasó por varias versiones antes del test p
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.6\textwidth]{mata_zyklek_tarjeta.png}
-  \caption[Tarjeta de Mata Zyklek.]{Tarjeta de Mata Zyklek. Arriba, centro, modo, tempo, compases, ámbito y acorde más usado; abajo, seis métricas en valores crudos (0--100 o \% del tiempo; no son percentiles). Compases confiables: 78.3\,\% del tiempo; acierto contra la referencia antes del arbitraje a ciegas: F 66.5 en la melodía y 95.4 en la fundamental.}\label{fig:tarjeta-mata}
+  \caption[Tarjeta de Mata Zyklek.]{Tarjeta de Mata Zyklek. Arriba, centro, modo, tempo, compases, ámbito y acorde más usado; abajo, seis métricas en valores crudos (0--100 o \% del tiempo; no son percentiles). La tarjeta no usa código de color: los rótulos van en gris y los valores, en negro. Compases confiables: 78.3\,\% del tiempo; acierto contra la referencia antes del arbitraje a ciegas: F 66.5 en la melodía y 95.4 en la fundamental.}\label{fig:tarjeta-mata}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{mata_zyklek_radar_estilos.png}
-  \caption[Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre).]{Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre). Izquierda: armonía; derecha: melodía. Cada punta es un estilo en escala de 0 a 100: más lejos del centro, más parecido.}\label{fig:radar-mata}
+  \caption[Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre).]{Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre de 2026). Diagramas de radar con una punta por estilo, en escala de 0 a 100: cuanto más lejos del centro, mayor el parecido. A la izquierda, en azul, la estructura armónica; a la derecha, en naranja, la estructura melódica; el número junto a cada punto da su valor.}\label{fig:radar-mata}
 \end{figure}
 
 También la lectura de los cuartos de tono cambió. La primera versión medía solo la \emph{cantidad} de tiempo en cuartos
