@@ -91,12 +91,14 @@
 \theoremstyle{definition}
 \newtheorem{definicion}{Definición}[chapter]
 \newtheorem{proposicion}[definicion]{Proposición}
+\newtheorem{corolario}[definicion]{Corolario}
 \newtheorem{ejemplo}[definicion]{Ejemplo}
 % Definiciones y proposiciones en un recuadro fino, como en la plantilla; los ejemplos y las demostraciones, sin recuadro.
 \tcbset{recuadro/.style={enhanced jigsaw, breakable, sharp corners, colback=white, colframe=black!80, boxrule=0.5pt,
   left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=12pt, after skip=12pt}}
 \tcolorboxenvironment{definicion}{recuadro}
 \tcolorboxenvironment{proposicion}{recuadro}
+\tcolorboxenvironment{corolario}{recuadro}
 
 % Títulos de capítulo como en la plantilla: sin la palabra «Capítulo», con el número separado por una barra.
 \newcommand{\barra}{\rule[-0.22em]{1.6pt}{1.15em}}
@@ -150,9 +152,6 @@
 \input{capitulos/00_resumen}
 
 \tableofcontents
-\listoffigures
-\listoftables
-\input{capitulos/simbolos}
 
 \cleardoublepage
 \pagenumbering{arabic}
@@ -167,6 +166,13 @@
 \input{capitulos/08_conclusiones}
 
 \input{capitulos/referencias}
+
+% Listas de figuras, de símbolos y de tablas, después de las referencias; cada una aparece en el índice.
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\input{capitulos/simbolos}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
 
 \appendix
 % En los apéndices el título lleva la palabra «Apéndice», para que la letra no se confunda con un número romano.

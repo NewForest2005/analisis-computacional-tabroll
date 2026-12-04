@@ -9,10 +9,10 @@ mostró el audio en cada una y por qué se cambió.
 
 El trabajo partió de cuatro supuestos: que los cuartos de tono solo aparecían en una zona del mástil, que la partitura
 publicada servía como referencia, que pYIN bastaba para la melodía y que las secciones se reconocían por el timbre. El
-audio los descartó: pYIN sigue una sola voz y no ve las capas del looper; la desviación respecto del semitono no separa
+audio los descartó: pYIN sigue una sola voz y no ve las capas del \emph{looper}; la desviación respecto del semitono no separa
 un cuarto de tono de una nota desafinada; una red neuronal con descriptores de timbre reconoció la sección en 3 de 7
 fragmentos; y las partituras publicadas también tienen errores. De ahí salieron las tres decisiones que organizan el
-método: transcribir notas, compases y acordes en la rejilla completa de 24-EDO; promediar entre las vueltas del looper
+método: transcribir notas, compases y acordes con la resolución completa de 24-EDO; promediar entre las vueltas del \emph{looper}
 antes de decidir cada nota; y medir contra referencias corregidas de oído. La comparación con estilos pasó también por
 varias versiones (distancia al pop, reglas con umbrales propios, matriz de verosimilitud y radares) hasta llegar al test
 por bloques calibrado (sección~\ref{sec:comparacion}), que no depende de umbrales fijados por el autor para cada estilo.
@@ -20,7 +20,7 @@ por bloques calibrado (sección~\ref{sec:comparacion}), que no depende de umbral
 \section{La idea del tabroll}\label{sec:idea-tabroll}
 
 Al estudiar la armonía de Primus se encontró el formato de Hooktheory \citep{hooktheory}: fragmentos de canciones transcritos a mano en un
-piano roll dividido por compases, con la melodía arriba y el acorde de cada compás abajo. Hooktheory tiene una sola
+\emph{piano roll} dividido por compases, con la melodía arriba y el acorde de cada compás abajo. Hooktheory tiene una sola
 canción de la banda: el riff de Fabienk, transcrito en doce notas por octava sobre el video de KEXP
 \citep{hooktheoryfabienk}.
 
@@ -48,7 +48,7 @@ misma nota que la partitura corregida el 78\,\% del tiempo, y 6 de sus 8 cuartos
 \section{El algoritmo completo}\label{sec:algoritmo}
 
 El algoritmo final tiene tres etapas (algoritmo~\ref{alg:tabroll}). La primera prepara la señal. La segunda, el núcleo
-propio del trabajo, transcribe en 24-EDO guiada por el looper: como la banda repite cada riff, la altura se promedia entre
+propio del trabajo, transcribe en 24-EDO guiada por el \emph{looper}: como la banda repite cada riff, la altura se promedia entre
 vueltas antes de decidir la nota, y por eso el método funciona con cuartos de tono. La tercera extrae la estructura y
 compara con los estilos. La tabla~\ref{tab:parametros} da los parámetros, que vienen del código.
 
@@ -60,7 +60,7 @@ compara con los estilos. La tabla~\ref{tab:parametros} da los parámetros, que v
   \tcp{1 · Señal}
   $(g, b) \leftarrow \textsc{Separar}(x)$\tcp*{Demucs 6s, semilla 0}
   $S \leftarrow \textsc{Saliencia}(g, b)$\tcp*{10 armónicos, cada 25 cents}
-  \tcp{2 · Núcleo: guiado por el looper}
+  \tcp{2 · Núcleo: guiado por el \emph{looper}}
   $\ell^* \leftarrow \textsc{Ciclo}(S)$\tcp*{autocorrelación, 1 a 16 s}
   $\hat S \leftarrow \textsc{Consenso}(S, \ell^*)$\tcp*{media en $\pm3$ vueltas}
   $w \leftarrow \textsc{Registro}(\hat S)$\tcp*{altura típica de la melodía}
@@ -134,7 +134,7 @@ más grave: si suenan $\tfrac12 f_p$ y $\tfrac32 f_p$, lo más probable es que $
 una nota propia. Con $\gamma = 0.7$ la saliencia elige la octava de la nota; con $\gamma = 0$ conserva la octava de la
 guitarra, que es la que se usa para las notas del tabroll.
 
-\subsection{Ciclos del looper}\label{sec:met-ciclos}
+\subsection{Ciclos del \emph{looper}}\label{sec:met-ciclos}
 
 El método busca los periodos que se repiten en una voz. Primero lleva el contorno a una sucesión de
 clases $x_t$ (cada medio semitono) y, en ventanas de 30~s que avanzan de 5 en 5~s, calcula la autocorrelación de las
@@ -193,7 +193,7 @@ la melodía y en contra de los armónicos agudos o del bajo doblado.
 \subsection{Contorno, notas y limpieza}
 
 El contorno final es el camino de Viterbi sobre $w \hat\Sigma$ (proposición~\ref{prop:viterbi}). Ese camino se
-convierte en notas: se cuantiza la altura a la rejilla de 50 cents, corrigiendo la desafinación
+convierte en notas: se cuantiza la altura a pasos de 50 cents, corrigiendo la desafinación
 global de la grabación respecto de La 440; se aplica un filtro de mediana de tres cuadros; y se corta
 una nota nueva en cada ataque detectado y en cada cambio de altura. La altura de cada nota es la mediana del contorno en su
 duración. Finalmente, se quitan las notas de menos de 80~ms que no reaparecen, con $\pm75$~ms de
@@ -331,12 +331,12 @@ Para mejorar la melodía se probaron varias ideas. Cada cambio se midió en las 
     \toprule
     Idea & Qué pasó & Estado \\
     \midrule
-    Consenso entre vueltas del looper & Más rápido y más estable & adoptada \\
+    Consenso entre vueltas del \emph{looper} & Más rápido y más estable & adoptada \\
     Atracción al registro de la melodía & Mata Zyklek pasa de 57 a 64 & adoptada \\
     Quitar notas sueltas & De $+1.4$ a $+3.1$ puntos en las tres canciones & adoptada \\
     Guiarse por la partitura & La herramienta debe servir sin partitura; además no mejoraba de forma estable & descartada \\
     REPET (separar lo que se repite) & Solo deja en primer plano entre el 1 y el 18\,\% de la melodía & descartada \\
-    Elegir la capa más nueva del looper & Funciona sobre la partitura, falla sobre el audio & descartada \\
+    Elegir la capa más nueva del \emph{looper} & Funciona sobre la partitura, falla sobre el audio & descartada \\
     Estéreo por canal & La melodía sigue tapada en el 50--65\,\% de los cuadros & descartada \\
     Basic Pitch & Encuentra menos melodía y no da cuartos de tono & descartada \\
     Unir notas iguales seguidas & Borra re-ataques reales & descartada \\
@@ -348,15 +348,15 @@ Para mejorar la melodía se probaron varias ideas. Cada cambio se midió en las 
 \end{table}
 
 \paragraph{Notas sueltas.} Por cada nota de la melodía principal, la herramienta detectaba 1.3 a 1.5 notas: unas eran de
-otras capas del looper y la mayoría, pedazos cortos de una nota partida en cada ataque o cambio de altura. La regla
+otras capas del \emph{looper} y la mayoría, pedazos cortos de una nota partida en cada ataque o cambio de altura. La regla
 adoptada quita las notas de menos de 80~ms que no reaparecen a la misma altura una vuelta antes y una vuelta después;
 entre esas notas solo el 6 a 24\,\% eran aciertos. Con la versión del cuaderno y la referencia de ese momento, la melodía principal pasó de 63.7 a 66.8 en Mata Zyklek, de 43.4 a
 46.2 en Sarniezz y de 44.0 a 45.4 en Fabienk; el bajo, de 78.7 a 82.9, de 75.3 a 78.7 y de 63.8 a 69.3. Las cifras finales, después del arbitraje a ciegas, están en la tabla~\ref{tab:acierto}.
 
-\paragraph{El looper y la melodía.} REPET \citep{rafii2013} aplicado a la vuelta del looper no sirve: la melodía se
+\paragraph{El \emph{looper} y la melodía.} REPET \citep{rafii2013} aplicado a la vuelta del \emph{looper} no sirve: la melodía se
 repite en cada vuelta igual que el riff. Elegir la capa más nueva funcionaría con una transcripción perfecta, pero sobre
 el audio la melodía aparece entre los picos de un cuadro suelto solo en el 32--43\,\% de los cuadros; la herramienta la
-recupera mejor (44--68\,\%) porque promedia vueltas. La conclusión es que el looper ayuda a recuperar la melodía
+recupera mejor (44--68\,\%) porque promedia vueltas. La conclusión es que el \emph{looper} ayuda a recuperar la melodía
 promediando vueltas, no a separarla.
 
 \paragraph{Basic Pitch.} Con el ajuste de notas cortas, Basic Pitch \citep{bittner2022} encuentra el 36, 47 y 48\,\% de
@@ -387,7 +387,7 @@ aguda.
 
 \paragraph{Confianza.} La confianza $\kappa \in [0, 1]$ es el producto de tres factores: la probabilidad de la
 fundamental elegida frente a las otras 23, el acuerdo entre las vueltas del ciclo en ese compás y la cobertura (qué parte
-del compás tiene notas). Un compás es confiable si $\kappa \ge 0.5$. En canciones sin looper, como las de Primus, los
+del compás tiene notas). Un compás es confiable si $\kappa \ge 0.5$. En canciones sin \emph{looper}, como las de Primus, los
 compases fuera de ciclo no se castigan.
 
 \paragraph{Centro.} El centro de la canción es la tónica de la celda de tonalidad, que coincide con la tónica de oído en
@@ -413,7 +413,7 @@ guitarras, más exigente; y el \emph{bajo}. Las versiones «sin octava» aceptan
 armonía se mide la fundamental por compás, ponderada por su duración, en todos los compases y en los confiables.
 
 \paragraph{Alineación.} El camino entre la partitura y el audio se obtiene por alineamiento temporal dinámico (DTW) y se
-ajusta a una recta por sección, porque con looper el tempo no cambia dentro de una sección. Las ventanas incompatibles con
+ajusta a una recta por sección, porque con \emph{looper} el tempo no cambia dentro de una sección. Las ventanas incompatibles con
 un tempo constante quedan fuera. Este criterio usa solo la alineación, nunca la salida de la herramienta. Se mide el 83\,\%
 del tiempo de Mata Zyklek, el 83\,\% de Sarniezz y el 72\,\% de Fabienk.
 
@@ -428,7 +428,7 @@ referencia de Fabienk unas notas de la guitarra 1 que no suenan en la grabación
 que el autor oyó y que la altura medida en la pista de guitarra confirmó (apéndice~\ref{ap:arbitraje}).
 
 \paragraph{Prueba ciega.} Yor Zarad se reservó sin abrir ninguna salida de la herramienta, y su referencia se armó a
-ciegas (sección~\ref{sec:referencias}). La medida se hizo una sola vez, sobre la ejecución congelada.
+ciegas (capítulo~\ref{cap:datos}). La medida se hizo una sola vez, sobre la ejecución congelada.
 
 \paragraph{Reproducibilidad.} Con las mismas pistas, la herramienta da el mismo resultado: entre 8 y 12 ejecuciones por
 canción dieron las mismas notas, la misma F y la misma tabla por compás. Demucs era el único paso al azar (desplaza el
@@ -516,7 +516,7 @@ tono, casi todo como inflexión. La proporción de tiempo en cuartos de tono no 
 \section{Ciclos métricos}
 
 La herramienta parte la canción en compases de 2 a 8 pulsos, así que un ciclo más largo sale partido en trozos (por
-ejemplo $4 + 4 + 4 + 7$). Para encontrar los ciclos largos se calcula $R(\ell)$ en una rejilla de corcheas, para $\ell$
+ejemplo $4 + 4 + 4 + 7$). Para encontrar los ciclos largos se calcula $R(\ell)$ en pasos de corchea, para $\ell$
 de 2 a 40, en toda la canción y en ventanas de 30~s. Además se listan los tramos seguidos de compases con el mismo número
 de pulsos y se buscan patrones de compases que se repiten.
 
