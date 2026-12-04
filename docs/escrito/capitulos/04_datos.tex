@@ -1,14 +1,15 @@
 \chapter{Conjuntos de datos utilizados}\label{cap:datos}
 
-El conjunto de datos necesario para el desarrollo del proyecto fue diverso: las canciones que se analizan, las
-referencias con que se mide el acierto de la herramienta, los corpus de estilos con que se comparan, las fuentes
-documentales sobre la banda y las licencias que regulan su uso. Esos datos cumplen dos papeles distintos: las canciones
-se miden desde el audio, mientras que los corpus de estilos son simbólicos, es decir, están codificados como notas y
-acordes escritos y no como sonido.
+El conjunto de datos necesario para el desarrollo del proyecto fue diverso: las canciones objeto de análisis, las
+referencias con que se mide el acierto de la herramienta, los corpus de estilos con que se comparan los resultados, las
+fuentes documentales sobre la banda y las licencias que regulan el uso de todo ese material. Estos datos desempeñan dos
+papeles distintos: las canciones se miden directamente desde el audio, mientras que los corpus de estilos son
+\emph{simbólicos}, es decir, están codificados como notas y acordes escritos y no como grabaciones.
 
-Las canciones que se analizan con la herramienta forman cinco conjuntos, resumidos en la tabla~\ref{tab:conjuntos}.
-Todas se procesan a partir del audio oficial, con el mismo cuaderno de Python (un documento que reúne el código y sus
-resultados) y con los mismos parámetros.
+Las canciones procesadas con la herramienta se agrupan en cinco conjuntos, que resume la tabla~\ref{tab:conjuntos}.
+Todas se analizan a partir del audio oficial, con el mismo \emph{cuaderno} de Python (un documento que integra el código
+y sus resultados) y con los mismos parámetros, de modo que las diferencias entre ellas no pueden atribuirse a ajustes
+particulares del procedimiento.
 
 \begin{table}[ht]
   \centering
@@ -26,49 +27,52 @@ resultados) y con los mismos parámetros.
   \end{tabularx}
 \end{table}
 
-En total se midieron 36 canciones: las 6 del álbum, los 3 controles de Primus y 27 de los repertorios comparados; las
-referencias de oído corresponden a canciones del álbum y no suman al total. Las seis canciones del álbum son, en el orden
-del disco, Fabienk, Mata Zyklek, Sarniezz, Utzp, Yor Zarad y Angor, y los controles de Primus son «Tommy the Cat», «My
-Name Is Mud» y «Jerry Was a Race Car Driver».
+En total se midieron 36 canciones: las 6 del álbum, las 3 de Primus y 27 pertenecientes a los repertorios comparados;
+las referencias de oído corresponden a canciones del álbum y, por ello, no se suman al total. Las seis canciones del
+álbum son, en el orden del disco, Fabienk, Mata Zyklek, Sarniezz, Utzp, Yor Zarad y Angor, y las de Primus son «Tommy
+the Cat», «My Name Is Mud» y «Jerry Was a Race Car Driver».
 
-Un control es un repertorio en el que se sabe de antemano que el rasgo medido no existe. Primus cumple ese papel además
-de ser la comparación propia del trabajo: como no usa cuartos de tono, todo cuarto de tono que la herramienta marque en
-sus canciones es error de medición. Con él se estima el \emph{piso de ruido} de la herramienta, es decir, el nivel de
-error que produce aun cuando no hay cuartos de tono que detectar.
+Se entiende por \emph{control} un repertorio en el que se sabe de antemano que el rasgo medido no existe. Primus cumple
+esa función, además de constituir la comparación propia del trabajo: como su música no emplea cuartos de tono, todo
+cuarto de tono que la herramienta detecte en sus canciones debe atribuirse a error de medición. Con él se estima el
+\emph{piso de ruido} de la herramienta, esto es, el nivel de error que produce aun cuando no hay cuartos de tono que
+detectar.
 
-Para saber si la herramienta acierta se necesitan transcripciones verificadas, que sirven de referencia (en inglés,
-\emph{ground truth}) contra la cual se comparan sus salidas. Se prepararon cuatro, con procedimientos distintos según el
-material disponible para cada canción:
+La evaluación del acierto de la herramienta exige transcripciones verificadas que actúen como \emph{referencia} (en
+inglés, \emph{ground truth}), es decir, como el patrón contra el cual se comparan sus salidas. Se elaboraron cuatro, con
+procedimientos distintos según el material disponible para cada canción:
 
 \begin{itemize}
-  \item \textbf{Sarniezz y Fabienk.} Partituras de Guitar Pro, un editor de tablaturas (la notación que indica cuerda y
-  traste), y de MuseScore, un editor libre de partituras, corregidas de oído por el autor; la de Fabienk transcribe la
-  versión en vivo de KEXP. Cada corrección se verificó con clips, fragmentos breves de audio con la pista de guitarra
-  real en un canal y la partitura sintetizada en el otro.
-  \item \textbf{Mata Zyklek.} La transcripción de la sesión en vivo de KEXP \citep{kexpvideo2026}, que se usó sin
-  cambios en la primera ronda del arbitraje a ciegas (apéndice~\ref{ap:arbitraje}). Es otra interpretación, pero en vivo
-  la banda toca la misma melodía, la misma armonía y el mismo ritmo que en el disco, como se comprueba también con el
-  \emph{riff} de Fabienk (sección~\ref{sec:res-hooktheory}); las diferencias de tiempo las absorbe la alineación por
-  secciones (sección~\ref{sec:evaluacion}).
-  \item \textbf{Yor Zarad.} La primera referencia armada sin mirar ninguna salida de la herramienta: las alturas salen de
-  la tablatura de los PDF de Guitar Pro y los tiempos, de los audios que Guitar Pro exporta por pista. El autor la
-  verificó de oído con 20 clips y eligió a ciegas entre versiones en 6 clips más.
+  \item \textbf{Sarniezz y Fabienk.} Partituras de Guitar Pro, un editor de \emph{tablaturas} (la notación que indica la
+  cuerda y el traste de cada nota), y de MuseScore, un editor libre de partituras, corregidas de oído por el autor; la
+  de Fabienk transcribe la versión en vivo de KEXP. Cada corrección se verificó mediante \emph{clips}, fragmentos breves
+  de audio que presentan la pista de guitarra real en un canal y la partitura sintetizada en el otro.
+  \item \textbf{Mata Zyklek.} La transcripción de la sesión en vivo de KEXP \citep{kexpvideo2026}, empleada sin
+  modificaciones en la primera ronda del arbitraje a ciegas (apéndice~\ref{ap:arbitraje}). Aunque se trata de otra
+  interpretación, en vivo la banda toca la misma melodía, la misma armonía y el mismo ritmo que en el disco, como se
+  comprueba también con el \emph{riff} de Fabienk (sección~\ref{sec:res-hooktheory}); las diferencias de tiempo las
+  absorbe la alineación por secciones (sección~\ref{sec:evaluacion}).
+  \item \textbf{Yor Zarad.} La primera referencia elaborada sin consultar ninguna salida de la herramienta: las alturas se
+  tomaron de la tablatura de los PDF de Guitar Pro, y los tiempos, de los audios que el programa exporta por pista. El
+  autor la verificó de oído con 20 clips y eligió a ciegas entre versiones alternativas en otros 6.
 \end{itemize}
 
-Para Sarniezz, Mata Zyklek y Fabienk se armó además una referencia de acordes con \emph{todas} las pistas de la
-partitura de Guitar Pro (guitarras I a VI y bajo), ya alineadas al tiempo de la grabación oficial. Como el acorde de
-un compás depende de todas las voces y no solo de la guitarra principal, esta referencia sirve únicamente para evaluar la
-armonía (sección~\ref{sec:evaluacion}).
+Para Sarniezz, Mata Zyklek y Fabienk se construyó, además, una referencia de acordes a partir de \emph{todas} las pistas
+de la partitura de Guitar Pro (guitarras I a VI y bajo), previamente alineadas con el tiempo de la grabación oficial.
+Puesto que el acorde de un compás depende del conjunto de las voces y no solo de la guitarra principal, esta referencia
+se emplea únicamente para evaluar la armonía (sección~\ref{sec:evaluacion}).
 
-Las partituras publicadas no se usan nunca para guiar el análisis, porque la herramienta tiene que funcionar con
-canciones que no tienen partitura. Utzp estaba prevista como una segunda prueba a ciegas, pero su referencia no pasó la
-verificación de oído, en particular en el ritmo de las guitarras de acordes, y se usó después como una canción más.
+En ningún caso se emplean las partituras publicadas para orientar el análisis, ya que la herramienta debe funcionar con
+canciones que carecen de ellas. Utzp estaba prevista como una segunda prueba a ciegas, pero su referencia no superó la
+verificación de oído, en particular en el ritmo de las guitarras de acordes, y la canción se incorporó después al
+análisis como una más del álbum.
 
-Para situar a la banda frente a estilos conocidos se usaron corpus de estilos: colecciones de piezas de un mismo
-repertorio, analizadas y codificadas con un criterio común, que permiten describir ese repertorio estadísticamente. Seis
-de ellos entran en la comparación final, y cada uno aporta solo los bloques de rasgos que contiene. El de referencia
-principal es el de rock, con 200 canciones de la lista de las mejores canciones de todos los tiempos de la revista
-Rolling Stone, analizadas por separado por dos analistas, lo que da 400 análisis \citep{declercq2011}.
+Para situar a la banda frente a estilos conocidos se recurrió a \emph{corpus de estilos}: colecciones de piezas de un
+mismo repertorio, analizadas y codificadas con un criterio común, que permiten describir ese repertorio en términos
+estadísticos. Seis de ellos intervienen en la comparación final, y cada uno aporta solo los bloques de rasgos que
+contiene (tabla~\ref{tab:corpus}). El principal es el corpus de rock, que reúne 200 canciones de la lista de las mejores
+canciones de todos los tiempos de la revista Rolling Stone, analizadas de forma independiente por dos especialistas,
+para un total de 400 análisis \citep{declercq2011}.
 
 \begin{table}[ht]
   \centering\small
@@ -87,57 +91,66 @@ Rolling Stone, analizadas por separado por dos analistas, lo que da 400 análisi
   \end{tabularx}
 \end{table}
 
-La práctica común, es decir, la música tonal europea de los siglos XVIII y XIX, está representada por el corpus
-Kostka-Payne \citep{temperley2009}, formado por los ejemplos del manual de armonía de Kostka y Payne, del que solo se
-dispone de la armonía. Para el jazz se usaron los cifrados de los estándares, los temas del repertorio común de los
-músicos de jazz, tal como los distribuye la aplicación de acompañamiento iRealPro \citep{irealpro}.
+La \emph{práctica común}, es decir, la música tonal europea de los siglos XVIII y XIX, está representada por el corpus
+Kostka-Payne \citep{temperley2009}, compuesto por los ejemplos del manual de armonía de Kostka y Payne, del que solo se
+dispone del análisis armónico. El jazz se representa mediante los cifrados de los \emph{estándares}, los temas que
+integran el repertorio común de los músicos de jazz, tal como los distribuye la aplicación de acompañamiento iRealPro
+\citep{irealpro}.
 
 El pop actual quedó representado por 121 temas de nueve álbumes cuyas progresiones publica Hooktheory, un sitio de
-análisis armónico de canciones populares, en sus infografías de álbumes \citep{hooktheoryalbumes}. Los álbumes son de
-Adele, Reneé Rapp, Luke Combs, Billie Eilish, Taylor Swift, Lil Nas X, Lorde, Ed Sheeran y Tate McRae, y el test por
-bloques solo usa los 91 temas que tienen al menos cuatro acordes.
+análisis armónico de canciones populares, en sus infografías de álbumes \citep{hooktheoryalbumes}. Se trata de álbumes
+de Adele, Reneé Rapp, Luke Combs, Billie Eilish, Taylor Swift, Lil Nas X, Lorde, Ed Sheeran y Tate McRae, y el test por
+bloques considera únicamente los 91 temas que contienen al menos cuatro acordes.
 
 Los dos corpus restantes aportan lo que a los anteriores les falta: microtonos. El radif, repertorio clásico de la
-música persa organizado en sistemas modales (\emph{dastgah}), usa intervalos menores que el semitono que su notación
-marca con las alteraciones \emph{koron} y \emph{sori}; la conversión hecha en este trabajo da 229 piezas
-\citep{kanani2025}. El corpus indostánico \citep{singh2022}, de música clásica del norte de la India, codifica las
-alturas en 22 \emph{shrutis}, los intervalos mínimos de la teoría india, que en 24-EDO caen todos en grados regulares.
+música persa organizado en sistemas modales llamados \emph{dastgah}, emplea intervalos menores que el semitono, que su
+notación marca con las alteraciones \emph{koron} y \emph{sori}; la conversión realizada en este trabajo comprende 229
+piezas \citep{kanani2025}. El corpus indostánico \citep{singh2022}, de música clásica del norte de la India, codifica
+las alturas en 22 \emph{shrutis}, los intervalos mínimos de la teoría india, que al llevarse a 24-EDO caen todos en
+grados regulares.
 
-En la selección de los corpus se tuvo en cuenta además una distinción que hizo más riguroso el contraste: no todo corpus
-disponible entra en la comparación, y no todo corpus que entra pesa igual en el veredicto. Los dos párrafos siguientes
-precisan ambos casos.
+La selección de los corpus atendió, además, a una distinción que confirió mayor rigor al contraste: no todo corpus
+disponible interviene en la comparación, y no todo corpus que interviene tiene el mismo peso en el veredicto. La
+exclusión de algunos repertorios y el tamaño mínimo exigido a los restantes se precisan a continuación.
 
 \paragraph{Descargados pero no usados.} SymbTr \citep{karaosmanoglu2012}, con unas 2\,200 piezas de makam turco cuyas
-alturas están en comas de Holder (la división de la octava en 53 partes), y The Session, un archivo colaborativo de folk
-irlandés, se convirtieron a bloques y se retiraron de la comparación final. El maqam árabe no tiene un corpus simbólico
-abierto equivalente. ProgGP \citep{loth2023}, un corpus de tablaturas de metal progresivo que permitiría comparar con el
-rock progresivo, solo se obtiene a petición de sus autores y no estuvo disponible.
+alturas se expresan en \emph{comas de Holder} (la división de la octava en 53 partes), y The Session, un archivo
+colaborativo de música folk irlandesa, se convirtieron a bloques de rasgos, pero se retiraron de la comparación final.
+El maqam árabe, por su parte, carece de un corpus simbólico abierto equivalente. ProgGP \citep{loth2023}, un corpus de
+tablaturas de metal progresivo que permitiría la comparación con el rock progresivo, solo se facilita a petición de sus
+autores y no estuvo disponible para este trabajo.
 
-\paragraph{Corpus pequeños.} Solo cuentan para el veredicto los corpus con 100 piezas o más, porque en un corpus pequeño y
-disperso casi cualquier canción encuentra vecinos y parece típica. Por eso, en las figuras, las comparaciones con
-corpus de menos de 100 piezas (Kostka-Payne, el indostánico y el pop en el test por bloques) aparecen rayadas.
+\paragraph{Corpus pequeños.} Solo intervienen en el veredicto los corpus con 100 piezas o más, porque en un corpus
+pequeño y disperso casi cualquier canción encuentra vecinos y parece típica. Por esa razón, en las figuras, las
+comparaciones con corpus de menos de 100 piezas (Kostka-Payne, el indostánico y el pop en el test por bloques) aparecen
+rayadas.
 
-Además de los datos musicales, el trabajo se apoya en fuentes documentales sobre la banda, que sirven para formular las
-hipótesis y no para medir. Las declaraciones de sus integrantes provienen de la entrevista concedida a \emph{Noize
-Magazine} \citep{noize} y del podcast \emph{Aucard de Tours} \citep{aucard2026}, donde los músicos explican con sus
-propias palabras cómo construyen su música.
+Además de los datos cuantitativos de carácter musical, el estudio se apoya en fuentes documentales sobre la banda, cuya
+función es orientar la formulación de las hipótesis y no aportar mediciones. Las declaraciones de sus integrantes
+proceden de la entrevista concedida a \emph{Noize Magazine} \citep{noize} y del podcast \emph{Aucard de Tours}
+\citep{aucard2026}, en los que los músicos explican con sus propias palabras el modo en que construyen su música.
 
-Del podcast se usó una transcripción de trabajo, no oficial, del tramo 1:33--2:58. En él, Khn describe el dúo de guitarra
-y bajo microtonales, la construcción de las canciones por bucles, la repetición con \emph{crescendo} (aumento gradual de
-la intensidad), la relación estructural con el techno, la tradición del rock instrumental en que se inscriben y el uso de
-compases de 5 y de 7 tiempos.
+Del podcast se empleó una transcripción de trabajo, no oficial, del tramo comprendido entre 1:33 y 2:58. En él, Khn
+describe el dúo de guitarra y bajo microtonales, la construcción de las canciones por bucles, la repetición con
+\emph{crescendo} (aumento gradual de la intensidad), la relación estructural de su música con el techno, la tradición
+del rock instrumental en que se inscriben y el uso de compases de 5 y de 7 tiempos.
 
-Los análisis externos provienen de los videos de los analistas musicales Mathémusique \citep{mathemusique2026}, David
+Los análisis externos proceden de los videos de los analistas musicales Mathémusique \citep{mathemusique2026}, David
 Bennett \citep{bennett2026} y Levi McClain \citep{mcclain2026}. El video de Thomas Little \citep{little2019} no trata
-sobre la banda sino sobre Hába, y solo se usó para la idea del desplazamiento de campos.
+sobre la banda sino sobre Hába, y se utilizó exclusivamente como fuente de la idea del desplazamiento de campos.
 
-La prensa y las reseñas \citep{weller2026,panm360,progressivesubway2026} aportan únicamente los datos generales de la
-banda y del instrumento, y el número de trastes se contó en el video del concierto de KEXP \citep{kexpvideo2026}. Por
-último, la transcripción de Fabienk publicada en Hooktheory \citep{hooktheoryfabienk} sirve solo para la comparación de
-la sección~\ref{sec:res-hooktheory}.
+La prensa y las reseñas \citep{weller2026,panm360,progressivesubway2026} se emplearon únicamente para establecer los
+datos generales de la banda y de su instrumento, mientras que el número de trastes se determinó a partir del video del
+concierto de KEXP \citep{kexpvideo2026}. Por último, la transcripción de Fabienk publicada en Hooktheory
+\citep{hooktheoryfabienk} interviene solo en la comparación de la sección~\ref{sec:res-hooktheory}.
 
-En cuanto a las licencias, el audio de la banda no se distribuye, y los corpus conservan la licencia de su fuente. El
-repositorio del proyecto publica agregados (estadísticas derivadas, no las piezas), huellas criptográficas que
-identifican cada archivo sin reproducirlo, \emph{scripts} y referencias, pero no los conjuntos completos cuando la
-licencia no lo permite. Los pesos de BS-RoFormer SW, es decir, los parámetros entrenados de ese modelo de separación, no
-declaran licencia y se usaron solo con fines académicos.
+El uso de todo este material está sujeto a las condiciones de sus licencias. El audio de la banda no se distribuye, y
+cada corpus conserva la licencia de su fuente original. Los \emph{pesos} del modelo de separación BS-RoFormer SW, es
+decir, los parámetros obtenidos en su entrenamiento, no declaran una licencia explícita, por lo que se emplearon
+exclusivamente con fines académicos.
+
+En consecuencia, el repositorio del proyecto publica \emph{agregados} (estadísticas derivadas de las piezas, no las
+piezas mismas), \emph{huellas criptográficas} (códigos que identifican de manera unívoca cada archivo sin reproducir su
+contenido), los programas de análisis y las referencias, pero no los conjuntos de datos completos cuando la licencia no
+lo permite. De este modo, quien disponga del material original puede comprobar que coincide con el analizado y
+reproducir los resultados.

@@ -52,10 +52,10 @@ la tónica de la canción y, como en el cifrado del tabroll, el cuarto de tono s
 segundo grado rebajado un semitono y subido un cuarto de tono.
 
 Contar los grados desde la tónica $t$ equivale a aplicar la transposición $T_{-t}$, con $T_k(y) = y + k$ en
-$\mathbb{Z}_{24}$, así que los perfiles y los grados de este trabajo son los mismos en cualquier tonalidad. Las
+$\mathbb{Z}_{24}$, de modo que los perfiles y los grados de este trabajo son los mismos en cualquier tonalidad. Las
 transposiciones y las inversiones $I_n(y) = n - y$ forman juntas el grupo diédrico $D_{24}$, de 48 elementos: las
 simetrías, rotaciones y reflexiones, de un polígono regular de 24 lados \citep{crans2009,flynn2025}. La herramienta usa
-solo las transposiciones, a propósito: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a fa
+solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a fa
 menor), y esa diferencia es una de las que se quieren medir.
 
 \phantomsection\label{sec:campos}%
@@ -100,12 +100,12 @@ La imagen de las dos mitades aparece también en Ivan Wyschnegradsky. En su \emp
 que se parecen a dos peines cuyos dientes encajan \citep[§3, p.~1]{wyschnegradsky2017}. En el mismo manual observa que el
 ciclo de terceras neutras recorre las 24 notas y se parte en dos ciclos de quintas, separados por una tercera neutra
 \citep[§10, p.~5]{wyschnegradsky2017}. Es la proposición~\ref{prop:campos} vista desde la tercera neutra: como
-$\mcd(7, 24) = 1$, sumar 7 recorre todo $\mathbb{Z}_{24}$, y sumar 7 dos veces es sumar 14, la quinta, que no sale del
+$\mcd(7, 24) = 1$, sumar 7 recorre todo $\mathbb{Z}_{24}$, y sumar 7 dos veces es sumar 14, la quinta, que no abandona el
 campo.
 
-El manual deja ver también por qué funciona la regla de Hába: dos escalas de cuartos de tono en movimiento contrario que
+El manual permite comprender, además, por qué funciona la regla de Hába: dos escalas de cuartos de tono en movimiento contrario que
 parten del unísono dan, paso a paso, todos los intervalos tradicionales \citep[§11, p.~6]{wyschnegradsky2017}. Cada voz
-cambia de campo en cada paso, pero las dos lo hacen a la vez, así que nunca quedan en campos distintos. Charles Ives llevó
+cambia de campo en cada paso, pero las dos lo hacen a la vez, de modo que nunca quedan en campos distintos. Charles Ives llevó
 los dos campos al instrumento en sus \emph{Three Quarter-Tone Pieces} (1923--1924), para dos pianos afinados a un cuarto de
 tono de distancia \citep{ives1968}: un piano toca solo el campo regular y el otro, solo el de cuarto de tono
 \citep{flynn2025}.
@@ -214,7 +214,7 @@ bayati). Hijaz, el que menciona David Bennett, se caracteriza por la segunda aum
 y en doce notas se parece al frigio dominante \citep{touma1996}.
 
 \paragraph{Makam turco.} La teoría de Arel, Ezgi y Uzdilek divide el tono en nueve comas de Holder (la octava en 53
-partes), lo que da intervalos que no caen en 24-EDO. Por eso SymbTr guarda las alturas en comas \citep{karaosmanoglu2012}
+partes), lo que produce intervalos que no coinciden con los de 24-EDO; por ello, SymbTr registra las alturas en comas \citep{karaosmanoglu2012}
 y los estudios de altura del makam usan histogramas finos \citep{bozkurt2008,gedik2010}.
 
 \paragraph{Radif persa.} El radif es el repertorio clásico de la música persa, organizado en siete \emph{dastgah}
@@ -269,13 +269,13 @@ altura suene, sumando la energía de sus armónicos con pesos decrecientes:
   \Sigma(t, p) = \sum_{h=1}^{H} \beta^{\,h-1}\, \bigl| X\bigl(t,\, h f_p\bigr) \bigr|,
 \end{equation}
 con $H = 10$ armónicos, $\beta = 0.82$ y una altura candidata cada 25 cents, la mitad de un paso de 24-EDO. A diferencia
-de un estimador de una sola voz, la saliencia mira todas las alturas a la vez, lo que permite seguir la melodía en una
+de un estimador de una sola voz, la saliencia considera todas las alturas simultáneamente, lo que permite seguir la melodía en una
 textura polifónica \citep{salamon2012}.
 
 Se utilizó el algoritmo pYIN \citep{mauch2014} (\emph{probabilistic YIN}), el cual estima la frecuencia fundamental de una
 sola voz buscando el periodo con que se repite la forma de onda, a partir del método YIN \citep{decheveigne2002}, y elige
 entre las lecturas posibles el camino más probable mediante un modelo oculto de Markov (un modelo de estados no
-observables que se infieren a partir de las observaciones). En este trabajo sirvió en el primer prototipo y como
+observables que se infieren a partir de las observaciones). En este trabajo se empleó en el primer prototipo y como
 referencia temporal para sincronizar las notas del círculo animado (sección~\ref{sec:circulo-vivo}). Funciona bien en una
 línea monofónica, pero entrega una sola altura por instante.
 
@@ -324,7 +324,7 @@ $e_t(j) = \log\bigl(1 + \Sigma(t, p_j)/\theta\bigr)$, con $\theta$ el percentil 
 transición es $c(i, j) = 0.01\, |i - j|$ (0.01 por paso de 25 cents, con saltos de hasta 96 pasos), y entrar o salir del
 estado sin altura cuesta 1. El contorno resultante sigue la altura con más evidencia sin dar saltos innecesarios.
 
-El mismo principio sirve para el ritmo. \citet{ellis2007} plantea el seguimiento del pulso como la búsqueda de una
+El mismo principio se aplica al ritmo. \citet{ellis2007} plantea el seguimiento del pulso como la búsqueda de una
 sucesión de instantes $t_1 < t_2 < \dots$ que caigan sobre ataques fuertes y estén separados aproximadamente por el
 periodo $\tau_0$ del tempo:
 \begin{equation}
@@ -350,7 +350,7 @@ Los \emph{coeficientes cepstrales en escala Mel} (MFCC, por \emph{Mel-Frequency 
 envolvente espectral en pocos números \citep{davis1980}. Un banco de filtros triangulares espaciados uniformemente en mels
 agrupa el espectrograma en bandas; se toma el logaritmo de la energía de cada banda y se le aplica la transformada coseno
 discreta. El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
-el timbre, de la estructura fina de los armónicos, que define la nota. Por eso los MFCC describen el timbre y no la altura;
+el timbre, de la estructura fina de los armónicos, que define la nota. Por ello, los MFCC describen el timbre y no la altura;
 en este trabajo solo se usaron en el primer algoritmo (sección~\ref{sec:primer-algoritmo}).
 
 \section{Teoría armónica extendida a 24-EDO}\label{sec:armonia-teoria}
@@ -406,7 +406,7 @@ su campo (proposición~\ref{prop:campos}). En la neutra, 0 y 14 son pares y 7 es
 en el campo de $x$, y la tercera, en el otro.
 \end{proof}
 
-Por eso un acorde con tercera neutra es, por construcción, una mezcla vertical de campos en el sentido de la
+En consecuencia, un acorde con tercera neutra es, por construcción, una mezcla vertical de campos en el sentido de la
 sección~\ref{sec:res-haba}: no se puede tocar sin una nota de cada campo.
 
 La teoría neorriemanniana, desarrollada por David Lewin \citep{lewin1987} y Richard Cohn \citep{cohn1998} a partir de las
@@ -444,8 +444,8 @@ impares:
 tríadas neutras con fundamentales $x+17$ y $x+7$, de paridad contraria a la de $x$.
 \end{proof}
 
-Lo que hace $P$ con la tríada neutra es la simetría que señala Wyschnegradsky: la inversión que intercambia la fundamental
-y la quinta deja el acorde igual, como pasa con el aumentado y el disminuido.
+La acción de $P$ sobre la tríada neutra corresponde a la simetría que señala Wyschnegradsky: la inversión que
+intercambia la fundamental y la quinta deja el acorde invariante, como ocurre con los acordes aumentado y disminuido.
 
 \citet{riemann1893} agrupa los acordes en tres funciones, es decir, en tres papeles respecto de la tónica: \emph{tónica},
 el reposo; \emph{subdominante}, el alejamiento; y \emph{dominante}, la tensión que pide volver. La herramienta asigna a
@@ -514,11 +514,11 @@ el intervalo $[a_j, b_j)$ y cae en la clase $r$,
   h_r = \sum_{j:\, \operatorname{pc}_{24}(j) = r} (b_j - a_j), \qquad
   v_r = \frac{h_r}{\sum_{s=0}^{23} h_s}, \qquad v \in \mathbb{R}^{24},\ v_r \ge 0,\ \textstyle\sum_r v_r = 1.
 \end{equation}
-El mismo procedimiento, aplicado a las fundamentales de los acordes por compás y contado desde la tónica, da el
+El mismo procedimiento, aplicado a las fundamentales de los acordes por compás y contado desde la tónica, produce el
 \emph{reparto de fundamentales} de una canción.
 
-Los corpus de armonía y casi todos los de escala están en doce notas (solo el radif tiene cuartos de tono), así que
-hay que llevar los perfiles de 24 clases a 12. Se usan dos proyecciones, según el bloque:
+Los corpus de armonía y casi todos los de escala están en doce notas (solo el radif tiene cuartos de tono), por lo que
+es necesario llevar los perfiles de 24 clases a 12. Se usan dos proyecciones, según el bloque:
 \begin{itemize}
   \item En la armonía, la fundamental en cuarto de tono se lleva al grado de abajo, y la fracción de tiempo en que eso
   ocurre se informa aparte (columna «¼\,\%» de la matriz).
@@ -677,14 +677,14 @@ $e_1$ y $e_2$; por tanto $\Phi P = \tfrac12 (e_1 + e_2) = \Phi Q$, y la divergen
 proposición~\ref{prop:js}(2).
 \end{proof}
 
-La proposición y el corolario dicen dos cosas sobre la banda. La primera es una garantía: si una canción de Angine de
+La proposición y el corolario tienen dos consecuencias para el estudio de la banda. La primera es una garantía: si una canción de Angine de
 Poitrine queda lejos de un corpus después de proyectarla a doce notas, también queda lejos en 24-EDO, porque la proyección
 puede ocultar diferencias pero no inventarlas. La segunda es un límite: \fl2+ es el grado en cuarto de tono que
 caracteriza a la familia frigia de Mata Zyklek y Yor Zarad (sección~\ref{sec:res-melodia}), y una comparación en doce notas
 no distingue esa segunda neutra fija de un trino entre la segunda menor y la mayor. La proyección borra justamente el
-rasgo que el trabajo estudia. Por eso el bloque de cuartos de tono se compara solo con corpus que tienen cuartos de tono
-(sección~\ref{sec:comparacion}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que pasa por
-$\Phi$, no separa a la banda de un control sin cuartos de tono y queda fuera de la conclusión
+rasgo que el trabajo estudia. Por esta razón, el bloque de cuartos de tono se compara solo con corpus que tienen cuartos de tono
+(sección~\ref{sec:comparacion}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que se obtiene
+mediante $\Phi$, no separa a la banda de un control sin cuartos de tono y queda fuera de la conclusión
 (sección~\ref{sec:escala-12}).
 
 Una distancia sola no dice si una canción es normal dentro de un estilo. El \emph{percentil de tipicidad} la compara con
@@ -699,10 +699,10 @@ al centro de las demás. Para una canción $s$,
 \end{definicion}
 
 Un valor de 50 corresponde a una pieza típica del estilo; 0, a una canción más rara que todas las piezas del corpus.
-«My Name Is Mud» da 37.2 en el rock y «Jerry Was a Race Car Driver», 2.2. Esta versión se usa en la matriz de armonía.
+«My Name Is Mud» obtiene 37.2 en el rock y «Jerry Was a Race Car Driver», 2.2. Esta versión se usa en la matriz de armonía.
 
 Un estilo puede tener varias zonas: un corpus con 93\,\% de piezas en 4 y 7\,\% en 3 tiene un promedio «en 4 con un poco
-de 3» que no se parece a ninguna pieza. Por eso, en el test por bloques, la tipicidad se mide con vecinos.
+de 3» que no se parece a ninguna pieza. Por esta razón, en el test por bloques, la tipicidad se mide con vecinos.
 
 \begin{definicion}[Percentil de tipicidad por vecinos]
 Sea $d_k(s)$ la distancia de $s$ a su $k$-ésima pieza más cercana del corpus ($k = 5$). Para cada pieza $x \in C$ se
@@ -735,7 +735,7 @@ $p(s) \le u$ equivale a $\rho \le \lfloor u n / 100 \rfloor + 1$, y
 \]
 \end{proof}
 
-En palabras: una pieza auténtica del estilo cae por debajo del percentil 5 alrededor del 5\,\% de las veces. Por eso el
+En otros términos, una pieza auténtica del estilo queda por debajo del percentil 5 en torno al 5\,\% de las veces. Por ello, el
 umbral $u = 5$ funciona como un contraste a una cola con nivel 5\,\%, y la calibración del capítulo~\ref{cap:resultados}
 (5.2\,\% de «sin vecino» en piezas reales de rock) lo confirma empíricamente.
 
@@ -749,7 +749,7 @@ unitaria de $\mathbb{R}^n$, y
   \bigl\| \sqrt{P} - \sqrt{Q} \bigr\|_2^2 = 2 \Bigl(1 - \sum_i \sqrt{P_i Q_i}\Bigr) = 2\, d_{\mathrm{H}}^2(P, Q),
 \end{equation}
 donde $d_{\mathrm{H}}(P, Q)$ es la distancia de Hellinger. Es decir, la distancia euclidiana entre las raíces es (salvo el
-factor $\sqrt2$) una distancia entre distribuciones, que además da más peso relativo a las diferencias en los grados poco
+factor $\sqrt2$) una distancia entre distribuciones, que además otorga más peso relativo a las diferencias en los grados poco
 usados que la distancia euclidiana entre las distribuciones mismas.
 \end{proposicion}
 
@@ -780,7 +780,7 @@ $\sigma_1^2 \ge \sigma_2^2 \ge \dots \ge 0$ \citep[§2.5]{hornjohnson2013}. Orto
 si $j \ne l$ y $v_j^{\top} v_j = 1$; por eso las coordenadas de $w$ en esa base son $\alpha_j = v_j^{\top} w$ y
 $\sum_j \alpha_j^2 = \|w\|^2 = 1$.
 
-En esas coordenadas,
+En estas coordenadas,
 \[
   \|Yw\|^2 = w^{\top} Y^{\top} Y w = \sum_j \sigma_j^2 \alpha_j^2 \le \sigma_1^2 \sum_j \alpha_j^2 = \sigma_1^2,
 \]
@@ -799,7 +799,7 @@ altura de la voz aguda en la corchea $t$ y $a_t \in [0,1]$ la intensidad de ataq
 \begin{equation}
   R(\ell) = 0.7\, \Pr\!\left[c_t = c_{t+\ell}\right] + 0.3 \left(1 - \overline{|a_t - a_{t+\ell}|}\right).
 \end{equation}
-Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas da picos en $L$ y en
+Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas produce picos en $L$ y en
 sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4.
 
 Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $P$ es la

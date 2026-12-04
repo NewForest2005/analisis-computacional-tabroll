@@ -107,6 +107,8 @@
 \titlespacing*{\chapter}{0pt}{10pt}{30pt}
 \titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+% Los encabezados de párrafo (\paragraph) no agregan espacio propio: quedan separados como cualquier otro párrafo.
+\titlespacing*{\paragraph}{0pt}{0pt}{1em}
 % Resumen, abstract y agradecimientos: versalitas a la derecha sobre una raya, como en la plantilla.
 \newcommand{\preliminar}[1]{\chapter*{\hfill{\normalfont\LARGE\scshape #1}\\[-0.3em]\rule{\textwidth}{0.5pt}}%
   \addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
@@ -156,8 +158,8 @@
 \cleardoublepage
 \pagenumbering{arabic}
 \input{capitulos/01_introduccion}
-\input{capitulos/02_marco_teorico}
-\input{capitulos/03_estado_del_arte}
+\input{capitulos/02_estado_del_arte}
+\input{capitulos/03_marco_teorico}
 \input{capitulos/04_datos}
 \input{capitulos/05_metodologia}
 \input{capitulos/05b_herramienta}
