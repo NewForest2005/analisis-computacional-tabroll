@@ -1,20 +1,25 @@
 \chapter{Resultados}\label{cap:resultados}
 
-Este capítulo examina primero la precisión de la herramienta (\textit{Sección~\ref{sec:res-acierto}}) y si la medida depende
-del separador (\textit{Sección~\ref{sec:res-separacion}}). A continuación expone lo que esas medidas revelan sobre la banda en
-armonía, melodía, campos de 24-EDO y metro (\textit{Secciones~\ref{sec:res-armonia} a~\ref{sec:res-metro}}), y concluye con la
-síntesis frente a los corpus (\textit{Sección~\ref{sec:res-sintesis}}) y un resumen por canción (\textit{Sección~\ref{sec:por-cancion}}).
+La exposición de los resultados se organiza en dos planos complementarios. El primero concierne a la validez de la
+medición: antes de interpretar cualquier rasgo de la banda es preciso establecer con qué exactitud la herramienta
+reproduce las transcripciones de referencia (\textit{Sección~\ref{sec:res-acierto}}) y si esa exactitud depende del
+separador de fuentes empleado (\textit{Sección~\ref{sec:res-separacion}}). El segundo concierne al lenguaje musical del
+álbum: sobre las medidas ya validadas se describen su armonía, el uso melódico de los cuartos de tono, la organización
+de los campos de 24-EDO y el metro (\textit{Secciones~\ref{sec:res-armonia} a~\ref{sec:res-metro}}).
 
-Las cifras de acierto de este capítulo provienen de las ejecuciones congeladas de cada canción, obtenidas con las pistas
-de Demucs de semilla 0; el apéndice~\ref{ap:reproducibilidad} identifica cada ejecución, las versiones del software y
-las huellas del audio.
+La exposición concluye con la síntesis estilística frente a los corpus de referencia
+(\textit{Sección~\ref{sec:res-sintesis}}) y con las medidas principales de cada canción
+(\textit{Sección~\ref{sec:por-cancion}}). Todas las cifras de acierto provienen de las ejecuciones congeladas de cada
+canción, obtenidas con las pistas de Demucs de semilla 0; el apéndice~\ref{ap:reproducibilidad} identifica cada
+ejecución, las versiones del software empleadas y las huellas del audio.
 
-\section{Precisión de la herramienta}\label{sec:res-acierto}
+\section{Precisión y validación de la herramienta}\label{sec:res-acierto}
 
-La tabla~\ref{tab:acierto} y la figura~\ref{fig:acierto} comparan la salida de la herramienta con las referencias
-corregidas de oído. La fundamental del acorde coincide con la referencia, en promedio, en el 85\,\% del tiempo de los
-compases confiables, y en el 90.2\,\% en la prueba ciega, realizada sobre Yor Zarad, canción reservada que no
-intervino en el ajuste de la herramienta; la melodía principal alcanza una medida F de 49.
+La comparación entre la salida de la herramienta y las referencias corregidas de oído (\textbf{Tabla~\ref{tab:acierto}}
+y \textbf{Figura~\ref{fig:acierto}}) revela una diferencia marcada entre las dos dimensiones evaluadas. La fundamental
+del acorde coincide con la referencia, en promedio, durante el 85\,\% del tiempo de los compases confiables, y alcanza
+el 90.2\,\% en la prueba ciega, es decir, en la evaluación única de Yor Zarad, canción reservada desde el inicio que no
+intervino en el ajuste de la herramienta. La melodía principal, en cambio, obtiene una medida F media de 48.6.
 
 \begin{figure}[htbp]
   \centering
@@ -41,50 +46,53 @@ intervino en el ajuste de la herramienta; la melodía principal alcanza una medi
   \end{tabular}
 \end{table}
 
-\subsection{Fundamentos de la fiabilidad armónica}
-
-La mayor precisión de la armonía frente a la melodía es una consecuencia del diseño del método, no del azar, y se
-explica por cuatro de sus rasgos:
+Los fundamentos de esta mayor fiabilidad de la armonía residen en el diseño del método y no en el azar. Cuatro de sus
+rasgos la explican:
 \begin{enumerate}
-  \item \textbf{Predominio del bajo.} En la decisión de la fundamental, el bajo recibe un peso mayor que la voz aguda
-  (1 frente a 0.6). Puesto que el bajo es la voz mejor transcrita, la lectura del acorde descansa sobre la información
-  más fiable de que dispone la herramienta.
-  \item \textbf{Acumulación sobre las vueltas del bucle.} Los perfiles de cada compás se suman sobre todas las vueltas
-  del ciclo que lo contiene, de modo que un error cometido en una vuelta queda en minoría frente a las lecturas
-  correctas de las demás y apenas altera el acorde resultante.
-  \item \textbf{Indiferencia a la octava.} La lectura armónica trabaja con clases de altura, de modo que una nota leída
-  una octava más aguda contribuye igualmente al acorde. Este rasgo resulta decisivo, porque la mayoría de los errores de
-  la melodía consisten en la nota correcta en otra octava o en una nota correcta de otro bucle de guitarra, errores que
-  no alteran el contenido armónico del compás.
-  \item \textbf{Evaluación por compás, no por nota.} La melodía exige situar cada ataque con un margen de $\pm75$~ms y
-  acertar su altura; el acorde, en cambio, solo requiere identificar qué notas suenan a lo largo del compás, de modo
-  que los errores en la ubicación temporal de cada nota apenas lo afectan.
+  \item \textbf{Predominio del bajo:} en la estimación de la fundamental, la línea del bajo recibe un peso mayor que la
+  voz aguda (1 frente a 0.6). Puesto que el bajo es la voz que la herramienta transcribe con mayor exactitud (medida F
+  media de 74.8, frente a 48.6 en la melodía), la identificación del acorde descansa sobre la información más fiable de
+  que dispone el sistema.
+  \item \textbf{Acumulación sobre las repeticiones del ciclo:} el perfil de clases de altura de cada compás, esto es, la
+  distribución de su contenido sonoro entre las 24 clases de la octava, se suma sobre todas las repeticiones del bucle
+  (el fragmento que el \emph{looper} graba y reproduce de forma cíclica) que contienen ese compás. En consecuencia, un
+  error cometido en una repetición aislada queda en minoría frente a las lecturas correctas de las restantes y apenas
+  altera el acorde resultante.
+  \item \textbf{Invariancia frente a la octava:} la estimación armónica opera con clases de altura, de modo que una nota
+  transcrita en una octava incorrecta contribuye al acorde del mismo modo que la nota correcta. Este rasgo resulta
+  determinante, porque la mayor parte de los errores de la melodía consiste en la nota correcta situada en otra octava
+  o en una nota correcta perteneciente a otra capa del \emph{looper}, errores que no alteran el contenido armónico del
+  compás.
+  \item \textbf{Evaluación por compás y no por nota:} la medida de la melodía exige situar el ataque de cada nota, es
+  decir, su instante de inicio, con un margen de $\pm75$~ms, y acertar además su altura; la del acorde solo requiere
+  identificar qué clases de altura suenan a lo largo del compás. Por ello, las imprecisiones en la ubicación temporal
+  de las notas apenas afectan a la estimación armónica.
 \end{enumerate}
 
-Un experimento independiente lo confirma: al asignar más peso a la capa más reciente del \emph{looper} en la voz aguda,
-con tres valores distintos, la melodía cambió (Fabienk, de 40.8 a 44.2; Sarniezz, de 46.0 a 47.9), mientras que la
-fundamental permaneció idéntica en las tres ejecuciones (82.3 y 72.3, respectivamente); en Mata Zyklek solo varió con el
-valor más bajo (\textit{Apéndice~\ref{ap:experimentos}}). Dado que esas ejecuciones corresponden a una versión anterior del
-cuaderno, lo que se cita es la invariancia y no los valores absolutos.
+Un experimento independiente confirma esta interpretación. Al asignar un peso mayor a la capa más reciente del
+\emph{looper} en la voz aguda, con tres valores distintos, la medida de la melodía varió (en Fabienk, de 40.8 a 44.2; en
+Sarniezz, de 46.0 a 47.9), mientras que la fundamental permaneció idéntica en las tres ejecuciones (82.3 y 72.3\,\%,
+respectivamente); en Mata Zyklek solo varió con el valor más bajo (\textit{Apéndice~\ref{ap:experimentos}}). Puesto que
+esas ejecuciones corresponden a una versión anterior del cuaderno, lo que se cita es la invariancia de la fundamental y
+no sus valores absolutos.
 
-\subsection{La prueba ciega}
+La prueba ciega confirma estos resultados en condiciones de independencia. Yor Zarad, la canción reservada para ese
+fin, se evaluó una sola vez sobre su ejecución congelada, sin que se hubiera examinado previamente ninguna de sus
+salidas. Su fundamental coincide con la referencia en el 87.8\,\% de sus 99 compases (90.2\,\% en los compases
+confiables), la segunda cifra más alta de las cuatro canciones evaluadas, y su centro tonal (Sol) coincide con el de la
+partitura. El bajo del acorde se identifica correctamente en el 94.2\,\% del tiempo, y la fundamental junto con su
+calidad (el tipo de acorde: mayor, menor, suspendido, entre otros), en el 43.0\,\%.
 
-Yor Zarad, evaluada una sola vez sobre la ejecución congelada y sin que se hubiera examinado antes ninguna de sus
-salidas, confirma el resultado de la armonía: la fundamental coincide con la referencia en el 87.8\,\% de 99 compases
-(90.2\,\% en los confiables), la segunda mejor cifra de las cuatro canciones evaluadas, y el centro tonal (Sol) es el
-mismo que el de la partitura. El bajo del acorde acierta el 94.2\,\%, y la fundamental junto con su calidad, el
-43.0\,\%.
+En la melodía, la prueba ciega arroja resultados más modestos: la melodía principal obtiene una medida F de 36.8 (47.7
+cuando no se tiene en cuenta la octava), y el bajo, de 68.6. El error predominante consiste en que el riff grave se
+transcribe una octava por encima de su registro real, debido a que la voz aguda que sigue la herramienta nunca desciende
+por debajo de Si2. Una revisión a ciegas realizada por el autor confirmó que, en ese punto, la referencia era correcta.
 
-La melodía principal obtiene una medida F de 36.8 (47.7 sin considerar la octava) y el bajo, de 68.6. El error
-principal consiste en que el riff grave se transcribe una octava más aguda, porque la voz aguda nunca desciende por
-debajo de Si2; una revisión a ciegas, realizada por el autor, confirmó que en ese punto la referencia era correcta.
-
-\subsection{La armonía frente a referencias más completas}
-
-Añadir a la referencia corregida todas las guitarras de la partitura de Guitar Pro modifica la fundamental en pocos
-compases (0, 7 y 3\,\%) y eleva el acierto de la herramienta entre 0 y 1.3 puntos (\textbf{Tabla~\ref{tab:ref-completa}}): la
-referencia corregida era, por tanto, representativa. La partitura de Guitar Pro por sí sola, en cambio, solo es fiable
-en Mata Zyklek.
+La validez de estas cifras depende, a su vez, de la representatividad de la referencia corregida, que por ello se
+contrastó con referencias más completas. Añadir a la referencia corregida todas las guitarras de la partitura de Guitar
+Pro modifica la fundamental en una proporción reducida de compases (0, 7 y 3\,\%) y eleva el acierto de la herramienta
+entre 0 y 1.3 puntos (\textbf{Tabla~\ref{tab:ref-completa}}), de modo que la referencia corregida resulta
+representativa. La partitura de Guitar Pro por sí sola, en cambio, solo es fiable en Mata Zyklek.
 
 \begin{table}[ht]
   \centering
@@ -100,25 +108,25 @@ en Mata Zyklek.
   \end{tabular}
 \end{table}
 
-La función armónica coincide con la de la partitura en una proporción casi igual a la de la fundamental (66.0\,\% en
-Sarniezz, 98.1\,\% en Mata Zyklek y 82.9\,\% en Fabienk; 90.4, 98.8 y 83.5\,\% en los compases confiables): los errores
-provienen de la fundamental, no de la asignación de funciones. Sarniezz es el caso más débil: uno de sus acordes más
-frecuentes, \fl VIIsus2, comparte notas con los acordes vecinos, y su bajo de Mi suena un cuarto de tono por debajo, por
-lo que la herramienta lo lee como Re\sh\qt{}.
+La función armónica estimada coincide con la de la partitura en una proporción muy próxima a la de la fundamental
+(66.0\,\% en Sarniezz, 98.1\,\% en Mata Zyklek y 82.9\,\% en Fabienk; 90.4, 98.8 y 83.5\,\% en los compases confiables),
+lo que indica que los errores provienen de la identificación de la fundamental y no de la asignación de funciones.
+Sarniezz constituye el caso más débil: uno de sus acordes más frecuentes, \fl VIIsus2, comparte notas con los acordes
+vecinos, y su bajo de Mi suena un cuarto de tono por debajo de la afinación nominal, por lo que la herramienta lo
+identifica como Re\sh\qt{}.
 
-\subsection{Frente a líneas base}\label{sec:lineas-base}
+\anclaseccion{sec:lineas-base}%
+Un acierto elevado carece de valor si una regla trivial obtiene el mismo resultado. Por ello, la herramienta se comparó
+también con \emph{líneas base}, es decir, con procedimientos elementales que sirven de referencia mínima. En una canción
+con \emph{pedal} (una nota sostenida o repetida mientras el resto de la armonía cambia sobre ella), por ejemplo,
+responder siempre «tónica» ya acierta buena parte del tiempo.
 
-Un acierto alto carece de valor si una regla trivial obtiene el mismo resultado: en una canción con \emph{pedal} (una
-nota sostenida o repetida mientras el resto de la armonía cambia sobre ella), responder siempre «tónica» ya acierta
-buena parte del tiempo. Por esta razón, la fundamental de la herramienta se comparó, en los mismos compases y con la
-misma ponderación, con cuatro líneas base (\textbf{Tabla~\ref{tab:lineas-base}}): la tónica de la partitura en todo momento, una
-regla que conoce de antemano la respuesta; plantillas de croma en doce notas sobre la mezcla, a la manera de
-\citet{fujishima1999}, con tríada mayor, menor y quinta sola; y la clase de altura más intensa del bajo separado por
-Demucs, en 12 y en 24 clases por octava.
-
+La fundamental de la herramienta se comparó, en los mismos compases y con la misma ponderación, con cuatro líneas base
+(\textbf{Tabla~\ref{tab:lineas-base}}): la tónica de la partitura en todo momento, regla que conoce de antemano la
+respuesta; plantillas de croma en doce notas sobre la mezcla, a la manera de \citet{fujishima1999}, con tríada mayor,
+menor y quinta sola; y la clase de altura más intensa del bajo separado por Demucs, en 12 y en 24 clases por octava.
 Los intervalos de confianza del 95\,\% se obtienen por \emph{bootstrap} por bloques de ocho compases consecutivos
-\citep{efron1993,kunsch1989}: el procedimiento remuestrea bloques completos, y no compases aislados, para respetar la
-dependencia entre compases vecinos.
+\citep{efron1993,kunsch1989}, que remuestrea bloques completos para respetar la dependencia entre compases vecinos.
 
 \begin{table}[ht]
   \centering\small
@@ -141,27 +149,35 @@ dependencia entre compases vecinos.
 
 La herramienta supera a las cuatro líneas base en las cuatro canciones. En la media del álbum acierta 20.6 puntos más
 que la mejor de ellas, la tónica, con un intervalo de confianza (de 8.4 a 33.1 puntos) que no incluye el cero; frente a
-las plantillas de croma, la ventaja es de 37.4 puntos (de 27.6 a 47.3), y frente al bajo separado, de 26 a 27 puntos.
-En Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de error.
+las plantillas de croma, la ventaja asciende a 37.4 puntos (de 27.6 a 47.3), y frente al bajo separado, a entre 26 y 27
+puntos. Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
+error.
 
-Las líneas base fallan precisamente donde la herramienta realiza su aportación. El croma en doce notas no puede nombrar
-una fundamental en cuarto de tono, y la nota más intensa del bajo no basta cuando la fundamental la aporta la guitarra o
-cuando el bajo suena desafinado, como en Sarniezz, cuyo Mi suena un cuarto de tono por debajo (2.2\,\% en 24 clases). En
-Yor Zarad, cuyo acorde más frecuente es Isus4 (Sol, Do y Re), las plantillas toman la cuarta como fundamental (Do5) y
-aciertan solo el 6.6\,\%; la herramienta determina la fundamental a partir del bajo y de la repetición entre vueltas, y
-evita esa confusión.
+Las líneas base fallan precisamente en los aspectos en que reside la aportación de la herramienta. El croma en doce
+notas no puede nombrar una fundamental en cuarto de tono, y la nota más intensa del bajo resulta insuficiente cuando la
+fundamental la aporta la guitarra o cuando el bajo suena desafinado, como en Sarniezz, cuyo Mi suena un cuarto de tono
+por debajo (2.2\,\% de acierto en 24 clases). En Yor Zarad, cuyo acorde más frecuente es Isus4 (Sol, Do y Re), las
+plantillas toman la cuarta como fundamental (Do5) y aciertan solo el 6.6\,\%; la herramienta, que determina la
+fundamental a partir del bajo y de su recurrencia a lo largo de las repeticiones del ciclo, evita esa confusión.
 
-\subsection{Una transcripción externa: el riff de Fabienk}\label{sec:res-hooktheory}
+\anclaseccion{sec:res-hooktheory}%
+Una segunda validación procede de una transcripción externa, realizada por terceros: la del riff de Fabienk publicada
+en Hooktheory. La sección disponible corresponde a un riff de 14 tiempos en Mi dórico, a 127 BPM, con el acorde de
+\fl III (Sol) como el más frecuente \citep{hooktheoryfabienk}. En la grabación oficial, ese riff entra en el minuto 2:51
+con el bajo solo, continúa bajo la melodía «Sébastien» y, desde el minuto 3:30, lo dobla la guitarra 2.
 
-Una segunda validación procede de una transcripción realizada por terceros. La sección disponible en Hooktheory
-corresponde al riff de Fabienk: 14 tiempos en Mi dórico, a 127 BPM, con el acorde de \fl III (Sol) como el más
-frecuente \citep{hooktheoryfabienk}. En la grabación oficial, ese riff entra en el minuto 2:51 con el bajo solo,
-continúa bajo la melodía «Sébastien» y, desde el minuto 3:30, lo dobla la guitarra 2.
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
+  \caption[Una repetición del riff de Fabienk en las tres fuentes.]{Una repetición del riff de Fabienk en las tres fuentes. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
+  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
+  Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
+\end{figure}
 
-Para la comparación, cada nota de Hooktheory se leyó en la captura de la sección, y en cada vuelta del riff se buscó,
-en la misma posición y con un margen de $\pm\tfrac14$ de tiempo, la nota de la referencia corregida de oído y la de la
-herramienta. La octava no se tiene en cuenta, porque Hooktheory escribe el bajo una octava más aguda
-(\textbf{Tabla~\ref{tab:hooktheory}} y \textbf{Figura~\ref{fig:hooktheory}}).
+Para la comparación, cada nota de Hooktheory se leyó en la captura de la sección y, en cada repetición del riff, se
+buscó, en la misma posición y con un margen de $\pm\tfrac14$ de tiempo, la nota correspondiente de la referencia
+corregida de oído y la de la herramienta. La octava no se tiene en cuenta, porque Hooktheory escribe el bajo una octava
+por encima de su registro real (\textbf{Tabla~\ref{tab:hooktheory}} y \textbf{Figura~\ref{fig:hooktheory}}).
 
 \begin{table}[ht]
   \centering\small
@@ -169,7 +185,7 @@ herramienta. La octava no se tiene en cuenta, porque Hooktheory escribe el bajo 
   y notas de la herramienta que coinciden con la referencia en las mismas posiciones.}\label{tab:hooktheory}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Tramo de la grabación oficial & Vueltas & Notas & Hooktheory & Herramienta \\
+    Tramo de la grabación oficial & Repeticiones & Notas & Hooktheory & Herramienta \\
     \midrule
     2:51--3:10, bajo solo & 3 & 75 & 84\,\% & 60\,\% \\
     3:10--3:30, bajo debajo de «Sébastien» & 3 & 75 & 84\,\% & 91\,\% \\
@@ -178,33 +194,32 @@ herramienta. La octava no se tiene en cuenta, porque Hooktheory escribe el bajo 
   \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
-  \caption[Una vuelta del riff de Fabienk en las tres fuentes.]{Una vuelta del riff de Fabienk en las tres fuentes. Eje $x$: tiempos desde el inicio de la vuelta; eje $y$:
-  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
-  Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
-\end{figure}
+Todas las notas de Hooktheory coinciden en posición con una nota de la referencia: el ritmo es el mismo, lo que
+confirma además que la versión en vivo y la del disco interpretan el mismo riff. En la altura, Hooktheory coincide con
+la referencia en el 84\,\% de las notas, por igual en los tres tramos. La diferencia principal se concentra en el pasaje
+cromático de los tiempos 2.5 a 4: la referencia contiene La\qt{}, La\sh, La\qt{}, La, un descenso por cuartos de tono,
+mientras que Hooktheory, que solo dispone de doce notas por octava, escribe La, La\sh, La, Sol\sh; sus dos acordes
+ajenos a la escala (sol menor y sol\sh{} disminuido) se sitúan precisamente en ese punto.
 
-Todas las notas de Hooktheory coinciden en posición con una nota de la referencia: el ritmo es el mismo, y la versión en
-vivo y la del disco tocan el mismo riff. En la altura, Hooktheory coincide con la referencia en el 84\,\% de las notas,
-por igual en los tres tramos. La diferencia principal se concentra en el paso cromático de los tiempos 2.5 a 4: la
-referencia contiene La\qt{}, La\sh, La\qt{}, La, un descenso por cuartos de tono, mientras que Hooktheory, que solo
-dispone de doce notas, escribe La, La\sh, La, Sol\sh, y sus dos acordes ajenos a la escala (sol menor y sol\sh{}
-disminuido) se sitúan precisamente en ese punto.
+La herramienta transcribe el pasaje del mismo modo que la referencia. Cuando la guitarra 2 dobla al bajo, o cuando el
+bajo acompaña a la melodía, coincide con la referencia en el 91--92\,\% de las notas, por encima de Hooktheory; con el
+bajo solo, el acierto desciende al 60\,\%, porque en 20 de las 75 posiciones no detecta ninguna nota dentro del margen
+de $\pm\tfrac14$ de tiempo. En el plano armónico, ambas transcripciones coinciden en que el acorde principal del riff es
+\fl III (Sol), acompañado de i y \fl VII; la diferencia reside en la resolución, pues la herramienta asigna un acorde
+por compás, y Hooktheory, nueve en doce tiempos.
 
-La herramienta lee el pasaje del mismo modo que la referencia. Cuando la guitarra 2 dobla al bajo, o cuando el bajo
-suena bajo la melodía, coincide con la referencia en el 91--92\,\% de las notas, por encima de Hooktheory; con el bajo
-solo, desciende al 60\,\%, porque en 20 de las 75 posiciones no detecta ninguna nota dentro del margen de $\pm\tfrac14$
-de tiempo. En la armonía, ambas lecturas coinciden en que el acorde principal del riff es \fl III (Sol), acompañado de i
-y \fl VII; la herramienta asigna un acorde por compás, y Hooktheory, nueve en doce tiempos.
+\section{Independencia de la medida respecto del separador de fuentes}\label{sec:res-separacion}
 
-\section{Separación: la medida no depende del separador}\label{sec:res-separacion}
+La transcripción depende de una etapa previa, la separación de fuentes, en la que Demucs aísla las pistas de guitarra y
+de bajo a partir de la mezcla. Cabía, por tanto, la posibilidad de que las cifras anteriores reflejaran las limitaciones
+de ese separador más que las del método. Para descartarla, Sarniezz se procesó también con BS-RoFormer SW, un separador
+que, según las métricas públicas, aísla la guitarra con una calidad muy superior (una relación señal-distorsión de 9.05
+frente a 5.22~dB; \textbf{Tabla~\ref{tab:separacion}}).
 
-La medida de la melodía de Sarniezz es la misma con Demucs y con BS-RoFormer (44.9 en ambos casos;
-\textbf{Tabla~\ref{tab:separacion}}), aunque BS-RoFormer separa la guitarra mucho mejor según las métricas públicas: el
-resultado no depende del separador. Además, BS-RoFormer tardó 3\,616~s en separarla en CPU (unos 60 minutos, 13 veces la
-duración de la canción).
+El resultado indica que la medida no depende del separador: la medida F de la melodía de Sarniezz es idéntica con
+ambos (44.9), y las restantes medidas difieren en pocos puntos y no siempre a favor de BS-RoFormer. La mejora del
+separador tiene, además, un costo considerable, pues BS-RoFormer tardó 3\,616~s en separar la canción en CPU, es decir,
+unos 60 minutos, aproximadamente 13 veces su duración.
 
 \begin{table}[ht]
   \centering
@@ -222,51 +237,59 @@ duración de la canción).
   \end{tabular}
 \end{table}
 
-Por secciones, BS-RoFormer mejora el resultado donde suenan dos guitarras con una frase aguda (compases 43--51: de 19.3
-a 43.0) y lo empeora donde la guitarra toca sola sobre el bajo (compases 27--30: de 55.9 a 40.3). La dificultad reside
-en la propia guitarra: el \emph{looper} superpone varias capas del mismo instrumento, y ningún separador las distingue.
-La comparación localiza así el cuello de botella del método, que es la separación de las capas del \emph{looper} y no la
-medición de los cuartos de tono; por ello, Demucs se mantiene como separador por defecto.
+El análisis por secciones explica esta neutralidad. BS-RoFormer mejora el resultado donde suenan dos guitarras con una
+frase aguda (compases 43--51: de 19.3 a 43.0) y lo empeora donde la guitarra toca sola sobre el bajo (compases 27--30:
+de 55.9 a 40.3). La dificultad reside en la propia guitarra: el \emph{looper} superpone varias capas del mismo
+instrumento, y ningún separador puede distinguirlas, puesto que todas comparten su timbre.
 
-\section{Armonía: rock modal, con una zona propia}\label{sec:res-armonia}
+La comparación sitúa así el principal límite del método en la separación de las capas del \emph{looper}, y no en la
+medición de los cuartos de tono. Dado que un separador de mayor calidad no mejora la transcripción y multiplica el
+tiempo de cómputo, Demucs se mantiene como separador por defecto.
 
-La armonía de la banda corresponde a un rock modal, es decir, a un rock cuyos acordes provienen de modos como el dórico o
-el frigio y no de la tonalidad mayor o menor. En el test por bloques (\textit{Sección~\ref{sec:res-sintesis}}), que mide la
-tipicidad por vecinos, cuatro de las seis canciones encuentran piezas de rock de armonía semejante, mientras que
-Sarniezz y Fabienk se sitúan en una zona que ningún corpus ocupa. Frente al \emph{centro} de cada corpus, en cambio,
-ninguna canción resulta típica: los estilos más próximos son el rock y el pop, pero ninguna supera el percentil 17.7
-(Utzp en pop), cuando una pieza típica obtendría 50 (\textbf{Figura~\ref{fig:matriz}}).
+\section{Caracterización armónica del álbum}\label{sec:res-armonia}
 
-Las canciones con pedal (Mata Zyklek, Utzp y Angor) quedan cerca del borde del rock (12, 11.7 y 5.5), y Fabienk,
-Sarniezz y Yor Zarad, por debajo de 1. La práctica común y el jazz no se ajustan a ninguna canción. La matriz con las 36
-canciones medidas, incluidos los repertorios, se encuentra en el apéndice (\textbf{Figura~\ref{fig:g-matriz}}).
+En el plano armónico, la banda se inscribe en un rock modal, esto es, en un rock cuyos acordes provienen de modos como el
+dórico o el frigio y no de la tonalidad mayor o menor. En el test por bloques (\textit{Sección~\ref{sec:res-sintesis}}),
+que mide la tipicidad de cada canción a partir de sus vecinos más cercanos en cada corpus, cuatro de las seis canciones
+encuentran piezas de rock de armonía semejante, mientras que Sarniezz y Fabienk se sitúan en una región que ningún
+corpus ocupa. Frente al \emph{centro} de cada corpus, en cambio, ninguna canción resulta típica: los estilos más
+próximos son el rock y el pop, pero ninguna supera el percentil 17.7 (Utzp frente al pop), cuando una pieza típica
+obtendría 50 (\textbf{Figura~\ref{fig:matriz}}).
+
+Las canciones construidas sobre un pedal (Mata Zyklek, Utzp y Angor) quedan próximas al borde del rock (percentiles 12,
+11.7 y 5.5), y Fabienk, Sarniezz y Yor Zarad, por debajo de 1. Ni la práctica común ni el jazz se ajustan a ninguna
+canción. La matriz con las 36 canciones medidas, incluidos los repertorios de comparación, se presenta en el apéndice
+(\textbf{Figura~\ref{fig:g-matriz}}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1a_armonia_matriz_verosimilitud.png}
-  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Percentil: 50 = típica; 0 = más rara que todas. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
+  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Percentil: 50 corresponde a una pieza típica, y 0, a una canción más alejada del centro que todas las piezas del corpus. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
   \label{fig:matriz}
 \end{figure}
 
-El método no sobrestima la novedad. Calibrado con 388 análisis reales de rock del RS~200 (los que tienen al menos tres
-bloques), cada uno comparado con los demás, emite el veredicto «estilo existente» el 92.3\,\% de las veces y «sin
-vecino» solo el 5.2\,\%. En la banda, en cambio, cinco de las seis canciones tienen al menos un bloque sin vecino. Si la
-banda fuera rock y cada canción tuviera esa misma probabilidad del 5.2\,\%, la probabilidad de observar cinco o más
-casos entre seis, según la distribución binomial, sería de $2.2 \times 10^{-6}$, por lo que la hipótesis nula se
-rechaza. Contados por bloque, quedan sin vecino 9 de los 24 (37.5\,\%).
+Estos resultados no obedecen a una sobrestimación de la novedad por parte del método. Calibrado con 388 análisis reales
+de rock del RS~200 (los que tienen al menos tres bloques), cada uno comparado con los demás, el test emite el veredicto
+«estilo existente» el 92.3\,\% de las veces y «sin vecino» solo el 5.2\,\%.
 
-El mapa de la figura~\ref{fig:mapa} ofrece otra perspectiva del mismo resultado. Cada canción y cada pieza de corpus se
-reduce a su reparto de fundamentales en 12 grados contados desde su tónica, de modo que la tonalidad no interviene, y el
-análisis de componentes principales condensa esos doce valores en las dos direcciones en que más se diferencian las
-piezas. El eje horizontal aumenta con el peso de II y VI y disminuye con el de la tónica; el vertical desciende cuando
+En la banda, en cambio, cinco de las seis canciones tienen al menos un bloque sin vecino. Si la banda fuera rock y cada
+canción tuviera esa misma probabilidad del 5.2\,\%, la probabilidad de observar cinco o más casos entre seis, según la
+distribución binomial, sería de $2.2 \times 10^{-6}$, por lo que se rechaza la hipótesis nula, según la cual la banda
+sería un caso más del rock. Contados por bloque, quedan sin vecino 9 de los 24 (37.5\,\%).
+
+El mapa de fundamentales (\textbf{Figura~\ref{fig:mapa}}) ofrece una perspectiva complementaria del mismo resultado.
+Cada canción y cada pieza de corpus se reduce a su distribución de fundamentales en los 12 grados contados desde su
+tónica, de modo que la tonalidad no interviene, y el análisis de componentes principales
+(\textit{Proposición~\ref{prop:pca}}) condensa esos doce valores en las dos direcciones en que más se diferencian
+las piezas. El eje horizontal crece con el peso de II y VI y decrece con el de la tónica; el vertical desciende cuando
 predominan \fl VI, \fl VII y \fl III.
 
-Dos puntos cercanos tienen repartos semejantes. Mata Zyklek y Utzp, que se apoyan en un pedal sobre la tónica, quedan en
-el borde del rock; Sarniezz y Fabienk se sitúan donde no hay piezas de ningún corpus, por el peso de \fl VII y \fl III
-(en Sarniezz, \fl III ocupa el 40\,\% del tiempo). El mismo mapa con los repertorios de King Gizzard, Zappa, King Crimson y Gentle Giant se encuentra en el
-apéndice (\textbf{Figura~\ref{fig:g-mapa}}).
+La proximidad entre dos puntos indica distribuciones semejantes. Mata Zyklek y Utzp, que se apoyan en un pedal sobre la
+tónica, quedan en el borde del rock; Sarniezz y Fabienk se sitúan en una región sin piezas de ningún corpus, por el
+peso de \fl VII y \fl III (en Sarniezz, \fl III ocupa el 40\,\% del tiempo). El mismo mapa con los repertorios de King
+Gizzard, Zappa, King Crimson y Gentle Giant se presenta en el apéndice (\textbf{Figura~\ref{fig:g-mapa}}).
 
-Las coordenadas de las estrellas son, de arriba abajo: Mata Zyklek $(-0.48,\ 0.03)$, Angor $(-0.52,\ -0.05)$, Utzp
+Las coordenadas de las estrellas, ordenadas de arriba abajo, son: Mata Zyklek $(-0.48,\ 0.03)$, Angor $(-0.52,\ -0.05)$, Utzp
 $(-0.51,\ -0.10)$, Yor Zarad $(-0.46,\ -0.17)$, Fabienk $(-0.21,\ -0.55)$ y Sarniezz $(-0.21,\ -0.63)$. Angor ocupa el
 mismo punto que «Flying Microtonal Banana» de King Gizzard.
 
@@ -278,8 +301,9 @@ mismo punto que «Flying Microtonal Banana» de King Gizzard.
 
 \begin{table}[ht]
   \centering\small
-  \caption[Funciones y progresiones (compases confiables).]{Funciones y progresiones (compases confiables). T, D, N: porcentaje del tiempo en función de tónica,
-  dominante y neutra.}\label{tab:funciones}
+  \caption[Funciones armónicas y progresiones por canción (compases confiables).]{Funciones armónicas y progresiones por
+  canción (compases confiables). «Cambios»: número de cambios de fundamental; «Por quintas»: proporción de esos cambios
+  que se produce por quintas; T, D y N: porcentaje del tiempo en función de tónica, dominante y neutra.}\label{tab:funciones}
   \begin{tabular}{@{}lrrrrrl@{}}
     \toprule
     Canción & Cambios & Por quintas & T & D & N & Progresión más frecuente \\
@@ -294,25 +318,25 @@ mismo punto que «Flying Microtonal Banana» de King Gizzard.
   \end{tabular}
 \end{table}
 
-Frente al pop de Hooktheory, la banda se encuentra a una distancia de Jensen-Shannon de entre 0.40 y 0.59, mientras que
-los nueve álbumes de pop no superan 0.07 entre sí. Los ejes de Lendvai revelan rasgos que el círculo de quintas no
+Frente al pop de Hooktheory, la banda se sitúa a una distancia de Jensen-Shannon de entre 0.40 y 0.59, mientras que los
+nueve álbumes de pop no superan 0.07 entre sí. Los ejes de Lendvai revelan, además, rasgos que el círculo de quintas no
 capta: en Sarniezz, el 24\,\% de los cambios de la partitura se produce dentro del eje de tónica (I $\leftrightarrow$
-\fl III, Mi $\leftrightarrow$ Sol), lo que constituye una sustitución y no un movimiento por quintas; las canciones con
-cuartos de tono, por su parte, se mueven entre un eje de Lendvai y uno neutro (Mata Zyklek D $\leftrightarrow$ D--S, Yor
-Zarad T $\leftrightarrow$ D--S).
+\fl III, Mi $\leftrightarrow$ Sol), lo que constituye una sustitución funcional y no un movimiento por quintas; las
+canciones con cuartos de tono, por su parte, se desplazan entre un eje de Lendvai y uno neutro (Mata Zyklek
+D $\leftrightarrow$ D--S, Yor Zarad T $\leftrightarrow$ D--S).
 
 La tabla~\ref{tab:funciones} resume el movimiento armónico de cada canción, en el que se distinguen tres patrones: los
 pedales (Mata Zyklek, Utzp y Angor), casi sin cambios de fundamental y con más del 90\,\% del tiempo en función de
-tónica; el vaivén modal de Fabienk y Sarniezz, con decenas de cambios y alrededor de un tercio del tiempo en dominante
-modal (\fl VII, sin nota sensible); y el vaivén microtonal de Yor Zarad, cuyos cambios se producen todos entre I y
-\fl II+, fuera de la tabla de progresiones de Piston.
+tónica; la alternancia modal de Fabienk y Sarniezz, con decenas de cambios y alrededor de un tercio del tiempo en
+dominante modal (\fl VII, sin nota sensible); y la alternancia microtonal de Yor Zarad, cuyos cambios se producen todos
+entre I y \fl II+, fuera de la tabla de progresiones de Piston.
 
-\section{Melodía: cuartos de tono como grados fijos}\label{sec:res-melodia}
+\section{Uso melódico de los cuartos de tono}\label{sec:res-melodia}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{2a_melodia_uso_cuartos_de_tono.png}
-  \caption[Cuartos de tono en la melodía (\% del tiempo).]{Cuartos de tono en la melodía (\% del tiempo). Oscuro: como grado sostenido; claro: como adorno. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
+  \caption[Cuartos de tono en la melodía (\% del tiempo).]{Cuartos de tono en la melodía (\% del tiempo). Tono oscuro: uso como grado sostenido; tono claro: uso como inflexión. Franja gris: piso de ruido medido en Primus (9--13\,\%). A la derecha de cada barra, la fracción que cae en los dos grados más usados.}\label{fig:uso}
 \end{figure}
 
 \begin{table}[ht]
@@ -334,18 +358,19 @@ modal (\fl VII, sin nota sensible); y el vaivén microtonal de Yor Zarad, cuyos 
   \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:cuartos} y la figura~\ref{fig:uso} muestran el uso que cada canción hace de los cuartos de tono. Entre
-el 48 y el 82\,\% de los cuartos de tono de cada canción se concentran en solo dos grados, que reaparecen en cada vuelta
-del bucle; en Primus, en cambio, se reparten (28--37\,\%). Se trata de grados de la escala y no de adornos: la mayor
-parte del tiempo en cuarto de tono corresponde a grados sostenidos.
+La distribución del tiempo melódico en cuarto de tono (\textbf{Tabla~\ref{tab:cuartos}} y \textbf{Figura~\ref{fig:uso}})
+revela un patrón regular en todo el álbum. Entre el 48 y el 82\,\% de los cuartos de tono de cada canción se concentran
+en solo dos grados, que reaparecen en cada repetición del ciclo; en Primus, el grupo de control, se reparten entre más
+grados (28--37\,\%). Se trata, por tanto, de grados de la escala y no de adornos: la mayor parte del tiempo en cuarto de
+tono corresponde a grados sostenidos y no a inflexiones pasajeras.
 
-Angor es el caso más débil: su 5\,\% queda por debajo de lo que la herramienta marca por error en Primus, aunque su
-concentración (58\,\%) y la prueba de campos le permiten superar el filtro del bloque de cuartos de tono
-(\textit{Sección~\ref{sec:comparacion}}). Las mismas barras para las 36 canciones, junto con la escala de cada una, se encuentran
-en el apéndice (\textbf{Figuras~\ref{fig:g-uso} a~\ref{fig:g-escalas2}}).
+Angor constituye el caso más débil: su 5\,\% queda por debajo de la proporción que la herramienta marca por error en
+Primus, aunque su concentración (58\,\%) y la prueba de campos le permiten superar el filtro del bloque de cuartos de
+tono (\textit{Sección~\ref{sec:comparacion}}). Las mismas barras para las 36 canciones, junto con la escala de cada una,
+se presentan en el apéndice (\textbf{Figuras~\ref{fig:g-uso} a~\ref{fig:g-escalas2}}).
 
-El círculo de 24-EDO (\textbf{Figura~\ref{fig:circulo}}) muestra las escalas que forman esos grados, agrupadas en dos
-familias:
+El círculo de quintas de 24-EDO (\textbf{Figura~\ref{fig:circulo}}) muestra las escalas que forman esos grados, que se
+agrupan en dos familias:
 \begin{itemize}
   \item \textbf{Familia frigia:} reúne los grados \fl2+ y \fl6+, donde «+» indica la elevación de un cuarto de tono,
   sobre una escala frigia dominante, en Mata Zyklek y Yor Zarad, o sobre una escala frigia, en Utzp.
@@ -359,10 +384,10 @@ familias:
   \caption[Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción.]{Círculo de quintas en 24-EDO: el álbum (izquierda) y cada canción. Anillo amarillo: campo regular; anillo azul: campo de cuarto de tono. Área del punto: tiempo melódico en el grado (clave de 5, 15 y 30\,\% en la figura); líneas grises: pasos dentro de un campo; azules: pasos entre campos.}\label{fig:circulo}
 \end{figure}
 
-La tabla~\ref{tab:familias} compara esas familias con los corpus. La familia frigia no es exclusiva de la banda: es el
-par más frecuente del radif persa y también el de King Gizzard. La familia dórica, en cambio, no aparece en ningún
-corpus medido. El corpus indostánico no aporta cuartos de tono, porque sus 22 \emph{shrutis} se sitúan todos en grados
-regulares al trasladarlos a 24-EDO.
+La comparación de esas familias con los corpus (\textbf{Tabla~\ref{tab:familias}}) muestra que la familia frigia no es
+exclusiva de la banda: constituye el par más frecuente del radif persa y también el de King Gizzard. La familia dórica,
+en cambio, no aparece en ningún corpus medido. El corpus indostánico no aporta cuartos de tono, porque sus 22
+\emph{shrutis} se sitúan todos en grados regulares al trasladarlos a 24-EDO.
 
 \begin{table}[ht]
   \centering\small
@@ -379,32 +404,33 @@ regulares al trasladarlos a 24-EDO.
   \end{tabular}
 \end{table}
 
-\subsection{El círculo en movimiento}\label{sec:circulo-vivo}
-
-Para la presentación oral del trabajo se exportó una animación de un fragmento de Mata Zyklek (de 0:42 a 1:12) en la que
-las notas se desplazan sobre el círculo, sincronizadas con el audio. Con tónica Sol, las voces giran en torno a Sol y
-Sol\sh\qt{} (\fl2+), el cuarto de tono del riff. Frente a la referencia corregida de oído, la herramienta identifica el
-mismo grado el 90\,\% del tiempo en la voz aguda y el 88\,\% en la grave, y cuando falla lee Sol\sh\qt{} como Sol: su
-error es por defecto, pues omite cuartos de tono pero no los añade.
+\anclaseccion{sec:circulo-vivo}%
+El círculo de 24-EDO admite, además, una representación dinámica. Para la presentación oral del trabajo se exportó una
+animación de un fragmento de Mata Zyklek (de 0:42 a 1:12) en la que las notas se desplazan sobre el círculo,
+sincronizadas con el audio. Con tónica Sol, las voces giran en torno a Sol y Sol\sh\qt{} (\fl2+), el cuarto de tono del
+riff. Frente a la referencia corregida de oído, la herramienta identifica el mismo grado durante el 90\,\% del tiempo en
+la voz aguda y el 88\,\% en la grave; cuando falla, lee Sol\sh\qt{} como Sol, de modo que su error es por defecto: omite
+cuartos de tono, pero no los añade.
 
 La exportación requirió dos correcciones. En primer lugar, las notas aparecían adelantadas, porque la ventana centrada
 de 4096 muestras detecta la nota en cuanto empieza a abarcarla; la mejor concordancia con pYIN se obtuvo retrasándolas
-60~ms en la voz aguda y 55~ms en la grave, sin deriva a lo largo de la canción. En segundo lugar, se eliminaron las
-notas de menos de 0.15~s pertenecientes a grados que suman menos del 2\,\% del tiempo de la voz: tres notas de Do que
-eran errores de quinta (Do es el tercer armónico de Fa).
+60~ms en la voz aguda y 55~ms en la grave, sin deriva a lo largo de la canción. En segundo lugar, se eliminaron las notas
+de menos de 0.15~s pertenecientes a grados que suman menos del 2\,\% del tiempo de la voz: tres notas de Do que
+constituían errores de quinta (Do es el tercer armónico de Fa).
 
-\section{Desplazamiento de campos}\label{sec:res-haba}
+\section{Separación vertical de los campos de 24-EDO}\label{sec:res-haba}
 
-Levi McClain y David Bennett sostienen que la banda emplea los cuartos de tono de forma «horizontal», en la melodía, y
-casi nunca de forma «vertical», en los acordes, como proponía Hába \citep{mcclain2026,bennett2026}. Para contrastar esta
-afirmación se midió la \emph{mezcla vertical} $V$, definida como la fracción del tiempo, en pasos de 20~ms, en que la
-voz aguda y el bajo suenan simultáneamente y se encuentran en campos distintos (\textit{Sección~\ref{sec:campos}}).
+Levi McClain y David Bennett sostienen que la banda emplea los cuartos de tono de forma «horizontal», es decir, en la
+melodía, y casi nunca de forma «vertical», en los acordes, como proponía Hába \citep{mcclain2026,bennett2026}. Para
+contrastar esta afirmación se midió la \emph{mezcla vertical} $V$, definida como la fracción del tiempo, en pasos de
+20~ms, en que la voz aguda y el bajo suenan simultáneamente en campos distintos (\textit{Sección~\ref{sec:campos}}).
 
 El \emph{modelo nulo}, que representa la situación en que no existe el efecto estudiado, desplaza el bajo en bloque un
-intervalo de tiempo aleatorio (de al menos 2~s, de forma circular): conserva la cantidad de cuartos de tono de cada voz
+intervalo de tiempo aleatorio (de al menos 2~s y de forma circular): conserva la cantidad de cuartos de tono de cada voz
 y su ritmo, pero rompe su coordinación. El valor $p$ es la fracción de 500 desplazamientos con una mezcla igual o menor
-que la observada. Así, «$< 0.002$» indica que ningún desplazamiento la igualó, y dos series de desplazamientos pueden
-diferir en algunas milésimas: Angor obtiene 0.006 en esta prueba y 0.002 en el test por bloques, que la repite.
+que la observada. Así, «$< 0.002$» indica que ningún desplazamiento la igualó; dos series de desplazamientos pueden
+diferir, además, en algunas milésimas: Angor obtiene 0.006 en esta prueba y 0.002 en el test por bloques, que la
+repite.
 
 \begin{table}[ht]
   \centering
@@ -432,48 +458,50 @@ diferir en algunas milésimas: Angor obtiene 0.006 en esta prueba y 0.002 en el 
 \end{table}
 
 En la banda, la mezcla observada representa entre el 35 y el 60\,\% de la esperada por azar; en Primus, entre el 86 y el
-95\,\% (\textbf{Tabla~\ref{tab:haba}}). Es decir, cuando la guitarra se encuentra en un cuarto de tono, el bajo tiende a
-acompañarla en el mismo campo, o a guardar silencio, con una frecuencia muy superior a la que produciría el azar: la
-banda evita mezclar campos en sentido vertical, como Hába.
+95\,\% (\textbf{Tabla~\ref{tab:haba}}). En otras palabras, cuando la guitarra se encuentra en un cuarto de tono, el bajo
+tiende a acompañarla en el mismo campo, o a guardar silencio, con una frecuencia muy superior a la que produciría el
+azar: la banda evita mezclar campos en sentido vertical, como Hába.
 
-En Primus, donde todo cuarto de tono es un error de medición, la mezcla se mantiene cerca del azar. En Mata Zyklek y
+En Primus, donde todo cuarto de tono es un error de medición, la mezcla se mantiene próxima al azar. En Mata Zyklek y
 Fabienk, además, los cuartos de tono coinciden con el pulso con menor frecuencia que las notas regulares (16 frente a
-29\,\%, y 15 frente a 34\,\%; $p < 0.002$ en ambos casos), lo que es coherente con un uso melódico.
+29\,\%, y 15 frente a 34\,\%; $p < 0.002$ en ambos casos), lo que resulta coherente con un uso melódico.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{g_campos_tiempo.png}
+  \caption[Cuartos de tono y mezcla de campos a lo largo de cada canción.]{Cuartos de tono y mezcla de campos a lo largo
+  de cada canción. En cada bloque, la franja inferior indica el porcentaje de cada compás en cuarto de tono, de blanco
+  (0\,\%) a azul oscuro (60\,\% o más), según la barra de color; las barras superiores, el porcentaje del compás en que
+  guitarra y bajo suenan en campos distintos (eje vertical, de 0 a 50\,\% o más). Eje horizontal: tiempo en minutos.}\label{fig:campos-tiempo}
+\end{figure}
 
 El círculo de la figura~\ref{fig:circulo} ya distinguía los dos campos (el anillo amarillo corresponde al campo regular
 y el azul, al de cuarto de tono), y en él la mayoría de los pasos melódicos frecuentes quedan dentro de un mismo campo.
 La figura~\ref{fig:campos-tiempo} incorpora la dimensión temporal: los cuartos de tono no se distribuyen de manera
 uniforme, sino que se agrupan en determinados tramos de cada canción, y la mezcla de campos entre guitarra y bajo
-aparece en muchos compases, aunque con baja intensidad: casi siempre ocupa una parte pequeña del compás, con pocos
-picos.
+aparece en muchos compases, aunque con baja intensidad, pues casi siempre ocupa una parte pequeña del compás.
 
-La figura~\ref{fig:campos-resumen} compara las tres pruebas (mezcla evitada, pasos de cuarto de tono entre las notas que
-ya están en cuarto de tono, y presencia en el pulso) en la banda, en los repertorios comparados y en Primus. En la
-primera, las seis canciones de la banda evitan la mezcla entre un 40 y un 65\,\%, lejos del rango del control; los
-repertorios se distribuyen a ambos lados, y algunos alcanzan el nivel de la banda: «Open Water» y «Flying Microtonal
-Banana» de King Gizzard, «The Black Page \#1» de Zappa y «The Runaway» de Gentle Giant.
+La figura~\ref{fig:campos-resumen} compara las tres pruebas de separación de campos (la mezcla evitada, los pasos de
+cuarto de tono entre notas que ya están en cuarto de tono y la presencia en el pulso) en la banda, en los repertorios
+comparados y en Primus. En la primera, las seis canciones de la banda evitan la mezcla entre un 40 y un 65\,\%, lejos
+del rango del control; los repertorios se distribuyen a ambos lados, y algunos alcanzan el nivel de la banda: «Open
+Water» y «Flying Microtonal Banana» de King Gizzard, «The Black Page \#1» de Zappa y «The Runaway» de Gentle Giant.
 
-En la figura, un punto vacío indica $p \geq 0.003$, el umbral que resulta de la corrección de Bonferroni (que divide el
+En esa figura, un punto vacío indica $p \geq 0.003$, el umbral que resulta de la corrección de Bonferroni (que divide el
 nivel de significación entre el número de pruebas para limitar los falsos positivos) para unas 18 canciones; por ello,
 Angor y «Tommy the Cat» ($p = 0.006$ en la \textbf{Tabla~\ref{tab:haba}}) aparecen como no significativos.
 
-Los acordes ofrecen otra perspectiva sobre esta separación, porque una tríada con tercera neutra mezcla campos por
-construcción (\textit{Proposición~\ref{prop:neutra}}). En los compases confiables, la herramienta identifica la calidad «n»
-(neutra) en 2 de los 658 compases de la banda (0.3\,\%), uno en Utzp y otro en Sarniezz, y en 1 de los 196 de Primus
-(0.5\,\%), valor que constituye el piso de error.
+Los acordes ofrecen una perspectiva adicional sobre esta separación, porque una tríada con tercera neutra mezcla campos
+por construcción (\textit{Proposición~\ref{prop:neutra}}). En los compases confiables, la herramienta identifica la
+calidad «n» (neutra) en 2 de los 658 compases de la banda (0.3\,\%), uno en Utzp y otro en Sarniezz, y en 1 de los 196
+de Primus (0.5\,\%), valor que constituye el piso de error.
 
 King Gizzard la emplea con mayor frecuencia: 42 de 1120 compases (3.8\,\%), sobre todo en «Melting» (20 de 110),
-«Nuclear Fusion» (11 de 124) y «Billabong Valley» (7 de 113). Zappa, King Crimson y Gentle Giant se sitúan entre el 0.6
-y el 1.7\,\%. La banda no construye acordes con tercera neutra, lo que es coherente con un uso melódico de los cuartos
-de tono.
+«Nuclear Fusion» (11 de 124) y «Billabong Valley» (7 de 113); Zappa, King Crimson y Gentle Giant se sitúan entre el 0.6
+y el 1.7\,\%. La banda, en cambio, no construye acordes con tercera neutra, lo que confirma el uso melódico de los
+cuartos de tono.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{g_campos_tiempo.png}
-  \caption[Cuartos de tono a lo largo de cada canción (eje en minutos).]{Cuartos de tono a lo largo de cada canción (eje en minutos). Franja: porcentaje de cada compás en cuarto de tono, de blanco (0\,\%) a azul oscuro (60\,\% o más), según la barra de color. Barras negras: compases con guitarra y bajo en campos distintos; su escala está a la derecha de cada fila (0 a 50\,\% o más).}\label{fig:campos-tiempo}
-\end{figure}
-
-\section{Metro: ciclos de 5 y de 7}\label{sec:res-metro}
+\section{Organización métrica y ciclos de repetición}\label{sec:res-metro}
 
 \begin{table}[ht]
   \centering
@@ -495,68 +523,99 @@ de tono.
   \end{tabular}
 \end{table}
 
-El riff de Mata Zyklek se repite cada 20 corcheas, es decir, cada dos compases de 10 corcheas o de 5/4; el de Fabienk,
-cada 28, que equivalen a dos compases de 7/4 (\textbf{Tabla~\ref{tab:ciclos}} y \textbf{Figura~\ref{fig:ciclos}}). Son los compases que
-menciona la banda y los que planteaba la hipótesis. Sarniezz y Utzp, en cambio, están en compás de 4, con picos en 32
-corcheas. Los ciclos de la banda son mucho más estables que los de Primus ($R \approx 0.8$ frente a 0.44).
+La medida de repetición $R(\ell)$ identifica en cada canción el periodo con que se repite su material
+(\textbf{Tabla~\ref{tab:ciclos}} y \textbf{Figura~\ref{fig:ciclos}}). El riff de Mata Zyklek se repite cada 20
+corcheas, es decir, cada dos compases de 10 corcheas o de 5/4, y el de Fabienk, cada 28, que equivalen a dos compases
+de 7/4: son los compases que menciona la banda y los que planteaba la hipótesis. Sarniezz y Utzp, en cambio, están en
+compás de 4, con picos en 32 corcheas. Los ciclos de la banda son, además, mucho más estables que los de Primus
+($R \approx 0.8$ frente a 0.44).
 
 \begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{g_campos_resumen.png}
-  \caption[Tres pruebas de separación de campos, una canción por fila.]{Tres pruebas de separación de campos, una canción por fila. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre las notas que ya están en cuarto de tono (\%); derecha: diferencia entre los cuartos de tono y las notas regulares que caen en el pulso (puntos). Azul: la banda; naranja: repertorios comparados (King Gizzard, Zappa, King Crimson y Gentle Giant); verde: Primus. Círculo vacío: no significativo ($p \ge 0.003$); franja verde: rango del control.}\label{fig:campos-resumen}
+  \caption[Tres pruebas de separación de campos, una canción por fila.]{Tres pruebas de separación de campos, una
+  canción por fila. Izquierda: mezcla vertical evitada frente al azar (\%); centro: pasos de cuarto de tono entre notas
+  que ya están en cuarto de tono (\%); derecha: diferencia, en puntos, entre los cuartos de tono y las notas regulares
+  que caen en el pulso, con una línea vertical en 0, donde ambas proporciones se igualan. En cada panel, la franja verde
+  abarca el rango de Primus, el control. Azul: la banda; naranja: repertorios comparados; verde: Primus. Círculo vacío:
+  no significativo ($p \ge 0.003$).}\label{fig:campos-resumen}
 \end{figure}
 
-Varias canciones combinan compases distintos dentro de la misma pieza: en Fabienk, el 53\,\% del tiempo transcurre en compases
-de 7, el 18\,\% en compases de 4 y el 9\,\% en compases de 3. El periodo de 28 corcheas de Yor Zarad corresponde, como en
-Fabienk, a un par de compases de 7/4: el compás de 7 domina la parte central de la canción y el de 4 aparece al
-principio y al final. El periodo de 24 corcheas de Angor equivale a un par de compases de 6/4, el compás de 83 de sus
-113 compases; dado que Angor no tiene referencia de oído, esta lectura no ha sido contrastada.
+Varias canciones combinan compases distintos dentro de la misma pieza. En Fabienk, el 53\,\% del tiempo transcurre en
+compases de 7, el 18\,\% en compases de 4 y el 9\,\% en compases de 3. El periodo de 28 corcheas de Yor Zarad
+corresponde, como en Fabienk, a un par de compases de 7/4: el compás de 7 domina la parte central de la canción, y el
+de 4 aparece al principio y al final. El periodo de 24 corcheas de Angor equivale a un par de compases de 6/4, el
+compás de 83 de sus 113 compases; dado que Angor carece de referencia de oído, esta lectura no ha sido contrastada.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{3a_sintesis_ciclos_metricos.png}
-  \caption[Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas.]{Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. Un pico alto y aislado es un ciclo largo y estable: 20 y 28 corcheas.}
+  \caption[Repetición $R(\ell)$ en Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas.]{Repetición $R(\ell)$ en
+  Mata Zyklek y Fabienk según la distancia $\ell$ en corcheas. Un pico alto y aislado indica un ciclo largo y estable: 20
+  corcheas en Mata Zyklek y 28 en Fabienk.}
   \label{fig:ciclos}
 \end{figure}
 
-La figura~\ref{fig:ciclos-todos} extiende la figura~\ref{fig:ciclos} a las 36 canciones. Las de la banda presentan
-picos altos sobre un fondo también alto, porque el \emph{looper} repite el material de forma casi idéntica; las de
-Primus y las de los repertorios de rock progresivo presentan picos más bajos sobre un fondo bajo.
-
-El radar de la figura~\ref{fig:radar-ritmico} resume el perfil rítmico de cada grupo mediante la mediana de sus
-canciones. La banda destaca en \emph{ostinato} (la repetición persistente de una figura), más que cualquier repertorio,
-y Fabienk, que se muestra por separado, es la única canción con valores altos en ciclos de longitud desigual y en compás
-irregular y cambiante; el pulso constante es común a todos los grupos.
-
-\begin{figure}[htbp]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{g_ciclos_metricos.png}
   \caption[Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1).]{Repetición $R(\ell)$ de las 36 canciones (eje $x$: $\ell$ en corcheas; eje $y$: $R$ de 0 a 1). Color por artista: azul, la banda; naranja, Primus; verde, King Gizzard; amarillo, Zappa; violeta, King Crimson; rojo, Gentle Giant. Las cifras sobre las barras son los mejores periodos.}\label{fig:ciclos-todos}
 \end{figure}
 
-\begin{figure}[htbp]
+La figura~\ref{fig:ciclos-todos} extiende la figura~\ref{fig:ciclos} a las 36 canciones. Las de la banda presentan
+picos altos sobre un fondo también alto, porque el \emph{looper} repite el material de forma casi idéntica; las de
+Primus y las de los repertorios de rock progresivo, en cambio, presentan picos más bajos sobre un fondo bajo.
+
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.7\textwidth]{g_radar_ritmico.png}
-  \caption[Perfil rítmico por grupo (mediana, 0--100; más lejos del centro, más presente el rasgo).]{Perfil rítmico por grupo (mediana, 0--100; más lejos del centro, más presente el rasgo). Verde azulado: la banda (5 canciones); azul: Fabienk, aparte; naranja: Primus; amarillo: King Gizzard; rosa: Zappa; violeta: King Crimson; verde: Gentle Giant.}\label{fig:radar-ritmico}
+  \caption[Perfil rítmico por grupo (mediana de sus canciones, de 0 a 100).]{Perfil rítmico por grupo (mediana de sus
+  canciones, de 0 a 100). Cada punto marca el valor mediano de un rasgo en un grupo, y la línea que une los puntos del
+  mismo color delimita su perfil: cuanto más lejos del centro, más presente el rasgo. Verde azulado: la banda (5
+  canciones); azul: Fabienk, aparte; naranja: Primus; amarillo: King Gizzard; rosa: Zappa; violeta: King Crimson; verde:
+  Gentle Giant.}\label{fig:radar-ritmico}
 \end{figure}
 
-\subsection{Bucle contra compás}
+El radar de la figura~\ref{fig:radar-ritmico} resume el perfil rítmico de cada grupo mediante la mediana de sus
+canciones. La banda destaca en \emph{ostinato} (la repetición persistente de una figura) por encima de cualquier
+repertorio, y Fabienk, que se muestra por separado, es la única canción con valores altos en ciclos de longitud
+desigual y en compás irregular y cambiante; el pulso constante, por su parte, es común a todos los grupos.
 
-El compás que identifica la herramienta y el ciclo del riff no siempre coinciden. Para cada compás se determina en qué
-punto del bucle cae su primer tiempo, es decir, la rotación de la plantilla del bucle que mejor se ajusta a lo que suena;
-ese punto se denomina \emph{fase}. Si la duración del compás es igual a la del bucle o la divide, la fase permanece
-fija; en caso contrario, la fase avanza en escalera, compás a compás, y un salto aislado tras un silencio indica que el
-riff volvió a entrar por otro punto (\textbf{Figura~\ref{fig:bucle}}).
+Cada eje del radar corresponde a un rasgo rítmico medido de 0 a 100 sobre los compases y los ciclos que detecta la
+herramienta; el estilo indicado entre paréntesis en la figura es solo una referencia orientativa. El compás irregular
+es el porcentaje del tiempo en compases de 5, 7 u otro número impar de pulsos; el compás cambiante, el porcentaje de
+compases cuyo número de pulsos difiere del anterior; y el compás de 4, el porcentaje del tiempo en compases de cuatro
+pulsos. El \emph{ostinato} mide la proporción del tiempo que transcurre dentro de ciclos repetidos, y los ciclos de largo
+desigual, cuántos ciclos de duración distinta suenan simultáneamente (uno equivale a 0, y tres o más, a 100).
 
-\begin{figure}[htbp]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.92\textwidth]{bucle_compas.png}
-  \caption[Fase del riff al inicio de cada compás: cada punto es un compás (eje $x$: minuto; eje $y$: fracción del bucle).]{Fase del riff al inicio de cada compás: cada punto es un compás (eje $x$: minuto; eje $y$: fracción del bucle). Fase fija: compás y bucle coinciden; en escalera: tienen largos distintos; salto aislado: el riff vuelve a entrar tras un silencio. Color: pulsos del compás (clave en la figura). La última es «Doom City», de King Gizzard; «Flying Microtonal Banana» se omite porque no le queda ningún compás que graficar.}\label{fig:bucle}
+  \caption[Fase del riff al inicio de cada compás.]{Fase del riff al inicio de cada compás; cada punto representa un
+  compás (eje horizontal: minuto; eje vertical: fase, como fracción del bucle). Una fase fija indica que compás y bucle
+  coinciden; una progresión en escalera, que tienen duraciones distintas; un salto aislado, que el riff vuelve a entrar
+  tras un silencio. Color: número de pulsos del compás. El último panel corresponde a «Doom City», de King Gizzard;
+  «Flying Microtonal Banana» se omite porque no tiene ningún compás con fase definida.}\label{fig:bucle}
 \end{figure}
+
+Los tres rasgos restantes describen la textura y la regularidad del pulso. Las capas cuentan las entradas de nuevos
+patrones de ciclo por minuto, de modo que cuatro entradas por minuto equivalen a 100; la síncopa es el porcentaje de
+ataques de la voz aguda en posición débil que se prolongan sobre la siguiente posición fuerte sin un nuevo ataque en
+ella; y el pulso constante disminuye con la variabilidad de la duración del pulso entre compases, pues equivale a 100
+menos diez veces su coeficiente de variación porcentual.
+
+La relación entre el compás y el ciclo del riff constituye el último aspecto de la organización métrica, puesto que el
+compás que identifica la herramienta y el bucle no siempre coinciden. Para cada compás se determina en qué punto del
+bucle cae su primer tiempo, esto es, la rotación de la plantilla del bucle que mejor se ajusta a lo que suena; ese punto
+se denomina \emph{fase}. Si la duración del compás es igual a la del bucle o la divide, la fase permanece fija; en caso
+contrario, avanza en escalera, compás a compás, y un salto aislado tras un silencio indica que el riff volvió a entrar
+por otro punto (\textbf{Figura~\ref{fig:bucle}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption[Bucle contra compás: fracción de compases que no dividen al bucle ni son múltiplo de él.]{Bucle contra compás: fracción de compases que no dividen al bucle ni son múltiplo de él. Un porcentaje alto indica que el compás detectado y el ciclo del \emph{looper} no coinciden.}\label{tab:bucle}
+  \caption[Proporción de compases que no encajan con el bucle.]{Proporción de compases que no encajan con el bucle, es
+  decir, cuya duración no divide a la del bucle ni es múltiplo de ella. Un porcentaje alto indica que el compás detectado
+  y el ciclo del \emph{looper} no coinciden.}\label{tab:bucle}
   \begin{tabular}{@{}lrr@{}}
     \toprule
     Canción & Bucle (corcheas) & Compases que no encajan \\
@@ -571,25 +630,24 @@ riff volvió a entrar por otro punto (\textbf{Figura~\ref{fig:bucle}}).
   \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:bucle} recoge, para cada canción, la proporción de compases que no encajan con el bucle. En Mata
-Zyklek esa proporción alcanza el 93\,\%: la herramienta lee la mayor parte de la canción en compás de 4 (compases de 8
-corcheas), mientras que el riff dura 20 corcheas. En Sarniezz, en cambio, compás y bucle encajan siempre, porque toda la
-canción está en compás de 4.
+La tabla~\ref{tab:bucle} recoge, para cada canción, la proporción de compases cuya duración no encaja con la del bucle.
+En Mata Zyklek esa proporción alcanza el 93\,\%: la herramienta lee la mayor parte de la canción en compás de 4
+(compases de 8 corcheas), mientras que el riff dura 20 corcheas. En Sarniezz, en cambio, compás y bucle encajan
+siempre, porque toda la canción está en compás de 4.
 
-En Mata Zyklek, la fase avanza, de cada compás al siguiente, exactamente la duración del compás, sin saltos. El
-resultado es una escalera regular, como la que produciría un \emph{polímetro} (la superposición de dos métricas de
-distinta longitud), en este caso un riff de 5 sobre un pulso de 4, tal como propone Mathémusique
-\citep{mathemusique2026}. La explicación alternativa es que la herramienta lea mal el compás. Los datos no permiten
-decidir entre ambas, y la cuestión queda pendiente de una comprobación de oído.
+En Mata Zyklek, la fase avanza de cada compás al siguiente exactamente la duración del compás, sin saltos. El resultado
+es una escalera regular, como la que produciría un \emph{polímetro} (la superposición de dos métricas de distinta
+longitud), en este caso un riff de 5 sobre un pulso de 4, tal como propone Mathémusique \citep{mathemusique2026}. La
+explicación alternativa es que la herramienta identifique erróneamente el compás. Los datos disponibles no permiten
+decidir entre ambas, y la cuestión queda pendiente de una comprobación auditiva.
 
-\section{Síntesis: un híbrido}\label{sec:res-sintesis}
+\section{Síntesis estilística frente a los corpus de referencia}\label{sec:res-sintesis}
 
-La figura~\ref{fig:clasificacion} reúne los cuatro bloques. Los números de cada casilla indican de qué bloques procede
-el color: por ejemplo, Sarniezz obtiene 34 en rock únicamente por el metro, ya que su armonía obtiene 0. El 83 de Mata
-Zyklek en práctica común no refleja un parecido real: Kostka-Payne contiene solo 46 piezas y únicamente datos
-armónicos, y la armonía de Mata Zyklek es un pedal (89\,\% del tiempo sobre I y 6\,\% sobre V), un reparto entre tónica
-y dominante presente en cualquier corpus tonal. Las mismas medidas para las 36 canciones, bloque por bloque, se
-encuentran en el apéndice (\textbf{Figuras~\ref{fig:g-bloques} y~\ref{fig:g-bloques-sintesis}}).
+La clasificación del álbum por corpus integra los cuatro bloques de rasgos (\textbf{Figura~\ref{fig:clasificacion}}).
+Las cifras de cada casilla indican de qué bloques procede el color: por ejemplo, Sarniezz obtiene 34 en rock
+únicamente por el metro, ya que su armonía obtiene 0. El 83 de Mata Zyklek en práctica común no refleja un parecido
+real: Kostka-Payne contiene solo 46 piezas y únicamente datos armónicos, y la armonía de Mata Zyklek es un pedal (89\,\%
+del tiempo sobre I y 6\,\% sobre V), reparto entre tónica y dominante presente en cualquier corpus tonal.
 
 \begin{figure}[htbp]
   \centering
@@ -597,15 +655,19 @@ encuentran en el apéndice (\textbf{Figuras~\ref{fig:g-bloques} y~\ref{fig:g-blo
   \caption[Clasificación del álbum por corpus.]{Clasificación del álbum por corpus. Color: percentil medio de tipicidad, de blanco (atípica) a azul oscuro (muy típica). En cada casilla, la media y el percentil de cada bloque (A armonía, E escala, \cuarto{} cuartos de tono, M metro). Asterisco y rayado: corpus de menos de 100 piezas, fuera del veredicto.}\label{fig:clasificacion}
 \end{figure}
 
-Si se determina qué corpus se asemeja más a cada bloque (\textbf{Figura~\ref{fig:ganadores}}), el rock prevalece en 8 de los 24
-bloques, la mitad de ellos en armonía (4 de las 6 canciones), lo que confirma el carácter de rock modal. El radif
-prevalece en 7, sobre todo en cuartos de tono, y en los 9 restantes ningún corpus alcanza el percentil 5. La
-tabla~\ref{tab:veredictos} recoge el veredicto de cada canción.
+Las mismas medidas para las 36 canciones, bloque por bloque, se presentan en el apéndice
+(\textbf{Figuras~\ref{fig:g-bloques} y~\ref{fig:g-bloques-sintesis}}). Si se determina qué corpus se asemeja más a cada
+bloque (\textbf{Figura~\ref{fig:ganadores}}), el rock prevalece en 8 de los 24 bloques, la mitad de ellos en armonía (4
+de las 6 canciones), lo que confirma el carácter de rock modal ya observado. El radif prevalece en 7, sobre todo en
+cuartos de tono, y en los 9 restantes ningún corpus alcanza el percentil 5. La tabla~\ref{tab:veredictos} recoge el
+veredicto de cada canción.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{3c_sintesis_corpus_por_bloque.png}
-  \caption[Corpus más cercano en cada bloque, en número de canciones.]{Corpus más cercano en cada bloque, en número de canciones. Azul: radif (7); naranja: rock (8); gris: sin vecino, ningún corpus llega al percentil 5 (9).}
+  \caption[Corpus más cercano en cada bloque, en número de canciones.]{Corpus más cercano en cada bloque, en número de
+  canciones. Azul: radif (7 bloques); naranja: rock (8); gris: sin vecino, es decir, ningún corpus alcanza el percentil 5
+  (9).}
   \label{fig:ganadores}
 \end{figure}
 
@@ -626,20 +688,17 @@ tabla~\ref{tab:veredictos} recoge el veredicto de cada canción.
   \end{tabularx}
 \end{table}
 
-En ningún caso el veredicto es «estilo existente»: ningún corpus reúne los cuatro bloques, y ninguno explica la
-combinación. El vecino más cercano en conjunto es King Gizzard: en armonía, Angor es idéntica a «Flying Microtonal
-Banana», porque ambas consisten en un pedal sobre I. Sarniezz y Fabienk, en cambio, carecen de vecino armónico también
-frente a ese repertorio.
+En ningún caso el veredicto es «estilo existente»: ningún corpus reúne los cuatro bloques ni explica su combinación. El
+vecino más cercano en conjunto es King Gizzard: en armonía, Angor es idéntica a «Flying Microtonal Banana», porque
+ambas consisten en un pedal sobre I. Sarniezz y Fabienk, en cambio, carecen de vecino armónico también frente a ese
+repertorio.
 
-\subsection{Sensibilidad a los umbrales}\label{sec:sensibilidad}
-
-El test por bloques depende de umbrales: el número de vecinos $k$, el umbral $u$ del percentil, el tamaño mínimo de un
-corpus para el veredicto, el error de medición $\varepsilon$ y las tres condiciones del filtro de cuartos de tono. Para
-comprobar que la conclusión no depende de sus valores exactos, el test completo se repitió con 22 variantes: todas las
-combinaciones de $k \in \{3, 5, 7, 10\}$ y $u \in \{2.5, 5, 10\}$, y cada uno de los demás umbrales desplazado hacia
-arriba y hacia abajo con los restantes fijos (\textbf{Tabla~\ref{tab:sensibilidad}}). En cada variante se recalculó también la
-calibración con las piezas de rock, de modo que la comparación se realiza siempre con la tasa de error de esa misma
-variante.
+\anclaseccion{sec:sensibilidad}%
+El veredicto anterior descansa sobre varios umbrales del test por bloques: el número de vecinos $k$, el umbral $u$ del
+percentil, el tamaño mínimo de un corpus para intervenir en el veredicto, el error de medición $\varepsilon$ y las tres
+condiciones del filtro de cuartos de tono. Su sensibilidad a esos valores se evaluó repitiendo el test completo con 22
+variantes: todas las combinaciones de $k \in \{3, 5, 7, 10\}$ y $u \in \{2.5, 5, 10\}$, y cada uno de los demás umbrales
+desplazado hacia arriba y hacia abajo con los restantes fijos (\textbf{Tabla~\ref{tab:sensibilidad}}).
 
 \begin{table}[htbp]
   \centering\small
@@ -647,9 +706,10 @@ variante.
   canciones de la banda con algún bloque sin vecino; «Rock»: piezas de rock con algún bloque sin vecino en la
   calibración; $p$: probabilidad binomial de ver al menos ese número de canciones si cada una tuviera la tasa del
   rock.}\label{tab:sensibilidad}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xrrrr@{}}
+  \renewcommand{\estiramientox}{1.3}%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
     \toprule
-    Variante & \shortstack{Bloques\\sin vecino} & Canciones & Rock & $p$ \\
+    \encab{Variante} & \encab{Bloques\\sin vecino} & \encab{Canciones} & \encab{Rock} & \encab{$p$} \\
     \midrule
     \textbf{Base}: $k = 5$, $u = 5$, corpus $\ge 100$, $\varepsilon = 0.113$ & \textbf{9 de 24} & \textbf{5 de 6} & \textbf{5.2\,\%} & $\mathbf{2.2 \times 10^{-6}}$ \\
     $k = 3$ · $7$ · $10$ & 9 · 8 · 7 & 5 · 5 · 5 & 4.4 · 5.7 · 5.9\,\% & $\le 4.1 \times 10^{-6}$ \\
@@ -662,29 +722,33 @@ variante.
   \end{tabularx}
 \end{table}
 
-En las 22 variantes, ninguna canción recibe el veredicto «estilo existente», entre cuatro y seis de las seis canciones
-tienen algún bloque sin vecino, y la probabilidad de ese resultado, si la banda fuera rock, queda por debajo de
-$10^{-4}$ en todas ellas.
+En cada variante se recalculó también la calibración con las piezas de rock, de modo que la comparación se realiza
+siempre con la tasa de error de esa misma variante. El resultado es estable: en las 22 variantes, ninguna canción recibe
+el veredicto «estilo existente», entre cuatro y seis de las seis canciones tienen algún bloque sin vecino, y la
+probabilidad de ese resultado, si la banda fuera rock, queda por debajo de $10^{-4}$ en todas ellas.
 
-Los cambios son escasos y tienen explicación. Con $u = 10$, Utzp también queda sin vecino; si se incluyen los corpus de
-menos de 100 piezas, en los que casi cualquier pieza parece típica, Sarniezz recibe el veredicto «síntesis»; y con el filtro de
-cuartos de tono más estricto, Angor (13.5~s en cuarto de tono y alrededor de un 40\,\% de mezcla evitada, exactamente en el
-borde de los umbrales estrictos) deja de contar como microtonal, sin que cambie su veredicto. El error de medición
-$\varepsilon$ y el resto del filtro no alteran ningún veredicto.
+Los cambios observados son escasos y tienen explicación. Con $u = 10$, Utzp también queda sin vecino; si se incluyen los
+corpus de menos de 100 piezas, en los que casi cualquier pieza parece típica, Sarniezz recibe el veredicto «síntesis»;
+y con el filtro de cuartos de tono más estricto, Angor (13.5~s en cuarto de tono y alrededor de un 40\,\% de mezcla
+evitada, exactamente en el borde de los umbrales estrictos) deja de contar como microtonal, sin que cambie su
+veredicto. El error de medición $\varepsilon$ y el resto del filtro no alteran ningún veredicto.
 
-\section{Resumen por canción}\label{sec:por-cancion}
+\section{Medidas principales por canción}\label{sec:por-cancion}
 
-La tabla~\ref{tab:resumen-canciones} resume las medidas principales de cada canción. El análisis completo, canción por
-canción, con una página del tabroll, el mapa de ciclos, la tarjeta y la tira de ciclos de cada una, se presenta en el
-apéndice~\ref{ap:canciones}.
+La tabla~\ref{tab:resumen-canciones} reúne, para cada pieza del álbum, el tempo, la proporción de compases confiables,
+el centro tonal, el modo, la fundamental más usada, el tiempo en cuarto de tono y el periodo del ciclo principal. El
+análisis completo de cada canción, con una página del tabroll, el mapa de ciclos, la tarjeta y la tira de ciclos, se
+presenta en el apéndice~\ref{ap:canciones}.
 
 \begin{table}[ht]
   \centering\footnotesize\setlength{\tabcolsep}{4pt}
-  \caption[Resumen por canción.]{Resumen por canción. «Conf.»: porcentaje del tiempo en compases confiables. «Ciclo»: mejor periodo de
-  $R(\ell)$ en corcheas.}\label{tab:resumen-canciones}
-  \begin{tabular}{@{}lrrlllrr@{}}
+  \caption[Medidas principales por canción.]{Medidas principales por canción. «Conf.»: porcentaje del tiempo en
+  compases confiables; «Modo»: grados 2, 3, 6 y 7 respecto del centro; «\cuarto{} de tono»: porcentaje del tiempo
+  melódico en cuarto de tono; «Ciclo»: mejor periodo de $R(\ell)$, en corcheas.}\label{tab:resumen-canciones}
+  \begin{tabular}{@{}lccccccc@{}}
     \toprule
-    Canción & BPM & Conf. & Centro & Modo (2, 3, 6, 7) & \shortstack{Fundamental\\más usada} & \shortstack{\cuarto{} de\\tono} & Ciclo \\
+    \encab{Canción} & \encab{BPM} & \encab{Conf.} & \encab{Centro} & \encab{Modo\\(2, 3, 6, 7)} & \encab{Fundamental\\más usada}
+      & \encab{\cuarto{} de\\tono} & \encab{Ciclo} \\
     \midrule
     Mata Zyklek & 94 & 78\,\% & Sol & \fl2+, 3, \fl6+, \fl7 & I (89\,\%) & 23.9\,\% & 20 \\
     Fabienk & 129 & 85\,\% & Mi & 2, \fl3, 6, \fl7 & I, \fl VII, \fl III & 14.2\,\% & 28 \\
@@ -696,11 +760,11 @@ apéndice~\ref{ap:canciones}.
   \end{tabular}
 \end{table}
 
-Los modos confirman las dos familias de la sección~\ref{sec:res-melodia}. Mata Zyklek y Yor Zarad comparten la misma
-descripción: \fl2+, 3, \fl6+, \fl7. Se trata de un frigio dominante (\fl2, 3, \fl6, \fl7) con la segunda y la sexta
-elevadas un cuarto de tono: el semitono entre 1 y \fl2 se convierte en una segunda neutra (150 cents), y la segunda
-aumentada entre \fl2 y 3 se reduce a 250 cents, la segunda-tercera de \citet[§6]{wyschnegradsky2017}.
+Los modos confirman las dos familias descritas en la sección~\ref{sec:res-melodia}. Mata Zyklek y Yor Zarad comparten
+la misma descripción: \fl2+, 3, \fl6+, \fl7. Se trata de un frigio dominante (\fl2, 3, \fl6, \fl7) con la segunda y la
+sexta elevadas un cuarto de tono: el semitono entre 1 y \fl2 se convierte en una segunda neutra (150 cents), y la
+segunda aumentada entre \fl2 y 3 se reduce a 250 cents, la segunda-tercera de \citet[§6]{wyschnegradsky2017}.
 
-En doce notas, esta escala se leería como hijaz, lo que explica la comparación de David Bennett. Utzp sigue el mismo
-esquema sobre un frigio, con la tercera menor (\fl3). Fabienk y Sarniezz son dóricos (2, \fl3, 6, \fl7), con los cuartos
-de tono en la melodía (7+, 6+, \fl3+) y no en el modo de los acordes.
+En doce notas, esta escala se leería como hijaz, lo que explica la comparación propuesta por David Bennett. Utzp sigue
+el mismo esquema sobre un frigio, con la tercera menor (\fl3). Fabienk y Sarniezz, por su parte, son dóricos (2, \fl3,
+6, \fl7), con los cuartos de tono en la melodía (7+, 6+, \fl3+) y no en el modo de los acordes.

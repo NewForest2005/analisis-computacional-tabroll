@@ -182,7 +182,7 @@ def figura_matriz(filas: list[dict], est: list[str], textos: bool = True):
     if len(filas) > 12:                  # nombres largos de los repertorios: más ancho si la letra crece (escrito)
         ancho *= estilo_figuras.ESCALA_LETRA ** 0.7
     fig, cuerpo = estilo_figuras.figura(
-        ancho, 0.42 * len(filas) + 1.2, "Verosimilitud de la armonía por canción y estilo",
+        ancho, (0.42 if textos else 0.56) * len(filas) + 1.2, "Verosimilitud de la armonía por canción y estilo",
         subtitulo="Escala: % de piezas del estilo igual o más alejadas que la canción; 50 = pieza típica y 0 = más rara que todas."
         if textos else "",
         nota="Corpus: " + ", ".join(CITA[e] for e in est) + ".\n«¼ %»: tiempo con la fundamental en cuarto de tono, que "
@@ -193,17 +193,20 @@ def figura_matriz(filas: list[dict], est: list[str], textos: bool = True):
     for i in range(len(filas)):
         for j in range(len(est)):
             v = M[i, j]
-            ax.text(j, i, f"{v:g}", ha="center", va="center", fontsize=10, fontweight="bold", color="#ffffff" if v >= 30 else TINTA)
-    ax.set_xticks(range(len(est)), [ESTILOS[e].replace(" (", "\n(") for e in est], fontsize=9, color=TINTA)
+            ax.text(j, i, f"{v:g}", ha="center", va="center", fontsize=10 if textos else 9, fontweight="bold",
+                    color="#ffffff" if v >= 30 else TINTA)
+    letra = 9 if textos else 7.5         # sin subtítulo ni nota (escrito y diapositiva): rótulos algo menores y con aire
+    ax.set_xticks(range(len(est)), [ESTILOS[e].replace(" (", "\n(") for e in est], fontsize=letra, color=TINTA,
+                  linespacing=1.3)
     ax.set_yticks(range(len(filas)), [f"{f['cancion']}" + (f"  · ¼ {f['fundamentales_cuarto_de_tono']:g} %" if f["fundamentales_cuarto_de_tono"] else "")
-                                      for f in filas], fontsize=9, color=TINTA)
+                                      for f in filas], fontsize=letra, color=TINTA)
     ax.xaxis.tick_top()
     ax.xaxis.set_label_position("top")
-    ax.tick_params(length=0)
+    ax.tick_params(length=0, pad=4 if textos else 7)
     for s_ in ax.spines.values():
         s_.set_visible(False)
-    ax.set_xlabel("Estilo del corpus", color=GRIS, labelpad=12)   # arriba de los encabezados, con aire
-    ax.set_ylabel("Canción", color=GRIS, labelpad=12)
+    ax.set_xlabel("Estilo del corpus", color=GRIS, labelpad=12 if textos else 16)   # arriba de los encabezados, con aire
+    ax.set_ylabel("Canción", color=GRIS, labelpad=12 if textos else 16)
     ax.yaxis.label.set_y(0.68)        # más arriba: a la altura de los nombres cortos, lejos de «Yor zarad · ¼ …»
     return fig
 
@@ -248,7 +251,7 @@ def figura_mapa(filas: list[dict], C: dict, diapositiva: bool = False):
         ax.scatter(*q, s=tam, marker=marca, color=color, zorder=6 if banda else 5,
                    edgecolors=FONDO if banda else TINTA, linewidths=1 if banda else 0.5)
     eje = lambda v: ", ".join(f"{GRADOS[k]}{'+' if v[k] > 0 else '−'}" for k in np.argsort(-np.abs(v))[:3])
-    letra_eje = {"fontsize": 13, "labelpad": 12} if diapositiva else {}   # en la diapositiva, rótulo separado de las marcas
+    letra_eje = {"fontsize": 11, "labelpad": 20} if diapositiva else {}   # en la diapositiva, rótulo separado de las marcas
     ax.set_xlabel(f"Componente 1 ({eje(Vt[0])})", color=GRIS, **letra_eje)
     ax.set_ylabel(f"Componente 2 ({eje(Vt[1])})", color=GRIS, **letra_eje)
     handles, _ = ax.get_legend_handles_labels()

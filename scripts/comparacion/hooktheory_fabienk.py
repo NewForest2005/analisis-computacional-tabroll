@@ -111,18 +111,32 @@ def main(argv=None) -> int:
 
 
 def dibujar(salida: Path, inicios, R, T) -> None:
+    """Una vuelta del riff en cuatro paneles. Cada rótulo de nota se coloca, con su tamaño real en la figura, en el
+    primer lugar libre (encima de la nota, debajo, o un renglón más arriba o más abajo), sin tapar otro rótulo ni otra
+    nota; los paneles van separados y todos llevan los números del eje horizontal."""
     from estilo_figuras import GRIS, MUTED, REJILLA, TINTA, preparar
     preparar()
     import matplotlib.pyplot as plt
 
     azul, gris = "#2a78d6", "#7c7b77"
+    letra = 8.5                                                  # rótulos de las notas
     v_bajo = next(s for s in inicios if 175 <= s < 180)        # 2:57, el bajo solo
     v_gtr = next(s for s in inicios if 215 <= s < 220)         # 3:37, guitarra 2 y bajo
     paneles = [("Hooktheory (video de KEXP, 12 notas)", None, None),
                ("Referencia corregida de oído (3:37)", R, v_gtr),
                ("Herramienta, guitarra 2 y bajo (3:37)", T, v_gtr),
                ("Herramienta, bajo solo (2:57)", T, v_bajo)]
-    fig, axs = plt.subplots(len(paneles), 1, figsize=(9, 9.6), sharex=True, constrained_layout=True)
+    fig = plt.figure(figsize=(9, 12.2))
+    axs = fig.subplots(len(paneles), 1, sharex=True,
+                       gridspec_kw=dict(hspace=0.33, left=0.085, right=0.985, top=0.971, bottom=0.064))
+    for ax in axs:
+        ax.set_ylim(26.3, 66.5)
+        ax.set_yticks([28, 40, 52, 64], ["Mi1", "Mi2", "Mi3", "Mi4"])
+        ax.set_xlim(-0.3, 14.2)
+        ax.set_xticks(range(0, 15, 2))
+        ax.tick_params(labelbottom=True)                        # los números del eje en los cuatro paneles
+    fig.canvas.draw()
+    render = fig.canvas.get_renderer()
     for ax, (titulo, notas, t0) in zip(axs, paneles):
         if notas is None:
             puntos = [(b, p, 0.42) for b, p in HOOKTHEORY]
@@ -130,32 +144,44 @@ def dibujar(salida: Path, inicios, R, T) -> None:
             i = inicios.index(t0)
             pulso = (inicios[i + 1] - t0) / 14
             puntos = [((s - t0) / pulso, m, 0.42) for s, m in notas if -0.2 <= (s - t0) / pulso < 14]
-        puestos = {"arriba": [], "abajo": [], "más arriba": []}  # (centro x, altura, ancho en tiempos) de cada rótulo
+        cajas = []                                              # obstáculos en píxeles: notas y rótulos ya puestos
         for b, p, w in sorted(puntos):
             cuarto = abs(2 * p - round(2 * p)) < 0.3 and int(round(2 * p)) % 2 == 1
-            ax.add_patch(plt.Rectangle((b, p - 0.22), w, 0.44, color=azul if cuarto else gris, lw=0))
+            r = ax.add_patch(plt.Rectangle((b, p - 0.22), w, 0.44, color=azul if cuarto else gris, lw=0))
+            cajas.append(r.get_window_extent(render))
+        hechos = []
+        for b, p, w in sorted(puntos):
+            cuarto = abs(2 * p - round(2 * p)) < 0.3 and int(round(2 * p)) % 2 == 1
             x = b + w / 2
-            ancho_txt = 0.05 + 0.14 * len(nombre(p).replace("$_{1/4}$", "··"))   # unos 0.14 tiempos por letra a 11 pt
-            choca = lambda lado: any(abs(x - x2) < (ancho_txt + a2) / 2 and abs(p - p2) < 2.5 for x2, p2, a2, _ in puestos[lado])
-            if any(abs(x - x2) < 0.45 and abs(p - p2) < 1 and t2 == nombre(p) for x2, p2, _, t2 in sum(puestos.values(), [])):
+            if any(abs(x - x2) < 0.45 and abs(p - p2) < 1 and t2 == nombre(p) for x2, p2, t2 in hechos):
                 continue                                        # la misma nota en otra voz, casi a la vez: un solo rótulo
-            lado = next((l for l in ("arriba", "abajo", "más arriba") if not choca(l)), "arriba")   # el primer lugar libre
-            y_txt = {"arriba": p + 0.4, "abajo": p - 0.45, "más arriba": p + 2.0}[lado]
-            ax.text(x, y_txt, nombre(p), ha="center", va="top" if lado == "abajo" else "bottom", fontsize=11,
-                    color=azul if cuarto else GRIS)
-            puestos[lado].append((x, p, ancho_txt, nombre(p)))
-        ax.set_ylim(25, 68)
-        ax.set_yticks([28, 40, 52, 64], ["Mi1", "Mi2", "Mi3", "Mi4"])
-        ax.set_xlim(-0.3, 14.2)
-        ax.set_xticks(range(0, 15, 2))
+            mejor = None
+            for dy, va in ((0.45, "bottom"), (-0.5, "top"), (2.9, "bottom"), (-3.0, "top")):
+                txt = ax.text(min(x, 13.95), p + dy, nombre(p), ha="center", va=va, fontsize=letra, color=azul if cuarto else GRIS)
+                bb = txt.get_window_extent(render).expanded(1.08, 1.0)
+                propio = ax.transData.transform([(b, p - 0.22), (b + w, p + 0.22)])
+                choque = sum(max(0, min(bb.x1, c.x1) - max(bb.x0, c.x0)) * max(0, min(bb.y1, c.y1) - max(bb.y0, c.y0))
+                             for c in cajas if not (abs(c.x0 - propio[0][0]) < 0.5 and abs(c.y0 - propio[0][1]) < 0.5))
+                marco = ax.get_window_extent(render)                # un rótulo no debe salirse del panel
+                choque += 10 * bb.width * (max(0, marco.y0 - bb.y0) + max(0, bb.y1 - marco.y1))
+                if mejor is None or choque < mejor[0]:
+                    if mejor is not None:
+                        mejor[1].remove()
+                    mejor = (choque, txt, bb)
+                else:
+                    txt.remove()
+                if choque == 0:
+                    break
+            cajas.append(mejor[2])
+            hechos.append((x, p, nombre(p)))
         ax.grid(axis="x", color=REJILLA, lw=0.8)
-        ax.set_title(titulo, loc="left", fontsize=13.5, color=TINTA)
+        ax.set_title(titulo, loc="left", fontsize=13, color=TINTA, pad=8)
         for lado in ("top", "right"):
             ax.spines[lado].set_visible(False)
         if notas is None:
             ax.axvspan(12.5, 14.2, color=REJILLA, alpha=0.6, lw=0)
-            ax.text(13.35, 45, "fuera de\nla captura", ha="center", va="center", fontsize=10, color=MUTED)
-    axs[-1].set_xlabel("Tiempos desde el inicio de la vuelta (el riff dura 14)")
+            ax.text(13.35, 45, "fuera de\nla captura", ha="center", va="center", fontsize=9.5, color=MUTED)
+    axs[-1].set_xlabel("Tiempos desde el inicio de la repetición (el riff dura 14)", labelpad=14)
     salida.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(salida, dpi=200, facecolor="white")
 

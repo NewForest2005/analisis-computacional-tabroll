@@ -440,9 +440,9 @@ canción que no interviene en el ajuste del método, de modo que su resultado no
 
 Entre las ideas adoptadas, la eliminación de las notas sueltas fue la de mayor efecto. Por cada nota de la melodía
 principal, la herramienta detectaba entre 1.3 y 1.5 notas: algunas pertenecían a otras capas del \emph{looper}, y la
-mayoría eran fragmentos breves de una nota dividida en cada ataque o cambio de altura. La regla adoptada elimina las
-notas de menos de 80~ms que no reaparecen a la misma altura una vuelta antes y una vuelta después; entre las notas
-eliminadas, solo entre el 6 y el 24\,\% eran aciertos.
+mayoría eran fragmentos breves de una nota dividida en cada ataque o cambio de altura. La regla de limpieza adoptada
+(\textit{Sección~\ref{sec:pasos}}) suprime esas notas breves y aisladas, y entre las notas que elimina solo entre el 6
+y el 24\,\% eran aciertos.
 
 Con la versión del cuaderno y la referencia vigentes en ese momento, la medida F de la melodía principal pasó de 63.7 a
 66.8 en Mata Zyklek, de 43.4 a 46.2 en Sarniezz y de 44.0 a 45.4 en Fabienk, y la del bajo, de 78.7 a 82.9, de 75.3 a
@@ -543,15 +543,11 @@ En la prueba ciega, Yor Zarad se apartó desde el inicio sin consultar ninguna s
 referencia se elaboró a ciegas (\textit{Capítulo~\ref{cap:datos}}). La medida se realizó una sola vez, sobre la
 \emph{ejecución congelada} de la canción, es decir, una ejecución de referencia que no se vuelve a realizar.
 
-La reproducibilidad del procedimiento se verificó mediante ejecuciones repetidas: con las mismas pistas, la herramienta
-produce el mismo resultado, pues entre 8 y 12 ejecuciones por canción dieron las mismas notas, la misma medida F y la
-misma tabla por compás. Demucs era el único paso aleatorio, ya que desplaza el audio entre 0 y 0.5~s antes de separarlo:
-con el mismo código, Mata Zyklek obtuvo 57.2 con unas pistas y 61.6 con otras.
-
-Desde entonces, la semilla permanece fija, y cada ejecución guarda la huella SHA-256 \citep{nist2015} de la mezcla y de
-las dos pistas, de modo que dos ejecuciones con las mismas huellas emplearon exactamente el mismo audio. Un hallazgo solo
-se considera válido si se mantiene con las dos separaciones. Ninguna celda del cuaderno lee la partitura ni nombra una
-canción.
+Las garantías de reproducibilidad de estas medidas, entre ellas la fijación de la semilla de Demucs y el registro de las
+huellas del audio, se describen en el capítulo dedicado a la implementación (\textit{Capítulo~\ref{cap:herramienta}}).
+Como criterio propio del protocolo, y dado que Demucs, único paso aleatorio del procedimiento, producía pistas distintas
+en cada separación antes de fijar su semilla, un hallazgo solo se considera válido si se mantiene con las dos
+separaciones disponibles.
 
 \section{Comparación con estilos}\label{sec:comparacion}
 
