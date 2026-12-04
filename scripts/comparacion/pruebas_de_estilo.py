@@ -251,7 +251,7 @@ CIFRA = [("Rock modal\n(JS rock)", lambda r: f"{r['distancia_rock']:.2f}"),
          ("Microtonal\n(% en ¼)", lambda r: f"{r['cuartos_de_tono_melodia']:.0f}")]
 
 
-def dibujar_escrito(filas: list[dict], salida: str) -> None:
+def dibujar_escrito(filas: list[dict], salida: str, sufijo: str = "") -> None:
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch
     import estilo_figuras
@@ -272,14 +272,14 @@ def dibujar_escrito(filas: list[dict], salida: str) -> None:
             ax.text(j, i, "—" if v == "sin datos" else cifra(r), ha="center", va="center", fontsize=9,
                     fontweight="bold" if v == "encaja" else "normal", color=letra[v])
     for j, (cab, _) in enumerate(CIFRA):
-        ax.text(j - 0.25, -0.62, cab.replace("\n", " "), ha="left", va="bottom", fontsize=8.5, fontweight="bold", color=tinta,
-                rotation=40, rotation_mode="anchor")
+        ax.text(j, -0.62, cab.replace("\n", " "), ha="left", va="center", fontsize=8.5, fontweight="bold", color=tinta,
+                rotation=90, rotation_mode="anchor")   # en vertical: cada encabezado queda sobre su columna
     paleta = [Patch(facecolor=tono["encaja"], label="encaja"), Patch(facecolor=tono["en parte"], label="en parte"),
               Patch(facecolor=tono["no encaja"], label="no encaja"),
               Patch(facecolor=tono["sin datos"], edgecolor="#d9d8d2", linestyle="--", label="sin datos (—)")]
     ax.legend(handles=paleta, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=9.5,
               title="Color: veredicto", title_fontsize=9.5)
-    fig.savefig(salida + "_veredictos.png", dpi=200, facecolor=fondo, bbox_inches="tight")
+    fig.savefig(salida + "_veredictos" + sufijo + ".png", dpi=200, facecolor=fondo, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -327,8 +327,21 @@ def dibujar(filas: list[dict], salida: str, escrito: bool = False) -> None:
     fig.subplots_adjust(left=0.18, right=0.995, top=0.78, bottom=0.13)
     fig.savefig(salida + "_veredictos.png", dpi=200, facecolor=fondo)
     plt.close(fig)
-    if escrito:
-        dibujar_escrito(filas, salida)
+    if escrito:   # en el escrito, dos mitades completas (encabezados y clave en cada una)
+        m = (len(filas) + 1) // 2
+        campos = [c for c in ("distancia_rock", "distancia_practica_comun", "distancia_pop") if all(c in r for r in filas)]
+        tope = max(r[c] for r in filas for c in campos) * 1.18          # misma escala en las dos mitades
+        for k, parte in enumerate((filas[:m], filas[m:]), 1):
+            dibujar_escrito(parte, salida, f"_{k}")
+            dibujar_distancias(parte, salida + f"_distancias_{k}.png", escrito=True, tope=tope)
+    dibujar_distancias(filas, salida + "_distancias.png", escrito=False)
+
+
+def dibujar_distancias(filas: list[dict], archivo: str, escrito: bool = False, tope: float | None = None) -> None:
+    import matplotlib.pyplot as plt
+    import estilo_figuras
+    tinta, gris, fondo = "#0b0b0b", "#52514e", "#fcfcfb"
+    nf = len(filas)
 
     # distancias de las fundamentales a cada referencia
     refs = [("distancia_rock", "Rock (100 canciones)", "#2a78d6"), ("distancia_practica_comun", "Práctica común", "#eb6834")]
@@ -342,15 +355,17 @@ def dibujar(filas: list[dict], salida: str, escrito: bool = False) -> None:
         for y, r in zip(ys, filas):
             ax.text(r[campo] + 0.008, y, f"{r[campo]:.2f}", va="center", fontsize=8.5, color=tinta)
     ax.set_yticks(range(nf), [nombre(r["corrida"]) for r in filas][::-1], fontsize=10)
-    ax.set_xlim(0, max(max(r[c] for r in filas) for c, _, _ in refs) * 1.18)
-    if escrito:   # sin título; escala arriba y abajo, porque en el escrito la figura se parte en dos
-        ax.set_xlabel("Distancia de Jensen-Shannon de las fundamentales (0 = iguales)", fontsize=9, color=gris)
-        ax.tick_params(axis="x", labeltop=True)
+    ax.set_xlim(0, tope or max(max(r[c] for r in filas) for c, _, _ in refs) * 1.18)
+    if escrito:   # sin título: va en la leyenda del documento
+        ax.set_xlabel("Distancia de Jensen-Shannon (0 = iguales)", fontsize=9, color=gris)
         ax.set_yticks(range(nf), [estilo_figuras.titulo_cancion(nombre(r["corrida"])) for r in filas][::-1], fontsize=10)
     else:
         ax.set_xlabel("Distancia de Jensen-Shannon entre las fundamentales de la canción y las del estilo (0 = iguales)", fontsize=9, color=gris)
         ax.set_title("Distancia armónica de cada canción respecto a los estilos", loc="left", fontsize=12, color=tinta)
-    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    if escrito:   # la clave, encima de las barras, para no tapar ninguna
+        ax.legend(frameon=False, fontsize=9, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(refs))
+    else:
+        ax.legend(frameon=False, fontsize=9, loc="lower right")
     ax.set_facecolor(fondo)
     ax.tick_params(colors=gris, length=0)
     ax.grid(axis="x", color="#e4e3df", lw=0.8)
@@ -358,7 +373,7 @@ def dibujar(filas: list[dict], salida: str, escrito: bool = False) -> None:
     for s in ax.spines.values():
         s.set_visible(False)
     fig.tight_layout()
-    fig.savefig(salida + "_distancias.png", dpi=200, facecolor=fondo)
+    fig.savefig(archivo, dpi=200, facecolor=fondo)
     plt.close(fig)
 
 

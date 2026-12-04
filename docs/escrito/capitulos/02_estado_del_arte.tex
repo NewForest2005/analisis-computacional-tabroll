@@ -8,7 +8,9 @@ entre los semitonos.
 
 Las revisiones generales de la recuperación de información musical \citep{casey2008,schedl2014} y los textos de referencia \citep{muller2015} organizan
 el análisis del audio por tareas (altura y melodía, acordes y tonalidad, pulso y metro, estructura) y suelen suponer una
-división de la octava en 12 notas. El ejemplo más claro es el \emph{croma}, la representación que suma la energía del
+división de la octava en 12 notas.
+
+El ejemplo más claro de esa suposición es el \emph{croma}, la representación que suma la energía del
 espectro de todas las octavas en cada una de las 12 clases de altura (el conjunto de las notas del mismo nombre en todas las
 octavas) y resume así cada instante en un vector de 12
 componentes \citep{muller2015}: un cuarto de tono no tiene allí una casilla propia y se reparte entre sus dos vecinos.
@@ -49,8 +51,9 @@ toma de ella, y a continuación se discuten en ese mismo orden.
 
 La primera de esas líneas es la estimación de la altura a partir del audio. \citet{byrd2002} señalaron que pocos
 proyectos de recuperación de información musical trataban música polifónica, y que buscar solo por la altura, suficiente
-para una línea de una sola voz, resulta inadecuado cuando suenan varias a la vez. Los estimadores de frecuencia
-fundamental como YIN \citep{decheveigne2002}, que halla el periodo de la onda comparándola con copias desplazadas de sí
+para una línea de una sola voz, resulta inadecuado cuando suenan varias a la vez.
+
+Los estimadores de frecuencia fundamental como YIN \citep{decheveigne2002}, que halla el periodo de la onda comparándola con copias desplazadas de sí
 misma, y su versión probabilística pYIN \citep{mauch2014} siguen con precisión una línea monofónica y entregan alturas
 continuas, expresables como MIDI fraccionario (la numeración MIDI de las notas extendida a valores no enteros) o como
 desviación en cents.
@@ -64,7 +67,9 @@ forman la melodía.
 
 El segundo enfoque corresponde a los transcriptores multinota, como Basic Pitch \citep{bittner2022}, una red neuronal
 ligera que estima notas simultáneas en cualquier instrumento; estos sistemas entregan varias notas a la vez, pero
-cuantizadas a doce notas, de modo que un cuarto de tono aparece como una nota desafinada. Los métodos revisados resultan,
+cuantizadas a doce notas, de modo que un cuarto de tono aparece como una nota desafinada.
+
+Los métodos revisados resultan,
 así, complementarios e insuficientes por separado: los estimadores continuos conservan el cuarto de tono, pero no
 separan las voces; los transcriptores multinota separan las voces, pero lo borran. Ninguno aprovecha, además, que con un
 \emph{looper} la misma frase suena muchas veces, una redundancia que este trabajo utiliza para promediar la altura entre
@@ -72,10 +77,11 @@ las \emph{vueltas} del ciclo (consenso entre repeticiones).
 
 La segunda línea, la separación de fuentes, busca descomponer una mezcla en las señales de los instrumentos que la
 forman. Demucs \citep{rouard2023} es una red neuronal que separa la mezcla en pistas de instrumentos (bajo, batería, voz,
-guitarra y otros) combinando el análisis de la forma de onda y del espectrograma mediante \emph{transformers}, una
-arquitectura que pondera la relación de cada instante de la señal con todos los demás. BS-RoFormer \citep{lu2024} divide
-el espectrograma en bandas de frecuencia y modela con \emph{transformers} la relación dentro de cada banda y entre bandas; en este trabajo, Demucs se usa
-para aislar la guitarra y el bajo antes de transcribir.
+guitarra y otros) combinando el análisis de la forma de onda y del espectrograma mediante \emph{transformers}, una arquitectura que pondera la relación de cada instante de la señal con todos los demás.
+
+Por su parte, BS-RoFormer \citep{lu2024} divide el espectrograma en bandas de frecuencia y modela con
+\emph{transformers} la relación dentro de cada banda y entre bandas. En este trabajo, Demucs se usa para aislar la
+guitarra y el bajo antes de transcribir, y BS-RoFormer sirve como separador alternativo de comparación.
 
 Estos sistemas son un paso previo útil, pero no transcriben: entregan audio, no notas. Además, separan instrumentos
 distintos, no capas del mismo instrumento, que es justamente lo que produce un \emph{looper}. REPET \citep{rafii2013}
@@ -90,7 +96,9 @@ acordes suelen sucederse, y redes neuronales, pero conservan el vocabulario de d
 
 La revisión de \citet{mcvicar2014} muestra que el problema se plantea siempre sobre fundamentales del temperamento
 igual, siendo la fundamental la nota sobre la que se construye un acorde y que le da nombre, y sobre las calidades mayor,
-menor y sus variantes, entendida la calidad como el tipo de acorde que determinan sus intervalos sobre la fundamental. Un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la
+menor y sus variantes, entendida la calidad como el tipo de acorde que determinan sus intervalos sobre la fundamental.
+
+En consecuencia, un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la
 mayor), o con la fundamental en cuarto de tono,
 no tiene nombre en ese vocabulario. Este trabajo extiende las calidades a 24-EDO (\textbf{Tabla~\ref{tab:calidades}}) y conserva
 el método de plantillas de Fujishima como línea base, es decir, como la referencia mínima que la herramienta debe
@@ -143,10 +151,8 @@ ese procedimiento: un percentil por vecinos y su calibración con piezas reales 
 
 El problema de comparar una pieza medida desde el audio con corpus simbólicos ya lo estudiaron \citet{tzanetakis2003}:
 calcularon histogramas de altura, parientes de los perfiles de tonalidad de \citet{krumhansl1990} (valoraciones de qué tan bien encaja
-cada clase de altura en una tonalidad), a partir de archivos
-MIDI y del audio sintetizado desde esos mismos archivos, y midieron cuánto empeoraba la clasificación por género musical
-con los errores de la detección de alturas. Los errores la degradan, pero el perfil sigue conteniendo información sobre
-el estilo. Este trabajo recorre el camino inverso: en lugar de convertir los corpus en audio, les aplica el error medido
+cada clase de altura en una tonalidad), a partir de archivos MIDI y del audio sintetizado desde ellos, y midieron cuánto empeoraba la clasificación por género con los errores de la detección de alturas: aunque la
+degradan, el perfil sigue conteniendo información sobre el estilo. Este trabajo recorre el camino inverso: en lugar de convertir los corpus en audio, les aplica el error medido
 de la herramienta.
 
 El estudio de la métrica irregular desde el audio se ha centrado en tradiciones con ciclos rítmicos largos o
@@ -160,7 +166,7 @@ reutilizando las soluciones parciales y que se expone en la sección~\ref{sec:se
 tempo es estable. Ninguno de estos trabajos incorpora la dimensión de altura: el compás se
 infiere del ritmo de los ataques, no de las notas que se repiten. En una canción construida con \emph{looper}, en cambio,
 el ciclo se reconoce precisamente porque vuelven las mismas alturas, y por eso la medida de repetición de este trabajo
-combina ambas informaciones (\textit{Sección~\ref{sec:estadistica}}).
+combina ambas fuentes de información (\textit{Sección~\ref{sec:estadistica}}).
 
 La evaluación de transcripciones compara, según la práctica habitual de la disciplina, las notas detectadas con las de una referencia
 mediante tolerancias fijas. La biblioteca \emph{mir\_eval} \citep{raffel2014}, que implementa de manera abierta las

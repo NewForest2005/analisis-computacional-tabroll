@@ -204,7 +204,7 @@ def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str, escrito: boo
         ax.fill(cierre, vals + vals[:1], color=c, alpha=0.22 if una else 0.07)
         etiqueta = f["corrida"] if not comparada else f'{f["corrida"]} ({f["canciones"]} canciones)'
         ax.plot(cierre, vals + vals[:1], color=c, lw=2, label=etiqueta)
-        ax.scatter(ang, vals, s=36 if una else 28, color=c, zorder=3, edgecolors=fondo, linewidths=1.2)
+        ax.scatter(ang, vals, s=80 if una else 64, color=c, zorder=3, edgecolors=fondo, linewidths=1.2)
         if una:
             for a, v in zip(ang, vals):
                 ax.text(a, v + 10 if v < 80 else v - 13, f"{v:g}", ha="center", va="center", fontsize=9.5, color=c, fontweight="bold",

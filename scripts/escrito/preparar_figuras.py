@@ -102,9 +102,13 @@ def main() -> int:
         "g_verosimilitud_matriz.png": G / "verosimilitud_matriz.png",
         "g_verosimilitud_mapa.png": G / "verosimilitud_mapa.png",
         "g_matriz_rock_pop.png": G / "diapositivas" / "1a_armonia_matriz_rock_pop.png",
-        "g_distancias_estilos.png": C / "pruebas_de_estilo_distancias.png",
-        "g_veredictos_estilos.png": C / "pruebas_de_estilo_veredictos.png",
-        "g_microtonal_uso.png": G / "microtonal_uso.png",
+        # --escrito: las figuras de 36 filas salen en dos mitades completas (encabezados, eje y clave en cada una)
+        "g_distancias_estilos_a.png": C / "pruebas_de_estilo_distancias_1.png",
+        "g_distancias_estilos_b.png": C / "pruebas_de_estilo_distancias_2.png",
+        "g_veredictos_estilos_1.png": C / "pruebas_de_estilo_veredictos_1.png",
+        "g_veredictos_estilos_2.png": C / "pruebas_de_estilo_veredictos_2.png",
+        "g_microtonal_uso_a.png": G / "microtonal_uso_1.png",
+        "g_microtonal_uso_b.png": G / "microtonal_uso_2.png",
         "g_microtonal_escalas.png": G / "microtonal_escalas.png",
         "g_circulo_haba.png": G / "figuras_album_c_circulo_haba.png",
         "g_campos_tiempo.png": H / "figuras_album_d_campos_tiempo.png",
@@ -153,7 +157,6 @@ def main() -> int:
         draw_harmony_circle(circulo, D / f"{s}_circulo_armonico.png", clave=False)
         print(f"{s}_circulo_armonico.png{'':13} ← {run / 'circulo.json'} (sin clave)")
     partir("g_microtonal_escalas")
-    partir("g_veredictos_estilos")
     return 0
 
 

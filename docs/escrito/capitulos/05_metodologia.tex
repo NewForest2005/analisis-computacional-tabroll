@@ -33,7 +33,9 @@ estaba escrito, no lo que sonaba, y heredaba, por tanto, los errores de la trans
 
 A partir de ese prototipo, el diseño inicial de la investigación descansaba sobre cuatro supuestos: que los cuartos de
 tono se restringían a una zona del mástil, que la partitura publicada constituía una referencia fiable, que pYIN
-bastaba para extraer la melodía y que las secciones podían reconocerse por el timbre. El análisis del audio refutó los
+bastaba para extraer la melodía y que las secciones podían reconocerse por el timbre.
+
+El análisis del audio refutó los
 cuatro: pYIN sigue una sola voz y no percibe las capas superpuestas del \emph{looper}; la desviación respecto del
 semitono no distingue un cuarto de tono de una nota desafinada; una red neuronal entrenada con descriptores de timbre
 reconoció la sección en solo 3 de 7 fragmentos; y las partituras publicadas también contienen errores.
@@ -48,7 +50,7 @@ calibrado (\textit{Sección~\ref{sec:comparacion}}), que prescinde de umbrales f
 
 Durante el estudio de la armonía de Primus se identificó el formato de Hooktheory \citep{hooktheory}: fragmentos de
 canciones transcritos a mano en un \emph{piano roll} dividido por compases, con la melodía en la parte superior y el acorde de
-cada compás en la inferior. Hooktheory contiene una sola canción de la banda: el riff de Fabienk, transcrito en doce
+cada compás en la inferior. Hooktheory contiene una sola canción de la banda: el \emph{riff} de Fabienk, transcrito en doce
 notas por octava a partir del video de KEXP \citep{hooktheoryfabienk}.
 
 El \emph{tabroll}, salida principal de la herramienta, retoma esa idea con dos modificaciones: 24 filas por octava, para
@@ -63,14 +65,14 @@ El procesamiento se organiza en tres etapas encadenadas (\textbf{Algoritmo~\ref{
 mezcla estéreo se separa en las pistas de guitarra y de bajo, y sobre ellas se estima, en cada instante, la evidencia
 espectral de cada altura candidata, de modo que la señal queda preparada para la transcripción. A continuación, en la
 etapa que constituye el núcleo propio del trabajo, la transcripción en 24-EDO se guía por la repetición del
-\emph{looper}: puesto que la banda repite cada riff, la altura se promedia entre vueltas antes de decidir cada nota, y
+\emph{looper}: puesto que la banda repite cada \emph{riff}, la altura se promedia entre vueltas antes de decidir cada nota, y
 es ese promedio el que permite distinguir un cuarto de tono de una nota desafinada.
 
 \begin{figure}[tp]
   \centering
   \begin{subfigure}{0.7\textwidth}\centering
     \includegraphics[width=\linewidth]{hooktheory_fabienk.png}
-    \caption{Captura de Hooktheory, transcrita a mano: el riff, en Mi dórico, 4/4 y 12 notas, como \emph{piano roll}.}
+    \caption{Captura de Hooktheory, transcrita a mano: el \emph{riff}, en Mi dórico, 4/4 y 12 notas, como \emph{piano roll}.}
   \end{subfigure}
 
   \vspace{1em}
@@ -256,11 +258,9 @@ empates a favor de la zona en que suele encontrarse la melodía y en contra de l
 
 La transcripción en notas parte del contorno final, que es el camino de Viterbi sobre $w \hat\Sigma$
 (\textit{Proposición~\ref{prop:viterbi}}). Ese camino se convierte en notas mediante tres operaciones: se \emph{cuantiza} la
-altura, es decir, se redondea al múltiplo de 50 cents más próximo, tras corregir la desafinación global de la grabación
-respecto de La 440; se aplica un filtro de mediana de tres cuadros; y se inicia una nota nueva en cada ataque detectado y
-en cada cambio de altura. La altura de cada nota es la mediana del contorno durante su duración. Una etapa de limpieza
-elimina, por último, las notas de menos de 80~ms que no reaparecen a la misma altura, con una tolerancia de $\pm75$~ms,
-una vuelta antes y una vuelta después.
+altura, es decir, se redondea al múltiplo de 50 cents más próximo, tras corregir la desafinación global respecto de La 440; se aplica un filtro de mediana de tres cuadros; y se inicia una nota nueva en cada ataque detectado y
+en cada cambio de altura. La altura de cada nota es la mediana del contorno durante su duración. Una etapa de limpieza elimina las notas de menos de 80~ms que no
+reaparecen a la misma altura (con tolerancia de $\pm75$~ms) una vuelta antes o después.
 
 \anclaseccion{sec:met-compases}%
 La organización temporal de cada canción se reconstruye en tres niveles: tempo, pulso y compás. El tempo se obtiene de

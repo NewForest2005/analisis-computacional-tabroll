@@ -1,6 +1,7 @@
 \chapter{Marco teórico}\label{cap:marco}
 
-Este capítulo reúne las herramientas que usa el trabajo. La sección~\ref{sec:altura} define cómo se mide la altura en
+El marco teórico reúne los fundamentos matemáticos, musicales y estadísticos sobre los que se apoya el análisis. La
+sección~\ref{sec:altura} define cómo se mide la altura en
 24-EDO (veinticuatro divisiones iguales de la octava, es decir, una afinación por cuartos de tono) y la estructura
 algebraica de sus clases. La sección~\ref{sec:contexto-musical} presenta los modos, la microtonalidad de otras
 tradiciones y el \emph{looper}. La sección~\ref{sec:senal} resume el procesamiento de señales que lleva del audio a las
@@ -33,7 +34,7 @@ entre pasos consecutivos es $\rho_{24} = 2^{1/24} \approx 1.0293$: cada traste d
 banda sube la frecuencia cerca de un 2.93\,\%. Esta discretización de la octava en 24 pasos es la que forma las filas del
 tabroll.
 
-El estándar MIDI (\emph{Musical Instrument Digital Interface}, interfaz digital para instrumentos musicales) numera las
+El estándar MIDI numera las
 teclas del piano con enteros y asigna el número 69 al La de 440~Hz \citep{midi1996}. Su extensión continua permite
 números fraccionarios:
 \begin{equation}
@@ -87,13 +88,15 @@ clase queda contenida en su clase lateral.
 \end{proof}
 
 Cada órbita se llama un \emph{campo}. Alois Hába armonizaba dentro de un solo campo y pasaba de uno al otro por la
-melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}. En su tratado, Hába describe la gama de
+melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}. En las figuras del círculo de 24-EDO
+(\textit{Capítulo~\ref{cap:resultados}}) el anillo exterior es el campo regular y el interior, el de cuarto de tono;
+cada grado «+» queda junto a su vecino regular.
+
+El propio Hába, en su tratado, describe la gama de
 cuartos de tono como dos mitades, los doce grados convencionales y los doce en cuarto de tono, y para pasar de una a otra
 recomienda movimiento contrario en las voces extremas \citep[cap.~II]{haba1927}; \citet[cap.~3]{skinner2006} encuentra en
 su \emph{Suite für vier Posaunen}, op.~72, acordes puramente convencionales que alternan con acordes puramente en cuarto
-de tono, aunque la regla del movimiento contrario no siempre se cumple. En las figuras del círculo de 24-EDO
-(\textit{Capítulo~\ref{cap:resultados}}) el anillo exterior es el campo regular y el interior, el de cuarto de tono; cada grado
-«+» queda junto a su vecino regular.
+de tono, aunque la regla del movimiento contrario no siempre se cumple.
 
 La imagen de las dos mitades aparece también en Ivan Wyschnegradsky. En su \emph{Manuel d'harmonie à quarts de ton}
 (1932) describe los doce grados nuevos como la relación entre dos escalas cromáticas, una transportada un cuarto de tono,
@@ -137,9 +140,6 @@ Sea $c(r) = 1200 \log_2 r$ el tamaño en cents de la razón $r$. Su mejor aproxi
 $\hat c_q(r) = \tfrac{1200}{q} \round\!\bigl(\tfrac{q}{1200} c(r)\bigr)$, cumple $|c(r) - \hat c_q(r)| \le 600/q$.
 Además, el error en 24-EDO nunca es mayor que el error en 12-EDO.
 \end{proposicion}
-
-Conviene recordar que en $q$-EDO la octava se divide en $q$ pasos iguales de $1200/q$ cents (100 en 12-EDO y 50 en
-24-EDO); aproximar un intervalo en ese sistema es redondear su tamaño al múltiplo más cercano de ese paso.
 
 \begin{proof}
 Sea $x = \tfrac{q}{1200}\, c(r)$ el tamaño de la razón medido en pasos de $q$-EDO. El entero más cercano cumple
@@ -224,7 +224,9 @@ microtonales: el \emph{koron}, que baja una nota aproximadamente un cuarto de to
 
 \paragraph{Alois Hába.} El compositor checo Alois Hába (1893--1973) escribió obras en cuartos, quintos y sextos de
 tono, y en 1927 publicó la \emph{Neue Harmonielehre}, una teoría de la armonía para los sistemas de tercios, cuartos,
-sextos y doceavos de tono \citep{haba1927,choroscian2018}. Su música en cuartos de tono se ha estudiado en los cuartetos
+sextos y doceavos de tono \citep{haba1927,choroscian2018}.
+
+Su música en cuartos de tono se ha estudiado en los cuartetos
 de cuerda \citep{choroscian2018}, en las obras para violín solo \citep{jin2015} y en la suite para cuatro trombones
 \citep{skinner2006}; desde 1924 enseñó cuartos de tono en el Conservatorio de Praga y trabajó con la casa Förster en
 pianos y armonios de cuarto y sexto de tono \citep{spurny2021}. Su idea de armonizar dentro de un campo y desplazarse
@@ -235,7 +237,7 @@ guitarras y bajos con trastes de cuarto de tono, es decir, el mismo 24-EDO que A
 lanzamiento del álbum termina con «24-TET EVERYBODY» \citep{kinggizzard2017}. Es el precedente más cercano en el rock y
 por eso entra en la comparación (\textit{Sección~\ref{sec:repertorios}}).
 
-Como se mencionaba previamente, un \emph{looper} es un dispositivo que graba una frase y la reproduce en bucle mientras el
+Como se indicó en la introducción, un \emph{looper} es un dispositivo que graba una frase y la reproduce en bucle mientras el
 músico toca encima; cada nueva capa se suma a las anteriores (\emph{overdub}, sobregrabación). Una canción construida así
 tiene tres propiedades que el método aprovecha y que, a la vez, lo dificultan:
 \begin{enumerate}
@@ -349,7 +351,9 @@ frecuencia en la región grave.
 Los \emph{coeficientes cepstrales en escala Mel} (MFCC, por \emph{Mel-Frequency Cepstral Coefficients}) resumen esa
 envolvente espectral en pocos números \citep{davis1980}. Un banco de filtros triangulares espaciados uniformemente en mels
 agrupa el espectrograma en bandas; se toma el logaritmo de la energía de cada banda y se le aplica la transformada coseno
-discreta. El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
+discreta.
+
+El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
 el timbre, de la estructura fina de los armónicos, que define la nota. Por ello, los MFCC describen el timbre y no la altura;
 en este trabajo solo se usaron en el primer algoritmo (\textit{Sección~\ref{sec:primer-algoritmo}}).
 
@@ -681,7 +685,9 @@ La proposición y el corolario tienen dos consecuencias para el estudio de la ba
 Poitrine queda lejos de un corpus después de proyectarla a doce notas, también queda lejos en 24-EDO, porque la proyección
 puede ocultar diferencias pero no inventarlas. La segunda es un límite: \fl2+ es el grado en cuarto de tono que
 caracteriza a la familia frigia de Mata Zyklek y Yor Zarad (\textit{Sección~\ref{sec:res-melodia}}), y una comparación en doce notas
-no distingue esa segunda neutra fija de un trino entre la segunda menor y la mayor. La proyección borra justamente el
+no distingue esa segunda neutra fija de un trino entre la segunda menor y la mayor.
+
+La proyección borra justamente el
 rasgo que el trabajo estudia. Por esta razón, el bloque de cuartos de tono se compara solo con corpus que tienen cuartos de tono
 (\textit{Sección~\ref{sec:comparacion}}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que se obtiene
 mediante $\Phi$, no separa a la banda de un control sin cuartos de tono y queda fuera de la conclusión

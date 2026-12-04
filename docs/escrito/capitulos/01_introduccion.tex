@@ -17,9 +17,8 @@ Responderla de oído es difícil, porque la banda combina rasgos de tradiciones 
 computacionales también lo es, porque las herramientas estándar de análisis musical están concebidas para doce notas por
 octava: \texttt{music21}
 (una biblioteca de Python para el análisis de partituras; \citealp{cuthbert2010}) reduce toda altura a doce clases, y los
-transcriptores automáticos redondean cada cuarto de tono al semitono más cercano. En este repertorio, medir en doce notas
-equivale a borrar justamente lo que lo hace distinto. Por esta razón, el trabajo comienza con la construcción de una
-herramienta que mida en veinticuatro divisiones por octava.
+transcriptores automáticos redondean cada cuarto de tono al semitono más cercano. En este repertorio, medir en doce notas equivale a borrar lo que lo hace distinto. Por esta razón, el trabajo comienza
+por construir una herramienta que mida en veinticuatro divisiones por octava.
 
 \section{Concepto de análisis computacional}
 
@@ -33,21 +32,24 @@ Este tipo de análisis pertenece a la recuperación de información musical (MIR
 interdisciplinario que reúne el procesamiento de señales, la informática, la musicología y la psicología de la música
 \citep{downie2003,casey2008}. \citet{downie2003} describe la información musical como multifacética: altura, tiempo,
 armonía, timbre y tres facetas externas al sonido (editorial, textual y bibliográfica). Este trabajo se ocupa de las
-cuatro primeras. Las fuentes se dividen en simbólicas, como la partitura o los archivos MIDI (\emph{Musical Instrument
+cuatro primeras.
+
+En cuanto a su origen, las fuentes se dividen en simbólicas, como la partitura o los archivos MIDI (\emph{Musical Instrument
 Digital Interface}, el formato que codifica las notas como instrucciones y no como sonido), y de audio \citep{orio2006}:
 aquí la banda se mide desde el audio, y los corpus (colecciones de piezas analizadas) con que se compara son simbólicos.
-Entre los descriptores de bajo nivel, que se calculan directamente de la señal (el espectro), y los de alto nivel, que un
-músico reconocería (un acorde, un modo, un estilo), hay una distancia que la literatura llama brecha semántica
+
+Entre los descriptores de bajo nivel, calculados directamente de la señal, y los de alto nivel, que un músico
+reconocería (un acorde, un modo, un estilo), media una distancia que la literatura llama \emph{brecha semántica}
 \citep{casey2008,schedl2014}. Buena parte del método consiste en cruzarla por pasos: del espectro a la altura, de la
 altura al acorde y del acorde a la comparación de estilos.
 
 La entrada de un análisis así es siempre una representación, y ninguna representación es única. Un mismo audio en WAV y
 en FLAC no contiene el mismo flujo de datos; un MP3 de baja calidad pierde información que un formato sin compresión
-conserva; MusicXML y MIDI hacen explícitos los compases y las alturas, pero solo los que alguien decidió escribir. La
-representación de una pieza queda indeterminada de tres maneras: por cómo se proyectan los datos, por qué datos se
-seleccionan y por la información que se introduce desde fuera (o la incertidumbre sobre si existe). De ahí que el diagrama
-de análisis requiera una revisión constante para reflejar las variaciones entre entradas, incluso cuando corresponden a la
-misma pieza.
+conserva; MusicXML y MIDI hacen explícitos los compases y las alturas, pero solo los que alguien decidió escribir.
+
+La representación de una pieza queda indeterminada de tres maneras: por cómo se proyectan los datos, por qué datos se
+seleccionan y por la información que se introduce desde fuera (o la incertidumbre sobre si existe). De ahí que el análisis deba revisarse de forma constante para reflejar las variaciones entre entradas, aun
+cuando correspondan a la misma pieza.
 
 En ese sentido, el análisis computacional busca cómo una pieza establece sus propios principios explicativos. Para que sea
 útil, su resultado debe tener una estructura temporal, contener menos información que la pieza que resume y cumplir un
@@ -177,7 +179,8 @@ dimensiones musicales se apoya esa conclusión.
 \section{Organización del documento}
 
 El capítulo~\ref{cap:estado} revisa el estado del arte en las líneas de investigación de las que se nutre el trabajo
-y delimita el vacío que este cubre. El capítulo~\ref{cap:marco} presenta el marco matemático y musical: la medida de la
+y delimita el vacío que este cubre; le sigue una declaración sobre el uso de la inteligencia artificial en el
+desarrollo del proyecto. El capítulo~\ref{cap:marco} presenta el marco matemático y musical: la medida de la
 altura en 24-EDO y la estructura de grupo de sus clases, los modos y las tradiciones microtonales con que se relaciona
 la banda, el procesamiento de señales que lleva del audio a las alturas, la teoría armónica que se extiende a 24-EDO y
 las medidas estadísticas con que se comparan canciones y estilos.

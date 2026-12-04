@@ -206,7 +206,7 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
     curvas = sorted(curvas, key=lambda c: orden.index(c[2]) if c[2] in orden else len(orden))
     columnas = max(1, min(columnas, len(curvas)))
     filas = -(-len(curvas) // columnas)
-    alto_fila = 2.0 if diapositiva else 1.65
+    alto_fila = 2.0 if diapositiva else 2.3
     pocas = diapositiva and len(curvas) <= 2          # pocas canciones: paneles anchos y letra grande
     L = 1.6 if pocas else 1.0
     m = 0.8 if pocas else 0.85                        # rótulos de los ejes algo menores que los títulos
@@ -217,7 +217,7 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
         nota="" if diapositiva else "Eje x: distancia en corcheas ℓ. Eje y: repetición en la canción completa (0 a 1). "
              "Las cifras sobre las barras son los mejores periodos detectados.")
     # aire entre las filas de paneles, para que el título de una no toque el eje de la anterior
-    fig.get_layout_engine().set(hspace=0.11 if pocas else 0.1)
+    fig.get_layout_engine().set(hspace=0.11 if pocas else (0.1 if diapositiva else 0.16))
     ejes = cuerpo.subplots(filas, columnas, sharex=True, sharey=True, squeeze=False)
     ticks = np.arange(0, min(40, int(lags[-1])) + 1, 10)
     for k, ax in enumerate(ejes.flat):
@@ -233,7 +233,7 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
             ax.text(l, alto, str(l), ha="center", va="bottom", fontsize=6.5 * L, color=TINTA,
                     fontweight="bold" if pocas else "normal")
             previo = (l, alto - r - 0.03)
-        ax.set_title(n, loc="left", fontsize=8.5 * L, color=TINTA, pad=18 if pocas else 7,
+        ax.set_title(n, loc="left", fontsize=8.5 * L, color=TINTA, pad=18 if pocas else 13,
                      fontweight="bold" if pocas else "normal")
         ax.set_ylim(0, 1.25 if pocas else 1.45)
         ax.set_yticks([0, 0.5, 1] if pocas else [0, 1])   # paneles bajos: dos marcas, que no se monten
