@@ -298,7 +298,7 @@ def fig_perfil(runs: dict, salida: str) -> None:
             datos[grupo].append((nombre(r.name), t))
     if not datos.get("banda"):
         return
-    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 3.2 * len(medidas) if ESCRITO else 3.0 * len(medidas) + 3.2),
+    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 3.45 * len(medidas) if ESCRITO else 3.0 * len(medidas) + 3.2),
                              facecolor=FONDO)
     etiqueta = {"banda": "Angine de Poitrine", "comparar": "King Gizzard", "control": "Primus (control)"}
     filas_y = {"control": 0, "comparar": 1, "banda": 2}
@@ -321,7 +321,7 @@ def fig_perfil(runs: dict, salida: str) -> None:
             ax.set_xlabel(f"Eje horizontal: valor de {titulo.lower()} en {unidad}; cada punto = una canción; raya = mediana del grupo.",
                           fontsize=9, color=GRIS, labelpad=13)
     if ESCRITO:                                      # aire entre perfiles: el eje de uno lejos del título del siguiente
-        fig.tight_layout(h_pad=3.4)
+        fig.tight_layout(h_pad=5.0)
         guardar(fig, salida + "_b_perfil.png")
         return
     fig.suptitle("Perfil estructural del álbum frente a Primus y King Gizzard", x=0.5, y=0.98, ha="center",
