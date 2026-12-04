@@ -1,13 +1,20 @@
 % Borrador del escrito del trabajo de grado.
 % Compilar con XeLaTeX:  make escrito   (o: latexmk -xelatex docs/escrito/escrito.tex)
 % Cada capítulo está en capitulos/; las figuras se toman de figuras/limpias/, figuras/ y presentacion/img/.
-\documentclass[11pt,a4paper,oneside]{report}
+\documentclass[12pt,a4paper,oneside]{report}
 
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage{fontspec}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt,headsep=20pt]{geometry}
+% Letra como la de la plantilla de tesis del departamento: Times (TeX Gyre Termes) en el texto y en las fórmulas (newtx).
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic, Scale=MatchLowercase]
+\setmonofont{lmmono10-regular}[Extension=.otf, Scale=MatchLowercase]
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \spanishplainpercent  % el espacio antes de % lo pone el texto (\,\%), no babel
-\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx,longtable,multirow}
 \usepackage{xcolor}
@@ -20,7 +27,11 @@
 \usepackage[titles]{tocloft}
 \usepackage[section]{placeins}
 \usepackage[round,authoryear]{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
 \usepackage[algoruled,linesnumbered,spanish,onelanguage]{algorithm2e}
+\usepackage{xurl}   % las direcciones largas se parten en cualquier carácter
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Análisis Computacional de la Banda Angine de Poitrine: Microtonalidad, Armonía y Ritmo},
   pdfauthor={Santiago Forero Rosales}}
@@ -50,6 +61,7 @@
 % Párrafos sin sangría, separados por un poco de aire. El margen elástico (plus/minus) deja que LaTeX ajuste
 % la separación para llenar bien cada página; el índice y las listas de figuras y tablas no la heredan (tocloft).
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}   % evita líneas que se salen del margen
 \setlength{\parskip}{1.05em plus 0.3em minus 0.15em}
 \setlength{\cftparskip}{0pt}
 
@@ -80,24 +92,58 @@
 \newtheorem{definicion}{Definición}[chapter]
 \newtheorem{proposicion}[definicion]{Proposición}
 \newtheorem{ejemplo}[definicion]{Ejemplo}
+% Definiciones y proposiciones en un recuadro fino, como en la plantilla; los ejemplos y las demostraciones, sin recuadro.
+\tcbset{recuadro/.style={enhanced jigsaw, breakable, sharp corners, colback=white, colframe=black!80, boxrule=0.5pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=12pt, after skip=12pt}}
+\tcolorboxenvironment{definicion}{recuadro}
+\tcolorboxenvironment{proposicion}{recuadro}
+
+% Títulos de capítulo como en la plantilla: sin la palabra «Capítulo», con el número separado por una barra.
+\newcommand{\barra}{\rule[-0.22em]{1.6pt}{1.15em}}
+\titleformat{\chapter}[hang]{\normalfont\Huge\bfseries\raggedright\hyphenpenalty=10000}{\thechapter\hspace{0.4em}\barra\hspace{0.45em}}{0pt}{}
+\titleformat{name=\chapter,numberless}[hang]{\normalfont\Huge\bfseries\raggedright\hyphenpenalty=10000}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{10pt}{30pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+% Resumen, abstract y agradecimientos: versalitas a la derecha sobre una raya, como en la plantilla.
+\newcommand{\preliminar}[1]{\chapter*{\hfill{\normalfont\LARGE\scshape #1}\\[-0.3em]\rule{\textwidth}{0.5pt}}%
+  \addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+
+% Encabezado: título de la sección y número de página, sin raya; las páginas que abren capítulo llevan el número abajo.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyhead[R]{\small\nouppercase{\rightmark}\enspace\textbullet\enspace\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Nombres de la plantilla para el índice y las listas.
+\addto\captionsspanish{\renewcommand{\contentsname}{Contenido}\renewcommand{\listfigurename}{Lista de figuras}%
+  \renewcommand{\listtablename}{Lista de tablas}}
+% En el índice, el número del capítulo separado del título por la misma barra.
+\renewcommand{\cftchapfont}{\large\bfseries}
+\renewcommand{\cftchappagefont}{\large\bfseries}
+\setlength{\cftchapnumwidth}{2.6em}
+\renewcommand{\cftchapaftersnum}{\hfill\barra\hspace{0.5em}}
 
 \begin{document}
 
 \begin{titlepage}
   \centering
-  {\large Universidad Nacional de Colombia, sede Bogotá\\
-  Facultad de Ciencias · Departamento de Matemáticas\par}
-  \vspace{3cm}
-  {\LARGE\bfseries Análisis Computacional de la Banda\\[0.3em]
-  Angine de Poitrine:\\[0.3em] Microtonalidad, Armonía y Ritmo\par}
-  \vspace{1.5cm}
-  {\large Trabajo de grado\par}
-  \vspace{2cm}
-  {\large Santiago Forero Rosales\par}
-  \vspace{0.8cm}
-  {\normalsize Director: Jorge Eliecer Camargo Mendoza\par}
-  \vfill
-  {\normalsize Bogotá, 2026\par}
+  \vspace*{1.2cm}
+  {\LARGE\bfseries Análisis Computacional de la Banda\\[0.35em]
+  Angine de Poitrine:\\[0.35em] Microtonalidad, Armonía y Ritmo\par}
+  \vspace{1.3cm}
+  {\large\scshape Santiago Forero Rosales\par}
+  \vspace{1cm}
+  {\scshape Director:\\[0.2em] Jorge Eliecer Camargo Mendoza\par}
+  \vspace{1.2cm}
+  \includegraphics[width=0.4\textwidth]{escudo_unal.png}\par
+  \vspace{0.9cm}
+  {\scshape Trabajo de grado\\[0.8em]
+  Universidad Nacional de Colombia\\ Facultad de Ciencias\\ Departamento de Matemáticas\\
+  Bogotá, D.C., Colombia\\[0.8em] 3 de diciembre de 2026\par}
 \end{titlepage}
 
 \pagenumbering{roman}
@@ -123,6 +169,8 @@
 \input{capitulos/referencias}
 
 \appendix
+% En los apéndices el título lleva la palabra «Apéndice», para que la letra no se confunda con un número romano.
+\titleformat{\chapter}[hang]{\normalfont\Huge\bfseries\raggedright\hyphenpenalty=10000}{\appendixname~\thechapter\hspace{0.4em}\barra\hspace{0.45em}}{0pt}{}
 \input{capitulos/apendice_canciones}
 \input{capitulos/apendice_circulos}
 \input{capitulos/apendice_evolucion}

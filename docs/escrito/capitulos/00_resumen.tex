@@ -1,10 +1,8 @@
 % El resumen y el abstract deben caber en una página cada uno: aquí los párrafos llevan menos aire que en el resto.
 \begingroup
 \setlength{\parskip}{0.4em plus 0.1em}
-\makeatletter\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{}{}{}\makeatother   % sin el espacio sobre el título
 
-\chapter*{Resumen}
-\addcontentsline{toc}{chapter}{Resumen}
+\preliminar{Resumen}
 
 Las herramientas de recuperación de información musical suponen casi siempre una rejilla de 12 notas, de modo que un
 cuarto de tono queda como desafinación. Angine de Poitrine, un dúo de Saguenay (Quebec), toca con guitarra y bajo de
@@ -36,8 +34,7 @@ de lenguajes existentes, con un rasgo propio: los cuartos de tono como grados fi
 \textbf{Palabras clave:} microtonalidad, 24-EDO, transcripción automática, recuperación de información musical,
 armonía funcional, corpus de estilos, divergencia de Jensen-Shannon, Angine de Poitrine.
 
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
+\preliminar{Abstract}
 
 Music information retrieval tools almost always assume a 12-note grid, so a quarter tone is treated as mistuning.
 Angine de Poitrine, a duo from Saguenay (Quebec), plays a guitar and a bass with quarter-tone frets, builds its songs
