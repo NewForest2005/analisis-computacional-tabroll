@@ -1,33 +1,47 @@
-\chapter{La herramienta}\label{cap:herramienta}\solotitulo
+\chapter{Implementación computacional y reproducibilidad}\label{cap:herramienta}\solotitulo
 
-Este capítulo describe cómo está construida la herramienta y qué garantiza que sus resultados puedan reproducirse. La
-cuestión interesa por dos razones: un análisis computacional solo es verificable si otra persona puede ejecutarlo y
-obtener el mismo resultado, y varias decisiones de diseño (la semilla, las huellas y la prohibición de leer la
-partitura) son condiciones para que la evaluación del capítulo~\ref{cap:resultados} no quede sesgada.
+Un análisis computacional solo es verificable si otra persona puede ejecutarlo y obtener el mismo resultado. Por ello,
+la construcción del programa que materializa el método no constituye un aspecto accesorio del trabajo, sino una
+condición de su validez: varias decisiones de diseño, como la fijación de la semilla, el registro de las huellas del
+audio y la prohibición de que el análisis lea la partitura, impiden que la evaluación del
+capítulo~\ref{cap:resultados} quede sesgada. Las secciones siguientes describen la organización del código, el
+procedimiento de ejecución y los mecanismos que garantizan la reproducibilidad y la corrección de los resultados.
 
-\section{Del cuaderno al repositorio}
+\section{Organización del código y procedimiento de ejecución}
 
-El análisis reside en un cuaderno de Jupyter, un documento interactivo que combina código, resultados y texto, y que
-constituye la \emph{fuente de verdad} del proyecto: todo cambio se introduce en él. El cuaderno se desarrolló inicialmente
-en Google Colab, un servicio en línea para ejecutar cuadernos, y se trasladó a un repositorio de GitHub, una plataforma de
-alojamiento de código con control de versiones, cuando la memoria disponible dejó de ser suficiente.
+El análisis reside en el cuaderno de Jupyter descrito en la sección~\ref{sec:implementacion}, fuente de verdad del
+proyecto: todo cambio se introduce en él. El cuaderno se desarrolló inicialmente en Google Colab, un servicio en línea
+para ejecutar cuadernos, y se trasladó a un repositorio de GitHub, una plataforma de alojamiento de código con control
+de versiones, cuando la memoria disponible dejó de ser suficiente.
 
 Para poder probar y reutilizar cada paso por separado, un programa auxiliar (\emph{script}) divide el cuaderno en
-módulos de Python, uno por celda: 122 módulos en \texttt{src/tabroll/cells/}. Al extraerlos, guarda la \emph{huella}
+módulos de Python, uno por celda: 122 módulos en \texttt{src/tabroll/cells/}. Al extraerlos, guarda la huella
 SHA-256 de cada módulo, un código que cambia por completo ante cualquier modificación del archivo; si alguien edita un
 módulo a mano, la extracción siguiente lo detecta y se detiene, en lugar de sobrescribir el cambio. Una prueba automática
 falla, además, si el cuaderno y los módulos no coinciden. De este modo, el cuaderno es siempre la referencia.
 
-\section{Estructura de una ejecución}
+Sobre esa referencia descansa también el procedimiento de ejecución. Cada análisis se realiza mediante un \emph{script}
+que ejecuta todas las celdas del cuaderno sobre una canción, de principio a fin y sin abrir Jupyter, y que guarda los
+resultados en una carpeta identificada por la fecha, la hora y el
+nombre de la canción (\textbf{Tabla~\ref{tab:salidas}}). Si las pistas separadas de guitarra y de bajo no existen junto
+al audio, Demucs las genera \citep{rouard2023}. Los ajustes que se indiquen en la línea de comandos afectan solo a esa
+ejecución; el cuaderno no se modifica.
 
-Un \emph{script} ejecuta todas las celdas del cuaderno sobre una canción, de principio a fin y sin abrir Jupyter, y guarda
-los resultados en una carpeta identificada por la fecha, la hora y el nombre de la canción (tabla~\ref{tab:salidas}). Si
-las pistas separadas de guitarra y de bajo no existen junto al audio, Demucs las genera \citep{rouard2023}. Los ajustes
-que se indiquen en la línea de comandos afectan solo a esa ejecución; el cuaderno no se modifica.
+La evaluación se mantiene, además, separada del análisis: el módulo de evaluación compara la salida con la referencia
+únicamente \emph{después} de la ejecución. Ninguna celda del cuaderno lee la partitura ni nombra una canción, salvo la
+que selecciona el audio, y una prueba automática lo verifica. Esta separación impide que la herramienta se ajuste, de
+manera involuntaria, a las canciones con las que se mide su acierto.
 
-\begin{table}[ht]
+\section{Reproducibilidad y verificación del procedimiento}
+
+En la recuperación de información musical, muchas evaluaciones se realizan sobre colecciones privadas y poco
+documentadas, lo que impide repetirlas y juzgar su validez \citep{schedl2014}. En este trabajo, cada audio queda
+identificado por su huella, y el código y las referencias se encuentran en el repositorio, de modo que cualquier persona
+que disponga de las mismas grabaciones puede repetir las ejecuciones.
+
+\begin{table}[tp]
   \centering\small
-  \caption{Archivos que guarda cada ejecución.}\label{tab:salidas}
+  \caption[Archivos que guarda cada ejecución.]{Archivos que guarda cada ejecución. Todos se almacenan en la carpeta de la ejecución, identificada por la fecha, la hora y el nombre de la canción.}\label{tab:salidas}
   \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
     \toprule
     Archivo & Contenido \\
@@ -42,39 +56,28 @@ que se indiquen en la línea de comandos afectan solo a esa ejecución; el cuade
   \end{tabularx}
 \end{table}
 
-\paragraph{La evaluación está separada del análisis.} El módulo de evaluación compara la salida con la referencia
-\emph{después} de la ejecución. Ninguna celda del cuaderno lee la partitura ni nombra una canción, salvo la que selecciona
-el audio, y una prueba automática lo verifica. Esta separación impide que la herramienta se ajuste, de manera
-involuntaria, a las canciones con las que se mide su acierto.
+Las cifras de acierto del trabajo provienen de las ejecuciones congeladas de cada canción, descritas en la
+sección~\ref{sec:evaluacion}, y el apéndice~\ref{ap:reproducibilidad} identifica cada una con la versión del cuaderno y
+las huellas del audio. La estabilidad de esas cifras se comprobó repitiendo los análisis: con las mismas pistas, entre 8
+y 12 ejecuciones de cada canción, con distintas versiones del cuaderno, dieron las mismas notas, la misma medida F y la
+misma tabla por compás.
 
-\section{Reproducibilidad}
+La comprobación se repitió sobre el álbum completo. El 30 de noviembre, y de nuevo el 3 de diciembre, tras modificar
+únicamente las figuras, las seis canciones se volvieron a ejecutar con las mismas pistas y produjeron la misma armonía
+por compás y las mismas notas, nota por nota.
 
-En la recuperación de información musical, muchas evaluaciones se realizan sobre colecciones privadas y poco
-documentadas, lo que impide repetirlas y juzgar su validez \citep{schedl2014}. En este trabajo, cada audio queda
-identificado por su huella, y el código y las referencias se encuentran en el repositorio, de modo que cualquier persona
-que disponga de las mismas grabaciones puede repetir las ejecuciones.
+El único componente aleatorio del procedimiento es la separación: Demucs desplaza el audio al azar entre 0 y 0.5~s antes
+de separarlo, y ese desplazamiento alteraba el resultado (57.2 frente a 61.6 en Mata Zyklek). Por ello se fijó la
+semilla en 0, y cada ejecución guarda la huella SHA-256 \citep{nist2015} de la mezcla y de las dos pistas, de modo que
+dos ejecuciones con las mismas huellas emplearon exactamente el mismo audio.
 
-\paragraph{Ejecuciones congeladas.} Las cifras de acierto del trabajo provienen de \emph{ejecuciones congeladas}, es
-decir, de ejecuciones de referencia que no se vuelven a realizar; el apéndice~\ref{ap:reproducibilidad} identifica cada
-una con la versión del cuaderno y las huellas del audio.
-
-Las mismas pistas producen las mismas notas: entre 8 y 12 ejecuciones de cada canción, con distintas versiones del
-cuaderno, dieron la misma medida F y la misma tabla por compás. Además, el 30 de noviembre, y de nuevo el 3 de
-diciembre, tras modificar únicamente las figuras, las seis canciones del álbum se volvieron a ejecutar con las mismas
-pistas y produjeron la misma armonía por compás y las mismas notas, nota por nota.
-
-\paragraph{Semilla y huellas.} Demucs desplaza el audio al azar entre 0 y 0.5~s antes de separarlo, y ese desplazamiento
-alteraba el resultado (57.2 frente a 61.6 en Mata Zyklek). Por ello se fijó la \emph{semilla}, el valor inicial del
-generador de números aleatorios, en 0, y cada ejecución guarda la huella SHA-256 \citep{nist2015} de la mezcla y de las
-dos pistas. Dos ejecuciones con las mismas huellas emplearon exactamente el mismo audio.
-
-\paragraph{El separador alternativo.} En el caso de BS-RoFormer, cuyos pesos no declaran autor ni licencia, se fijaron
-todos los factores que pueden alterar el resultado (tabla~\ref{tab:roformer}). Dos separaciones del mismo fragmento
-resultaron idénticas bit a bit, es decir, sin diferencia alguna en los archivos producidos.
+Las mismas precauciones se extendieron al separador alternativo, BS-RoFormer, cuyos pesos no declaran autor ni licencia:
+se fijaron todos los factores que pueden alterar su resultado (\textbf{Tabla~\ref{tab:roformer}}), y dos separaciones
+del mismo fragmento resultaron idénticas bit a bit, es decir, sin diferencia alguna en los archivos producidos.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Parámetros fijados para BS-RoFormer SW.}\label{tab:roformer}
+  \caption[Parámetros fijados para BS-RoFormer SW.]{Parámetros fijados para BS-RoFormer SW. La última columna indica la razón de cada elección; en conjunto, estos valores hacen que dos separaciones del mismo audio resulten idénticas bit a bit.}\label{tab:roformer}
   \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
     \toprule
     Parámetro & Valor & Por qué \\
@@ -91,28 +94,29 @@ resultaron idénticas bit a bit, es decir, sin diferencia alguna en los archivos
   \end{tabularx}
 \end{table}
 
-\section{Pruebas y gráficas}
+La reproducibilidad se complementa con la verificación sistemática del código mediante \emph{pruebas automáticas},
+funciones que ejecutan una parte del programa y comprueban que su resultado sea el esperado. El repositorio contiene 99
+funciones de prueba en 23 archivos, que cubren la extracción de celdas y su protección, la lectura de las partituras de
+Guitar Pro y su alineación con el audio, la evaluación de la melodía, la armonía en 24-EDO, el centro tonal, las
+funciones armónicas, las columnas melódicas, los patrones de ciclo, la limpieza de notas y la reproducibilidad.
 
-La corrección del código se verifica mediante \emph{pruebas automáticas}, funciones que ejecutan una parte del programa
-y comprueban que su resultado sea el esperado. El repositorio contiene 99 funciones de prueba en 23 archivos, que cubren
-la extracción de celdas y su protección, la lectura de las partituras de Guitar Pro y su alineación con el audio, la
-evaluación de la melodía, la armonía en 24-EDO, el centro tonal, las funciones armónicas, las columnas melódicas, los
-patrones de ciclo, la limpieza de notas, la reproducibilidad y las gráficas.
+Esa verificación alcanza también a las gráficas. Un módulo común organiza cada figura en tres franjas (encabezado, cuerpo
+y pie), y una función de revisión dibuja la figura y detecta textos que exceden sus límites, textos superpuestos,
+leyendas situadas sobre los datos y franjas vacías. Una prueba construye las figuras principales con datos sintéticos
+del tamaño real (36 canciones y nombres largos) y exige que la revisión no encuentre problemas.
 
-Las gráficas también se someten a prueba. Un módulo común organiza cada figura en tres franjas (encabezado, cuerpo y
-pie), y una función de revisión dibuja la figura y detecta textos que exceden sus límites, textos superpuestos, leyendas
-sobre los datos y franjas vacías. Una prueba construye las figuras principales con datos sintéticos del tamaño real (36
-canciones y nombres largos) y exige que la revisión no encuentre problemas.
-
-\section{Costo computacional}
-
-Los tiempos de ejecución se midieron en un computador portátil con procesador Intel de 8 núcleos y 16~GB de memoria, sin
-GPU (unidad de procesamiento gráfico, el acelerador habitual de las redes neuronales):
+Por último, el costo computacional del procedimiento se midió en un computador portátil con procesador Intel de 8
+núcleos y 16~GB de memoria, sin GPU (unidad de procesamiento gráfico, el acelerador habitual de las redes neuronales).
+Los tiempos de cada etapa son los siguientes:
 \begin{itemize}
-  \item Demucs separa una canción en varios minutos.
-  \item El cuaderno completo tarda unos 3 minutos por canción (183.6~s en Sarniezz). Calcular una sola vez lo que
-  comparten las dos saliencias de la voz aguda redujo ese paso de 78 a 40~s en Mata Zyklek, con resultados idénticos.
-  \item BS-RoFormer tardó 3\,616~s en Sarniezz, 13.1 veces la duración de la canción.
-  \item Todas las gráficas de la comparación con estilos, con las 36 canciones y la prueba de campos, tardan unos 17
-  minutos; las de la presentación, unos 8.
+  \item \textbf{Separación con Demucs:} la separación de una canción en sus pistas requiere varios minutos. Se realiza
+  una sola vez por canción, ya que las pistas se guardan junto al audio y se reutilizan en las ejecuciones siguientes.
+  \item \textbf{Ejecución del cuaderno:} el análisis completo de una canción tarda unos 3 minutos (183.6~s en
+  Sarniezz). Entre las optimizaciones introducidas, calcular una sola vez la parte que comparten las dos saliencias de
+  la voz aguda redujo ese paso de 78 a 40~s en Mata Zyklek, sin alterar los resultados.
+  \item \textbf{Separación con BS-RoFormer:} el separador alternativo tardó 3\,616~s en Sarniezz, es decir, 13.1 veces
+  la duración de la canción, de modo que su uso se limitó a la comparación entre separadores.
+  \item \textbf{Generación de gráficas:} el conjunto de las gráficas de la comparación con estilos, que abarca las 36
+  canciones y la prueba de campos, se genera en unos 17 minutos, y el de las gráficas de la presentación del trabajo,
+  en unos 8.
 \end{itemize}

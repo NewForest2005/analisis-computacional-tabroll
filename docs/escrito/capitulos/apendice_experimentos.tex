@@ -7,11 +7,11 @@ otra cosa, las cifras son medidas F contra las referencias corregidas de oído, 
 
 Cada cambio se midió con una réplica de la celda de la línea fuera del cuaderno, que reproduce la F guardada con
 $\pm0.9$ puntos en la voz aguda y exactamente en el bajo. Solo se adoptaba si subía en las tres canciones
-(tabla~\ref{tab:ronda-altura}).
+(\textbf{Tabla~\ref{tab:ronda-altura}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption{Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk).}\label{tab:ronda-altura}
+  \caption[Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk).]{Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk). Variación de la medida F, en puntos, que produce cada modificación probada; los tres valores corresponden, en ese orden, a Sarniezz, Mata Zyklek y Fabienk. En la primera fila se cuentan los errores corregidos y los aciertos perdidos.}\label{tab:ronda-altura}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X l@{}}
     \toprule
     Cambio & Resultado \\
@@ -38,12 +38,12 @@ el piso hace caer la línea una octava en todas las canciones. En el bajo, el er
 \section{El peso de la capa más nueva}
 
 Se probó dar más peso a la capa más nueva del \emph{looper} en la voz aguda, con tres valores del parámetro de edad. La melodía
-cambió, pero la fundamental del acorde no, salvo en un valor extremo para Mata Zyklek (tabla~\ref{tab:edad}). Estas
+cambió, pero la fundamental del acorde no, salvo en un valor extremo para Mata Zyklek (\textbf{Tabla~\ref{tab:edad}}). Estas
 ejecuciones son de una versión anterior del cuaderno.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Melodía principal y fundamental con tres pesos de edad (0.5, 0.7 y 0.85).}\label{tab:edad}
+  \caption[Melodía principal y fundamental con tres pesos de edad (0.5, 0.7 y 0.85).]{Melodía principal y fundamental con tres pesos de edad (0.5, 0.7 y 0.85). Cada celda da los valores para los tres pesos, en ese orden: medida F de la melodía principal y porcentaje de acierto de la fundamental. El peso de edad regula cuánto predomina la capa más reciente del \emph{looper}.}\label{tab:edad}
   \begin{tabular}{@{}lll@{}}
     \toprule
     Canción & Melodía principal & Fundamental \\
@@ -62,7 +62,7 @@ La tabla~\ref{tab:sep-seccion} detalla, sección por sección de Sarniezz, la me
 
 \begin{table}[ht]
   \centering\small
-  \caption{Melodía principal de Sarniezz por sección: Demucs frente a BS-RoFormer SW.}\label{tab:sep-seccion}
+  \caption[Melodía principal de Sarniezz por sección: Demucs frente a BS-RoFormer SW.]{Melodía principal de Sarniezz por sección: Demucs frente a BS-RoFormer SW. $n$ es el número de notas de la referencia en cada sección; las dos últimas columnas dan la medida F obtenida con cada separador.}\label{tab:sep-seccion}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     Sección & $n$ & Demucs & RoFormer \\
@@ -85,13 +85,13 @@ La tabla~\ref{tab:sep-seccion} detalla, sección por sección de Sarniezz, la me
 \section{Columnas melódicas y patrones frente a la partitura}
 
 La misma regla de columnas aplicada a la partitura permite medir qué tan estable es frente a los errores de transcripción
-(tabla~\ref{tab:columnas}). La nota de la partitura suele estar entre las columnas de pulso de la herramienta aunque no sea
+(\textbf{Tabla~\ref{tab:columnas}}). La nota de la partitura suele estar entre las columnas de pulso de la herramienta aunque no sea
 la principal. La partitura confirma además que la guitarra dobla al bajo en unísono u octava buena parte del tiempo
 (38--73\,\% de las columnas), y que el resto se apoya en quintas y terceras.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Columnas melódicas: coincidencia con la partitura.}\label{tab:columnas}
+  \caption[Columnas melódicas: coincidencia con la partitura.]{Columnas melódicas: coincidencia con la partitura. Porcentaje de coincidencia entre la regla de columnas aplicada a la salida de la herramienta y a la partitura: misma nota principal, nota de la partitura entre las columnas de pulso, mismo bajo, misma nota del acorde y mismo arco melódico.}\label{tab:columnas}
   \begin{tabular}{@{}lrrrrr@{}}
     \toprule
     Canción & \shortstack{Misma nota\\principal} & \shortstack{Entre las\\columnas} & \shortstack{Mismo\\bajo} &
@@ -109,7 +109,7 @@ partitura, y la fracción de notas de cada vuelta que se acoge al patrón.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Patrones de ciclo frente a la partitura.}\label{tab:patrones}
+  \caption[Patrones de ciclo frente a la partitura.]{Patrones de ciclo frente a la partitura. La primera columna mide el parecido entre el patrón de cada ciclo de la herramienta y el de la partitura (medida F); las dos siguientes, la fracción de notas de cada vuelta que se ajusta al patrón.}\label{tab:patrones}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     Canción & Parecido de los patrones (F) & Se acogen: herramienta & Se acogen: partitura \\
@@ -124,7 +124,7 @@ partitura, y la fracción de notas de cada vuelta que se acoge al patrón.
 \section{Ruido de muestreo en los cambios de acorde}
 
 Con pocos cambios de fundamental, las distancias entre repartos de transiciones son sobre todo ruido. Para medirlo se
-sacaron dos muestras de $n$ cambios de una misma canción y se midió cuánto difieren (tabla~\ref{tab:ruido}). Con unos 10
+sacaron dos muestras de $n$ cambios de una misma canción y se midió cuánto difieren (\textbf{Tabla~\ref{tab:ruido}}). Con unos 10
 cambios, como en Utzp (9) y Yor Zarad (11), el ruido (0.19) supera la distancia típica entre un audio y su partitura
 (alrededor de 0.1).
 Por eso, en la distancia combinada entre círculos, las transiciones y los movimientos pesan según el número de cambios:
@@ -132,7 +132,7 @@ nada con menos de 5, $n/20$ entre 5 y 20, y completo desde 20.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Distancia entre dos muestras de una misma canción según el número de cambios.}\label{tab:ruido}
+  \caption[Distancia entre dos muestras de una misma canción según el número de cambios.]{Distancia entre dos muestras de una misma canción según el número de cambios. Con pocos cambios de fundamental, la distancia entre los repartos de transiciones y de movimientos refleja sobre todo ruido de muestreo.}\label{tab:ruido}
   \begin{tabular}{@{}rrr@{}}
     \toprule
     Cambios & Transiciones & Movimientos \\
@@ -159,13 +159,13 @@ orden.
 \section{Elección de los fragmentos de las figuras}
 
 \paragraph{El círculo en movimiento.} El fragmento se eligió cuadro a cuadro contra la referencia corregida
-(tabla~\ref{tab:fragmento}). El primero tenía más cuartos de tono, pero la mitad eran errores ya descartados por el
+(\textbf{Tabla~\ref{tab:fragmento}}). El primero tenía más cuartos de tono, pero la mitad eran errores ya descartados por el
 arbitraje a ciegas (el Fa leído como Mi\qt{} y el Re como Re\qt{}). En el elegido, los cuartos de tono son reales y, cuando la
 herramienta falla, se queda corta.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Fragmentos de Mata Zyklek para el círculo en movimiento.}\label{tab:fragmento}
+  \caption[Fragmentos de Mata Zyklek para el círculo en movimiento.]{Fragmentos de Mata Zyklek para el círculo en movimiento. Para cada fragmento candidato se indican el acierto de la voz aguda y de la voz grave frente a la referencia corregida, y el porcentaje de cuartos de tono en la referencia y en el círculo.}\label{tab:fragmento}
   \begin{tabular}{@{}lrrl@{}}
     \toprule
     Fragmento & Voz aguda & Voz grave & Cuartos de tono (referencia · círculo) \\
@@ -177,12 +177,12 @@ herramienta falla, se queda corta.
 \end{table}
 
 \paragraph{El tabroll de Fabienk.} La página de la figura~\ref{fig:tabroll} se eligió comparando las páginas posteriores a
-3:00 con la partitura corregida (tabla~\ref{tab:paginas}). La página 25 marcaba cuartos de tono que la partitura no tiene;
+3:00 con la partitura corregida (\textbf{Tabla~\ref{tab:paginas}}). La página 25 marcaba cuartos de tono que la partitura no tiene;
 la 32 tiene la melodía principal y casi todos sus cuartos de tono están en la partitura.
 
 \begin{table}[ht]
   \centering\small\setlength{\tabcolsep}{5pt}
-  \caption{Páginas candidatas del tabroll de Fabienk.}\label{tab:paginas}
+  \caption[Páginas candidatas del tabroll de Fabienk.]{Páginas candidatas del tabroll de Fabienk. Para cada página posterior a 3:00 se indican la coincidencia con la melodía principal, las notas presentes en alguna guitarra de la partitura y los cuartos de tono que la partitura confirma.}\label{tab:paginas}
   \begin{tabular}{@{}llrrr@{}}
     \toprule
     Página & Tramo & Misma nota que la melodía & Notas en alguna guitarra & \cuarto{} de tono en la partitura \\

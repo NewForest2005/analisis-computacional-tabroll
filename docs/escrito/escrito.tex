@@ -28,6 +28,7 @@
 \usepackage[section]{placeins}
 \usepackage[round,authoryear]{natbib}
 \usepackage{titlesec}
+\usepackage{needspace}   % evita que un encabezado quede solo al pie de una página
 \usepackage{fancyhdr}
 \usepackage[most]{tcolorbox}
 \usepackage[algoruled,linesnumbered,spanish,onelanguage]{algorithm2e}
@@ -87,6 +88,10 @@
 \pretocmd{\@chapter}{\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}}{}{}
 \makeatother
 \newcommand{\solotitulo}{\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}}
+% Ancla de referencia dentro de una sección sin subtítulo: el destino se numera como la sección que la contiene.
+\makeatletter
+\newcommand{\anclaseccion}[1]{\phantomsection\protected@edef\@currentlabel{\thesection}\label{#1}}
+\makeatother
 
 \theoremstyle{definition}
 \newtheorem{definicion}{Definición}[chapter]

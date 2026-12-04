@@ -92,7 +92,7 @@ cuartos de tono como dos mitades, los doce grados convencionales y los doce en c
 recomienda movimiento contrario en las voces extremas \citep[cap.~II]{haba1927}; \citet[cap.~3]{skinner2006} encuentra en
 su \emph{Suite für vier Posaunen}, op.~72, acordes puramente convencionales que alternan con acordes puramente en cuarto
 de tono, aunque la regla del movimiento contrario no siempre se cumple. En las figuras del círculo de 24-EDO
-(capítulo~\ref{cap:resultados}) el anillo exterior es el campo regular y el interior, el de cuarto de tono; cada grado
+(\textit{Capítulo~\ref{cap:resultados}}) el anillo exterior es el campo regular y el interior, el de cuarto de tono; cada grado
 «+» queda junto a su vecino regular.
 
 La imagen de las dos mitades aparece también en Ivan Wyschnegradsky. En su \emph{Manuel d'harmonie à quarts de ton}
@@ -150,7 +150,7 @@ $|x - \round(x)| \le \tfrac12$; al multiplicar por el tamaño del paso,
 
 Para la segunda afirmación, el error es la distancia de $c(r)$ al conjunto de múltiplos del paso:
 $|c(r) - \hat c_q(r)| = \min_{k \in \mathbb{Z}} |c(r) - 1200k/q|$. Como $100k = 50 \cdot 2k$, todo múltiplo de 100 es
-múltiplo de 50 (proposición~\ref{prop:z12}), y un mínimo tomado sobre un conjunto mayor no puede ser más grande:
+múltiplo de 50 (\textit{Proposición~\ref{prop:z12}}), y un mínimo tomado sobre un conjunto mayor no puede ser más grande:
 \[
   |c(r) - \hat c_{24}(r)| = \min_{k \in \mathbb{Z}} |c(r) - 50k| \le \min_{k \in \mathbb{Z}} |c(r) - 100k| =
   |c(r) - \hat c_{12}(r)|. \qedhere
@@ -166,7 +166,7 @@ tercera, sexta y séptima neutras (3, 7, 17 y 21 cuartos de tono), a medio camin
 
 \begin{table}[ht]
   \centering\renewcommand{\arraystretch}{1.6}
-  \caption{Algunas razones justas y su aproximación en 12-EDO y en 24-EDO (en cents).}\label{tab:razones}
+  \caption[Algunas razones justas y su aproximación en 12-EDO y en 24-EDO (en cents).]{Algunas razones justas y su aproximación en 12-EDO y en 24-EDO (en cents). Entre paréntesis, el error de cada aproximación respecto del intervalo justo. Los intervalos neutros, sin lugar en 12-EDO, quedan a unos 50 cents de las notas más próximas, y en 24-EDO, a menos de 3 cents.}\label{tab:razones}
   \begin{tabular}{@{}llrrr@{}}
     \toprule
     Intervalo & Razón & Justo & 12-EDO (error) & 24-EDO (error) \\
@@ -233,19 +233,19 @@ entre campos por la melodía es la que se pone a prueba en la sección~\ref{sec:
 \paragraph{King Gizzard and the Lizard Wizard.} En \emph{Flying Microtonal Banana} (2017) la banda australiana usó
 guitarras y bajos con trastes de cuarto de tono, es decir, el mismo 24-EDO que Angine de Poitrine; la nota de
 lanzamiento del álbum termina con «24-TET EVERYBODY» \citep{kinggizzard2017}. Es el precedente más cercano en el rock y
-por eso entra en la comparación (sección~\ref{sec:repertorios}).
+por eso entra en la comparación (\textit{Sección~\ref{sec:repertorios}}).
 
 Como se mencionaba previamente, un \emph{looper} es un dispositivo que graba una frase y la reproduce en bucle mientras el
 músico toca encima; cada nueva capa se suma a las anteriores (\emph{overdub}, sobregrabación). Una canción construida así
 tiene tres propiedades que el método aprovecha y que, a la vez, lo dificultan:
 \begin{enumerate}
   \item \textbf{Periodicidad:} dentro de una sección, el audio se repite con un periodo fijo, el largo del bucle. Esto
-  permite promediar entre vueltas (sección~\ref{sec:met-consenso}).
+  permite promediar entre vueltas (\textit{Sección~\ref{sec:met-consenso}}).
   \item \textbf{Tempo constante:} el bucle no cambia de velocidad, de modo que la alineación con la partitura puede
-  ajustarse a una recta por sección (sección~\ref{sec:evaluacion}).
+  ajustarse a una recta por sección (\textit{Sección~\ref{sec:evaluacion}}).
   \item \textbf{Capas del mismo instrumento:} varias guitarras grabadas por la misma persona, con el mismo timbre, suenan a
   la vez. Ningún separador de fuentes las distingue, y ese es el cuello de botella de la melodía
-  (sección~\ref{sec:res-separacion}).
+  (\textit{Sección~\ref{sec:res-separacion}}).
 \end{enumerate}
 
 \section{Del audio a las alturas}\label{sec:senal}
@@ -260,7 +260,7 @@ le aplica la transformada discreta de Fourier, que la descompone en componentes 
 donde $w$ es la ventana, $N$ su tamaño y $\Delta$ el salto entre ventanas. El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
 cómo cambia el contenido frecuencial en el tiempo. Una ventana larga mejora la resolución en frecuencia y empeora la
 temporal; en este trabajo la ventana del análisis de altura es de 4096 muestras (186~ms a 22\,050~Hz), lo que hace que
-las notas se detecten ligeramente antes de su ataque real (sección~\ref{sec:circulo-vivo}).
+las notas se detecten ligeramente antes de su ataque real (\textit{Sección~\ref{sec:circulo-vivo}}).
 
 Una nota de guitarra no es una sola frecuencia: tiene una fundamental $f$ y armónicos en $2f, 3f, \dots$. La
 \emph{saliencia armónica} estima, para cada altura candidata $p$ y cada instante $t$, cuánta evidencia hay de que esa
@@ -276,7 +276,7 @@ Se utilizó el algoritmo pYIN \citep{mauch2014} (\emph{probabilistic YIN}), el c
 sola voz buscando el periodo con que se repite la forma de onda, a partir del método YIN \citep{decheveigne2002}, y elige
 entre las lecturas posibles el camino más probable mediante un modelo oculto de Markov (un modelo de estados no
 observables que se infieren a partir de las observaciones). En este trabajo se empleó en el primer prototipo y como
-referencia temporal para sincronizar las notas del círculo animado (sección~\ref{sec:circulo-vivo}). Funciona bien en una
+referencia temporal para sincronizar las notas del círculo animado (\textit{Sección~\ref{sec:circulo-vivo}}). Funciona bien en una
 línea monofónica, pero entrega una sola altura por instante.
 
 El algoritmo de Viterbi, propuesto por \citet{viterbi1967} para decodificar códigos convolucionales, encuentra, en una sucesión de
@@ -333,7 +333,7 @@ periodo $\tau_0$ del tempo:
 donde $o(t)$ es la envolvente de ataques (una curva que crece en cada golpe o inicio de nota) y $\alpha$ controla qué tan
 rígido es el tempo. Por la proposición~\ref{prop:viterbi}, el máximo de $C$ se obtiene en una pasada y los pulsos se
 recuperan hacia atrás. La división en compases se resuelve igual, sobre la sucesión de pulsos
-(sección~\ref{sec:met-compases}).
+(\textit{Sección~\ref{sec:met-compases}}).
 
 El \emph{timbre} es la cualidad que permite distinguir dos sonidos de igual altura e intensidad, como la misma nota tocada
 en una guitarra y en un piano; depende sobre todo de cómo se reparte la energía entre los armónicos y de cómo cambia ese
@@ -351,7 +351,7 @@ envolvente espectral en pocos números \citep{davis1980}. Un banco de filtros tr
 agrupa el espectrograma en bandas; se toma el logaritmo de la energía de cada banda y se le aplica la transformada coseno
 discreta. El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
 el timbre, de la estructura fina de los armónicos, que define la nota. Por ello, los MFCC describen el timbre y no la altura;
-en este trabajo solo se usaron en el primer algoritmo (sección~\ref{sec:primer-algoritmo}).
+en este trabajo solo se usaron en el primer algoritmo (\textit{Sección~\ref{sec:primer-algoritmo}}).
 
 \section{Teoría armónica extendida a 24-EDO}\label{sec:armonia-teoria}
 
@@ -363,7 +363,7 @@ tabla~\ref{tab:calidades} muestra las ocho calidades que usa la herramienta, con
 
 \begin{table}[ht]
   \centering
-  \caption{Calidades de acorde de Piston extendidas a 24-EDO: intervalos sobre la fundamental.}\label{tab:calidades}
+  \caption[Calidades de acorde de Piston extendidas a 24-EDO: intervalos sobre la fundamental.]{Calidades de acorde de Piston extendidas a 24-EDO: intervalos sobre la fundamental. La última columna expresa cada intervalo en pasos de cuarto de tono (50 cents); en negrita, la calidad neutra, que solo existe en 24-EDO.}\label{tab:calidades}
   \begin{tabular}{llc}
     \toprule
     Calidad & Intervalos característicos & Pasos de \cuarto{} de tono \\
@@ -381,12 +381,12 @@ tabla~\ref{tab:calidades} muestra las ocho calidades que usa la herramienta, con
 
 La quinta sola es el acorde de quinta (\emph{power chord}) característico del rock con guitarra distorsionada: al no
 tener tercera, no es mayor ni menor, y la herramienta la elige cuando la tercera no suena en el compás, porque una nota de
-más que no se oye se penaliza (sección~\ref{sec:pasos}). Las calidades m, n y M comparten la quinta justa de 14 pasos y
+más que no se oye se penaliza (\textit{Sección~\ref{sec:pasos}}). Las calidades m, n y M comparten la quinta justa de 14 pasos y
 se distinguen solo por la tercera; las suspendidas reemplazan la tercera por la segunda o la cuarta.
 
 Piston distingue además grados tonales (I, IV y V, los que definen la tonalidad), casi tonal (II) y modales (III y VI), y
 propone una medida del centro en tres partes para música sin dominante, que este trabajo adapta para el centro de cada
-tramo (sección~\ref{sec:armonia-metodo}). Piston deja fuera las escalas microtonales \citep[p.~474]{piston1987}; por eso,
+tramo (\textit{Sección~\ref{sec:armonia-metodo}}). Piston deja fuera las escalas microtonales \citep[p.~474]{piston1987}; por eso,
 en este trabajo, los grados en cuarto de tono reciben una función \emph{neutra}.
 
 Con fundamental $x \in \mathbb{Z}_{24}$, las tríadas mayor, menor y neutra son $\{x, x+8, x+14\}$, $\{x, x+6, x+14\}$ y
@@ -402,7 +402,7 @@ Las tres tríadas se obtienen sumando a $x$ los intervalos $\{0, 8, 14\}$, $\{0,
 par conserva la paridad de $x$ y sumar uno impar la invierte.
 
 En las tríadas mayor y menor los tres intervalos son pares, así que las tres notas tienen la paridad de $x$ y quedan en
-su campo (proposición~\ref{prop:campos}). En la neutra, 0 y 14 son pares y 7 es impar: la fundamental y la quinta quedan
+su campo (\textit{Proposición~\ref{prop:campos}}). En la neutra, 0 y 14 son pares y 7 es impar: la fundamental y la quinta quedan
 en el campo de $x$, y la tercera, en el otro.
 \end{proof}
 
@@ -456,11 +456,11 @@ el tritono, queda sin función.
 \citet{lendvai1971}, en su análisis de Bartók, agrupa las doce clases por terceras menores en tres ejes. Medido en
 semitonos sobre el centro, el eje de un grado es el grado módulo 3. Cada eje tiene una rama principal (polo y contrapolo,
 a un tritono) y una secundaria; un polo puede reemplazar a su contrapolo sin cambiar de función
-(tabla~\ref{tab:ejes}).
+(\textbf{Tabla~\ref{tab:ejes}}).
 
 \begin{table}[ht]
   \centering
-  \caption{Ejes de Lendvai sobre el centro tonal.}\label{tab:ejes}
+  \caption[Ejes de Lendvai sobre el centro tonal.]{Ejes de Lendvai sobre el centro tonal. Cada eje agrupa los grados que pueden sustituirse sin cambiar de función: en la rama principal, el polo y su contrapolo, a distancia de tritono; en la rama secundaria, los grados situados a una tercera menor de ellos.}\label{tab:ejes}
   \begin{tabular}{lll}
     \toprule
     Eje & Rama principal (polo, contrapolo) & Rama secundaria \\
@@ -551,7 +551,7 @@ No es simétrica y puede ser infinita si $Q_i = 0$; por eso se usa la divergenci
 \end{equation}
 Con logaritmos en base 2, $0 \le D_{\mathrm{JS}} \le 1$: vale 0 si las distribuciones coinciden y 1 si no comparten
 masa. Su raíz cuadrada es una métrica (una distancia que cumple la desigualdad triangular). Por ejemplo, el reparto de
-fundamentales de «My Name Is Mud» (Primus) queda a 0.15 del centro del rock (figura~\ref{fig:formulas}).
+fundamentales de «My Name Is Mud» (Primus) queda a 0.15 del centro del rock (\textbf{Figura~\ref{fig:formulas}}).
 
 Las propiedades anteriores se deducen de la entropía de Shannon, $H(P) = -\sum_i P_i \log_2 P_i$ (con $0 \log 0 = 0$),
 que mide en bits qué tan repartida está una distribución.
@@ -680,12 +680,12 @@ proposición~\ref{prop:js}(2).
 La proposición y el corolario tienen dos consecuencias para el estudio de la banda. La primera es una garantía: si una canción de Angine de
 Poitrine queda lejos de un corpus después de proyectarla a doce notas, también queda lejos en 24-EDO, porque la proyección
 puede ocultar diferencias pero no inventarlas. La segunda es un límite: \fl2+ es el grado en cuarto de tono que
-caracteriza a la familia frigia de Mata Zyklek y Yor Zarad (sección~\ref{sec:res-melodia}), y una comparación en doce notas
+caracteriza a la familia frigia de Mata Zyklek y Yor Zarad (\textit{Sección~\ref{sec:res-melodia}}), y una comparación en doce notas
 no distingue esa segunda neutra fija de un trino entre la segunda menor y la mayor. La proyección borra justamente el
 rasgo que el trabajo estudia. Por esta razón, el bloque de cuartos de tono se compara solo con corpus que tienen cuartos de tono
-(sección~\ref{sec:comparacion}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que se obtiene
+(\textit{Sección~\ref{sec:comparacion}}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que se obtiene
 mediante $\Phi$, no separa a la banda de un control sin cuartos de tono y queda fuera de la conclusión
-(sección~\ref{sec:escala-12}).
+(\textit{Sección~\ref{sec:escala-12}}).
 
 Una distancia sola no dice si una canción es normal dentro de un estilo. El \emph{percentil de tipicidad} la compara con
 las distancias de las propias piezas del corpus.

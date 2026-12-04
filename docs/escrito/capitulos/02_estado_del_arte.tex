@@ -20,10 +20,10 @@ toma de ella, y a continuación se discuten en ese mismo orden.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Líneas de trabajo previo y su relación con este trabajo.}\label{tab:estado}
+  \caption[Líneas de trabajo previo y su relación con este trabajo.]{Líneas de trabajo previo y su relación con este trabajo. Para cada línea se indican los trabajos de referencia, su aporte, la limitación que presenta ante la música de la banda en 24-EDO y el modo en que este trabajo la aborda.}\label{tab:estado}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.2cm}>{\raggedright}p{3.1cm}>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    Línea & Trabajos & Qué resuelven & Qué les falta aquí & En este trabajo \\
+    Línea & Trabajos & Aporte & Limitación en este caso & En este trabajo \\
     \midrule
     Altura desde el audio & \citet{mauch2014}; \citet{bittner2022} & Melodía y notas a partir de la grabación &
       pYIN sigue una sola voz; Basic Pitch da notas MIDI enteras y el cuarto de tono queda como desafinación &
@@ -88,12 +88,13 @@ instante en un vector de croma y lo compara con plantillas de acordes, es decir,
 solo en las notas de cada acorde. Los sistemas posteriores agregan modelos de secuencia, que tienen en cuenta qué
 acordes suelen sucederse, y redes neuronales, pero conservan el vocabulario de doce notas.
 
-La revisión de \citet{mcvicar2014} muestra que el problema se plantea siempre sobre fundamentales del temperamento igual
-y sobre las calidades mayor, menor y sus variantes. Un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la
+La revisión de \citet{mcvicar2014} muestra que el problema se plantea siempre sobre fundamentales del temperamento
+igual, siendo la fundamental la nota sobre la que se construye un acorde y que le da nombre, y sobre las calidades mayor,
+menor y sus variantes, entendida la calidad como el tipo de acorde que determinan sus intervalos sobre la fundamental. Un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la
 mayor), o con la fundamental en cuarto de tono,
-no tiene nombre en ese vocabulario. Este trabajo extiende las calidades a 24-EDO (tabla~\ref{tab:calidades}) y conserva
+no tiene nombre en ese vocabulario. Este trabajo extiende las calidades a 24-EDO (\textbf{Tabla~\ref{tab:calidades}}) y conserva
 el método de plantillas de Fujishima como línea base, es decir, como la referencia mínima que la herramienta debe
-superar (sección~\ref{sec:lineas-base}).
+superar (\textit{Sección~\ref{sec:lineas-base}}).
 
 El análisis de la estructura musical, por su parte, busca las partes de una grabación que se repiten.
 \citet{foote2000} propuso la matriz de autosimilitud, que compara cada instante de la grabación con todos los demás, y
@@ -105,7 +106,7 @@ En una canción con \emph{looper} la repetición es de otra naturaleza: una fras
 otras capas entran y salen. Para \citet{byrd2002}, hallar unidades con sentido, el equivalente musical de las palabras,
 es uno de los problemas de fondo de la disciplina; con un \emph{looper}, el ciclo ofrece esa unidad. Este trabajo mide la
 repetición con la autocorrelación de clases de altura en ventanas, es decir, con la similitud de la música consigo misma
-desplazada en el tiempo (sección~\ref{sec:met-ciclos}), y la usa para promediar entre vueltas antes de decidir cada nota.
+desplazada en el tiempo (\textit{Sección~\ref{sec:met-ciclos}}), y la usa para promediar entre vueltas antes de decidir cada nota.
 
 La recuperación de información musical en tradiciones microtonales se ha desarrollado sobre todo en torno al makam
 turco, el sistema modal de la música clásica otomana. Su estudio computacional ha producido histogramas de altura de
@@ -122,7 +123,7 @@ esa advertencia: mide en 24-EDO, en lugar de forzar la música de la banda a doc
 La armonía funcional estudia el papel que cumple cada acorde respecto de la tónica. Las teorías de \citet{riemann1893},
 \citet{lendvai1971} y \citet{piston1987} clasifican los acordes por esa función: Riemann los agrupa en tónica,
 subdominante y dominante; Lendvai organiza las doce clases en tres ejes de terceras menores; y Piston distingue los
-grados por su peso tonal o modal (sección~\ref{sec:armonia-teoria}).
+grados por su peso tonal o modal (\textit{Sección~\ref{sec:armonia-teoria}}).
 
 Las tres teorías están pensadas para doce notas, y Piston excluye explícitamente las escalas microtonales. La extensión a
 24-EDO de los ejes de Lendvai que propone este trabajo se apoya en la estructura de grupo de las clases de altura, en la
@@ -138,7 +139,7 @@ estadísticas de un estilo y forman con ellas sus expectativas \citep{krumhansl1
 
 Todos estos corpus son simbólicos y están en doce notas, y se usan para comparar un estilo con otro; no ofrecen un
 procedimiento para decidir si una pieza nueva pertenece a un estilo con una tasa de error conocida. Este trabajo agrega
-ese procedimiento: un percentil por vecinos y su calibración con piezas reales (sección~\ref{sec:comparacion}).
+ese procedimiento: un percentil por vecinos y su calibración con piezas reales (\textit{Sección~\ref{sec:comparacion}}).
 
 El problema de comparar una pieza medida desde el audio con corpus simbólicos ya lo estudiaron \citet{tzanetakis2003}:
 calcularon histogramas de altura, parientes de los perfiles de tonalidad de \citet{krumhansl1990} (valoraciones de qué tan bien encaja
@@ -159,20 +160,20 @@ reutilizando las soluciones parciales y que se expone en la sección~\ref{sec:se
 tempo es estable. Ninguno de estos trabajos incorpora la dimensión de altura: el compás se
 infiere del ritmo de los ataques, no de las notas que se repiten. En una canción construida con \emph{looper}, en cambio,
 el ciclo se reconoce precisamente porque vuelven las mismas alturas, y por eso la medida de repetición de este trabajo
-combina ambas informaciones (sección~\ref{sec:estadistica}).
+combina ambas informaciones (\textit{Sección~\ref{sec:estadistica}}).
 
 La evaluación de transcripciones compara, según la práctica habitual de la disciplina, las notas detectadas con las de una referencia
 mediante tolerancias fijas. La biblioteca \emph{mir\_eval} \citep{raffel2014}, que implementa de manera abierta las
 medidas de evaluación habituales, fija por defecto $\pm50$~ms en el ataque y $\pm50$~cents en la altura. Este trabajo usa
 una tolerancia de $\pm75$~ms en el ataque, porque la referencia se alinea con la grabación por secciones, y una más
 estricta en la altura, la misma casilla de 24-EDO ($\pm25$~cents), para que un cuarto de tono mal leído cuente como
-error (sección~\ref{sec:evaluacion}).
+error (\textit{Sección~\ref{sec:evaluacion}}).
 
 En la recuperación de información musical, la evaluación comparativa de sistemas se organiza desde 2005 en torno a MIREX (\emph{Music Information Retrieval Evaluation
 eXchange}), una campaña anual que fija tareas, conjuntos de prueba y medidas comunes para comparar sistemas
 \citep{downie2008}. \citet{flexer2006} mostró que la mayoría de los artículos de esa disciplina informaba solo promedios, sin su
 variabilidad ni una prueba de significancia estadística; por eso aquí las cifras principales se acompañan de su
-intervalo de confianza o de su prueba (sección~\ref{sec:lineas-base}).
+intervalo de confianza o de su prueba (\textit{Sección~\ref{sec:lineas-base}}).
 
 Esta revisión permite delimitar el vacío que cubre el trabajo. Cada una de las líneas anteriores resuelve una parte del
 problema, pero ningún trabajo consultado reúne a la vez el audio polifónico, la afinación en 24-EDO, la armonía funcional
