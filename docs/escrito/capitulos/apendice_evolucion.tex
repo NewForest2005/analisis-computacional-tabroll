@@ -37,15 +37,15 @@ tono hasta una posición $k_0$ y de semitono a partir de ella,
 \end{equation}
 inspirada en el instrumento de Khn: en el concierto de KEXP \citep{kexpvideo2026} se cuentan, en la guitarra, 30 trastes
 de cuarto de tono seguidos de 6 de semitono, y en el bajo, 24 de cuarto de tono seguidos de 6 de semitono. El método final no presupone
-esa división: mide cada nota en la rejilla completa de 24-EDO.
+esa división: mide cada nota con la resolución completa de 24-EDO.
 
-El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como piano roll en un primer cuaderno de Python
+El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como \emph{piano roll} en un primer cuaderno de Python
 (figura~\ref{fig:primer-cuaderno}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{cuaderno_original_sarniezz.png}
-  \caption[Primer cuaderno: la partitura de Sarniezz en piano roll (primeras 64 negras).]{Primer cuaderno: la partitura de Sarniezz en piano roll (primeras 64 negras). Aún no se medía el audio.}
+  \caption[Primer cuaderno: la partitura de Sarniezz en \emph{piano roll} (primeras 64 negras).]{Primer cuaderno: la partitura de Sarniezz en \emph{piano roll} (primeras 64 negras). Aún no se medía el audio.}
   \label{fig:primer-cuaderno}
 \end{figure}
 
@@ -60,7 +60,7 @@ entrenamiento y 7 de prueba.
 
 Las tres pruebas mostraron límites (figura~\ref{fig:primer-algoritmo}):
 \begin{itemize}
-  \item En el álbum suenan varias capas del looper al mismo tiempo, y pYIN, que solo ve una, salta de una a otra: no separa
+  \item En el álbum suenan varias capas del \emph{looper} al mismo tiempo, y pYIN, que solo ve una, salta de una a otra: no separa
   las voces ni da acordes.
   \item La desviación respecto del semitono más cercano siempre cae entre $-50$ y $+50$ cents. Un cuarto de tono queda
   justo en el borde y no se distingue de una nota desafinada.

@@ -53,7 +53,7 @@ La armonía acierta más que la melodía por diseño, no por casualidad. Cuatro 
   notas suenan en el compás.
 \end{enumerate}
 
-Un experimento aparte lo confirma: al dar más peso a la capa más nueva del looper en la voz aguda (tres valores), la
+Un experimento aparte lo confirma: al dar más peso a la capa más nueva del \emph{looper} en la voz aguda (tres valores), la
 melodía cambió (Fabienk de 40.8 a 44.2, Sarniezz de 46.0 a 47.9), pero la fundamental quedó idéntica en las tres ejecuciones
 (82.3 y 72.3); en Mata Zyklek solo cambió con el valor más bajo (apéndice~\ref{ap:experimentos}). Esas ejecuciones son de
 una versión anterior del cuaderno, así que lo que se cita es la invariancia, no los valores absolutos.
@@ -196,9 +196,9 @@ canción) en separarla en CPU.
 \end{table}
 
 Por sección, BS-RoFormer ayuda donde suenan dos guitarras con una frase aguda (c.~43--51: de 19.3 a 43.0) y empeora donde
-la guitarra toca sola sobre el bajo (c.~27--30: de 55.9 a 40.3). La dificultad está dentro de la guitarra: el looper
+la guitarra toca sola sobre el bajo (c.~27--30: de 55.9 a 40.3). La dificultad está dentro de la guitarra: el \emph{looper}
 superpone varias capas del mismo instrumento y ningún separador las distingue. La comparación ubica con precisión el
-cuello de botella: es separar las capas del looper, no medir los cuartos de tono. Demucs se mantiene como separador por defecto.
+cuello de botella: es separar las capas del \emph{looper}, no medir los cuartos de tono. Demucs se mantiene como separador por defecto.
 
 \section{Armonía: rock modal, con una zona propia}\label{sec:res-armonia}
 
@@ -353,7 +353,7 @@ del tiempo de la voz: tres notas de Do que eran errores de quinta (Do es el terc
 
 Levi McClain y David Bennett sostienen que la banda usa los cuartos de tono de forma «horizontal», en la melodía, y casi
 nunca «vertical», en los acordes, como proponía Hába \citep{mcclain2026,bennett2026}. Para ponerlo a prueba se midió la
-\emph{mezcla vertical} $V$: en una rejilla de 20~ms, la fracción del tiempo en que suenan a la vez la voz aguda y el bajo
+\emph{mezcla vertical} $V$: en pasos de 20~ms, la fracción del tiempo en que suenan a la vez la voz aguda y el bajo
 y están en campos distintos (sección~\ref{sec:campos}). El modelo nulo desplaza el bajo en bloque un tiempo al azar (al
 menos 2~s, de forma circular), lo que conserva cuántos cuartos de tono tiene cada voz y su ritmo, pero rompe su
 coordinación; $p$ es la fracción de 500 desplazamientos con una mezcla igual o menor que la observada. Por eso
@@ -464,7 +464,7 @@ tiene referencia de oído, así que esta lectura no está contrastada.
 \end{figure}
 
 La figura~\ref{fig:ciclos-todos} extiende la figura~\ref{fig:ciclos} a las 36 canciones. Las de la banda tienen picos
-altos sobre un fondo también alto, porque el looper repite casi idéntico; las de Primus y de los repertorios de rock
+altos sobre un fondo también alto, porque el \emph{looper} repite casi idéntico; las de Primus y de los repertorios de rock
 progresivo tienen picos más bajos sobre un fondo bajo. El radar de la figura~\ref{fig:radar-ritmico} resume el perfil
 rítmico de cada grupo con la mediana de sus canciones: la banda destaca en ostinato, más que cualquier repertorio, y
 Fabienk, que se muestra aparte, es la única con ciclos de largo desigual y con compás irregular y cambiante altos; el
@@ -572,7 +572,7 @@ Banana», porque ambas son un pedal sobre I. Sarniezz y Fabienk no tienen vecino
 
 El test por bloques depende de umbrales: el número de vecinos $k$, el umbral $u$ del percentil, el tamaño mínimo de un
 corpus para el veredicto, el error de medición $\varepsilon$ y las tres condiciones del filtro de cuartos de tono. Para
-comprobar que la conclusión no depende de su valor exacto, el test completo se repitió con 22 variantes: la rejilla de
+comprobar que la conclusión no depende de su valor exacto, el test completo se repitió con 22 variantes: la combinación de valores de
 $k \in \{3, 5, 7, 10\}$ y $u \in \{2.5, 5, 10\}$, y cada uno de los demás umbrales movido hacia arriba y hacia abajo con
 los otros fijos (tabla~\ref{tab:sensibilidad}). En cada variante se recalculó también la calibración con las piezas de
 rock, de modo que la comparación es siempre con la tasa de error de esa misma variante.

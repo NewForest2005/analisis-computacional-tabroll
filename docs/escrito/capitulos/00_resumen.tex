@@ -1,32 +1,36 @@
-% El resumen y el abstract deben caber en una página cada uno: aquí los párrafos llevan menos aire que en el resto.
+% El resumen y el abstract deben caber en una página cada uno: aquí los párrafos llevan algo menos de aire que en el resto.
 \begingroup
-\setlength{\parskip}{0.4em plus 0.1em}
+\setlength{\parskip}{0.85em plus 0.15em}
 
 \preliminar{Resumen}
 
-Las herramientas de recuperación de información musical suponen casi siempre una rejilla de 12 notas, de modo que un
-cuarto de tono queda como desafinación. Angine de Poitrine, un dúo de Saguenay (Quebec), toca con guitarra y bajo de
-trastes de cuarto de tono, construye sus canciones con un looper y usa compases poco comunes. Este trabajo presenta un
-análisis computacional de su álbum \emph{Vol.~II} para responder qué rasgos de su lenguaje (armonía, melodía,
-microtonalidad y metro) comparte con otros repertorios y cuáles le son propios.
+Las herramientas de recuperación de información musical suponen casi siempre una división de la octava en 12 notas, de
+modo que un cuarto de tono queda como desafinación. Angine de Poitrine, un dúo de Saguenay (Quebec), toca con guitarra y
+bajo de trastes de cuarto de tono, construye sus canciones con un \emph{looper} (pedal que graba una frase y la repite en
+bucle) y usa compases poco comunes. Este trabajo presenta un análisis computacional de su álbum \emph{Vol.~II} para
+responder qué rasgos de su lenguaje (armonía, melodía, microtonalidad y metro) comparte con otros repertorios y cuáles le
+son propios.
 
 Para ello se construyó una herramienta abierta que transcribe el audio en 24-EDO (veinticuatro divisiones iguales de la
-octava) a partir de pistas separadas, apoyándose en la repetición del looper, y lee el acorde de cada compás; su salida
-principal es el \emph{tabroll}, un piano roll de 24 filas por octava con los acordes debajo. La herramienta se evaluó
-contra partituras corregidas de oído. Las canciones se comparan en cuatro bloques (armonía, escala, cuartos de tono y
-metro) con corpus de rock, práctica común, jazz y pop, y con dos tradiciones modales con microtonos, el radif persa y la
-música indostánica, mediante la divergencia de Jensen-Shannon y percentiles de vecinos. El error de la herramienta,
-medido con Primus como control, se aplica a los corpus antes de comparar.
+octava) a partir de pistas separadas, apoyándose en la repetición del \emph{looper}, y lee el acorde de cada compás; su
+salida principal es el \emph{tabroll}, un \emph{piano roll} (gráfica con el tiempo en un eje y la altura en el otro) de 24
+filas por octava con los acordes debajo. La herramienta se evaluó contra partituras corregidas de oído. Las canciones se
+comparan en cuatro bloques (armonía, escala, cuartos de tono y metro) con corpus de rock, práctica común, jazz y pop, y
+con dos tradiciones modales con microtonos, el radif persa y la música indostánica, mediante la divergencia de
+Jensen-Shannon (una medida de diferencia entre distribuciones) y percentiles de vecinos (qué tan típica es una canción
+frente a las piezas más parecidas del corpus). El error de la herramienta, medido con Primus como control, se aplica a
+los corpus antes de comparar.
 
 La fundamental del acorde acierta en promedio en el 85\,\% de los compases confiables (90\,\% en la canción reservada
-para una prueba a ciegas) y supera a cuatro líneas base; la melodía, más difícil de separar entre las capas del looper,
-alcanza una medida F de 49. En melodía, dos grados en cuarto de tono concentran entre el 48 y el 82\,\% de los cuartos
-de tono de cada canción, frente al 28--37\,\% del control: son grados fijos de la escala, no adornos, y forman dos
-familias, frigia y dórica; la dórica no aparece en ningún corpus medido. La guitarra y el bajo evitan sonar en campos
-distintos de 24-EDO, como proponía Alois Hába. Los ciclos del looper de tres canciones duran 20 y 28 corcheas, compases
-de 5 y de 7 tiempos. En armonía es rock modal: cuatro de las seis canciones tienen vecinos en el rock, aunque ninguna es
-típica de un corpus. Cinco de las seis tienen al menos un bloque sin vecino, frente al 5.2\,\% de las piezas reales de
-rock ($p < 10^{-5}$).
+para una prueba a ciegas) y supera a cuatro líneas base; la melodía, más difícil de separar entre las capas del
+\emph{looper}, alcanza una medida F de 49. En melodía, dos grados en cuarto de tono concentran entre el 48 y el 82\,\% de
+los cuartos de tono de cada canción, frente al 28--37\,\% del control: son grados fijos de la escala, no adornos, y forman
+dos familias, frigia y dórica; la dórica no aparece en ningún corpus medido. La guitarra y el bajo evitan sonar en campos
+distintos de 24-EDO (las dos mitades de doce notas en que se parte la afinación), como propuso Alois Hába. Los ciclos del
+\emph{looper} de tres canciones duran 20 y 28 corcheas, compases de 5 y de 7 tiempos. Respecto a la armonía, el estilo
+al que mejor se adapta es el rock modal: cuatro de las seis canciones tienen vecinos en el rock, aunque ninguna es típica
+de un corpus. Cinco de las seis tienen al menos un bloque sin vecino, frente al 5.2\,\% de las piezas reales de rock
+($p < 10^{-5}$).
 
 Ninguna categoría de estilo reúne todos estos rasgos. La identidad de la banda se lee mejor como una síntesis particular
 de lenguajes existentes, con un rasgo propio: los cuartos de tono como grados fijos de la escala.
@@ -36,28 +40,31 @@ armonía funcional, corpus de estilos, divergencia de Jensen-Shannon, Angine de 
 
 \preliminar{Abstract}
 
-Music information retrieval tools almost always assume a 12-note grid, so a quarter tone is treated as mistuning.
-Angine de Poitrine, a duo from Saguenay (Quebec), plays a guitar and a bass with quarter-tone frets, builds its songs
-with a looper and uses uncommon meters. This work presents a computational analysis of its album \emph{Vol.~II} to ask
-which features of its language (harmony, melody, microtonality and meter) it shares with other repertoires and which
-are its own.
+Music information retrieval tools almost always assume a 12-note division of the octave, so a quarter tone is treated as
+mistuning. Angine de Poitrine, a duo from Saguenay (Quebec), plays a guitar and a bass with quarter-tone frets, builds its
+songs with a \emph{looper} (a pedal that records a phrase and plays it back in a loop) and uses uncommon meters. This work
+presents a computational analysis of its album \emph{Vol.~II} to ask which features of its language (harmony, melody,
+microtonality and meter) it shares with other repertoires and which are its own.
 
 To this end, an open tool was built that transcribes the audio in 24-EDO (twenty-four equal divisions of the octave)
-from separated stems, relying on the repetition of the looper, and reads the chord of each bar; its main output is the
-\emph{tabroll}, a piano roll with 24 rows per octave and the chords underneath. The tool was evaluated against scores
-corrected by ear. The songs are compared in four blocks (harmony, scale, quarter tones and meter) with corpora of rock,
-common-practice, jazz and pop music, and with two modal traditions that use microtones, the Persian radif and
-Hindustani music, using the Jensen-Shannon divergence and nearest-neighbour percentiles. The tool's error, measured with
-Primus as a control, is applied to the corpora before comparing.
+from separated stems, relying on the repetition of the \emph{looper}, and reads the chord of each bar; its main output is the
+\emph{tabroll}, a \emph{piano roll} (a chart with time on one axis and pitch on the other) with 24 rows per octave and the
+chords underneath. The tool was evaluated against scores corrected by ear. The songs are compared in four blocks
+(harmony, scale, quarter tones and meter) with corpora of rock, common-practice, jazz and pop music, and with two modal
+traditions that use microtones, the Persian radif and Hindustani music, using the Jensen-Shannon divergence (a measure of
+difference between distributions) and nearest-neighbour percentiles (how typical a song is with respect to the most
+similar pieces of a corpus). The tool's error, measured with Primus as a control, is applied to the corpora before
+comparing.
 
 The chord root is correct on average in 85\,\% of the reliable bars (90\,\% in the song kept aside for a blind test) and
-outperforms four baselines; the melody, harder to separate from the other looper layers, reaches an F-measure of 49. In
+outperforms four baselines; the melody, harder to separate from the other \emph{looper} layers, reaches an F-measure of 49. In
 melody, two quarter-tone degrees account for 48 to 82\,\% of each song's quarter tones, against 28--37\,\% for the
 control: they are fixed scale degrees, not ornaments, and they form two families, Phrygian and Dorian; the Dorian one
-appears in none of the corpora measured. Guitar and bass avoid sounding in different 24-EDO fields, as Alois Hába
-proposed. The looper cycles of three songs last 20 and 28 eighth notes, bars of 5 and 7 beats. In harmony it is modal
-rock: four of the six songs have neighbours in rock, although none is typical of a corpus. Five of the six have at least
-one block with no neighbour, against 5.2\,\% of real rock pieces ($p < 10^{-5}$).
+appears in none of the corpora measured. Guitar and bass avoid sounding in different 24-EDO fields (the two twelve-note
+halves into which the tuning splits), as Alois Hába proposed. The \emph{looper} cycles of three songs last 20 and 28 eighth
+notes, bars of 5 and 7 beats. As for harmony, the style it fits best is modal rock: four of the six songs have
+neighbours in rock, although none is typical of a corpus. Five of the six have at least one block with no neighbour,
+against 5.2\,\% of real rock pieces ($p < 10^{-5}$).
 
 No single style category gathers all these features. The band's identity is better read as a particular synthesis of
 existing musical languages, with a feature of its own: quarter tones as fixed scale degrees.
