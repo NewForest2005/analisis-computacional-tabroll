@@ -13,7 +13,7 @@ commit \texttt{7ae0e53} (3 de diciembre de 2026) más los cambios posteriores de
 
 \begin{table}[ht]
   \centering\small
-  \caption{Versiones del software.}\label{tab:entorno}
+  \caption[Versiones del software.]{Versiones del software. Versiones exactas de los componentes con que se obtuvieron todas las cifras del trabajo.}\label{tab:entorno}
   \begin{tabular}{@{}ll@{}}
     \toprule
     Componente & Versión \\
@@ -59,7 +59,7 @@ de los apéndices~\ref{ap:canciones} y~\ref{ap:circulos} salen de esas ejecucion
   \end{tabular}
 \end{table}
 
-\section{Cómo regenerar los resultados}
+\section{Regeneración de los resultados}
 
 \begin{enumerate}[before=\raggedright]
   \item \texttt{make install} y \texttt{make demucs} crean el entorno.
@@ -68,8 +68,8 @@ de los apéndices~\ref{ap:canciones} y~\ref{ap:circulos} salen de esas ejecucion
   \item \texttt{make graficas} ejecuta la comparación con estilos, la prueba de campos y el test por bloques sobre las 36
   canciones.
   \item \texttt{python scripts/comparacion/lineas\_base.py} calcula las líneas base y los intervalos de confianza
-  (sección~\ref{sec:lineas-base}); \texttt{python scripts/comparacion/sensibilidad\_bloques.py <bloques.json>}, el análisis
-  de sensibilidad (sección~\ref{sec:sensibilidad}).
+  (\textit{Sección~\ref{sec:lineas-base}}); \texttt{python scripts/comparacion/sensibilidad\_bloques.py <bloques.json>}, el análisis
+  de sensibilidad (\textit{Sección~\ref{sec:sensibilidad}}).
   \item \texttt{scripts/escrito/preparar\_figuras.py} y \texttt{scripts/escrito/limpiar\_figuras.py} copian y recortan las
   figuras; \texttt{make escrito} compila este documento.
   \item \texttt{make test} ejecuta las pruebas automáticas.
@@ -82,7 +82,7 @@ celda es también un módulo de \texttt{src/tabroll/cells/} con el mismo nombre.
 
 \begin{table}[ht]
   \centering\small
-  \caption{Pasos del método y celdas del cuaderno.}\label{tab:celdas}
+  \caption[Pasos del método y celdas del cuaderno.]{Pasos del método y celdas del cuaderno. Para cada paso del método se indica la función del cuaderno que lo implementa.}\label{tab:celdas}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     Paso & Celda \\
@@ -114,5 +114,5 @@ Pro. El protocolo de corrección y de arbitraje se describe en el capítulo~\ref
 el detalle de cada ronda en el apéndice~\ref{ap:arbitraje}. Las referencias corregidas, las correcciones y los clips del
 arbitraje están en \texttt{references/} del repositorio.
 
-\paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (tabla~\ref{tab:corpus}); el repositorio publica solo
+\paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (\textbf{Tabla~\ref{tab:corpus}}); el repositorio publica solo
 agregados y los scripts que los producen cuando la licencia no permite redistribuir los datos.

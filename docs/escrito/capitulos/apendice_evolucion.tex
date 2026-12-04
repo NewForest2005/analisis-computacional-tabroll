@@ -3,14 +3,14 @@
 Este apéndice cuenta cómo se llegó al método del capítulo~\ref{cap:metodologia}: los supuestos iniciales, el primer
 algoritmo, las primeras versiones de la comparación con estilos y lo que el audio mostró en cada paso.
 
-\section{La idea inicial y lo que mostró el audio}\label{sec:idea-inicial}
+\section{La idea inicial y la evidencia del audio}\label{sec:idea-inicial}
 
 El trabajo partió de cuatro supuestos, y cada uno se puso a prueba contra el audio
-(tabla~\ref{tab:supuestos}).
+(\textbf{Tabla~\ref{tab:supuestos}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption{Supuestos iniciales y cómo se pusieron a prueba.}\label{tab:supuestos}
+  \caption[Supuestos iniciales y cómo se pusieron a prueba.]{Supuestos iniciales y cómo se pusieron a prueba. Cada supuesto de partida se contrastó con el audio mediante la prueba indicada.}\label{tab:supuestos}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     Supuesto & Cómo se puso a prueba \\
@@ -39,17 +39,10 @@ inspirada en el instrumento de Khn: en el concierto de KEXP \citep{kexpvideo2026
 de cuarto de tono seguidos de 6 de semitono, y en el bajo, 24 de cuarto de tono seguidos de 6 de semitono. El método final no presupone
 esa división: mide cada nota con la resolución completa de 24-EDO.
 
-El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como \emph{piano roll} en un primer cuaderno de Python
-(figura~\ref{fig:primer-cuaderno}).
+El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como \emph{piano roll} en un primer cuaderno de
+Python (\textbf{Figura~\ref{fig:primer-cuaderno}}, en la \textit{Sección~\ref{sec:evolucion-breve}}).
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.75\textwidth]{cuaderno_original_sarniezz.png}
-  \caption[Primer cuaderno: la partitura de Sarniezz en \emph{piano roll} (primeras 64 negras).]{Primer cuaderno: la partitura de Sarniezz en \emph{piano roll} (primeras 64 negras). Aún no se medía el audio.}
-  \label{fig:primer-cuaderno}
-\end{figure}
-
-\section{El primer algoritmo y por qué no bastó}\label{sec:primer-algoritmo}
+\section{El primer algoritmo y sus limitaciones}\label{sec:primer-algoritmo}
 
 El primer algoritmo tomó la pista de bajo de Sarniezz y le aplicó pYIN (de Do2 a Do7, ventana de 2048 muestras), que da
 una altura por instante. Después midió la desviación en cents respecto del semitono más cercano. Por último, una red
@@ -58,7 +51,7 @@ y uno de 9.1~s), etiquetados a mano en seis secciones; 13 MFCC por fragmento, re
 números); un perceptrón de dos capas ocultas (64 y 32 neuronas) con partición estratificada de 21 fragmentos de
 entrenamiento y 7 de prueba.
 
-Las tres pruebas mostraron límites (figura~\ref{fig:primer-algoritmo}):
+Las tres pruebas mostraron límites (\textbf{Figura~\ref{fig:primer-algoritmo}}):
 \begin{itemize}
   \item En el álbum suenan varias capas del \emph{looper} al mismo tiempo, y pYIN, que solo ve una, salta de una a otra: no separa
   las voces ni da acordes.
@@ -82,7 +75,7 @@ Las tres pruebas mostraron límites (figura~\ref{fig:primer-algoritmo}):
     \includegraphics[width=\linewidth]{original_secciones_mlp.png}
     \caption{Matriz de confusión de la red por sección: acierta 3 de 7.}
   \end{subfigure}
-  \caption{Primer algoritmo: por qué no bastó.}\label{fig:primer-algoritmo}
+  \caption{El primer algoritmo y sus limitaciones.}\label{fig:primer-algoritmo}
 \end{figure}
 
 Además, la partitura publicada resultó no ser un criterio fiable: también se equivoca, y la de Fabienk corresponde a la
@@ -97,20 +90,20 @@ La comparación con estilos también pasó por varias versiones antes del test p
   quedó lejos: a una distancia de Jensen-Shannon de 0.40 a 0.59, cuando los álbumes entre sí no pasan de 0.07.
   \item \textbf{Tarjetas al estilo de Hooktheory.} Las cinco métricas de Hooktheory son percentiles frente a su base de unas
   40\,000 canciones y no se pueden recalcular fuera de ella, así que se usaron valores crudos y las de Hooktheory solo
-  como contexto. El resultado es una tarjeta por canción (figura~\ref{fig:tarjeta-mata}).
+  como contexto. El resultado es una tarjeta por canción (\textbf{Figura~\ref{fig:tarjeta-mata}}).
   \item \textbf{Pruebas de estilo con reglas.} Se definieron reglas con cifras publicadas para el rock, la práctica común,
   el jazz, la pentatónica, los tonos enteros, el dodecafonismo, el minimalismo y la música microtonal. Sirvieron para
   descartar: el jazz, la práctica común, los tonos enteros y el dodecafonismo no encajan en ninguna canción, y las
   fundamentales de la banda caen casi por completo en la pentatónica menor (del 86 al 100\,\% del tiempo). Pero los
   umbrales de las reglas los fijaba el autor, y eso era una debilidad. Los veredictos y las distancias de esta versión
-  están en el apéndice (figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}).
+  están en el apéndice (\textbf{Figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}}).
   \item \textbf{Matriz de verosimilitud.} Para no depender de umbrales propios, se pasó a ubicar cada canción dentro de la
   distribución real de cada estilo, con corpus: es la matriz de la sección~\ref{sec:comparacion}.
   \item \textbf{Radares.} Una figura de radar con una punta por estilo, separada en armonía, melodía y ritmo, resumía el
-  perfil de cada canción (figura~\ref{fig:radar-mata}). La primera versión ponía cada punta en su propia escala, lo que
+  perfil de cada canción (\textbf{Figura~\ref{fig:radar-mata}}). La primera versión ponía cada punta en su propia escala, lo que
   impedía comparar puntas; se corrigió usando la verosimilitud.
   \item \textbf{Test por bloques.} Finalmente, la comparación se separó en bloques y se calibró con el error medido en
-  Primus (sección~\ref{sec:comparacion}).
+  Primus (\textit{Sección~\ref{sec:comparacion}}).
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -128,4 +121,4 @@ La comparación con estilos también pasó por varias versiones antes del test p
 También la lectura de los cuartos de tono cambió. La primera versión medía solo la \emph{cantidad} de tiempo en cuartos
 de tono, y la banda salía con poca microtonalidad, porque las fundamentales de los acordes casi nunca caen en cuarto de
 tono. Después se intentó separar adorno de grado por la duración de la nota, pero Primus también daba «grados». Lo que sí
-separa a la banda del control es la \emph{concentración} en pocos grados fijos (sección~\ref{sec:metodo-cuartos}).
+separa a la banda del control es la \emph{concentración} en pocos grados fijos (\textit{Sección~\ref{sec:metodo-cuartos}}).

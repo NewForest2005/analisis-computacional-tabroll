@@ -41,7 +41,7 @@ tabla~\ref{tab:objetivos} indica en qué parte del documento se cumple cada obje
 
 \begin{table}[ht]
   \centering\small
-  \caption{Hipótesis, criterio y resultado.}\label{tab:hipotesis-resultado}
+  \caption[Hipótesis, criterio y resultado.]{Hipótesis, criterio y resultado. Cada hipótesis de la introducción se contrasta con su criterio de decisión; el veredicto indica en cuántas canciones se cumple o, en el caso de la hipótesis nula, si se rechaza.}\label{tab:hipotesis-resultado}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.3cm}>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}p{2.4cm}@{}}
     \toprule
     Hipótesis & Criterio & Resultado & Veredicto \\
@@ -65,9 +65,14 @@ tabla~\ref{tab:objetivos} indica en qué parte del documento se cumple cada obje
   \end{tabularx}
 \end{table}
 
-\begin{table}[ht]
+\section{Trabajo futuro}
+
+El paso siguiente consiste en un tabroll capaz de mejorar de forma autónoma, aplicable a cualquier canción, mediante
+un ciclo de cuatro etapas:
+
+\begin{table}[tp]
   \centering\small
-  \caption{Objetivos específicos y dónde se cumplen.}\label{tab:objetivos}
+  \caption[Objetivos específicos y dónde se cumplen.]{Objetivos específicos y dónde se cumplen. Para cada objetivo específico se resumen el resultado obtenido y la parte del documento que lo desarrolla.}\label{tab:objetivos}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright}X l@{}}
     \toprule
     Objetivo & Resultado & Dónde \\
@@ -87,23 +92,27 @@ tabla~\ref{tab:objetivos} indica en qué parte del documento se cumple cada obje
   \end{tabularx}
 \end{table}
 
-\section{Trabajo futuro}
-
-El paso siguiente consiste en un tabroll capaz de mejorar de forma autónoma, aplicable a cualquier canción, mediante
-un ciclo de cuatro etapas:
 \begin{enumerate}
-  \item sintetizar partituras de Guitar Pro con cuartos de tono;
-  \item entrenar con ellas un transcriptor en 24-EDO;
-  \item transcribir canciones nuevas;
-  \item validar el resultado con referencias de oído.
+  \item \textbf{Síntesis de datos:} generar audio a partir de partituras de Guitar Pro con cuartos de tono, de modo que
+  cada grabación cuente con una transcripción exacta conocida de antemano.
+  \item \textbf{Entrenamiento:} entrenar con esos pares de audio y partitura un transcriptor que opere directamente en
+  24-EDO.
+  \item \textbf{Transcripción:} aplicar el transcriptor a canciones nuevas, cuyas salidas amplían el material
+  disponible.
+  \item \textbf{Validación:} contrastar el resultado con referencias corregidas de oído antes de incorporarlo al ciclo
+  siguiente.
 \end{enumerate}
 De este modo se dispondría de datos de entrenamiento en cantidad ilimitada, sin necesidad de transcribir a mano. Se
 proponen, además, las siguientes líneas:
 \begin{itemize}
-  \item \textbf{Melodía:} tratar las vueltas del \emph{looper} como varias tomas de la misma frase, para separar las capas.
-  \item \textbf{Armonía:} determinar el centro tonal de forma robusta en cualquier canción.
-  \item \textbf{Datos:} incorporar un corpus de maqam árabe y obtener acceso a ProgGP, para contrastar el compás
-  cambiante con el rock progresivo.
-  \item \textbf{Aplicaciones:} desarrollar un tabroll web interactivo, analizar a otros músicos microtonales, como King
-  Gizzard y Sevish, y emplear la herramienta en la enseñanza.
+  \item \textbf{Melodía:} tratar las vueltas del \emph{looper} como varias tomas de una misma frase, de modo que las
+  diferencias entre ellas permitan separar las capas superpuestas, principal limitación actual de la transcripción
+  melódica.
+  \item \textbf{Armonía:} desarrollar una determinación del centro tonal que resulte robusta en cualquier canción,
+  incluidas las ajenas a la banda, en las que el método actual falla en algunos casos, como «Tommy the Cat».
+  \item \textbf{Datos:} incorporar un corpus de maqam árabe, que permitiría contrastar los cuartos de tono con otra
+  tradición microtonal, y obtener acceso a ProgGP, un corpus de tablaturas de metal progresivo, para contrastar el
+  compás cambiante con ese repertorio.
+  \item \textbf{Aplicaciones:} desarrollar un tabroll web interactivo, extender el análisis a otros músicos
+  microtonales, como King Gizzard y Sevish, y emplear la herramienta en la enseñanza musical.
 \end{itemize}
