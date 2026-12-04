@@ -101,11 +101,15 @@ def formulas_estilo(run: Path, salida: str, contraste: Path | None = None) -> No
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=GRIS_BARRA, label="piezas del rock"), Patch(color=VERDE_CLARO, label="más lejos")],
               frameon=False, fontsize=7 * LETRA, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+    # La canción principal se rotula por encima de las barras y la línea de contraste se corta por debajo de ese
+    # rótulo, para que el texto de la primera no quede atravesado por la línea de la segunda.
+    techo = n.max() * 1.5
+    ax.set_ylim(0, techo)
     for k, (r, dk) in enumerate(marcas):
         color = VERDE if k == 0 else "#0b6e99"
-        ax.axvline(dk, color=color, lw=2)
+        ax.axvline(dk, color=color, lw=2, ymax=1.0 if k == 0 else 0.68)
         corto = next((v for c, v in CORTOS.items() if c in r.name.lower()), ve.nombre(r.name))
-        ax.text(dk, n.max() * (0.98 - 0.42 * k), f" {corto}\n p = {ve.percentil(dk, list(ref)):.1f}",
+        ax.text(dk, techo * 0.99 if k == 0 else n.max() * 0.62, f" {corto}\n p = {ve.percentil(dk, list(ref)):.1f}",
                 fontsize=7.5 * LETRA, color=color, va="top", ha="left" if dk < bins[-1] * 0.75 else "right")
     ax.set_xlabel("distancia al centro del rock", fontsize=8 * LETRA, color=GRIS)
     ax.set_ylabel("piezas", fontsize=8 * LETRA, color=GRIS)
