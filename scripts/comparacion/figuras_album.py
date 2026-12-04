@@ -298,7 +298,7 @@ def fig_perfil(runs: dict, salida: str) -> None:
             datos[grupo].append((nombre(r.name), t))
     if not datos.get("banda"):
         return
-    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 2.3 * len(medidas) if ESCRITO else 3.0 * len(medidas) + 3.2),
+    fig, ejes = plt.subplots(len(medidas), 1, figsize=(11, 3.2 * len(medidas) if ESCRITO else 3.0 * len(medidas) + 3.2),
                              facecolor=FONDO)
     etiqueta = {"banda": "Angine de Poitrine", "comparar": "King Gizzard", "control": "Primus (control)"}
     filas_y = {"control": 0, "comparar": 1, "banda": 2}
@@ -312,7 +312,7 @@ def fig_perfil(runs: dict, salida: str) -> None:
             ax.scatter(xs, [y] * len(xs), s=46, color=GRUPO_COLOR[g], edgecolor=FONDO, linewidth=1.5, zorder=3, label=etiqueta[g])
             ax.plot([np.median(xs)] * 2, [y - 0.35, y + 0.35], color=GRUPO_COLOR[g], lw=2, zorder=2)
         ax.set_yticks([0, 1, 2], ["Primus", "King Gizzard", "Angine de Poitrine"], fontsize=8.5, color=TINTA)
-        ax.set_ylim(-0.6, 2.9)
+        ax.set_ylim(-0.55, 2.75)
         ax.set_title(f"{titulo} ({unidad})", loc="center", fontsize=12, fontweight="bold", color=TINTA, pad=14)
         if ESCRITO:
             ax.set_title("", loc="center")
@@ -320,8 +320,8 @@ def fig_perfil(runs: dict, salida: str) -> None:
         else:
             ax.set_xlabel(f"Eje horizontal: valor de {titulo.lower()} en {unidad}; cada punto = una canción; raya = mediana del grupo.",
                           fontsize=9, color=GRIS, labelpad=13)
-    if ESCRITO:
-        fig.tight_layout(h_pad=1.0)
+    if ESCRITO:                                      # aire entre perfiles: el eje de uno lejos del título del siguiente
+        fig.tight_layout(h_pad=3.4)
         guardar(fig, salida + "_b_perfil.png")
         return
     fig.suptitle("Perfil estructural del álbum frente a Primus y King Gizzard", x=0.5, y=0.98, ha="center",
