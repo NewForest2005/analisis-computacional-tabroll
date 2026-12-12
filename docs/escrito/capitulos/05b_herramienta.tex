@@ -16,7 +16,7 @@ de versiones, cuando la memoria disponible dejó de ser suficiente.
 
 Para poder probar y reutilizar cada paso por separado, un programa auxiliar (\emph{script}) divide el cuaderno en
 módulos de Python, uno por celda: 122 módulos en \texttt{src/tabroll/cells/}. Al extraerlos, guarda la huella
-SHA-256 de cada módulo, un código que cambia por completo ante cualquier modificación del archivo; si alguien edita un
+SHA-256 de cada módulo; si alguien edita un
 módulo a mano, la extracción siguiente lo detecta y se detiene, en lugar de sobrescribir el cambio. Una prueba automática
 falla, además, si el cuaderno y los módulos no coinciden. De este modo, el cuaderno es siempre la referencia.
 
@@ -87,7 +87,7 @@ del mismo fragmento resultaron idénticas bit a bit, es decir, sin diferencia al
     Solapamiento & 2 & el de las métricas públicas \\
     Precisión / dispositivo & 32 bits / CPU & sin precisión mixta \\
     Hilos & 8, fijos & el número de hilos puede alterar el orden de las sumas \\
-    Semilla & 0, con algoritmos deterministas & \\
+    Semilla & 0, con algoritmos deterministas & sin ellos, PyTorch puede elegir operaciones no deterministas \\
     Salida & FLAC & el MP3 añade artefactos en los parciales que se transcriben \\
     Modelo & huella SHA-256 \texttt{24e7d35e\dots} & los pesos no tienen versión oficial \\
     \bottomrule

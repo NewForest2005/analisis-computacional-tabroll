@@ -33,14 +33,15 @@ commit \texttt{e206713} (4 de diciembre de 2026).
 \section{Ejecuciones de referencia}
 
 Cada ejecución guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
-acierto provienen de las ejecuciones de referencia (\textbf{Tabla~\ref{tab:ejecuciones}}); las figuras y la comparación con estilos usan, para cada
-canción, la ejecución indicada en la última columna. Las dos ejecuciones de una misma canción usan el mismo audio (las mismas
-huellas) y dan la misma armonía por compás. Algunas ejecuciones se hicieron con cambios del cuaderno aún sin registrar en el
+acierto provienen de las ejecuciones de referencia (\textbf{Tabla~\ref{tab:ejecuciones}}); las tarjetas, las tiras de ciclos y la comparación con
+estilos usan, para cada canción, la ejecución indicada en la última columna. Las dos ejecuciones de una misma canción usan el mismo audio (las mismas
+huellas) y dan la misma armonía por compás.
+
+Algunas ejecuciones se hicieron con cambios del cuaderno aún sin registrar en el
 repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a ejecutar con el código registrado, y dieron
 las mismas notas y la misma armonía por compás. El 3 de diciembre, después de cambiar solo las figuras, se
-volvieron a ejecutar otra vez con el mismo audio, con el mismo resultado; los mapas de ciclos y los círculos armónicos
-de los apéndices de análisis por canción y de círculos armónicos provienen de esas ejecuciones
-(\textit{Apéndices~\ref{ap:canciones} y~\ref{ap:circulos}}).
+volvieron a ejecutar otra vez con el mismo audio, con el mismo resultado. De esas ejecuciones, guardadas en \texttt{outputs/\_letra5}, provienen las páginas
+del tabroll, los mapas de ciclos y los círculos armónicos (\textit{Apéndices~\ref{ap:canciones} y~\ref{ap:circulos}}).
 
 \begin{table}[ht]
   \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -48,7 +49,7 @@ de los apéndices de análisis por canción y de círculos armónicos provienen 
   caracteres del SHA-256 de la mezcla). Las ejecuciones están en \texttt{outputs/}.}\label{tab:ejecuciones}
   \begin{tabular}{@{}llll@{}}
     \toprule
-    Canción & SHA-256 de la mezcla & Ejecución del acierto & Ejecución de las figuras \\
+    Canción & SHA-256 de la mezcla & Ejecución del acierto & Tarjetas y tiras \\
     \midrule
     Mata Zyklek & \texttt{f9aeef7daeef} & \texttt{2026-11-13\_082545} & \texttt{2026-11-13\_114526} \\
     Fabienk & \texttt{6c1afb184319} & \texttt{2026-11-13\_083857} & \texttt{2026-11-13\_114938} \\
@@ -117,4 +118,4 @@ arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}). Las referencias corr
 arbitraje están en \texttt{references/} del repositorio.
 
 \paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (\textbf{Tabla~\ref{tab:corpus}}); el repositorio publica solo
-agregados y los scripts que los producen cuando la licencia no permite redistribuir los datos.
+agregados y los \emph{scripts} que los producen cuando la licencia no permite redistribuir los datos.

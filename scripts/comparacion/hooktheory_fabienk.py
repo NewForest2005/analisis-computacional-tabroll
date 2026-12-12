@@ -2,7 +2,7 @@
 
 Uso:
     python scripts/comparacion/hooktheory_fabienk.py outputs/<corrida de Fabienk> \
-        --salida docs/escrito/figuras/limpias/hooktheory_riff_fabienk.png
+        --salida docs/escrito/figuras/hooktheory_riff_fabienk.png   (limpiar_figuras.py le añade la clave)
 
 La sección de TheoryTab (https://www.hooktheory.com/theorytab/view/angine-de-portrine/fabienk) está sincronizada con
 el video «Fabienk (Live on KEXP)» y transcribe 14 tiempos del riff, en 12 notas. Sus notas se leyeron de la captura

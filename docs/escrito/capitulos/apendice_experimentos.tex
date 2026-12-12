@@ -6,13 +6,13 @@ referencias corregidas de oído, con las pistas de Demucs de semilla 0.
 
 \section{Altura de la línea: cambios probados y descartados}
 
-Cada cambio se midió con una réplica de la celda de la línea fuera del cuaderno, que reproduce la F guardada con
+Cada cambio se midió con una réplica, fuera del cuaderno, del paso que extrae la línea melódica, que reproduce la F guardada con
 $\pm0.9$ puntos en la voz aguda y exactamente en el bajo. Solo se adoptaba si subía en las tres canciones
 (\textbf{Tabla~\ref{tab:ronda-altura}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption[Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk).]{Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk). Variación de la medida F, en puntos, que produce cada modificación probada; los tres valores corresponden, en ese orden, a Sarniezz, Mata Zyklek y Fabienk. En la primera fila se cuentan los errores corregidos y los aciertos perdidos.}\label{tab:ronda-altura}
+  \caption[Altura de la línea: cambios probados y su efecto en la medida F.]{Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk). Variación de la medida F, en puntos, que produce cada modificación probada; los tres valores corresponden, en ese orden, a Sarniezz, Mata Zyklek y Fabienk. En la primera fila se cuentan los errores corregidos y los aciertos perdidos.}\label{tab:ronda-altura}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X l@{}}
     \toprule
     Cambio & Resultado \\
@@ -68,10 +68,10 @@ principal obtenida con cada uno ($n$: número de notas de la referencia; \textbf
     \toprule
     Sección & $n$ & Demucs & RoFormer \\
     \midrule
-    Riff del bajo (c.~9--13) & 2 & 28.6 & 28.6 \\
-    Riff, puente (c.~14) & 9 & 35.3 & 33.3 \\
-    Riff en bajo y guitarra 2 (c.~15--18) & 96 & 82.2 & 84.1 \\
-    Riff y acorde de la guitarra 1 (c.~19--22) & 96 & 81.8 & 83.1 \\
+    \emph{Riff} del bajo (c.~9--13) & 2 & 28.6 & 28.6 \\
+    \emph{Riff}, puente (c.~14) & 9 & 35.3 & 33.3 \\
+    \emph{Riff} en bajo y guitarra 2 (c.~15--18) & 96 & 82.2 & 84.1 \\
+    \emph{Riff} y acorde de la guitarra 1 (c.~19--22) & 96 & 81.8 & 83.1 \\
     Frase 1 de la guitarra 1 sobre el \emph{riff} (c.~23--26) & 86 & 12.4 & 7.5 \\
     Frase 1 con bajo suelto (c.~27--30) & 160 & 55.9 & 40.3 \\
     Frase 1 en 4/4 (c.~31--36) & 80 & 62.4 & 60.5 \\
@@ -149,9 +149,11 @@ nada con menos de 5, $n/20$ entre 5 y 20, y completo desde 20.
 \section{Las referencias de Guitar Pro}
 
 La referencia completa de acordes se armó con las tablaturas de los PDF por pista (alturas, cuerdas, trastes, ligados y
-bends) y con los audios que Guitar Pro exporta por pista (tiempos). Entre el 82 y el 88\,\% de las notas tiene su ataque
-medido en el audio; el resto se interpola entre sus vecinas. El render se alinea con la grabación por DTW sobre un croma
-de cuartos de tono. De las notas de la referencia corregida de oído, también están en Guitar Pro (misma altura, $\pm75$~ms)
+\emph{bends}) y con los audios que Guitar Pro exporta por pista (tiempos). Entre el 82 y el 88\,\% de las notas tiene su ataque
+medido en el audio; el resto se interpola entre sus vecinas. El \emph{render} se alinea con la grabación por DTW sobre un croma
+de cuartos de tono.
+
+De las notas de la referencia corregida de oído, también están en Guitar Pro (misma altura, $\pm75$~ms)
 el 92\,\% en Mata Zyklek, el 70\,\% en Fabienk y el 57\,\% en Sarniezz; sin contar la octava, el 96, el 80 y el 77\,\%. El
 acuerdo entre referencias en la fundamental por compás, entre la corregida y la completa, es del 100\,\% en Mata Zyklek,
 92.6\,\% en Sarniezz y 97.0\,\% en Fabienk; entre la corregida y Guitar Pro sola, del 95.4, 49.5 y 75.5\,\%, en el mismo

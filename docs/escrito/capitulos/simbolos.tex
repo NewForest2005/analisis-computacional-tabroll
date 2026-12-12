@@ -10,36 +10,51 @@
   \endfoot
   \multicolumn{2}{@{}l}{\emph{Altura}} \\
   $c(f, f_0)$ & Distancia en cents entre las frecuencias $f$ y $f_0$ \\
+  $q$-EDO, $\rho_q$ & División de la octava en $q$ pasos iguales y razón $2^{1/q}$ entre pasos \\
   $M(f)$ & Número MIDI fraccionario de la frecuencia $f$ \\
   $\mathbb{Z}_{24}$, $\operatorname{pc}_{24}$ & Clases de altura de 24-EDO y clase de una altura \\
   $T_k$, $I_n$ & Transposición $y \mapsto y + k$ e inversión $y \mapsto n - y$ en $\mathbb{Z}_{24}$ \\
   $\langle a \rangle$ & Subgrupo de $\mathbb{Z}_{24}$ generado por $a$; $\langle 2 \rangle$ es el campo regular \\
+  $D_{24}$ & Grupo diédrico de las transposiciones e inversiones de $\mathbb{Z}_{24}$ (48 elementos) \\
   $\iota$ & Inclusión de $\mathbb{Z}_{12}$ en $\mathbb{Z}_{24}$, $\iota(r) = 2r$ \\
   \fl2+, 7+, \dots & Grado un cuarto de tono por encima de \fl2, 7, \dots \\
   Do\qt{}, Sol\sh\qt{}, \dots & Nota un cuarto de tono por encima de Do, Sol\sh, \dots \\[0.4em]
   \multicolumn{2}{@{}l}{\emph{Señal y transcripción}} \\
-  $f_s$, $N$, $\Delta$ & Frecuencia de muestreo, tamaño de ventana y salto, en muestras \\
+  $f_s$, $N$, $\Delta$ & Frecuencia de muestreo, tamaño del tramo y salto, en muestras \\
+  $w[n]$ & Ventana de Hann, $\sin^2(\pi n / N)$ \\
   $X(m, k)$, $S(m, k)$ & Transformada de Fourier de tiempo corto y espectrograma \\
+  $W$ & Espectro blanqueado (Capítulo~\ref{cap:metodologia}) \\
   $\Sigma(t, p)$, $\hat\Sigma(t, p)$ & Saliencia de la altura $p$ en el instante $t$, y su promedio entre vueltas \\
+  $f_p$, $H$, $\beta$, $\gamma$ & Frecuencia de la altura $p$, número de armónicos, peso de cada armónico y peso de la
+  corrección de octava \\
   $w(p)$ & Atracción al registro de la melodía \\
   $e_t(j)$, $c(i, j)$, $\delta_t(j)$ & Puntaje local, costo de transición y puntaje acumulado de Viterbi \\
   $P$ & Periodo de un ciclo del \emph{looper} \\
-  $A(\ell)$ & Autocorrelación de clases de altura a distancia $\ell$ cuadros \\[0.4em]
+  $A(\ell)$ & Autocorrelación de clases de altura a distancia $\ell$ cuadros \\
+  $o(t)$, $\tau_0$, $\alpha$ & Envolvente de ataques, periodo del tempo y rigidez del tempo \\
+  $\pi(L)$, $\rho_L$ & Peso previo de un compás de $L$ pulsos y correlación de ataques a $L$ pulsos \\[0.4em]
   \multicolumn{2}{@{}l}{\emph{Armonía}} \\
   $P^b$, $P^m$ & Perfiles de 24 clases del bajo y de la voz aguda en un compás \\
-  $C$ & Perfil combinado, $(b + 0.6\, m)$ normalizado \\
-  $S(r, q)$ & Puntaje del acorde de fundamental $r$ y calidad $q$ \\
+  $C$ & Perfil combinado, $(b + 0.6\, m)$ normalizado (en el Algoritmo~\ref{alg:tabroll}, un corpus) \\
+  $S(r, q)$, $\lambda$, $\xi$, $\zeta$ & Puntaje del acorde de fundamental $r$ y calidad $q$, y sus tres pesos \\
+  $\tau$ & Temperatura de la función \emph{softmax} \\
   $I_q$ & Conjunto de intervalos de la calidad $q$ \\
-  $\kappa$ & Confianza del compás; confiable si $\kappa \ge 0.5$ \\[0.4em]
+  $\kappa$ & Confianza del compás; confiable si $\kappa \ge 0.5$ \\
+  $Z$ & Puntaje de centro de una clase (medida en tres partes) \\[0.4em]
   \multicolumn{2}{@{}l}{\emph{Comparación y evaluación}} \\
-  $v$ & Perfil o reparto normalizado (suma 1) \\
+  $h_r$, $v$ & Tiempo de la clase $r$ y perfil o reparto normalizado (suma 1) \\
+  $\mathcal{P}_n$, $\operatorname{supp} P$ & Símplex de las distribuciones sobre $n$ clases y soporte de $P$ \\
+  $e_i$ & Distribución concentrada en la clase $i$ \\
+  $\Phi$ & Proyección de la escala de 24 a 12 clases (matriz estocástica por columnas) \\
   $H(P)$ & Entropía de Shannon de $P$, en bits \\
   $D_{\mathrm{KL}}$, $D_{\mathrm{JS}}$ & Divergencias de Kullback-Leibler y de Jensen-Shannon \\
   $d_{\mathrm{H}}$ & Distancia de Hellinger \\
+  $\bar x$, $d(x)$, $d_k(x)$ & Centro de un corpus, distancia al centro y distancia a la $k$-ésima vecina \\
   $p(s)$, $p_k(s)$ & Percentil de tipicidad de $s$ respecto del centro y por vecinos ($k = 5$) \\
   $u$ & Umbral del veredicto (5) \\
   $\varepsilon$, $\eta$ & Error de medición aplicado a los corpus en altura y en metro \\
-  $R(\ell)$ & Repetición a distancia $\ell$ corcheas \\
+  $Y = U D V^{\top}$, $\sigma_j$ & Descomposición en valores singulares de los repartos centrados \\
+  $R(\ell)$, $z_t$, $a_t$ & Repetición a distancia $\ell$ corcheas, clase e intensidad de ataque en la corchea $t$ \\
   $V$ & Mezcla vertical de campos \\
   $P$, $E$, $F$ & Precisión, exhaustividad y medida F \\
 \end{longtable}

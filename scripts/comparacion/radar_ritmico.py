@@ -123,6 +123,7 @@ def medir(run: Path) -> dict:
 
 
 COLORES = ["#1baf7a", "#2a78d6", "#eb6834", "#eda100", "#e87ba4", "#6250d6", "#008300", "#e34948"]
+PALETA_RADAR = {**estilo_figuras.PALETA_ARTISTA, "Fabienk": estilo_figuras.PALETA_ARTISTA["Angine de Poitrine"]}
 
 
 def nombre(corrida: str) -> str:
@@ -200,10 +201,13 @@ def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str, escrito: boo
     una = len(perfiles) == 1
     for i, f in enumerate(perfiles):
         vals = list(f["rasgos"].values())
-        c = COLORES[i % len(COLORES)]
+        # Mismo color por artista que el resto de las figuras (estilo_figuras.PALETA_ARTISTA); Fabienk, que se separa
+        # de la banda, conserva su azul con trazo discontinuo.
+        c = PALETA_RADAR.get(f["corrida"], COLORES[i % len(COLORES)])
+        trazo = "--" if f["corrida"] == "Fabienk" else "-"
         ax.fill(cierre, vals + vals[:1], color=c, alpha=0.22 if una else 0.07)
         etiqueta = f["corrida"] if not comparada else f'{f["corrida"]} ({f["canciones"]} canciones)'
-        ax.plot(cierre, vals + vals[:1], color=c, lw=2, label=etiqueta)
+        ax.plot(cierre, vals + vals[:1], color=c, lw=2, ls=trazo, label=etiqueta)
         ax.scatter(ang, vals, s=80 if una else 64, color=c, zorder=3, edgecolors=fondo, linewidths=1.2)
         if una:
             for a, v in zip(ang, vals):

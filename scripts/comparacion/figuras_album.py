@@ -38,7 +38,8 @@ import estilo_figuras  # noqa: E402
 ORDEN = ["fabienk", "mata zyklek", "sarniezz", "utzp", "yor zarad", "angor"]          # Vol. II, orden del disco
 GRADOS = ["1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7"]
 from estilo_figuras import FONDO, GRIS, MUTED, REJILLA, TINTA  # noqa: E402
-GRUPO_COLOR = {"banda": "#2a78d6", "comparar": "#eb6834", "control": "#1baf7a"}
+# Mismos colores que estilo_figuras.PALETA_ARTISTA: Primus (el control) en naranja y King Gizzard en verde.
+GRUPO_COLOR = {"banda": "#2a78d6", "comparar": "#1baf7a", "control": "#eb6834"}
 CAMPO_REG, CAMPO_Q = "#eda100", "#2a78d6"
 SEQ = ["#f1f0ea", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 
@@ -249,7 +250,12 @@ def _barras_clasificacion(abajo, bl, cuenta, filas, u, resumen, sin_v, titulo: b
     titulo_b = {"armonia": "Armonía", "escala": "Escala (12)", "microtono": "Cuartos de tono", "metro": "Metro"}
     todos = sorted({c for b in bl for c in cuenta[b]}, key=lambda c: (c == "sin vecino", c))
     paleta = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-    color = {c: paleta[k % len(paleta)] for k, c in enumerate([c for c in todos if c != "sin vecino"])}
+    # Color fijo por corpus, el mismo del mapa de fundamentales (rock azul, práctica común rojo, jazz verde, pop naranja)
+    # y de la síntesis por bloques (microtonal rosa); los demás corpus toman la paleta en orden.
+    fijo = {"rock": "#2a78d6", "práctica común": "#d1495b", "jazz": "#1baf7a", "pop": "#eb6834", "radif": "#e87ba4",
+            "indostánica": "#e87ba4"}
+    color = {c: next((v for k_, v in fijo.items() if c.lower().startswith(k_)), paleta[k % len(paleta)])
+             for k, c in enumerate([c for c in todos if c != "sin vecino"])}
     color["sin vecino"] = "#c9c8c2"
     if titulo:
         abajo.suptitle("Qué corpus gana cada bloque", fontsize=12.5, fontweight="bold", color=TINTA)

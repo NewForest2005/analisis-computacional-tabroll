@@ -15,9 +15,7 @@ horizontal y la altura en el vertical, en la que cada nota es una barra (\textbf
 Esa representación constituye la idea inicial del trabajo: hacer visible, nota por nota, la organización temporal y de
 alturas de una canción de la banda.
 
-La figura reproduce las primeras 64 negras de la transcripción. El eje horizontal cuenta el tiempo en negras; el
-vertical, la altura en números de nota MIDI, con Mi2, La2 y Mi3 como referencias; y el color de cada barra varía con su
-altura. Durante las primeras 24 negras solo suena el Mi2 grave, y a partir de ese punto se superponen las figuras del
+En las primeras 24 negras de la transcripción solo suena el Mi2 grave, y a partir de ese punto se superponen las figuras del
 registro medio y agudo. La representación procedía, sin embargo, de la partitura y no de la grabación: mostraba lo que
 estaba escrito, no lo que sonaba, y heredaba, por tanto, los errores de la transcripción.
 
@@ -80,7 +78,7 @@ es ese promedio el que permite distinguir un cuarto de tono de una nota desafina
     \includegraphics[width=\linewidth]{tabroll_fabienk.png}
     \caption{Tabroll desde el audio (4:42--4:52), un \emph{piano roll} de 24 filas por octava: los cuartos de tono, en las filas azules con subíndice 1/4.}
   \end{subfigure}
-  \caption{De Hooktheory al tabroll: Fabienk en 12 notas y en 24.}\label{fig:tabroll}
+  \caption[De Hooktheory al tabroll: Fabienk en 12 notas y en 24.]{De Hooktheory al tabroll: Fabienk en 12 notas y en 24. En (a), cada barra es una nota y su color, el que Hooktheory asigna al grado. En (b), las franjas y las notas llevan el color de su grado en el modo, numerado a la izquierda, y los rótulos azules marcan las filas de cuarto de tono; bajo cada compás, el acorde (cifrado, función y nombre) va enmarcado en el color del grado de su fundamental.}\label{fig:tabroll}
 \end{figure}
 
 Por último, a partir de las notas transcritas se reconstruyen el pulso, los compases y los acordes, y cada canción se
@@ -174,8 +172,8 @@ separada por Demucs.
 Sobre el espectro armónico se calcula la saliencia, la medida de la evidencia que ofrece el espectro de que cada altura
 candidata esté sonando (\textit{Sección~\ref{sec:senal}}). Para que cuenten los picos y no el nivel general, el espectro se
 comprime, $Y = \log(1 + 20 M)$, y se le resta su media local en frecuencia, calculada sobre 48 bandas; el resultado, $W$,
-se denomina espectro \emph{blanqueado}. La formulación empleada añade a la saliencia habitual un término que corrige los
-errores de octava.
+se denomina espectro \emph{blanqueado}. La formulación empleada refina la saliencia presentada en el marco teórico (\textit{Sección~\ref{sec:senal}}): la
+calcula sobre el espectro blanqueado y le añade un término que corrige los errores de octava.
 
 \begin{definicion}[Saliencia armónica con corrección de octava]\label{def:saliencia}
 Para cada cuadro $t$ y cada altura candidata $p$, de MIDI 26 a 100 en pasos de 25 cents y con frecuencia $f_p$, la
@@ -194,13 +192,13 @@ del tabroll.
 
 \begin{figure}[htbp]
   \centering
-  \begin{subfigure}[b]{0.6\textwidth}\centering
+  \begin{subfigure}{0.9\textwidth}\centering
     \includegraphics[width=\linewidth]{g_ciclo_aguda_mata.png}\caption{Voz aguda, ciclo A (10 pulsos).}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.37\textwidth}\centering
+  \end{subfigure}\\[1.2em]
+  \begin{subfigure}{0.6\textwidth}\centering
     \includegraphics[width=\linewidth]{g_ciclo_grave_mata.png}\caption{Bajo, ciclo A (5 pulsos).}
   \end{subfigure}
-  \caption[Patrones de ciclo de Mata Zyklek en 24-EDO.]{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada patrón es una rejilla de alturas y posiciones: cada fila es un grado y cada rectángulo, la nota que aparece en esa posición en al menos la mitad de las vueltas.}\label{fig:patron-ciclo}
+  \caption[Patrones de ciclo de Mata Zyklek en 24-EDO.]{Patrones de ciclo de Mata Zyklek en 24-EDO. Cada patrón es una rejilla de alturas y posiciones: cada fila es un grado y cada rectángulo, la nota que aparece en esa posición en al menos la mitad de las vueltas. Solo se muestran las filas con notas; la raya discontinua marca un tramo de filas vacías omitido.}\label{fig:patron-ciclo}
 \end{figure}
 
 \anclaseccion{sec:met-ciclos}%
@@ -226,7 +224,7 @@ ciclo, vuelta por vuelta, y el número de repeticiones (\textbf{Figura~\ref{fig:
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{mata_zyklek_tira_de_ciclos.png}
-  \caption[Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7).]{Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7). Cada fila es un ciclo y cada círculo, un compás, representado como diagrama de sectores con la proporción de vueltas en que su fundamental cae en cada grado; un solo color indica una fundamental constante. Debajo, el acorde más frecuente y, si varía, el porcentaje de vueltas con la fundamental principal. El color recorre los 24 cuartos de tono (barra inferior), y un aro negro señala una fundamental en cuarto de tono. A la derecha, número de vueltas ($\times$) y duración de cada una.}\label{fig:tira-mata}
+  \caption[Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7).]{Tira de ciclos de Mata Zyklek (centro Sol; modo \fl2+, 3, \fl6+, \fl7). Cada fila es un ciclo y cada círculo, un compás, representado como diagrama de sectores con la proporción de vueltas en que su fundamental cae en cada grado; un solo color indica una fundamental constante. Debajo, el acorde más frecuente y, si varía, el porcentaje de vueltas con la fundamental principal. El color identifica el grado de la fundamental en una rueda continua de tonos (barra inferior), todos con la misma claridad: rojo en la tónica y, al subir, naranja y ocre (\fl2 y 2), oliva y verde (\fl3 y 3), verde azulado y turquesa (4 a 5), azul (\fl6), lavanda (6), orquídea (\fl7) y rosa (7); un grado en cuarto de tono toma el color intermedio entre sus vecinos y lleva, además, un aro negro. A la derecha, número de vueltas ($\times$) y duración de cada una.}\label{fig:tira-mata}
 \end{figure}
 
 \anclaseccion{sec:met-consenso}%
@@ -240,7 +238,7 @@ con la de los cuadros equivalentes de hasta tres vueltas anteriores y tres poste
   \hat\Sigma(t, p) = \frac{1}{|K_t|} \sum_{k \in K_t} \Sigma(t + kP, p), \qquad
   K_t = \{k \in \{-3, \dots, 3\} : t + kP \text{ está en el ciclo}\},
 \end{equation}
-siempre que $|K_t| \ge 3$.
+siempre que $|K_t| \ge 3$; en la fórmula, el periodo $P$ se expresa en cuadros.
 \end{definicion}
 
 Con este promedio, un error en una vuelta queda diluido entre las demás, y una nota que se repite en todas las vueltas
@@ -291,7 +289,7 @@ que maximiza
 \begin{equation}
   \sum_k \Bigl[ e_{s_k} + \log \pi(L_k) + L_k\, \rho_{L_k}(s_k) \Bigr] - 0.8\, \#\{k : L_k \ne L_{k-1}\},
 \end{equation}
-donde $s_k$ es el pulso en que comienza el compás $k$ y $\pi$ asigna pesos previos a las longitudes (4: 0.45; 7: 0.15;
+donde $s_k$ es el pulso en que comienza el compás $k$ y $\pi$ asigna pesos previos, no normalizados, a las longitudes (4: 0.45; 7: 0.15;
 3: 0.12; 2, 6 y 8: 0.08; 5: 0.06). El último término penaliza los cambios de compás. Se trata de un problema de Viterbi
 sobre los estados «compás de longitud $L$ que termina en el pulso $j$», que se resuelve mediante la
 proposición~\ref{prop:viterbi}.
@@ -312,9 +310,9 @@ El acorde de cada compás se identifica por su fundamental y por su calidad (\te
 $b = P^b / \|P^b\|_1$ y $m = P^m / \|P^m\|_1$, se forma el perfil combinado $C = (b + 0.6\, m) / \|b + 0.6\, m\|_1$ y,
 para cada fundamental $r \in \mathbb{Z}_{24}$ y cada calidad $q$ con conjunto de intervalos $I_q$, se calcula el puntaje
 \begin{equation}
-  S(r, q) = (1 + \lambda) \sum_{i \in I_q} C_{r+i} - \lambda + \beta\, b_r - \gamma \bigl(|I_q| - 2\bigr),
+  S(r, q) = (1 + \lambda) \sum_{i \in I_q} C_{r+i} - \lambda + \xi\, b_r - \zeta \bigl(|I_q| - 2\bigr),
 \end{equation}
-con $\lambda = 0.5$, $\beta = 0.5$ y $\gamma = 0.02$. El primer término premia el contenido que cae dentro del acorde y,
+con $\lambda = 0.5$, $\xi = 0.5$ y $\zeta = 0.02$. El primer término premia el contenido que cae dentro del acorde y,
 como $\sum_i C_i = 1$, equivale a restar $\lambda$ veces el que cae fuera; el segundo premia que el bajo esté en la
 fundamental; y el tercero penaliza levemente los acordes con más notas, para preferir la quinta sola cuando la tercera
 no suena. Se elige el par $(r^*, q^*)$ de mayor puntaje.
@@ -357,18 +355,18 @@ confiables ($\kappa < 0.5$) figuran entre paréntesis.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{g_tabroll_armonia_sarniezz.png}
-  \caption[Tabroll con armonía (Sarniezz).]{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO sobre la rejilla del tabroll (tiempo en horizontal, altura en vertical); debajo de cada compás, el acorde leído: grado, calidad, función y nombre.}\label{fig:tabroll-armonia}
+  \includegraphics[width=\textwidth]{g_tabroll_armonia_sarniezz.png}
+  \caption[Tabroll con armonía (Sarniezz).]{Tabroll con armonía (Sarniezz). Arriba, las notas en 24-EDO sobre la rejilla del tabroll (tiempo en horizontal, altura en vertical), solo en el registro con notas; debajo de cada compás, el acorde leído: grado, calidad, función y nombre.}\label{fig:tabroll-armonia}
 \end{figure}
 
 Una vez leídos los acordes, se determinan el centro tonal de la canción, su modo y la función de cada acorde. La tónica
 se obtiene de la detección de tonalidad: con el histograma $h$ de 12 clases, formado en una mitad por las notas de la
 línea y en la otra por el \emph{cromagrama} (el croma calculado a lo largo de toda la canción), se eligen la tónica $t$
-y el modo $M$ que maximizan
+y el modo $\mathcal{M}$ (el conjunto de sus intervalos sobre la tónica) que maximizan
 \begin{equation}
-  \sum_{s \in M} h_{t+s} \;+\; 0.35\,\bigl(h_t + 0.5\, h_{t+7} + 0.3\, h_{t+M_3}\bigr),
+  \sum_{s \in \mathcal{M}} h_{t+s} \;+\; 0.35\,\bigl(h_t + 0.5\, h_{t+7} + 0.3\, h_{t+\mathcal{M}_3}\bigr),
 \end{equation}
-donde $M_3$ es la tercera del modo. La expresión selecciona el conjunto de siete notas que mejor cubre lo que suena, con
+donde $\mathcal{M}_3$ es la tercera del modo. La expresión selecciona el conjunto de siete notas que mejor cubre lo que suena, con
 un premio a la tónica, a su quinta y a su tercera. Entre los modos que comparten esas mismas siete notas, la tónica final
 es la que mejor reposa en el bajo, es decir, la que maximiza el mismo premio calculado sobre el histograma del bajo.
 
@@ -410,8 +408,8 @@ dorados.
 La transcripción de la voz aguda es la parte más difícil del método, y las modificaciones propuestas para mejorarla se
 sometieron a una regla de adopción única: cada cambio se evaluó en las tres canciones con referencia abierta y solo se
 incorporó al método si mejoraba el resultado en las tres (\textbf{Tabla~\ref{tab:hipotesis}}). Yor Zarad quedó al
-margen de este proceso, reservada para la \emph{prueba ciega}: la evaluación final, realizada una sola vez sobre una
-canción que no interviene en el ajuste del método, de modo que su resultado no puede estar influido por él.
+margen de este proceso, reservada para la prueba ciega, que se realizó una sola vez al final, de modo que su resultado no puede estar influido
+por el ajuste del método.
 
 \begin{table}[ht]
   \centering\small
@@ -422,7 +420,7 @@ canción que no interviene en el ajuste del método, de modo que su resultado no
     \toprule
     Idea & Resultado & Estado \\
     \midrule
-    Consenso entre vueltas del \emph{looper} & Más rápido y más estable & adoptada \\
+    Consenso entre vueltas del \emph{looper} & Menos tiempo de cálculo y una lectura más estable entre vueltas & adoptada \\
     Atracción al registro de la melodía & Mata Zyklek pasa de 57 a 64 & adoptada \\
     Quitar notas sueltas & De $+1.4$ a $+3.1$ puntos en las tres canciones & adoptada \\
     Guiarse por la partitura & La herramienta debe servir sin partitura; además no mejoraba de forma estable & descartada \\
@@ -450,7 +448,7 @@ Con la versión del cuaderno y la referencia vigentes en ese momento, la medida 
 tabla~\ref{tab:acierto}.
 
 Las ideas descartadas permiten, por su parte, precisar el papel del \emph{looper}. REPET \citep{rafii2013}, aplicado a
-la vuelta del \emph{looper}, no resulta útil, porque la melodía se repite en cada vuelta del mismo modo que el riff.
+la vuelta del \emph{looper}, no resulta útil, porque la melodía se repite en cada vuelta del mismo modo que el \emph{riff}.
 Elegir la capa más reciente funcionaría con una transcripción perfecta, pero sobre el audio la melodía aparece entre los
 picos de un cuadro aislado solo en el 32--43\,\% de los cuadros; la herramienta la recupera mejor (44--68\,\%) porque
 promedia entre vueltas. Se concluye que el \emph{looper} contribuye a recuperar la melodía mediante el promedio entre
@@ -464,9 +462,9 @@ salida, en notas MIDI enteras, no puede representar cuartos de tono.
 
 \anclaseccion{sec:separacion}%
 La separación de instrumentos se sometió a una evaluación análoga. El separador por defecto es Demucs
-\texttt{htdemucs\_6s} \citep{rouard2023}, y como alternativa se integró BS-RoFormer SW \citep{lu2024}, que según las
-métricas públicas separa mejor la guitarra (SDR de 9.05 frente a 5.22~dB). El SDR (\emph{signal-to-distortion ratio},
-relación señal-distorsión) mide la fidelidad de una pista separada respecto de la misma pista grabada de forma
+\texttt{htdemucs\_6s} \citep{rouard2023}, y como alternativa se integró BS-RoFormer SW \citep{lu2024}, que separa mejor la
+guitarra según la relación señal-distorsión publicada para cada modelo (SDR, por \emph{signal-to-distortion ratio}): 9.05
+frente a 5.22~dB. El SDR mide la fidelidad de una pista separada respecto de la misma pista grabada de forma
 independiente.
 
 La comparación se realizó sobre Sarniezz con la misma versión del cuaderno y los mismos ajustes, de modo que solo
@@ -477,17 +475,11 @@ la sección~\ref{sec:res-separacion}.
 
 \section{Lectura armónica y protocolo de evaluación}\label{sec:armonia-metodo}
 
-La lectura armónica toma el compás como unidad y se apoya en el bajo y en el contenido de la voz aguda en las 24 clases,
-sin contar las notas de menos de un cuarto de pulso, que suelen ser notas de paso o adornos. El perfil de cada compás se
-suma sobre todas las vueltas del ciclo que lo contiene, en el mismo punto del ciclo en cada vuelta; el bajo y la voz
-aguda utilizan sus propios ciclos, porque pueden tener periodos distintos.
-
-Cada perfil se compara con las ocho calidades de acorde (\textbf{Tabla~\ref{tab:calidades}}): el puntaje suma el
-contenido que cae dentro del acorde, resta el que cae fuera y premia que el bajo esté en la fundamental, con peso 1 para
-el bajo y 0.6 para la voz aguda. La lectura se acompaña de su confianza $\kappa \in [0, 1]$
-(\textit{Definición~\ref{def:confianza}}), producto de la probabilidad de la fundamental elegida frente a las otras 23, del
-acuerdo entre las vueltas del ciclo en ese compás y de la cobertura. En las canciones sin \emph{looper}, como las de
-Primus, los compases fuera de ciclo no se penalizan.
+La lectura armónica descrita entre los pasos del método (\textit{Sección~\ref{sec:pasos}}) toma el compás como unidad.
+Las notas de menos de un cuarto de pulso, que suelen ser notas de paso o adornos, no cuentan, y el bajo y la voz aguda
+suman sus perfiles sobre sus propios ciclos, porque pueden tener periodos distintos. Cada lectura lleva su confianza
+$\kappa$ (\textit{Definición~\ref{def:confianza}}); en las canciones sin \emph{looper}, como las de Primus, los compases
+fuera de ciclo no se penalizan.
 
 En cuanto al centro tonal, el de la canción es la tónica obtenida en la detección de tonalidad, que coincide con la
 tónica identificada de oído en las cinco canciones evaluadas (Mata Zyklek, Sol; Sarniezz, Mi; Fabienk, Mi; Utzp, Mi;
@@ -498,10 +490,9 @@ suena, la que más aparece al principio y al final de cada vuelta y la que más 
 para el bajo) se probó como centro de la canción y se descartó, porque en Sarniezz y Fabienk produce Re (\fl VII). Se
 conserva para medir el centro de cada tramo, con su margen como indicador de duda.
 
-Por último, cada acorde se cifra en números romanos sobre el centro, con «+» para el cuarto de tono y «n» para la tercera
-neutra, y recibe su función (\textit{Sección~\ref{sec:armonia-teoria}}) y su eje de Lendvai. Cada cambio de fundamental entre
-compases confiables se clasifica según el movimiento de la fundamental en la tabla de Piston (quinta abajo, quinta
-arriba, tercera, segunda, tritono o microtonal) y según el eje (adelante, atrás, dentro del mismo eje, en el mismo eje
+En el cifrado, «+» marca el cuarto de tono y «n», la tercera neutra. Los cambios de fundamental entre compases confiables
+se clasifican con dos criterios: el movimiento de la fundamental en la tabla de Piston (quinta abajo, quinta arriba,
+tercera, segunda, tritono o microtonal) y el eje de Lendvai (adelante, atrás, dentro del mismo eje, en el mismo eje
 neutro o microtonal).
 
 \anclaseccion{sec:evaluacion}%
@@ -545,9 +536,9 @@ referencia se elaboró a ciegas (\textit{Capítulo~\ref{cap:datos}}). La medida 
 
 Las garantías de reproducibilidad de estas medidas, entre ellas la fijación de la semilla de Demucs y el registro de las
 huellas del audio, se describen en el capítulo dedicado a la implementación (\textit{Capítulo~\ref{cap:herramienta}}).
-Como criterio propio del protocolo, y dado que Demucs, único paso aleatorio del procedimiento, producía pistas distintas
-en cada separación antes de fijar su semilla, un hallazgo solo se considera válido si se mantiene con las dos
-separaciones disponibles.
+Como criterio propio del protocolo, un hallazgo solo se considera válido si se mantiene con dos separaciones de Demucs
+hechas con desplazamientos aleatorios distintos, porque, antes de fijar la semilla, dos separaciones de una misma canción
+llegaron a diferir en más de cuatro puntos de medida F.
 
 \section{Comparación con estilos}\label{sec:comparacion}
 
@@ -644,9 +635,8 @@ Si la concentración es alta, los cuartos de tono son grados elegidos de la esca
 grados, se trata de desafinación o de adornos. Para cada grado en cuarto de tono se mide, además, en qué porcentaje de
 las vueltas del ciclo principal aparece.
 
-Toda medición de cuartos de tono debe interpretarse, además, respecto del \emph{piso de ruido} de la herramienta, es
-decir, de la proporción de tiempo en cuartos de tono que esta registra por error en música que no los contiene. Ese
-valor fija el nivel mínimo por debajo del cual una medida no puede atribuirse a la música, sino al propio procedimiento,
+Toda medición de cuartos de tono debe interpretarse, además, respecto del piso de ruido de la herramienta
+(\textit{Capítulo~\ref{cap:datos}}). Ese valor fija el nivel mínimo por debajo del cual una medida no puede atribuirse a la música, sino al propio procedimiento,
 y se mide en Primus, cuyo repertorio se interpreta en doce notas por octava.
 
 En Primus, la herramienta marca entre el 9 y el 13\,\% de la melodía en cuartos de tono, casi todo como inflexión. La

@@ -10,10 +10,10 @@
   \item[Clase de altura] Altura sin importar la octava; en 24-EDO hay 24 clases.
   \item[MIDI fraccionario] Número de nota continuo: $69 + 12\log_2(f/440)$. 52.5 es un cuarto de tono sobre Mi.
   \item[Campo] Cada una de las dos órbitas del ciclo de quintas en 24-EDO: grados regulares y grados en cuarto de tono.
-  \item[Tercera neutra] Tercera de 350 cents, entre la menor y la mayor; solo existe con cuartos de tono.
+  \item[Tercera neutra] Tercera de 350 cents, entre la menor y la mayor; no existe en 12-EDO.
   \item[Grado fijo] Nota de la escala que vuelve en cada vuelta del bucle, a diferencia de un adorno de paso.
-  \item[Inflexión] Cuarto de tono breve que llega o sale por un paso de cuarto de tono hacia un grado regular: un bend, un
-  slide o una nota de paso.
+  \item[Inflexión] Cuarto de tono breve que llega o sale por un paso de cuarto de tono hacia un grado regular: un \emph{bend}, un
+  \emph{slide} o una nota de paso.
   \item[Piso de ruido] Tiempo en cuartos de tono que la herramienta marca en música sin cuartos de tono (Primus, 9--13\,\%).
 \end{description}
 
@@ -27,12 +27,12 @@
   \item[MFCC] Coeficientes cepstrales en escala Mel: describen el timbre, no la nota.
   \item[Separación de fuentes] Extracción de la pista de cada instrumento a partir de la mezcla (Demucs, BS-RoFormer).
   \item[SDR] \emph{Signal-to-distortion ratio}: qué tan limpia sale una pista separada, en decibeles.
-  \item[Looper] Dispositivo que graba una frase y la repite en bucle mientras se toca encima.
+  \item[\emph{Looper}] Dispositivo que graba una frase y la repite en bucle mientras se toca encima.
   \item[Bucle] La frase que el \emph{looper} graba y repite.
   \item[Ciclo] Tramo en que una voz repite un patrón con un periodo fijo; cada ciclo distinto recibe una letra.
   \item[Vuelta] Cada repetición de un ciclo; su duración es el periodo.
   \item[Consenso entre vueltas] Promedio de la saliencia en los instantes equivalentes de vueltas vecinas del ciclo.
-  \item[Piano roll] Gráfica con el tiempo en el eje horizontal y la altura en el vertical.
+  \item[\emph{Piano roll}] Gráfica con el tiempo en el eje horizontal y la altura en el vertical.
   \item[Tabroll] El \emph{piano roll} de este trabajo: 24 filas por octava, compases y un acorde por compás, generado desde el
   audio.
 \end{description}
@@ -42,7 +42,7 @@
   \item[Fundamental] Nota que da nombre al acorde.
   \item[Calidad] Tipo de acorde según sus intervalos: quinta sola, menor, neutro, mayor, disminuido, aumentado, sus2 o
   sus4.
-  \item[Centro] La nota de reposo de la canción; aquí, la tónica de la celda de tonalidad. El centro de cada tramo se mide en
+  \item[Centro] La nota de reposo de la canción; aquí, la tónica obtenida en la detección de tonalidad. El centro de cada tramo se mide en
   tres partes (tiempo, bordes de vuelta y regresos).
   \item[Grado y cifrado] Posición de la fundamental respecto del centro, escrita en números romanos (I, \fl III, \fl VII,
   \fl II+).

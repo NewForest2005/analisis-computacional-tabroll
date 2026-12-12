@@ -10,6 +10,16 @@ sección~\ref{sec:estadistica}, las medidas con que se comparan canciones y esti
 
 \section{La altura en 24-EDO}\label{sec:altura}
 
+Una nota suena más grave o más aguda según su frecuencia fundamental, el número de vibraciones por segundo de la cuerda;
+esa cualidad es su \emph{altura}, y la distancia de altura entre dos notas, un \emph{intervalo}. En una guitarra
+convencional, dos trastes vecinos están a un \emph{semitono}, y dos semitonos forman un \emph{tono}. La \emph{octava}
+separa dos notas cuyas frecuencias están en razón 2:1, tan afines al oído que reciben el mismo nombre.
+
+Un \emph{temperamento} es la regla que fija el tamaño de los intervalos de un instrumento; el usual divide la octava en
+doce semitonos iguales. Una \emph{escala} es una selección ordenada de notas dentro de la octava, y la \emph{tónica}, la
+nota de la escala sobre la que la música reposa. Los \emph{grados} numeran las notas de la escala desde la tónica, que es
+el grado 1; en números romanos (I, II, \dots) designan los acordes construidos sobre cada grado.
+
 La percepción de la altura es aproximadamente logarítmica en la frecuencia: subir una octava es multiplicar la frecuencia
 por dos. Para medir distancias de manera lineal se usa el \emph{cent}.
 
@@ -46,16 +56,24 @@ se obtiene en 24-EDO redondeando al medio semitono y reduciendo módulo la octav
 \begin{equation}
   \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24}.
 \end{equation}
-Una altura cae en una casilla de 24-EDO si está a menos de 25 cents de su centro. Las clases pares son los doce grados
+donde $\round(x)$ es el entero más cercano a $x$ y $a \bmod 24$, el resto de la división entera de $a$ por 24. Una
+altura cae así en la casilla de 24-EDO cuyo centro está a menos de 25 cents; el empate exacto, a 25 cents de dos
+casillas, no se presenta con alturas medidas. Las clases pares son los doce grados
 regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono, que se escriben, como en las filas del
-tabroll, con el subíndice 1/4 (Do\qt{} y Re\qt{} son un cuarto de tono sobre Do y sobre Re). Los grados se cuentan desde
+tabroll, con el subíndice 1/4 (Do\qt{} y Re\qt{} son un cuarto de tono sobre Do y sobre Re).
+
+Los grados se cuentan desde
 la tónica de la canción y, como en el cifrado del tabroll, el cuarto de tono se marca con «+»: por ejemplo, \fl2+ es el
 segundo grado rebajado un semitono y subido un cuarto de tono.
 
 Contar los grados desde la tónica $t$ equivale a aplicar la transposición $T_{-t}$, con $T_k(y) = y + k$ en
 $\mathbb{Z}_{24}$, de modo que los perfiles y los grados de este trabajo son los mismos en cualquier tonalidad. Las
 transposiciones y las inversiones $I_n(y) = n - y$ forman juntas el grupo diédrico $D_{24}$, de 48 elementos: las
-simetrías, rotaciones y reflexiones, de un polígono regular de 24 lados \citep{crans2009,flynn2025}. La herramienta usa
+simetrías, rotaciones y reflexiones, de un polígono regular de 24 lados \citep{crans2009,flynn2025}. El subíndice sigue
+aquí la convención de esas fuentes, que cuenta los lados del polígono; \citet{dummit2004} escriben el mismo grupo
+$D_{48}$, por su orden.
+
+La herramienta usa
 solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a fa
 menor), y esa diferencia es una de las que se quieren medir.
 
@@ -87,7 +105,8 @@ pares, y $1 + \langle 2 \rangle$, las impares. Como 14 es par, sumar una quinta 
 clase queda contenida en su clase lateral.
 \end{proof}
 
-Cada órbita se llama un \emph{campo}. Alois Hába armonizaba dentro de un solo campo y pasaba de uno al otro por la
+Cada órbita se llama un \emph{campo}; el término procede de la teoría de Hába y no guarda relación con la estructura
+algebraica del mismo nombre. Alois Hába armonizaba dentro de un solo campo y pasaba de uno al otro por la
 melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}. En las figuras del círculo de 24-EDO
 (\textit{Capítulo~\ref{cap:resultados}}) el anillo exterior es el campo regular y el interior, el de cuarto de tono;
 cada grado «+» queda junto a su vecino regular.
@@ -161,7 +180,7 @@ A las razones de enteros pequeños como estas se les llama \emph{razones justas}
 \emph{entonación justa}: son los intervalos que la física de la cuerda ofrece por sí misma, y frente a ellos se mide
 cuánto se aparta un temperamento. La tabla~\ref{tab:razones} muestra por qué 24-EDO no es solo «12-EDO con más notas»:
 aproxima razones justas que 12-EDO no tiene, como la tercera neutra $11/9$ y la segunda neutra $12/11$, presentes en el
-maqam árabe. Los nombres de los intervalos nuevos son los de \citet[§6, pp.~2--3]{wyschnegradsky2017}: segunda,
+\emph{maqam} árabe. Los nombres de los intervalos nuevos son los de \citet[§6, pp.~2--3]{wyschnegradsky2017}: segunda,
 tercera, sexta y séptima neutras (3, 7, 17 y 21 cuartos de tono), a medio camino entre la menor y la mayor.
 
 \begin{table}[ht]
@@ -183,7 +202,7 @@ tercera, sexta y séptima neutras (3, 7, 17 y 21 cuartos de tono), a medio camin
 
 \section{Microtonalidad, modos y \emph{looper}}\label{sec:contexto-musical}
 
-Un \emph{modo} es una escala de siete grados con un centro, la tónica, sobre la que la melodía reposa. Los modos que
+Un \emph{modo} es una escala de siete grados leída desde su tónica, que actúa como centro. Los modos que
 aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en semitonos sobre la tónica:
 
 \begin{itemize}
@@ -192,7 +211,7 @@ aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en se
   \item \textbf{Frigio:} 1, \fl2, \fl3, 4, 5, \fl6, \fl7. Es un menor con la segunda rebajada, de sonido «oriental» o
   «flamenco».
   \item \textbf{Frigio dominante:} 1, \fl2, 3, 4, 5, \fl6, \fl7. Es el frigio con la tercera mayor; entre \fl2 y 3 queda
-  una segunda aumentada. Es la escala más cercana, en doce notas, al maqam hijaz.
+  una segunda aumentada, un intervalo de tres semitonos escrito entre dos grados vecinos. Es la escala más cercana, en doce notas, al \emph{maqam} hijaz.
   \item \textbf{Mixolidio:} 1, 2, 3, 4, 5, 6, \fl7. Es un mayor con la séptima rebajada, frecuente en el rock.
 \end{itemize}
 
@@ -201,23 +220,25 @@ rebajada, con el nombre que \citet[§6]{wyschnegradsky2017} da a esos intervalos
 segunda, la tercera, la sexta y la séptima neutras. La herramienta no fuerza un nombre de doce notas: describe el modo por
 la versión de los grados 2, 3, 6 y 7 que más suena (por ejemplo «\fl2+, 3, \fl6+, \fl7»).
 
-La banda no es la primera en usar \emph{microtonos}, intervalos menores que el semitono. Las tradiciones y los autores que siguen reaparecen a lo largo del trabajo por razones distintas: el maqam árabe y el makam turco están detrás de
-las influencias que la banda declara o que le atribuyen los analistas; el radif persa aporta el corpus microtonal con que
+La banda no es la primera en usar \emph{microtonos}, intervalos menores que el semitono. Las tradiciones y los autores que siguen reaparecen a lo largo del trabajo por razones distintas: el \emph{maqam} árabe y el \emph{makam} turco están detrás de
+las influencias que la banda declara o que le atribuyen los analistas; el \emph{radif} persa aporta el corpus microtonal con que
 se comparan sus escalas; Alois Hába formuló la idea de los campos que se pone a prueba, y King Gizzard llevó el mismo
-instrumento al rock. En todos los casos interesa la misma distinción: si el microtono es un grado estable de la escala o
+instrumento al rock.
+
+En todos los casos interesa la misma distinción: si el microtono es un grado estable de la escala o
 una inflexión expresiva alrededor de un grado regular.
 
 \paragraph{Maqam árabe.} El \emph{maqam} es el sistema de modos melódicos de la música árabe. Su teoría del siglo XX
 describe las escalas sobre una división de la octava en 24 cuartos de tono \citep{touma1996}, aunque la afinación real de
-cada intervalo varía según el maqam y la región. Varios maqamat usan segundas y terceras neutras (por ejemplo rast y
+cada intervalo varía según el \emph{maqam} y la región. Varios \emph{maqamat} (plural de \emph{maqam}) usan segundas y terceras neutras (por ejemplo rast y
 bayati). Hijaz, el que menciona David Bennett, se caracteriza por la segunda aumentada entre el segundo y el tercer grado,
 y en doce notas se parece al frigio dominante \citep{touma1996}.
 
 \paragraph{Makam turco.} La teoría de Arel, Ezgi y Uzdilek divide el tono en nueve comas de Holder (la octava en 53
 partes), lo que produce intervalos que no coinciden con los de 24-EDO; por ello, SymbTr registra las alturas en comas \citep{karaosmanoglu2012}
-y los estudios de altura del makam usan histogramas finos \citep{bozkurt2008,gedik2010}.
+y los estudios de altura del \emph{makam} usan histogramas finos \citep{bozkurt2008,gedik2010}.
 
-\paragraph{Radif persa.} El radif es el repertorio clásico de la música persa, organizado en siete \emph{dastgah}
+\paragraph{Radif persa.} El \emph{radif} es el repertorio clásico de la música persa, organizado en siete \emph{dastgah}
 (sistemas modales) y cinco \emph{avaz} (modos derivados) \citep{farhat1990}. La notación moderna usa dos alteraciones
 microtonales: el \emph{koron}, que baja una nota aproximadamente un cuarto de tono, y el \emph{sori}, que la sube
 \citep{kanani2025}.
@@ -253,24 +274,31 @@ tiene tres propiedades que el método aprovecha y que, a la vez, lo dificultan:
 \section{Del audio a las alturas}\label{sec:senal}
 
 Un audio digital es una sucesión de amplitudes $x[n] = x(n/f_s)$, con $f_s$ la frecuencia de muestreo (el número de
-muestras por segundo). Para saber qué frecuencias suenan en cada instante, la señal se divide en ventanas y a cada una se
-le aplica la transformada discreta de Fourier, que la descompone en componentes sinusoidales:
+muestras por segundo). Para saber qué frecuencias suenan en cada instante, la señal se divide en tramos breves y a cada uno se
+le aplica la transformada discreta de Fourier, que lo descompone en componentes sinusoidales. El resultado, función del
+tiempo y de la frecuencia, es la \emph{transformada de Fourier de tiempo corto}:
 \begin{align*}
   X(m, k) &= \sum_{n=0}^{N-1} x[n + m\Delta]\, w[n]\, e^{-2\pi i k n / N}, &
   f_k &= \frac{k f_s}{N},
 \end{align*}
-donde $w$ es la ventana, $N$ su tamaño y $\Delta$ el salto entre ventanas. El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
+donde $N$ es el tamaño del tramo, $\Delta$ el salto entre tramos consecutivos y $w$ la \emph{ventana}, una función
+que pondera las muestras del tramo y se anula suavemente en sus extremos para que el corte no introduzca frecuencias
+espurias; aquí se usa la ventana de Hann, $w[n] = \sin^2(\pi n / N)$.
+
+El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
 cómo cambia el contenido frecuencial en el tiempo. Una ventana larga mejora la resolución en frecuencia y empeora la
 temporal; en este trabajo la ventana del análisis de altura es de 4096 muestras (186~ms a 22\,050~Hz), lo que hace que
 las notas se detecten ligeramente antes de su ataque real (\textit{Sección~\ref{sec:circulo-vivo}}).
 
 Una nota de guitarra no es una sola frecuencia: tiene una fundamental $f$ y armónicos en $2f, 3f, \dots$. La
-\emph{saliencia armónica} estima, para cada altura candidata $p$ y cada instante $t$, cuánta evidencia hay de que esa
-altura suene, sumando la energía de sus armónicos con pesos decrecientes:
+\emph{saliencia armónica} estima, para cada altura candidata $p$, de frecuencia $f_p$, y cada instante $t$, cuánta
+evidencia hay de que esa altura suene, sumando la magnitud del espectro en sus armónicos con pesos decrecientes:
 \begin{equation}
   \Sigma(t, p) = \sum_{h=1}^{H} \beta^{\,h-1}\, \bigl| X\bigl(t,\, h f_p\bigr) \bigr|,
 \end{equation}
-con $H = 10$ armónicos, $\beta = 0.82$ y una altura candidata cada 25 cents, la mitad de un paso de 24-EDO. A diferencia
+donde $|X(t, h f_p)|$ es la magnitud en el tramo que contiene el instante $t$, interpolada linealmente entre las dos
+frecuencias $f_k$ más próximas a $h f_p$. Se usan $H = 10$ armónicos, $\beta = 0.82$ y una altura candidata cada 25
+cents, la mitad de un paso de 24-EDO. A diferencia
 de un estimador de una sola voz, la saliencia considera todas las alturas simultáneamente, lo que permite seguir la melodía en una
 textura polifónica \citep{salamon2012}.
 
@@ -326,7 +354,11 @@ $e_t(j) = \log\bigl(1 + \Sigma(t, p_j)/\theta\bigr)$, con $\theta$ el percentil 
 transición es $c(i, j) = 0.01\, |i - j|$ (0.01 por paso de 25 cents, con saltos de hasta 96 pasos), y entrar o salir del
 estado sin altura cuesta 1. El contorno resultante sigue la altura con más evidencia sin dar saltos innecesarios.
 
-El mismo principio se aplica al ritmo. \citet{ellis2007} plantea el seguimiento del pulso como la búsqueda de una
+El mismo principio se aplica al ritmo. La música se organiza en el tiempo sobre un \emph{pulso}, la sucesión regular de
+tiempos que el oyente marcaría con el pie; su frecuencia, en pulsos por minuto, es el \emph{tempo}. Los pulsos se
+agrupan en \emph{compases} de longitud fija o variable, y cada pulso de negra se divide en dos \emph{corcheas}.
+
+\citet{ellis2007} plantea el seguimiento del pulso como la búsqueda de una
 sucesión de instantes $t_1 < t_2 < \dots$ que caigan sobre ataques fuertes y estén separados aproximadamente por el
 periodo $\tau_0$ del tempo:
 \begin{equation}
@@ -351,13 +383,18 @@ frecuencia en la región grave.
 Los \emph{coeficientes cepstrales en escala Mel} (MFCC, por \emph{Mel-Frequency Cepstral Coefficients}) resumen esa
 envolvente espectral en pocos números \citep{davis1980}. Un banco de filtros triangulares espaciados uniformemente en mels
 agrupa el espectrograma en bandas; se toma el logaritmo de la energía de cada banda y se le aplica la transformada coseno
-discreta.
+discreta, una variante real de la de Fourier que escribe el vector de energías como suma de cosenos de frecuencia
+creciente; sus primeros coeficientes describen la forma general del espectro.
 
 El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
 el timbre, de la estructura fina de los armónicos, que define la nota. Por ello, los MFCC describen el timbre y no la altura;
 en este trabajo solo se usaron en el primer algoritmo (\textit{Sección~\ref{sec:primer-algoritmo}}).
 
 \section{Teoría armónica extendida a 24-EDO}\label{sec:armonia-teoria}
+
+Un \emph{acorde} es un conjunto de notas que suenan a la vez, y su \emph{fundamental}, la nota sobre la que se construye
+y que le da nombre; no debe confundirse con la frecuencia fundamental de una nota. La \emph{tríada} apila sobre la
+fundamental una tercera y una quinta, y su \emph{calidad} (mayor, menor, \dots) depende del tamaño de esos intervalos.
 
 \citet{piston1987} clasifica los acordes por sus intervalos sobre la fundamental. En 24-EDO aparece una calidad que no
 existe en doce notas: la tríada con \emph{tercera neutra}, a 350 cents, justo entre la menor y la mayor. Wyschnegradsky
@@ -416,7 +453,9 @@ sección~\ref{sec:res-haba}: no se puede tocar sin una nota de cada campo.
 La teoría neorriemanniana, desarrollada por David Lewin \citep{lewin1987} y Richard Cohn \citep{cohn1998} a partir de las
 ideas de Hugo Riemann sobre las relaciones entre tríadas, estudia tres transformaciones que cambian una sola nota de la
 tríada y conservan las otras dos: $P$ (paralela: Do mayor $\to$ do menor), $R$ (relativa: Do mayor $\to$ la menor) y $L$
-(intercambio de sensible: Do mayor $\to$ mi menor). Crans, Fiore y Satyendra, en «Musical actions of dihedral groups»
+(intercambio de sensible: Do mayor $\to$ mi menor).
+
+Crans, Fiore y Satyendra, en «Musical actions of dihedral groups»
 \citep{crans2009}, muestran que cada una es una inversión $I_n$ cuyo eje pasa entre las dos notas que se conservan, es
 decir, que $n$ es la suma de esas dos notas. \citet{flynn2025} llevan estas transformaciones a 24-EDO y muestran que,
 sobre las tríadas mayores y menores, actúan por separado en cada campo, como dos copias del grupo de doce notas. La razón
@@ -452,10 +491,14 @@ La acción de $P$ sobre la tríada neutra corresponde a la simetría que señala
 intercambia la fundamental y la quinta deja el acorde invariante, como ocurre con los acordes aumentado y disminuido.
 
 \citet{riemann1893} agrupa los acordes en tres funciones, es decir, en tres papeles respecto de la tónica: \emph{tónica},
-el reposo; \emph{subdominante}, el alejamiento; y \emph{dominante}, la tensión que pide volver. La herramienta asigna a
-cada grado una función con criterios explícitos: \fl III, III y VI son tónica relativa; \fl VII es dominante modal
-(subtónica, sin sensible); II mayor es dominante de la dominante; \fl II es la napolitana; \fl VI, la mixtura; y \sh IV,
-el tritono, queda sin función.
+el reposo; \emph{subdominante}, el alejamiento; y \emph{dominante}, la tensión que pide volver.
+
+La herramienta asigna a cada grado una función con criterios explícitos. \fl III, III y VI son \emph{tónica relativa},
+porque comparten dos notas con el acorde de tónica. \fl VII es \emph{dominante modal}: carece de \emph{sensible}, la nota
+un semitono bajo la tónica que tiende a resolver en ella, y por eso se le llama también \emph{subtónica}. II mayor es
+\emph{dominante de la dominante}, porque prepara a V como V prepara a I; \fl II es la \emph{napolitana}; \fl VI, una
+\emph{mixtura}, un acorde tomado del modo menor; y \sh IV, a un \emph{tritono} (seis semitonos) de la tónica, queda sin
+función.
 
 \citet{lendvai1971}, en su análisis de Bartók, agrupa las doce clases por terceras menores en tres ejes. Medido en
 semitonos sobre el centro, el eje de un grado es el grado módulo 3. Cada eje tiene una rama principal (polo y contrapolo,
@@ -518,10 +561,19 @@ el intervalo $[a_j, b_j)$ y cae en la clase $r$,
   h_r = \sum_{j:\, \operatorname{pc}_{24}(j) = r} (b_j - a_j), \qquad
   v_r = \frac{h_r}{\sum_{s=0}^{23} h_s}, \qquad v \in \mathbb{R}^{24},\ v_r \ge 0,\ \textstyle\sum_r v_r = 1.
 \end{equation}
+Un vector así es una \emph{distribución} sobre las clases, que en este trabajo se llama también \emph{reparto}. El
+conjunto de las distribuciones sobre $n$ clases es el \emph{símplex}
+\[
+  \mathcal{P}_n = \Bigl\{ v \in \mathbb{R}^n : v_r \ge 0 \text{ para todo } r,\ \textstyle\sum_r v_r = 1 \Bigr\},
+\]
+y el \emph{soporte} de $P \in \mathcal{P}_n$ es el conjunto de las clases con masa positiva, $\operatorname{supp} P =
+\{i : P_i > 0\}$. El vector $e_i$, con un 1 en la posición $i$ y ceros en las demás, es la distribución concentrada en la
+clase $i$.
+
 El mismo procedimiento, aplicado a las fundamentales de los acordes por compás y contado desde la tónica, produce el
 \emph{reparto de fundamentales} de una canción.
 
-Los corpus de armonía y casi todos los de escala están en doce notas (solo el radif tiene cuartos de tono), por lo que
+Los corpus de armonía y casi todos los de escala están en doce notas (solo el \emph{radif} tiene cuartos de tono), por lo que
 es necesario llevar los perfiles de 24 clases a 12. Se usan dos proyecciones, según el bloque:
 \begin{itemize}
   \item En la armonía, la fundamental en cuarto de tono se lleva al grado de abajo, y la fracción de tiempo en que eso
@@ -529,7 +581,19 @@ es necesario llevar los perfiles de 24 clases a 12. Se usan dos proyecciones, se
   \item En la escala, cada cuarto de tono se reparte mitad y mitad entre sus dos vecinos:
   $v^{(12)}_r = v_{2r} + \tfrac12 v_{2r-1} + \tfrac12 v_{2r+1}$, con índices módulo 24.
 \end{itemize}
-Las dos son lineales. La de la escala se escribe $v^{(12)} = \Phi v$, con $\Phi \in \mathbb{R}^{12 \times 24}$ cuya fila
+Las dos son lineales y se escriben con matrices de un mismo tipo.
+
+\begin{definicion}[Matriz estocástica por columnas]\label{def:estocastica}
+Una matriz $A \in \mathbb{R}^{m \times n}$ es \emph{estocástica por columnas} si sus entradas son no negativas y cada
+columna suma 1: $A_{ri} \ge 0$ para todo $r, i$, y $\sum_{r=1}^{m} A_{ri} = 1$ para todo $i$. La entrada $A_{ri}$ es la
+fracción de la masa de la clase $i$ que pasa a la clase $r$.
+\end{definicion}
+
+Una matriz así lleva distribuciones en distribuciones. Si $P \in \mathcal{P}_n$, cada componente
+$(AP)_r = \sum_i A_{ri} P_i$ es no negativa, y al intercambiar el orden de las sumas,
+$\sum_r (AP)_r = \sum_i P_i \sum_r A_{ri} = \sum_i P_i = 1$; por tanto $AP \in \mathcal{P}_m$.
+
+La proyección de la escala se escribe $v^{(12)} = \Phi v$, con $\Phi \in \mathbb{R}^{12 \times 24}$ cuya fila
 $r$ tiene un 1 en la columna $2r$ y $\tfrac12$ en las columnas $2r \pm 1$:
 \begin{equation}
   \Phi = \begin{pmatrix}
@@ -539,22 +603,24 @@ $r$ tiene un 1 en la columna $2r$ y $\tfrac12$ en las columnas $2r \pm 1$:
     0 & 0 & 0 & 0 & 0 & \cdots & \tfrac12 & 1 & \tfrac12
   \end{pmatrix}.
 \end{equation}
-Cada columna de $\Phi$ es no negativa y suma 1 (una columna par tiene un solo 1; una impar, dos mitades): $\Phi$ es
-\emph{estocástica por columnas} y lleva distribuciones en distribuciones. La proyección de la armonía es una matriz del
-mismo tipo, con un único 1 en cada columna.
+Cada columna par de $\Phi$ tiene un solo 1, y cada impar, dos mitades, así que $\Phi$ es estocástica por columnas. La
+proyección de la armonía también lo es, con un único 1 en cada columna: lleva toda la masa de cada clase a una sola clase
+de doce notas.
 
 La divergencia de Kullback-Leibler, que mide cuánto se aparta una distribución $P$ de una distribución de referencia $Q$,
 es
 \begin{equation}
   D_{\mathrm{KL}}(P \,\|\, Q) = \sum_i P_i \log_2 \frac{P_i}{Q_i}.
 \end{equation}
-No es simétrica y puede ser infinita si $Q_i = 0$; por eso se usa la divergencia de Jensen-Shannon \citep{lin1991}:
+Se adoptan las convenciones $0 \log_2 (0/q) = 0$ para todo $q \ge 0$ y $p \log_2 (p/0) = +\infty$ si $p > 0$, que
+prolongan la fórmula por continuidad. La divergencia no es simétrica y es infinita si $Q_i = 0$ en alguna clase con
+$P_i > 0$; por eso se usa la divergencia de Jensen-Shannon \citep{lin1991}:
 \begin{equation}
   D_{\mathrm{JS}}(P, Q) = \tfrac12 D_{\mathrm{KL}}(P \,\|\, M) + \tfrac12 D_{\mathrm{KL}}(Q \,\|\, M),
   \qquad M = \tfrac12 (P + Q).
 \end{equation}
 Con logaritmos en base 2, $0 \le D_{\mathrm{JS}} \le 1$: vale 0 si las distribuciones coinciden y 1 si no comparten
-masa. Su raíz cuadrada es una métrica (una distancia que cumple la desigualdad triangular). Por ejemplo, el reparto de
+masa. Por ejemplo, el reparto de
 fundamentales de «My Name Is Mud» (Primus) queda a 0.15 del centro del rock (\textbf{Figura~\ref{fig:formulas}}).
 
 Las propiedades anteriores se deducen de la entropía de Shannon, $H(P) = -\sum_i P_i \log_2 P_i$ (con $0 \log 0 = 0$),
@@ -566,7 +632,7 @@ solo si $P = Q$.
 \end{proposicion}
 
 \begin{proof}
-Sea $I = \{i : P_i > 0\}$; los términos con $P_i = 0$ no contribuyen. Si $Q_i = 0$ para algún $i \in I$, la divergencia
+Sea $I = \operatorname{supp} P$; los términos con $P_i = 0$ no contribuyen. Si $Q_i = 0$ para algún $i \in I$, la divergencia
 es $+\infty$ y no hay nada que probar, así que se supone $Q_i > 0$ en $I$. Como $\log_2$ es estrictamente cóncava, la
 desigualdad de Jensen con los pesos $P_i$ da \citep[§2.6]{cover2006}
 \begin{equation}
@@ -636,15 +702,16 @@ para $Q$.
   \caption[Las medidas de comparación, ilustradas con canciones de Primus.]{Las medidas de comparación, ilustradas con canciones de Primus. Cada panel representa una medida mediante el tipo de gráfica que mejor la expresa.}\label{fig:formulas}
 \end{figure}
 
-Que $\sqrt{D_{\mathrm{JS}}}$ satisfaga además la desigualdad triangular, y sea por tanto una métrica, es un resultado
-más delicado \citep{endres2003}; en este trabajo se usa solo para justificar que las distancias entre canciones se pueden
-comparar de manera coherente.
+Las propiedades (2) y (3) dan a $\sqrt{D_{\mathrm{JS}}}$ tres de los axiomas de una métrica: es no negativa, simétrica
+y se anula solo cuando $P = Q$. La desigualdad triangular es un resultado más delicado \citep{endres2003}; con ella,
+$\sqrt{D_{\mathrm{JS}}}$ es una métrica sobre el símplex. En este trabajo se usa solo para justificar que las distancias
+entre canciones se pueden comparar de manera coherente.
 
 Los corpus de escala y de armonía obligan a comparar a la banda después de pasar sus perfiles por $\Phi$. La pregunta es
 qué se pierde en ese paso. La respuesta general es que una proyección estocástica nunca aumenta la divergencia.
 
 \begin{proposicion}[Monotonía bajo proyección]\label{prop:proyeccion}
-Sea $\Phi$ una matriz estocástica por columnas ($\Phi_{ri} \ge 0$ y $\sum_r \Phi_{ri} = 1$ para todo $i$). Para todo par
+Sea $\Phi$ una matriz estocástica por columnas (\textit{Definición~\ref{def:estocastica}}). Para todo par
 de distribuciones $P, Q$,
 \[
   D_{\mathrm{KL}}(\Phi P \,\|\, \Phi Q) \le D_{\mathrm{KL}}(P \,\|\, Q)
@@ -697,8 +764,8 @@ Una distancia sola no dice si una canción es normal dentro de un estilo. El \em
 las distancias de las propias piezas del corpus.
 
 \begin{definicion}[Percentil de tipicidad respecto del centro]
-Sea $C$ un corpus, $c$ su centro (el reparto promedio) y $d(x) = D_{\mathrm{JS}}(x, c_{-x})$ la distancia de cada pieza
-al centro de las demás. Para una canción $s$,
+Sea $C$ un corpus, $\bar x$ su centro (el reparto promedio de sus piezas) y $d(x) = D_{\mathrm{JS}}(x, \bar x_{-x})$ la
+distancia de cada pieza al centro de las demás. Para una canción $s$, con $d(s) = D_{\mathrm{JS}}(s, \bar x)$,
 \begin{equation}
   p(s) = 100 \cdot \frac{\#\{x \in C : d(x) \ge d(s)\}}{|C|}.
 \end{equation}
@@ -718,43 +785,57 @@ calcula $d_k(x)$ sin contarse a sí misma (ni a otra versión de la misma canci�
 \end{equation}
 \end{definicion}
 
-El percentil de tipicidad se puede leer como un valor $p$ empírico, es decir, como la probabilidad de observar una
-distancia tan extrema si la canción perteneciera al estilo, y eso justifica el umbral de 5 que usa el veredicto.
+El percentil de tipicidad se puede leer como un \emph{valor $p$ empírico}: la proporción de piezas del estilo que
+quedan al menos tan lejos como la canción estima la probabilidad de observar una distancia así de extrema si la canción
+perteneciera al estilo. La proposición siguiente lo precisa. En ella, $n + 1$ medidas aleatorias son
+\emph{intercambiables} si todas las ordenaciones de sus valores son igualmente probables, como ocurre cuando las piezas
+y la canción provienen, de manera independiente, del mismo estilo.
 
 \begin{proposicion}\label{prop:percentil}
-Sea $C = \{x_1, \dots, x_n\}$ un corpus y $s$ una pieza nueva. Si $d(s), d(x_1), \dots, d(x_n)$ son intercambiables (por
-ejemplo, si $s$ y las piezas del corpus provienen del mismo estilo) y no hay empates, entonces, para todo $u \in [0, 100]$,
+Sea $C = \{x_1, \dots, x_n\}$ un corpus y $s$ una pieza nueva. Si $d(s), d(x_1), \dots, d(x_n)$ son intercambiables y no
+hay empates, entonces, para todo $u \in [0, 100]$,
 \begin{equation}
-  \Pr\bigl[p(s) \le u\bigr] \le \frac{\lfloor u n / 100 \rfloor + 1}{n + 1} \approx \frac{u}{100}.
+  \Pr\bigl[p(s) \le u\bigr] = \frac{\lfloor u n / 100 \rfloor + 1}{n + 1} \approx \frac{u}{100}.
 \end{equation}
 \end{proposicion}
 
 \begin{proof}
-Sean $D_0 = d(s)$ y $D_k = d(x_k)$, y sea $\rho$ el rango de $D_0$ entre los $n + 1$ valores, contado desde el mayor. Por
+Sean $D_0 = d(s)$ y $D_k = d(x_k)$, y sea $\nu$ el rango de $D_0$ entre los $n + 1$ valores, contado desde el mayor. Por
 intercambiabilidad y ausencia de empates, cada uno de los $(n+1)!$ órdenes posibles es igualmente probable y $D_0$ ocupa
-cada posición en $n!$ de ellos, así que $\rho$ es uniforme en $\{1, \dots, n + 1\}$.
+cada posición en $n!$ de ellos, así que $\nu$ es uniforme en $\{1, \dots, n + 1\}$.
 
-Por definición, $p(s) = \tfrac{100}{n} \#\{k \ge 1 : D_k \ge D_0\} = \tfrac{100}{n} (\rho - 1)$. Entonces
-$p(s) \le u$ equivale a $\rho \le \lfloor u n / 100 \rfloor + 1$, y
+Por definición, $p(s) = \tfrac{100}{n} \#\{k \ge 1 : D_k \ge D_0\} = \tfrac{100}{n} (\nu - 1)$. Entonces
+$p(s) \le u$ equivale a $\nu \le \lfloor u n / 100 \rfloor + 1$, y
 \[
   \Pr\bigl[p(s) \le u\bigr] = \frac{\lfloor u n / 100 \rfloor + 1}{n + 1}. \qedhere
 \]
 \end{proof}
 
-En otros términos, una pieza auténtica del estilo queda por debajo del percentil 5 en torno al 5\,\% de las veces. Por ello, el
-umbral $u = 5$ funciona como un contraste a una cola con nivel 5\,\%, y la calibración del capítulo~\ref{cap:resultados}
+El argumento solo usa que las distancias de la canción y de las piezas sean intercambiables, de modo que vale igual para
+el percentil por vecinos $p_k$, que es el que decide el veredicto. En ambos casos la intercambiabilidad es aproximada,
+porque la distancia de cada pieza se mide sin ella misma y la de la canción frente al corpus completo; con corpus de al
+menos 100 piezas, la diferencia de una pieza es despreciable.
+
+En otros términos, una pieza auténtica del estilo queda por debajo del percentil 5 en torno al 5\,\% de las veces. Un
+\emph{contraste de hipótesis} decide si los datos permiten rechazar una hipótesis, aquí «la canción pertenece al estilo»;
+su \emph{nivel} es la probabilidad de rechazarla cuando es cierta, y es \emph{de una cola} si solo los valores extremos
+en un sentido, aquí las distancias grandes, cuentan en su contra. El umbral $u = 5$ define un contraste de este tipo con
+nivel 5\,\%, y la calibración del capítulo~\ref{cap:resultados}
 (5.2\,\% de «sin vecino» en piezas reales de rock) lo confirma empíricamente.
 
 Para dibujar en un plano los repartos de fundamentales (vectores de 12 componentes) se usa el análisis de componentes
-principales sobre la raíz cuadrada de cada reparto. La raíz tiene una justificación geométrica.
+principales sobre la raíz cuadrada de cada reparto. La raíz tiene una justificación geométrica, que pasa por la
+\emph{distancia de Hellinger}, definida por $d_{\mathrm{H}}(P, Q)^2 = 1 - \sum_i \sqrt{P_i Q_i}$. Con esta convención,
+$0 \le d_{\mathrm{H}} \le 1$; otros autores la definen como $\|\sqrt{P} - \sqrt{Q}\|_2$, que es $\sqrt2$ veces
+este valor.
 
 \begin{proposicion}\label{prop:hellinger}
-La aplicación $P \mapsto \sqrt{P} = (\sqrt{P_1}, \dots, \sqrt{P_n})$ lleva el símplex de distribuciones a la esfera
+La aplicación $P \mapsto \sqrt{P} = (\sqrt{P_1}, \dots, \sqrt{P_n})$ lleva el símplex $\mathcal{P}_n$ a la esfera
 unitaria de $\mathbb{R}^n$, y
 \begin{equation}
   \bigl\| \sqrt{P} - \sqrt{Q} \bigr\|_2^2 = 2 \Bigl(1 - \sum_i \sqrt{P_i Q_i}\Bigr) = 2\, d_{\mathrm{H}}^2(P, Q),
 \end{equation}
-donde $d_{\mathrm{H}}(P, Q)$ es la distancia de Hellinger. Es decir, la distancia euclidiana entre las raíces es (salvo el
+es decir, la distancia euclidiana entre las raíces es (salvo el
 factor $\sqrt2$) una distancia entre distribuciones, que además otorga más peso relativo a las diferencias en los grados poco
 usados que la distancia euclidiana entre las distribuciones mismas.
 \end{proposicion}
@@ -770,19 +851,27 @@ Para la última afirmación, si $a, b > 0$, entonces $(\sqrt a - \sqrt b)^2 = (a
 diferencia $a - b$ pesa más cuanto menores son $a$ y $b$.
 \end{proof}
 
-El análisis de componentes principales busca, sobre los vectores centrados $y_k = \sqrt{P^{(k)}} - \bar y$ de las piezas de
-los corpus, las direcciones ortogonales de máxima varianza.
+El análisis de componentes principales busca, sobre los vectores centrados $y_k = \sqrt{P^{(k)}} - \bar y$ de las $N$
+piezas de los corpus, donde $\bar y$ es el promedio de los $\sqrt{P^{(k)}}$, las direcciones ortogonales de máxima
+varianza. La varianza de la proyección sobre un vector unitario $w$ es proporcional a
+$\|Yw\|^2 = \sum_k (y_k^{\top} w)^2$, donde $Y$ es la matriz cuyas filas son los $y_k$; la varianza muestral es esa suma
+dividida por $N - 1$, un factor que no cambia la dirección óptima.
+
+La herramienta para encontrarla es la \emph{descomposición en valores singulares}: toda matriz real $Y$ se escribe
+$Y = U D V^{\top}$, con $U$ y $V$ ortogonales ($U^{\top} U = I$ y $V^{\top} V = I$) y $D$ diagonal, con entradas
+$\sigma_1 \ge \sigma_2 \ge \dots \ge 0$, los \emph{valores singulares} \citep[§2.6]{hornjohnson2013}.
 
 \begin{proposicion}\label{prop:pca}
-Sea $Y$ la matriz cuyas filas son los $y_k$, y $Y = U \Sigma V^{\top}$ su descomposición en valores singulares, con
-$\sigma_1 \ge \sigma_2 \ge \dots$. Entre los vectores unitarios $w$, la varianza de la proyección, $\|Yw\|^2$, es máxima
-para $w = v_1$; entre los unitarios ortogonales a $v_1$, es máxima para $w = v_2$.
+Sea $Y = U D V^{\top}$ la descomposición en valores singulares de $Y$, y $v_1, v_2, \dots \in \mathbb{R}^{12}$ las
+columnas de $V$. Entre los vectores unitarios $w$, $\|Yw\|^2$ es máximo para $w = v_1$; entre los unitarios ortogonales
+a $v_1$, es máximo para $w = v_2$.
 \end{proposicion}
 
 \begin{proof}
-La matriz $Y^{\top} Y = V \Sigma^{\top} \Sigma V^{\top}$ es simétrica y semidefinida positiva; por el teorema espectral,
-las columnas $v_1, \dots, v_n$ de $V$ forman una base ortonormal de vectores propios, con valores propios
-$\sigma_1^2 \ge \sigma_2^2 \ge \dots \ge 0$ \citep[§2.5]{hornjohnson2013}. Ortonormal significa que $v_j^{\top} v_l = 0$
+De $Y = U D V^{\top}$ y $U^{\top} U = I$ se sigue $Y^{\top} Y = V D^{\top} D V^{\top}$, y por tanto
+$Y^{\top} Y v_j = \sigma_j^2 v_j$: las columnas $v_1, \dots, v_{12}$ de $V$ son vectores propios de $Y^{\top} Y$, con
+valores propios $\sigma_1^2 \ge \sigma_2^2 \ge \dots \ge 0$, y forman una base ortonormal porque $V$ es ortogonal.
+Ortonormal significa que $v_j^{\top} v_l = 0$
 si $j \ne l$ y $v_j^{\top} v_j = 1$; por eso las coordenadas de $w$ en esa base son $\alpha_j = v_j^{\top} w$ y
 $\sum_j \alpha_j^2 = \|w\|^2 = 1$.
 
@@ -800,13 +889,15 @@ Las canciones de la banda se proyectan sobre los ejes obtenidos con los corpus, 
 posición se lee en las coordenadas de los estilos y no altera el mapa. Las componentes con más peso en cada eje se
 indican en la figura.
 
-Para encontrar el ciclo métrico se compara la música consigo misma $\ell$ corcheas después. Si $c_t$ es la clase de
+Para encontrar el ciclo métrico se compara la música consigo misma $\ell$ corcheas después. Si $z_t$ es la clase de
 altura de la voz aguda en la corchea $t$ y $a_t \in [0,1]$ la intensidad de ataque,
 \begin{equation}
-  R(\ell) = 0.7\, \Pr\!\left[c_t = c_{t+\ell}\right] + 0.3 \left(1 - \overline{|a_t - a_{t+\ell}|}\right).
+  R(\ell) = 0.7\, \Pr\!\left[z_t = z_{t+\ell}\right] + 0.3 \left(1 - \overline{|a_t - a_{t+\ell}|}\right),
 \end{equation}
+donde $\Pr[z_t = z_{t+\ell}]$ es la proporción de corcheas $t$ cuya clase coincide con la de $\ell$ corcheas después, y la
+barra indica el promedio sobre $t$.
 Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas produce picos en $L$ y en
-sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4.
+sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4, es decir, de cuatro negras.
 
 Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $P$ es la
 fracción de notas detectadas que son correctas y la \emph{exhaustividad} $E$, la fracción de notas de la referencia que se

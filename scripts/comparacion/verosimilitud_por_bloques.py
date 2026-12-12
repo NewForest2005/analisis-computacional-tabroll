@@ -74,7 +74,7 @@ BLOQUES = ["armonia", "escala", "microtono", "metro"]
 TITULO = {"armonia": "Armonía", "escala": "Escala (12 notas)", "microtono": "Cuartos de tono", "metro": "Metro"}
 MARCA = {"banda": "★ ", "control": "◆ ", "comparar": "▲ "}
 CONTROL_CONC = (32.0, 4.4)                                               # concentración en Primus (Tommy, Mud, Jerry), por defecto
-FAMILIA_COLOR = {"rock/pop": "#2a78d6", "clasica": "#eb6834", "jazz": "#1baf7a", "folk": "#eda100", "microtonal": "#e87ba4", "otro": "#6250d6"}
+FAMILIA_COLOR = {"rock/pop": "#2a78d6", "clasica": "#d1495b", "jazz": "#1baf7a", "folk": "#eda100", "microtonal": "#e87ba4", "otro": "#6250d6"}
 NOMBRE_TIPO = {"existente": "estilo existente", "sin_vecino": "rasgo sin vecino", "sintesis": "síntesis", "variante": "variante atípica"}
 
 
