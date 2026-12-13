@@ -35,3 +35,19 @@ __MACOSX/
 .venv-rof/
 pistas_roformer/
 *.mp4
+
+# Material de terceros que no se redistribuye (ver references/FUENTES.md)
+references/partituras/
+references/completas/
+references/haba/
+references/*_gp.json
+references/*_partitura.py
+references/mata_zyklek_loops.py
+references/yor_zarad_notas.csv
+references/corpus/raw/kostka_payne/
+trabajo/referencia_acordes.zip
+*.gp
+*.gpx
+*.mscz
+*.musicxml
+*.webm

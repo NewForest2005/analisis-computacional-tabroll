@@ -114,12 +114,39 @@ Cada paso de la metodología (\textit{Capítulo~\ref{cap:metodologia}}) se imple
 huella (\textbf{Tabla~\ref{tab:ejecuciones}}). Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
 Giant) se analizaron igual, desde grabaciones publicadas de cada artista, en MP3. El audio no se distribuye con el repositorio.
 
-\paragraph{Referencias.} Las referencias de Sarniezz y Fabienk parten de partituras de Guitar Pro y MuseScore; la de Mata
-Zyklek, de la transcripción de la sesión de KEXP; la de Yor Zarad, de la tablatura y los audios por pista que exporta Guitar
-Pro. El protocolo de corrección y de arbitraje se describe en los datos y en la evaluación
+\paragraph{Referencias.} Las referencias de Sarniezz y Fabienk parten de las transcripciones de Kahler (\citeyear{kahlersarniezz}, \citeyear{kahlerfabienk}); la de Mata
+Zyklek, de la transcripción de \citet{weigel2026} de la sesión de KEXP; la de Yor Zarad, de la tablatura y los audios por
+pista que exporta Guitar Pro \citep{waxin2026}. El protocolo de corrección y de arbitraje se describe en los datos y en la evaluación
 (\textit{Capítulo~\ref{cap:datos}} y \textit{Sección~\ref{sec:evaluacion}}), y el detalle de cada ronda, en el
-arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}). Las referencias corregidas, las correcciones y los clips del
-arbitraje están en \texttt{references/} del repositorio.
+arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}). Las respuestas del arbitraje y las
+alineaciones están en \texttt{references/} del repositorio; las partituras y las referencias nota a nota, por estar
+protegidas por derechos de autor, no se distribuyen (\textbf{Tabla~\ref{tab:fuentes}}).
 
 \paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (\textbf{Tabla~\ref{tab:corpus}}); el repositorio publica solo
 agregados y los \emph{scripts} que los producen cuando la licencia no permite redistribuir los datos.
+
+\paragraph{Materiales de terceros.} La tabla~\ref{tab:fuentes} reúne las fuentes externas e indica cuáles acompañan al
+repositorio. Solo se incluyen los corpus cuya licencia permite redistribuirlos con atribución (CC~BY~4.0); de los demás
+materiales se ofrece la fuente. Los enlaces figuran en las referencias y, reunidos en una lista, en el archivo
+\texttt{references/FUENTES.md}.
+
+\begin{table}[ht]
+  \centering\small
+  \caption[Materiales de terceros y condiciones de distribución.]{Materiales de terceros: uso en el trabajo, licencia y
+  presencia en el repositorio.}\label{tab:fuentes}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright}p{3.6cm}>{\raggedright}p{3.1cm}l@{}}
+    \toprule
+    Material & Uso & Licencia & Incluido \\
+    \midrule
+    Grabaciones de la banda y de los repertorios comparados & Análisis y control & Derechos reservados & no \\
+    Mata Zyklek \citep{weigel2026} & Referencia de melodía & No declarada & no \\
+    Sarniezz y Fabienk (Kahler, \citeyear{kahlersarniezz}, \citeyear{kahlerfabienk}) & Referencia de melodía & No declarada & no \\
+    Partituras de Guitar Pro \citep{waxin2026} & Referencia de acordes y Yor Zarad & Derechos reservados & no \\
+    Kostka-Payne \citep{temperley2009} & Corpus & No declarada & no \\
+    Radif Corpus \citep{kanani2025} & Corpus & CC BY 4.0 & no \\
+    Hindustani Classical Music Transcription Dataset \citep{singh2022} & Corpus & CC BY 4.0 & no \\
+    Rolling Stone 200 \citep{declercq2011} & Corpus & CC BY 4.0 & sí \\
+    iRealPro \citep{irealpro} & Corpus & CC BY 4.0 & sí \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

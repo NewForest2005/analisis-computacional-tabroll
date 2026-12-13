@@ -6,6 +6,8 @@ import pytest
 from tabroll.evaluation import melodia as M
 
 REFS = Path(__file__).parents[1] / "references"
+con_partituras = pytest.mark.skipif(not all(M.tiene_referencia(c) for c in M.CANCIONES),
+                                    reason="la partitura corregida no se distribuye (ver references/FUENTES.md)")
 
 
 def load(name):
@@ -23,6 +25,7 @@ def test_song_key_reads_run_folder_names():
     assert M.song_key("utzp_audio_officiel") is None
 
 
+@con_partituras
 @pytest.mark.parametrize("song", sorted(M.CANCIONES))
 def test_alignment_keeps_most_of_the_song(song):
     al = M.Alignment(song)
@@ -30,6 +33,7 @@ def test_alignment_keeps_most_of_the_song(song):
     assert len(M.mapped(al, al.ref["guitars"])) > 500
 
 
+@con_partituras
 @pytest.mark.parametrize("song", sorted(M.CANCIONES))
 def test_perfect_detection_scores_one_hundred(song):
     al = M.Alignment(song)
@@ -46,6 +50,7 @@ def test_unison_between_instruments_counts_once():
     assert len(M.top_line([a, b])) == 1
 
 
+@con_partituras
 def test_corrections_by_ear_are_in_the_references():
     sar = load("sarniezz_partitura")
     assert dict((o, p) for o, d, p in sar.P1)[40] == sar.P("Aq5")
@@ -54,6 +59,7 @@ def test_corrections_by_ear_are_in_the_references():
     assert [p for o, d, p in fab.V2][-4:] == [fab.P(n) for n in ("D5", "D5", "Cs5", "Cs5")]
 
 
+@con_partituras
 def test_second_blind_round_is_in_the_references():
     sar = load("sarniezz_partitura")
     p1 = {o: p for o, d, p in sar.P1 if o in (13, 25, 28, 30, 42)}
@@ -65,6 +71,7 @@ def test_second_blind_round_is_in_the_references():
     assert mata.ARR["G3"][64] == "RUN64" and mata.L["RUN64"][0] == (0, 1.5, mata.P("F5"))
 
 
+@con_partituras
 def test_yor_zarad_reference_and_unmeasured_bars():
     yz = load("yor_zarad_partitura")
     assert sum(yz.largos()) == yz.inicio(202) == 2752
@@ -76,6 +83,7 @@ def test_yor_zarad_reference_and_unmeasured_bars():
     assert len(notas) > 5000 and all(d > 0 for t, d, p, part in notas)
 
 
+@con_partituras
 def test_lead_line_accepts_several_parts_and_the_bass():
     al = M.Alignment("yor_zarad")
     lead = M.lead_line(al, "yor_zarad")

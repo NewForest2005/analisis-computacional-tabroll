@@ -50,6 +50,15 @@ MELODIA_PRINCIPAL = {
 }
 
 
+ARCHIVOS = {"mata_zyklek": "mata_zyklek_loops.py", "sarniezz": "sarniezz_partitura.py", "fabienk": "fabienk_partitura.py",
+            "yor_zarad": "yor_zarad_partitura.py"}
+
+
+def tiene_referencia(song: str | None) -> bool:
+    """¿Está la partitura corregida? No se distribuye con el repositorio (ver references/FUENTES.md)."""
+    return song in ARCHIVOS and (REFS / ARCHIVOS[song]).is_file()
+
+
 def song_key(name: str) -> str | None:
     """Clave de la canción a partir del nombre del audio o de la carpeta de la corrida."""
     low = name.lower().replace("_", " ")
@@ -288,7 +297,7 @@ def evaluate_run(run_dir: Path, song: str | None = None, write=True) -> dict | N
     run_dir = Path(run_dir)
     song = song or song_key(run_dir.name)
     diag = run_dir / "line_diagnostics.json"
-    if song is None or not diag.exists():
+    if not tiene_referencia(song) or not diag.exists():
         return None
     J = json.loads(diag.read_text(encoding="utf-8"))
     r = evaluate(song, J["raw_high"], J["raw_bass"])

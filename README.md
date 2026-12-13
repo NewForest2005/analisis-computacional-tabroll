@@ -37,7 +37,7 @@ analisis-computacional-tabroll/
 │   ├── comparacion/      corpus, verosimilitud por bloques, ciclos métricos, figuras del álbum
 │   ├── cuaderno/         pasos ya aplicados al notebook (armonía 24-EDO, funciones, ejes de Lendvai…)
 │   └── diagnostico/      diagnósticos de la melodía, el looper y Basic Pitch
-├── references/           partituras corregidas de oído, Guitar Pro y corpus de estilos
+├── references/           fuentes del material de terceros, arbitraje, alineaciones y corpus de estilos
 ├── docs/                 notas de método, glosario, guion, referencias, artículo, póster y defensa
 ├── presentacion/         presentación de la defensa (reveal.js, funciona sin conexión)
 ├── web/                  círculo de 24-EDO interactivo
@@ -138,8 +138,13 @@ detiene y lo lista: hay que pasar el cambio al notebook o descartarlo con `scrip
 
 ## Datos y licencias
 
-El audio de la banda no se distribuye. Los corpus de `references/corpus/` conservan la licencia de su fuente: antes de
-redistribuirlos hay que revisarla (ver [`docs/corpus_estilos.md`](docs/corpus_estilos.md)). Los pesos de BS-RoFormer SW no
+El repositorio no distribuye el audio, las partituras ni los textos protegidos por derechos de autor, ni las referencias
+nota a nota que derivan de ellos. El documento [`references/FUENTES.md`](references/FUENTES.md) identifica cada fuente, su
+uso, su licencia y el sitio donde puede obtenerse. De los corpus en bruto solo se incluyen el de rock y el de jazz, ambos con
+licencia CC BY 4.0 (ver [`docs/corpus_estilos.md`](docs/corpus_estilos.md)). Sin las partituras, la evaluación del acierto se
+omite y las pruebas correspondientes se marcan como omitidas.
+
+ Los pesos de BS-RoFormer SW no
 declaran licencia y se usan solo con fines académicos.
 
 ## Declaración de uso de inteligencia artificial

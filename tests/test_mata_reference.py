@@ -1,8 +1,11 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 
 REFERENCE = Path(__file__).parents[1] / "references" / "mata_zyklek_loops.py"
+pytestmark = pytest.mark.skipif(not REFERENCE.is_file(), reason="la partitura corregida no se distribuye (ver references/FUENTES.md)")
 
 
 def load_reference():

@@ -1,5 +1,10 @@
 # Referencias de evaluación
 
+Las partituras, las referencias nota a nota que derivan de ellas y los textos consultados **no se distribuyen** con el
+repositorio, porque están protegidos por derechos de autor. [`FUENTES.md`](FUENTES.md) indica la autoría, el uso y el enlace
+de cada uno. Este documento describe el formato de todos los archivos, incluidos los que solo existen en la copia local del
+autor.
+
 `mata_zyklek_loops.py` contiene la transcripción de referencia de los loops de Mata Zyklek. Las alturas están escritas como en la partitura, con cuartos de tono; las guitarras y los bajos del audio suenan una octava abajo.
 
 Para comparar con alturas detectadas del audio, usar:

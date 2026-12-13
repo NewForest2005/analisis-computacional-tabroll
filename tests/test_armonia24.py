@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from tabroll.cells.bar_spans import bar_spans
 from tabroll.cells.chord24 import chord24
@@ -47,6 +48,8 @@ def test_full_references_are_read_and_compared():
     from tabroll.evaluation import armonia as A
     from tabroll.evaluation import melodia as M
     assert A._notas_completas("cancion_sin_archivo", "completa") is None
+    if not (M.REFS / "completas").is_dir() or not M.tiene_referencia("mata_zyklek"):
+        pytest.skip("la partitura corregida no se distribuye (ver references/FUENTES.md)")
     for song in ("mata_zyklek", "sarniezz", "fabienk"):
         notas = A._notas_completas(song, "completa")
         assert notas and {p for a, b, p, parte in notas} and all(b > a for a, b, p, parte in notas)

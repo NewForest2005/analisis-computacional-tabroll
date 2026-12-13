@@ -364,7 +364,7 @@ def evaluate_run(run_dir: Path, song: str | None = None, write: bool = True) -> 
     """Evalúa una corrida con armonia.json y line_diagnostics.json; guarda evaluacion_armonia.json y su .csv."""
     run_dir = Path(run_dir)
     song = song or M.song_key(run_dir.name)
-    if song is None or not (run_dir / "armonia.json").exists() or not (run_dir / "line_diagnostics.json").exists():
+    if not M.tiene_referencia(song) or not (run_dir / "armonia.json").exists() or not (run_dir / "line_diagnostics.json").exists():
         return None
     H = json.loads((run_dir / "armonia.json").read_text(encoding="utf-8"))
     J = json.loads((run_dir / "line_diagnostics.json").read_text(encoding="utf-8"))
