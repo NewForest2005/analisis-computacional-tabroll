@@ -34,7 +34,7 @@ de verosimilitud por bloques (todas las corridas desde el 17-nov-2026, por ejemp
 | Indostánica | Hindustani Classical Music Transcription Dataset (Singh et al., 2022) | microtonal | escala, cuartos de tono | 50 |
 
 **Descargados pero no usados:** SymbTr (makam turco) y The Session (folk irlandés). Se convirtieron a bloques el
-15-nov-2026 y se retiraron ese mismo día (commit `0923b84`); ninguna corrida posterior los usa. Sus datos crudos quedan en
+15-nov-2026 y se retiraron ese mismo día (commit `fac9f91`); ninguna corrida posterior los usa. Sus datos crudos quedan en
 `references/corpus/raw/` (fuera de git) y `scripts/comparacion/corpus_bloques.py --symbtr / --session` los puede volver
 a convertir. **Sin corpus simbólico abierto:** maqam árabe.
 
