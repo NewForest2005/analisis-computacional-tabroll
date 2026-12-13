@@ -110,10 +110,25 @@ def main(argv=None) -> int:
     return 0
 
 
+def separar(puntos, aire: float = 0.08):
+    """Barras de nota sin montarse: la misma nota detectada dos veces casi a la vez (en guitarra y en bajo) queda en
+    una sola barra, y cada barra se acorta para dejar aire antes de la siguiente nota que esté a menos de un semitono."""
+    hechas = []
+    for b, p, w in sorted(puntos):
+        if any(abs(p - p2) < 0.25 and 0 <= b - b2 < 0.2 for b2, p2, _ in hechas):
+            continue
+        hechas.append([b, p, w])
+    for i, (b, p, w) in enumerate(hechas):
+        sig = [b2 - b for b2, p2, _ in hechas[i + 1:] if abs(p2 - p) < 1 and b2 > b]
+        if sig:
+            hechas[i][2] = min(w, max(min(sig) - aire, 0.6 * min(sig)))
+    return [tuple(h) for h in hechas]
+
+
 def dibujar(salida: Path, inicios, R, T) -> None:
     """Una vuelta del riff en cuatro paneles. Cada rótulo de nota se coloca, con su tamaño real en la figura, en el
-    primer lugar libre (encima de la nota, debajo, o un renglón más arriba o más abajo), sin tapar otro rótulo ni otra
-    nota; los paneles van separados y todos llevan los números del eje horizontal."""
+    primer lugar libre (encima de la nota, debajo, o un renglón más arriba o más abajo; si ninguno está libre, esos
+    mismos corridos un tercio de tiempo a un lado), sin tapar otro rótulo ni otra nota; los paneles van separados y todos llevan los números del eje horizontal."""
     from estilo_figuras import GRIS, MUTED, REJILLA, TINTA, preparar
     preparar()
     import matplotlib.pyplot as plt
@@ -144,6 +159,11 @@ def dibujar(salida: Path, inicios, R, T) -> None:
             i = inicios.index(t0)
             pulso = (inicios[i + 1] - t0) / 14
             puntos = [((s - t0) / pulso, m, 0.42) for s, m in notas if -0.2 <= (s - t0) / pulso < 14]
+        puntos = separar(puntos)
+        for i, (b1, p1, w1) in enumerate(puntos):              # comprobación: ninguna barra toca a otra
+            for b2, p2, w2 in puntos[i + 1:]:
+                if b2 < b1 + w1 + 0.02 and b1 < b2 + w2 + 0.02 and abs(p1 - p2) < 0.46:
+                    print(f"aviso: se tocan las notas {nombre(p1)} y {nombre(p2)} (tiempos {b1:.2f} y {b2:.2f}, {titulo})")
         cajas = []                                              # obstáculos en píxeles: notas y rótulos ya puestos
         for b, p, w in sorted(puntos):
             cuarto = abs(2 * p - round(2 * p)) < 0.3 and int(round(2 * p)) % 2 == 1
@@ -156,8 +176,9 @@ def dibujar(salida: Path, inicios, R, T) -> None:
             if any(abs(x - x2) < 0.45 and abs(p - p2) < 1 and t2 == nombre(p) for x2, p2, t2 in hechos):
                 continue                                        # la misma nota en otra voz, casi a la vez: un solo rótulo
             mejor = None
-            for dy, va in ((0.45, "bottom"), (-0.5, "top"), (2.9, "bottom"), (-3.0, "top")):
-                txt = ax.text(min(x, 13.95), p + dy, nombre(p), ha="center", va=va, fontsize=letra, color=azul if cuarto else GRIS)
+            lugares = ((0.45, "bottom"), (-0.5, "top"), (2.9, "bottom"), (-3.0, "top"))
+            for dx, (dy, va) in [(0, l) for l in lugares] + [(d, l) for d in (0.33, -0.33) for l in lugares]:
+                txt = ax.text(min(max(x + dx, 0.1), 13.95), p + dy, nombre(p), ha="center", va=va, fontsize=letra, color=azul if cuarto else GRIS)
                 bb = txt.get_window_extent(render).expanded(1.08, 1.0)
                 propio = ax.transData.transform([(b, p - 0.22), (b + w, p + 0.22)])
                 choque = sum(max(0, min(bb.x1, c.x1) - max(bb.x0, c.x0)) * max(0, min(bb.y1, c.y1) - max(bb.y0, c.y0))
@@ -172,6 +193,8 @@ def dibujar(salida: Path, inicios, R, T) -> None:
                     txt.remove()
                 if choque == 0:
                     break
+            if mejor[0] > 0:
+                print(f"aviso: el rótulo {nombre(p)} (tiempo {x:.2f}, {titulo}) toca otro elemento")
             cajas.append(mejor[2])
             hechos.append((x, p, nombre(p)))
         ax.grid(axis="x", color=REJILLA, lw=0.8)

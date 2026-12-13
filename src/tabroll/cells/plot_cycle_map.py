@@ -7,6 +7,7 @@ def plot_cycle_map(groups, duration, filename='mapa_ciclos', layers=None):
     fig, ax = plt.subplots(figsize=(14, 1.1 + 0.95 * rows), facecolor=BG)
     ax.set_facecolor(BG)
     cmap = plt.get_cmap('tab10')
+    rotulos = []
 
     for row, (voice, cycles) in enumerate(groups.items()):
         ax.text(-0.01 * duration, row, voice, color='white', ha='right', va='center', fontsize=15)
@@ -14,8 +15,7 @@ def plot_cycle_map(groups, duration, filename='mapa_ciclos', layers=None):
         for c in cycles:
             ax.add_patch(Rectangle((c.start, row - 0.36), c.end - c.start, 0.72, ec=BG, lw=1, alpha=0.45 if c.doubled >= 0.8 else 1.0,
                                    fc=cmap((ord(c.label) - 65) % 10)))
-            if c.end - c.start > 0.05 * duration:
-                ax.text((c.start + c.end) / 2, row, f'{c.label}  {c.period:.2f} s', color='white', ha='center', va='center', fontsize=11.5)
+            rotulos.append((c, row))
 
     if layers is not None:                                                         # capas de guitarra: nivel y cambios de loop
         events, level, dt = layers
@@ -36,6 +36,16 @@ def plot_cycle_map(groups, duration, filename='mapa_ciclos', layers=None):
 
     ax.set_xlim(0, duration)
     ax.set_ylim(rows - 0.5, -0.5)
+    fig.canvas.draw()                                                              # rótulo dentro de su barra, sin montarse en la vecina:
+    rend = fig.canvas.get_renderer()                                               # completo si cabe, solo la letra si no, nada si tampoco
+    for c, row in rotulos:
+        ancho = ax.transData.transform((c.end, row))[0] - ax.transData.transform((c.start, row))[0]
+        for txt in (f'{c.label}  {c.period:.2f} s', c.label):
+            t = ax.text((c.start + c.end) / 2, row, txt, color='white', ha='center', va='center', fontsize=11.5)
+            if t.get_window_extent(rend).width <= ancho - 6:
+                break
+            t.remove()
+
     ax.set_title('Mapa temporal de ciclos y capas', loc='left', color='white', fontsize=15, pad=12)
     ax.set_xlabel('Tiempo de la canción (mm:ss)', color='white', fontsize=12)
     ax.set_yticks([])

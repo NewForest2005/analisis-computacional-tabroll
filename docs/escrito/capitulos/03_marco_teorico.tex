@@ -1,12 +1,16 @@
 \chapter{Marco teórico}\label{cap:marco}
 
-El marco teórico reúne los fundamentos matemáticos, musicales y estadísticos sobre los que se apoya el análisis. La
-sección~\ref{sec:altura} define cómo se mide la altura en
-24-EDO (veinticuatro divisiones iguales de la octava, es decir, una afinación por cuartos de tono) y la estructura
-algebraica de sus clases. La sección~\ref{sec:contexto-musical} presenta los modos, la microtonalidad de otras
-tradiciones y el \emph{looper}. La sección~\ref{sec:senal} resume el procesamiento de señales que lleva del audio a las
-alturas. La sección~\ref{sec:armonia-teoria} presenta la teoría armónica que se extiende a 24-EDO, y la
-sección~\ref{sec:estadistica}, las medidas con que se comparan canciones y estilos.
+Medir en cuartos de tono exige, antes que un programa, un lenguaje preciso para lo que se mide. Las líneas de
+investigación revisadas aportan las piezas, pero cada una con sus propias convenciones, pensadas casi siempre para doce
+notas; reunirlas obliga a fijar primero qué es una altura en 24-EDO (veinticuatro divisiones iguales de la octava, es
+decir, una afinación por cuartos de tono) y cómo se organizan algebraicamente sus clases
+(\textit{Sección~\ref{sec:altura}}).
+
+Sobre esa base se apoya el resto del marco, que avanza de la nota aislada a la comparación entre estilos. Primero se
+sitúa la banda en su contexto musical: los modos, la microtonalidad de otras tradiciones y el \emph{looper}
+(\textit{Sección~\ref{sec:contexto-musical}}). Siguen el procesamiento de señales que lleva del audio a las alturas
+(\textit{Sección~\ref{sec:senal}}), la teoría armónica extendida a 24-EDO (\textit{Sección~\ref{sec:armonia-teoria}})
+y, por último, las medidas con que se comparan canciones y estilos (\textit{Sección~\ref{sec:estadistica}}).
 
 \section{La altura en 24-EDO}\label{sec:altura}
 
@@ -54,7 +58,7 @@ Así, el Mi de la nota 52 subido 50 cents queda en $M = 52.5$: un cuarto de tono
 redondearía a Mi o a Fa. La \emph{clase de altura} (el conjunto de las notas que difieren en un número entero de octavas)
 se obtiene en 24-EDO redondeando al medio semitono y reduciendo módulo la octava:
 \begin{equation}
-  \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24}.
+  \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24},
 \end{equation}
 donde $\round(x)$ es el entero más cercano a $x$ y $a \bmod 24$, el resto de la división entera de $a$ por 24. Una
 altura cae así en la casilla de 24-EDO cuyo centro está a menos de 25 cents; el empate exacto, a 25 cents de dos
@@ -222,8 +226,8 @@ la versión de los grados 2, 3, 6 y 7 que más suena (por ejemplo «\fl2+, 3, \f
 
 La banda no es la primera en usar \emph{microtonos}, intervalos menores que el semitono. Las tradiciones y los autores que siguen reaparecen a lo largo del trabajo por razones distintas: el \emph{maqam} árabe y el \emph{makam} turco están detrás de
 las influencias que la banda declara o que le atribuyen los analistas; el \emph{radif} persa aporta el corpus microtonal con que
-se comparan sus escalas; Alois Hába formuló la idea de los campos que se pone a prueba, y King Gizzard llevó el mismo
-instrumento al rock.
+se comparan sus escalas; Alois Hába formuló la idea de los campos que se pone a prueba, y King Gizzard llevó al rock la
+misma afinación de veinticuatro notas.
 
 En todos los casos interesa la misma distinción: si el microtono es un grado estable de la escala o
 una inflexión expresiva alrededor de un grado regular.
@@ -235,7 +239,7 @@ bayati). Hijaz, el que menciona David Bennett, se caracteriza por la segunda aum
 y en doce notas se parece al frigio dominante \citep{touma1996}.
 
 \paragraph{Makam turco.} La teoría de Arel, Ezgi y Uzdilek divide el tono en nueve comas de Holder (la octava en 53
-partes), lo que produce intervalos que no coinciden con los de 24-EDO; por ello, SymbTr registra las alturas en comas \citep{karaosmanoglu2012}
+partes), lo que produce intervalos que no coinciden con los de 24-EDO; por ello, SymbTr, la base de datos simbólica de \emph{makam} turco, registra las alturas en comas \citep{karaosmanoglu2012}
 y los estudios de altura del \emph{makam} usan histogramas finos \citep{bozkurt2008,gedik2010}.
 
 \paragraph{Radif persa.} El \emph{radif} es el repertorio clásico de la música persa, organizado en siete \emph{dastgah}
@@ -452,8 +456,8 @@ sección~\ref{sec:res-haba}: no se puede tocar sin una nota de cada campo.
 
 La teoría neorriemanniana, desarrollada por David Lewin \citep{lewin1987} y Richard Cohn \citep{cohn1998} a partir de las
 ideas de Hugo Riemann sobre las relaciones entre tríadas, estudia tres transformaciones que cambian una sola nota de la
-tríada y conservan las otras dos: $P$ (paralela: Do mayor $\to$ do menor), $R$ (relativa: Do mayor $\to$ la menor) y $L$
-(intercambio de sensible: Do mayor $\to$ mi menor).
+tríada y conservan las otras dos: $P$ (paralela: Do mayor $\to$ Do menor), $R$ (relativa: Do mayor $\to$ La menor) y $L$
+(intercambio de sensible: Do mayor $\to$ Mi menor).
 
 Crans, Fiore y Satyendra, en «Musical actions of dihedral groups»
 \citep{crans2009}, muestran que cada una es una inversión $I_n$ cuyo eje pasa entre las dos notas que se conservan, es
@@ -577,7 +581,7 @@ Los corpus de armonía y casi todos los de escala están en doce notas (solo el 
 es necesario llevar los perfiles de 24 clases a 12. Se usan dos proyecciones, según el bloque:
 \begin{itemize}
   \item En la armonía, la fundamental en cuarto de tono se lleva al grado de abajo, y la fracción de tiempo en que eso
-  ocurre se informa aparte (columna «¼\,\%» de la matriz).
+  ocurre se informa aparte (columna «\cuarto\,\%» de la matriz).
   \item En la escala, cada cuarto de tono se reparte mitad y mitad entre sus dos vecinos:
   $v^{(12)}_r = v_{2r} + \tfrac12 v_{2r-1} + \tfrac12 v_{2r+1}$, con índices módulo 24.
 \end{itemize}
@@ -684,7 +688,7 @@ para $Q$.
 \begin{figure}[htbp]
   \centering
   \begin{subfigure}{0.48\textwidth}\centering
-    \includegraphics[width=\linewidth]{formula_js.png}
+    \includegraphics[width=0.89\linewidth]{formula_js.png}
     \caption[Jensen-Shannon.]{Jensen-Shannon, en un diagrama de barras. Verde: fundamentales de «My Name Is Mud»; gris: centro del rock ($D_{\mathrm{JS}}=0.15$).}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\textwidth}\centering
@@ -696,7 +700,7 @@ para $Q$.
     \caption{Repetición: diagrama de barras de $R(\ell)$ en «Jerry Was a Race Car Driver»; el pico en 8 corcheas es un compás de 4/4.}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\textwidth}\centering
-    \includegraphics[width=\linewidth]{formula_campos.png}
+    \includegraphics[width=0.77\linewidth]{formula_campos.png}
     \caption{Los dos campos de quintas de 24-EDO, en un diagrama circular: amarillo, el regular; azul, el de cuarto de tono.}
   \end{subfigure}
   \caption[Las medidas de comparación, ilustradas con canciones de Primus.]{Las medidas de comparación, ilustradas con canciones de Primus. Cada panel representa una medida mediante el tipo de gráfica que mejor la expresa.}\label{fig:formulas}
@@ -899,11 +903,11 @@ barra indica el promedio sobre $t$.
 Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas produce picos en $L$ y en
 sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4, es decir, de cuatro negras.
 
-Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $P$ es la
+Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $\mathrm{Pr}$ es la
 fracción de notas detectadas que son correctas y la \emph{exhaustividad} $E$, la fracción de notas de la referencia que se
 encontraron. La medida F es su media armónica \citep{vanrijsbergen1979}:
 \begin{equation}
-  F = \frac{2PE}{P + E}.
+  F = \frac{2\,\mathrm{Pr}\,E}{\mathrm{Pr} + E}.
 \end{equation}
 En este trabajo, una nota es correcta si su ataque cae a $\pm 75$~ms del de la referencia y su altura en la misma casilla
-de 24-EDO ($\pm 25$ cents). En el texto, $P$, $E$ y $F$ se expresan en porcentaje (de 0 a 100).
+de 24-EDO ($\pm 25$ cents). En el texto, $\mathrm{Pr}$, $E$ y $F$ se expresan en porcentaje (de 0 a 100).

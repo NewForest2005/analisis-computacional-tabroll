@@ -376,7 +376,7 @@ def angulo(d: int) -> float:
 
 def dibujar_circulo(ax, alt: np.ndarray, tr: np.ndarray, titulo: str, grande: bool, letra: float = 1.0,
                     tam_grado: float | None = None, tam_titulo: float | None = None, escala: float = 1.0,
-                    una_linea: bool = False, lim: float = 1.3, grosor: float = 1.0) -> None:
+                    una_linea: bool = False, lim: float = 1.3, grosor: float = 1.0, f_interno: float = 0.80) -> None:
     from matplotlib.patches import Circle
     ax.set_aspect("equal")
     ax.axis("off")
@@ -401,7 +401,7 @@ def dibujar_circulo(ax, alt: np.ndarray, tr: np.ndarray, titulo: str, grande: bo
         x, y = pos[d]
         ax.scatter([x], [y], s=12 * escala + esc * p[d], color=CAMPO_Q if d % 2 else CAMPO_REG, edgecolor=FONDO, linewidth=1.2, zorder=3,
                    alpha=0.95 if p[d] > 0.005 else 0.25)
-        f = 1.17 if d % 2 == 0 else 0.80
+        f = 1.17 if d % 2 == 0 else f_interno   # f_interno: radio de los rótulos del anillo interno (sin tocar sus puntos)
         # los grados del anillo interno, algo menores: el anillo es más corto y sus doce rótulos no deben tocarse
         ax.text(x * f, y * f, grado24(d), ha="center", va="center",
                 fontsize=(tam_grado or (10 if grande else 8.6) * letra) * (0.86 if d % 2 else 1),
@@ -541,7 +541,7 @@ def fig_campos_tiempo(compases: list[dict], salida: str) -> None:
     sm = ScalarMappable(cmap=cmap)
     sm.set_clim(0, 60)
     cb = fig.colorbar(sm, ax=ejes[:, 0], orientation="horizontal", fraction=0.025, pad=0.12, aspect=50)
-    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "60 % o más"])
+    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "≥ 60 %"])
     cb.set_label("Franja de color: % del compás en cuarto de tono" if ESCRITO else
                  "% del compás con cuarto de tono (franja de color); barra negra = mezcla vertical de campos (alto = 50 % o más)",
                  fontsize=8, color=GRIS)
@@ -606,7 +606,7 @@ def _campos_tiempo_escrito(por: dict, canciones: list[str], cmap, salida: str) -
     pos = cax.get_position()
     cax.set_position([pos.x0 + pos.width * 0.25, pos.y0, pos.width * 0.5, pos.height])
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
-    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "60 % o más"])
+    cb.set_ticks([0, 15, 30, 45, 60], labels=["0 %", "15 %", "30 %", "45 %", "≥ 60 %"])
     cb.set_label("Franja de color: % del compás en cuarto de tono", fontsize=8, color=GRIS, labelpad=5)
     cb.ax.tick_params(labelsize=7, colors=GRIS)
     cb.outline.set_linewidth(0.5)

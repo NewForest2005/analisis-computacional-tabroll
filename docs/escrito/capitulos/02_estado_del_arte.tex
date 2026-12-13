@@ -1,10 +1,10 @@
 \chapter{Estado del arte}\label{cap:estado}
 
-El análisis musical desde la perspectiva computacional ofrece un marco cuantificable para estudiar la melodía, la
-armonía, el ritmo y el timbre, y resulta especialmente útil frente a músicas que desafían los modelos teóricos
-convencionales. La microtonalidad, es decir, el uso de intervalos menores que el semitono, es uno de esos casos: la
-notación occidental y la mayoría de las herramientas de análisis no representan con precisión las alturas que caen
-entre los semitonos.
+Construir una herramienta nueva solo se justifica si las existentes no bastan. El análisis computacional de la música
+ofrece un marco cuantificable para estudiar la melodía, la armonía, el ritmo y el timbre, pero sus métodos se
+desarrollaron, casi siempre, para músicas que dividen la octava en doce notas. La microtonalidad, es decir, el uso de
+intervalos menores que el semitono, queda por eso en sus márgenes: la notación occidental y la mayoría de las
+herramientas de análisis no representan con precisión las alturas que caen entre los semitonos.
 
 Las revisiones generales de la recuperación de información musical \citep{casey2008,schedl2014} y los textos de referencia \citep{muller2015} organizan
 el análisis del audio por tareas (altura y melodía, acordes y tonalidad, pulso y metro, estructura) y suelen suponer una
@@ -95,7 +95,7 @@ solo en las notas de cada acorde. Los sistemas posteriores agregan modelos de se
 acordes suelen sucederse, y redes neuronales, pero conservan el vocabulario de doce notas.
 
 La revisión de \citet{mcvicar2014} muestra que el problema se plantea siempre sobre fundamentales del temperamento
-igual, siendo la fundamental la nota sobre la que se construye un acorde y que le da nombre, y sobre las calidades mayor,
+igual (la fundamental es la nota sobre la que se construye un acorde y que le da nombre) y sobre las calidades mayor,
 menor y sus variantes, entendida la calidad como el tipo de acorde que determinan sus intervalos sobre la fundamental.
 
 En consecuencia, un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la

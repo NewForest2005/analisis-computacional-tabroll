@@ -83,11 +83,11 @@ def con_clave(a,claves):
     """Pega las claves (leyendas o barras de color) debajo de la figura, o encima si piden arriba=True."""
     bg=bgcol(a); W=a.shape[1]
     for c in claves:
-        c=dict(c); arriba=c.pop("arriba",False); ancho=c.pop("ancho",1.0); pt=c.pop("pt",8.0)
+        c=dict(c); arriba=c.pop("arriba",False); ancho=c.pop("ancho",1.0); pt=c.pop("pt",7.5)
         if "barra" in c: t=_barra(W,bg,*c["barra"],ancho=ancho,pt=pt)
         else: t=_clave(W,bg,c["items"],ancho,pt,c.get("ncol"),c.get("titulo"),c.get("oscuro",False))
         t=autocrop(t,pad=4)
-        if t.shape[1]>W: t=t[:,:W]
+        if t.shape[1]>W: print(f"  aviso: la clave ({t.shape[1]} px) no cabe en el ancho de la figura ({W} px)"); t=t[:,:W]
         x0=(W-t.shape[1])//2; tira=np.empty((t.shape[0],W,3),np.uint8); tira[:]=bg; tira[:,x0:x0+t.shape[1]]=t
         sep=np.empty((max(10,W//120),W,3),np.uint8); sep[:]=bg
         a=np.concatenate([tira,sep,a] if arriba else [a,sep,tira])
@@ -99,7 +99,7 @@ def ventana(a, margen=2, fila=15):
     corte; los rótulos de las filas que quedan siguen siendo los suyos."""
     H,W=a.shape[:2]; b=a.astype(int); mx=b.max(2); viva=(mx>130)&(mx-b.min(2)>70)   # notas, anillos y barras
     x0=int(0.09*W); cuenta=viva[:,x0:].sum(1)
-    larga=np.where(cuenta>0.55*(W-x0))[0]; larga=larga[larga>H//2]
+    larga=np.where(cuenta>0.55*(W-x0))[0]; larga=larga[larga>H-220]   # solo abajo: una nota pedal larga no es la franja
     franja=larga.min() if len(larga) else H+8           # barra superior de la franja (los patrones de ciclo no la tienen)
     enc=np.where(cuenta[:H//4]>0.12*(W-x0))[0].min()+48                          # fin del encabezado de pulsos
     ys=np.where(cuenta[enc:franja-6]>10)[0]+enc
@@ -175,30 +175,30 @@ ANILLOS=[P(GOLD,"columna principal del compás",mfc="none",mew=1.4),P("#f2f2f2",
 PERCENTIL=(["#f1f0ea","#a9c8ef","#2a78d6","#0d3c78"],0,60,[0,15,30,45,60],["0","15","30","45","≥ 60"],"Percentil (50 = típica)")
 JS=(["#0d3c78","#2a78d6","#a9c8ef","#f1f0ea"],0,0.8,[0,.2,.4,.6,.8],["0","0.2","0.4","0.6","≥ 0.8"],"Distancia de Jensen-Shannon (0 = iguales)")
 spec={
- "formula_js.png":dict(drop=[0],claves=[dict(items=[B("#06784f","My Name Is Mud"),B(GR,"centro del rock")],ancho=0.48,pt=7,arriba=True)]),   # leyenda redibujada con el título correcto
+ "formula_js.png":dict(drop=[0],claves=[dict(items=[B("#06784f","My Name Is Mud"),B(GR,"centro del rock")],ancho=0.427,pt=7.5,arriba=True)]),   # leyenda redibujada con el título correcto
  "formula_percentil.png":dict(),   # su leyenda (colores) se queda
- "formula_campos.png":dict(claves=[dict(items=[P(OC,"campo regular"),P(AZ,"campo de ¼ de tono")],ancho=0.48)]),
+ "formula_campos.png":dict(claves=[dict(items=[P(OC,"campo regular"),P(AZ,"campo de ¼ de tono")],ancho=0.369,pt=7.5)]),
  "acierto_herramienta.png":dict(),
  "1a_armonia_matriz_verosimilitud.png":dict(drop=[0],claves=[dict(barra=PERCENTIL)]),
  "1b_armonia_mapa_fundamentales.png":dict(drop=[0]),   # título; la leyenda se queda
  "2a_melodia_uso_cuartos_de_tono.png":dict(claves=[dict(items=[B(NA,"como grado (estructural)"),B("#f5b48f","como inflexión (adorno)")],ancho=0.9,arriba=True)]),
- "2b_melodia_circulo_24edo.png":dict(claves=[dict(items=[P(OC,"campo regular"),P(AZ,"campo de ¼ de tono"),L("#8a8984","paso dentro de un campo"),L(AZ,"paso entre campos")])]),   # figuras_album --escrito: sin título
+ "2b_melodia_circulo_24edo.png":dict(claves=[dict(pt=7,items=[P(OC,"campo regular"),P(AZ,"campo de ¼ de tono"),L("#8a8984","paso dentro de un campo"),L(AZ,"paso entre campos")])]),   # figuras_album --escrito: sin título
  "3a_sintesis_ciclos_metricos.png":dict(drop=[0]),   # título
- "3c_sintesis_corpus_por_bloque.png":dict(drop=[0,1],claves=[dict(items=[B("#e87ba4","radif"),B(AZ,"rock"),B(GR,"sin vecino (percentil < 5)")],ancho=0.85)]),
+ "3c_sintesis_corpus_por_bloque.png":dict(drop=[0,1],claves=[dict(pt=6.5,items=[B("#e87ba4","radif"),B(AZ,"rock"),B(GR,"sin vecino (percentil < 5)")],ancho=0.85)]),
  "g_campos_tiempo.png":dict(),   # --escrito: sin título; la barra de color se queda (escala de la franja)
  "g_campos_resumen.png":dict(claves=[dict(items=[P(AZ,"Angine de Poitrine"),P(VE,"repertorios comparados"),P(NA,"Primus (control)"),
      P(GRIS,"no significativo",mfc="none"),B("#faece6","rango de Primus")])]),
  "g_ciclos_metricos.png":dict(drop=[0,1,13], gap=24),   # título, subtítulo y nota; la clave de artistas se queda
- "g_radar_ritmico.png":dict(claves=[dict(items=[L(AZ,"Angine de Poitrine"),L(AZ,"Fabienk",ls="--"),L(NA,"Primus"),L(VE,"King Gizzard"),
+ "g_radar_ritmico.png":dict(claves=[dict(pt=7,items=[L(AZ,"Angine de Poitrine"),L(AZ,"Fabienk",ls="--"),L(NA,"Primus"),L(VE,"King Gizzard"),
      L(OC,"Frank Zappa"),L(VI,"King Crimson"),L(RO,"Gentle Giant")],ncol=4,ancho=0.7)]),
  "bucle_compas.png":dict(),     # --escrito: la clave de colores va en el hueco de la cuadrícula
- "g_clasificacion_detalle.png":dict(drop=[0],claves=[dict(items=[B("#9ec5f4","corpus de menos de 100 piezas (*): fuera del veredicto",hatch="///",borde="#ffffff")])]),   # título; la barra de color (escala del percentil) se queda
+ "g_clasificacion_detalle.png":dict(drop=[0],claves=[dict(pt=7,items=[B("#9ec5f4","corpus de menos de 100 piezas (*): fuera del veredicto",hatch="///",borde="#ffffff")])]),   # título; la barra de color (escala del percentil) se queda
  "g_equivalencias_edo.png":dict(),   # equivalencias_edo.py --escrito
  "g_matriz_rock_pop.png":dict(drop=[0,1],claves=[dict(barra=PERCENTIL,ancho=0.6)]),   # título en dos líneas
  "g_perfil.png":dict(claves=[dict(items=[P(GRIS,"una canción",ms=3.5),P(GRIS,"mediana del grupo",m="|",ms=10,mew=1.6)],ancho=0.85)]),
  "g_tarjetas_1.png":dict(drop=[0,1],drop_last=1),   # título y subtítulo; nota. La clave de colores se queda
  "g_tarjetas_2.png":dict(drop=[0,1],drop_last=1),
- "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1,claves=[dict(barra=PERCENTIL)]),
+ "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1,claves=[dict(pt=7,barra=PERCENTIL)]),
  "g_verosimilitud_mapa.png":dict(drop=[0,1,4]),   # título, subtítulo y nota; la leyenda se queda
  "g_distancias_estilos_a.png":dict(),   # pruebas_de_estilo.py --escrito: dos mitades completas (eje y clave en cada una)
  "g_distancias_estilos_b.png":dict(),
@@ -206,25 +206,25 @@ spec={
  "g_veredictos_estilos_2.png":dict(),   # la clave de colores se queda
  "g_microtonal_uso_a.png":dict(),   # microtonal.py --escrito: dos mitades completas
  "g_microtonal_uso_b.png":dict(),
- "g_microtonal_escalas_1.png":dict(drop=[0],claves=[dict(items=[B(AZ,"grado regular"),B(NA,"cuarto de tono")],ancho=0.83,arriba=True)]),   # título y subtítulo (la clave diminuta se redibuja)
- "g_microtonal_escalas_2.png":dict(claves=[dict(items=[B(AZ,"grado regular"),B(NA,"cuarto de tono")],arriba=True)]),
- "g_bloques.png":dict(claves=[dict(items=SIMBOLOS+[P(GRIS,"corpus de menos de 100 piezas",m="$*$",**GLIFO),P(GRIS,"sin datos",m="$—$",**GLIFO)])]),
- "g_bloques_sintesis.png":dict(claves=[dict(items=SIMBOLOS)]),   # --escrito; la clave de colores se queda
- "hooktheory_riff_fabienk.png":dict(claves=[dict(items=[L(GRIS,"nota regular"),L(AZ,"nota en cuarto de tono")])]),   # hooktheory_fabienk.py
+ "g_microtonal_escalas_1.png":dict(drop=[0],claves=[dict(pt=6.5,items=[B(AZ,"grado regular"),B(NA,"cuarto de tono"),P("#b9b8b2","anillos: 5 % y 25 % del tiempo",mfc="none",ms=7)],ancho=0.83,arriba=True)]),   # título y subtítulo (la clave diminuta se redibuja)
+ "g_microtonal_escalas_2.png":dict(claves=[dict(pt=6.5,items=[B(AZ,"grado regular"),B(NA,"cuarto de tono"),P("#b9b8b2","anillos: 5 % y 25 % del tiempo",mfc="none",ms=7)],arriba=True)]),
+ "g_bloques.png":dict(claves=[dict(pt=7,items=SIMBOLOS+[P(GRIS,"corpus de menos de 100 piezas",m="$*$",**GLIFO),P(GRIS,"sin datos",m="$—$",**GLIFO)])]),
+ "g_bloques_sintesis.png":dict(claves=[dict(pt=6.5,items=SIMBOLOS)]),   # --escrito; la clave de colores se queda
+ "hooktheory_riff_fabienk.png":dict(claves=[dict(pt=7,items=[L(GRIS,"nota regular"),L(AZ,"nota en cuarto de tono")])]),   # hooktheory_fabienk.py
  "g_ciclo_aguda_mata.png":dict(tabroll=True),   # patrones de ciclo: solo las filas con notas
  "g_ciclo_grave_mata.png":dict(tabroll=True),
- "tabroll_fabienk.png":dict(claves=[dict(items=ANILLOS,oscuro=True)]),
- "g_tabroll_armonia_sarniezz.png":dict(tabroll=True,claves=[dict(items=ANILLOS,oscuro=True)]),
+ "tabroll_fabienk.png":dict(claves=[dict(pt=7,items=ANILLOS,oscuro=True)]),
+ "g_tabroll_armonia_sarniezz.png":dict(tabroll=True,claves=[dict(pt=7,items=ANILLOS,oscuro=True)]),
 }
-for g in ("kg","kc"): spec[f"g_comparar_{g}.png"]=dict(claves=[dict(barra=JS,ancho=0.95)])   # comparar_repertorio.py --escrito: sin título ni nota
-for g in ("zappa","gg"): spec[f"g_comparar_{g}.png"]=dict(drop_last=2,claves=[dict(barra=JS,ancho=0.95)])   # su barra se cambia por la común, con rótulo
+for g in ("kg","kc"): spec[f"g_comparar_{g}.png"]=dict(claves=[dict(barra=JS,ancho=0.95,pt=7)])   # comparar_repertorio.py --escrito: sin título ni nota
+for g in ("zappa","gg"): spec[f"g_comparar_{g}.png"]=dict(drop_last=2,claves=[dict(barra=JS,ancho=0.95,pt=7)])   # su barra se cambia por la común, con rótulo
 for s in ["mata_zyklek","fabienk","sarniezz","yor_zarad","utzp"]: spec[f"{s}_radar_estilos.png"]=dict(drop=[0,1,5])
 ANCHO_TABROLL={"mata_zyklek":0.82}   # fracción del ancho del texto a la que se imprime cada tabroll (si el alto lo limita)
 for s in SONGS:
     spec[f"{s}_tira_de_ciclos.png"]=dict(drop=[0,1])
     spec[f"{s}_circulo_armonico.png"]=dict(drop=[0],drop_last=1,claves=[dict(items=[B(AZ,"fundamental"),B(NA,"bajo"),L(GRIS,"cambio de fundamental")],ancho=0.48,pt=7)])   # título y pie; las barras de escala se quedan
-    spec[f"{s}_mapa_ciclos.png"]=dict(drop=[0],claves=[dict(items=[P("#50c878","entra una capa",m="^"),P("#e05050","sale una capa",m="v")],oscuro=True)])   # el título va en la leyenda
-    spec[f"{s}_tabroll24.png"]=dict(tabroll=True,claves=[dict(items=ANILLOS,oscuro=True,ancho=ANCHO_TABROLL.get(s,1.0))])
+    spec[f"{s}_mapa_ciclos.png"]=dict(drop=[0],claves=[dict(items=[P("#50c878","entra una capa",m="^"),P("#e05050","sale una capa",m="v")],oscuro=True,pt=7)])   # el título va en la leyenda
+    spec[f"{s}_tabroll24.png"]=dict(tabroll=True,claves=[dict(items=ANILLOS,oscuro=True,pt=7,ancho=ANCHO_TABROLL.get(s,1.0))])
 only=sys.argv[1:]
 for n,kw in spec.items():
     if only and n not in only: continue

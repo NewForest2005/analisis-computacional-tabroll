@@ -688,12 +688,12 @@ def _sintesis_escrito(filas: list[dict], corpora: dict, u: float, salida: str, t
     fig, ax = plt.subplots(figsize=(ancho, 0.42 * (len(filas) + 1.6)), facecolor=fondo)
     fig.subplots_adjust(0, 0, 1, 1)
     ax.set_xlim(0, ancho)
-    ax.set_ylim(len(filas) - 0.4, -1.4)
+    ax.set_ylim(len(filas) - 0.4, -2.0)
     ax.axis("off")
     for b, x in xs.items():
-        ax.text(x, -0.9, TITULO[b].replace(" (12 notas)", "\n(12 notas)"), ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
-    ax.text(x_conj, -0.9, "Conjunto", ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
-    ax.text(x_ver, -0.9, "Veredicto", ha="left", va="center", fontsize=10, fontweight="bold", color=tinta)
+        ax.text(x, -0.62, TITULO[b].replace(" (12 notas)", "\n(12 notas)").replace("Cuartos de tono", "Cuartos\nde tono"), ha="center", va="bottom", fontsize=10, fontweight="bold", color=tinta)
+    ax.text(x_conj, -0.62, "Conjunto", ha="center", va="bottom", fontsize=10, fontweight="bold", color=tinta)
+    ax.text(x_ver, -0.62, "Veredicto", ha="left", va="bottom", fontsize=10, fontweight="bold", color=tinta)
     for i, f in enumerate(filas):
         if i and f["grupo"] != filas[i - 1]["grupo"]:
             ax.axhline(i - .5, color="#d9d8d2", lw=1)

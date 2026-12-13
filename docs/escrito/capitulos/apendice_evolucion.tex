@@ -1,7 +1,7 @@
 \chapter{Evolución del método}\label{ap:evolucion}
 
 El método descrito en la metodología (\textit{Capítulo~\ref{cap:metodologia}}) es el resultado de varias versiones
-sucesivas. Este apéndice reconstruye ese recorrido: los supuestos iniciales, el primer algoritmo, las primeras
+sucesivas, cuyo recorrido se reconstruye a continuación: los supuestos iniciales, el primer algoritmo, las primeras
 versiones de la comparación con estilos y lo que el audio mostró en cada paso.
 
 \section{La idea inicial y la evidencia del audio}\label{sec:idea-inicial}
@@ -54,11 +54,11 @@ entrenamiento y 7 de prueba.
 
 Las tres pruebas mostraron límites (\textbf{Figura~\ref{fig:primer-algoritmo}}):
 \begin{itemize}
-  \item En el álbum suenan varias capas del \emph{looper} al mismo tiempo, y pYIN, que solo ve una, salta de una a otra: no separa
+  \item \textbf{Melodía con pYIN.} En el álbum suenan varias capas del \emph{looper} al mismo tiempo, y pYIN, que solo ve una, salta de una a otra: no separa
   las voces ni da acordes.
-  \item La desviación respecto del semitono más cercano siempre cae entre $-50$ y $+50$ cents. Un cuarto de tono queda
+  \item \textbf{Desviación del semitono.} La desviación respecto del semitono más cercano siempre cae entre $-50$ y $+50$ cents. Un cuarto de tono queda
   justo en el borde y no se distingue de una nota desafinada.
-  \item La red acertó 3 de 7 fragmentos (43\,\%). Con 21 ejemplos para seis secciones, y un timbre del bajo casi igual
+  \item \textbf{Secciones por timbre.} La red acertó 3 de 7 fragmentos (43\,\%). Con 21 ejemplos para seis secciones, y un timbre del bajo casi igual
   en toda la canción, los MFCC no bastan para reconocer la sección.
 \end{itemize}
 
@@ -94,9 +94,10 @@ La comparación con estilos también pasó por varias versiones antes del test p
   como contexto. El resultado es una tarjeta por canción (\textbf{Figura~\ref{fig:tarjeta-mata}}).
   \item \textbf{Pruebas de estilo con reglas.} Se definieron reglas con cifras publicadas para el rock, la práctica común,
   el jazz, la pentatónica, los tonos enteros, el dodecafonismo, el minimalismo y la música microtonal. Sirvieron para
-  descartar: el jazz, la práctica común, los tonos enteros y el dodecafonismo no encajan en ninguna canción, y las
-  fundamentales de la banda caen casi por completo en la pentatónica menor (del 86 al 100\,\% del tiempo). Pero los umbrales de las reglas se fijaban a priori, sin calibración, y eso constituía una debilidad. Los veredictos y las distancias de esta versión
-  están en el apéndice (\textbf{Figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}}).
+  descartar estilos: el jazz, la práctica común, los tonos enteros y el dodecafonismo no encajan en ninguna canción, y
+  las fundamentales de la banda caen casi por completo en la pentatónica menor (del 86 al 100\,\% del tiempo). Su
+  debilidad eran los umbrales, fijados a priori y sin calibración
+  (\textbf{Figuras~\ref{fig:g-distancias} a~\ref{fig:g-veredictos2}}).
   \item \textbf{Matriz de verosimilitud.} Para no depender de umbrales propios, se pasó a ubicar cada canción dentro de la
   distribución real de cada estilo, con corpus: es la matriz de la comparación con estilos
   (\textit{Sección~\ref{sec:comparacion}}).

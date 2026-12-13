@@ -155,7 +155,7 @@ error.
   \centering
   \includegraphics[width=\textwidth]{hooktheory_riff_fabienk.png}
   \caption[Una repetición del \emph{riff} de Fabienk en las tres fuentes.]{Una repetición del \emph{riff} de Fabienk en las tres fuentes. Cada panel es un \emph{piano roll}. Eje horizontal: tiempos desde el inicio de la repetición; eje vertical:
-  altura. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
+  altura. Cada raya marca el ataque de una nota; su largo no es la duración, pues se acorta para no tocar la nota siguiente. Azul: notas en cuarto de tono. Hooktheory escribe el pasaje cromático de los tiempos 2.5 a 4 como La, La\sh, La,
   Sol\sh; la referencia y la herramienta lo leen como La\qt{}, La\sh, La\qt{}, La.}\label{fig:hooktheory}
 \end{figure}
 
@@ -199,7 +199,7 @@ confirma además que la versión en vivo y la del disco interpretan el mismo \em
 la referencia en el 84\,\% de las notas, por igual en los tres tramos. La diferencia principal se concentra en el pasaje
 cromático de los tiempos 2.5 a 4: la referencia contiene La\qt{}, La\sh, La\qt{}, La, un descenso por cuartos de tono,
 mientras que Hooktheory, que solo dispone de doce notas por octava, escribe La, La\sh, La, Sol\sh; sus dos acordes
-ajenos a la escala (sol menor y sol\sh{} disminuido) se sitúan precisamente en ese punto.
+ajenos a la escala (Sol menor y Sol\sh{} disminuido) se sitúan precisamente en ese punto.
 
 La herramienta transcribe el pasaje del mismo modo que la referencia. Cuando la guitarra 2 dobla al bajo, o cuando el
 bajo acompaña a la melodía, coincide con la referencia en el 91--92\,\% de las notas, por encima de Hooktheory; con el
@@ -265,7 +265,7 @@ canción. La matriz con las 36 canciones medidas, incluidos los repertorios de c
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{1a_armonia_matriz_verosimilitud.png}
-  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Mapa de calor: cada celda es un percentil, donde 50 corresponde a una pieza típica, y 0, a una canción más alejada del centro que todas las piezas del corpus. «¼\,\%»: tiempo con fundamental en cuarto de tono.}
+  \caption[Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory).]{Matriz de verosimilitud armónica del álbum frente a rock (RS~200), práctica común (Kostka-Payne), jazz (iRealPro) y pop (Hooktheory). Mapa de calor: cada celda es un percentil, donde 50 corresponde a una pieza típica, y 0, a una canción más alejada del centro que todas las piezas del corpus. «\cuarto\,\%»: tiempo con fundamental en cuarto de tono.}
   \label{fig:matriz}
 \end{figure}
 
@@ -421,7 +421,8 @@ constituían errores de quinta (Do es el tercer armónico de Fa).
 \section{Separación vertical de los campos de 24-EDO}\label{sec:res-haba}
 
 Levi McClain y David Bennett sostienen que la banda emplea los cuartos de tono de forma «horizontal», es decir, en la
-melodía, y casi nunca de forma «vertical», en los acordes, como proponía Hába \citep{mcclain2026,bennett2026}. Para
+melodía, y casi nunca de forma «vertical», en los acordes \citep{mcclain2026,bennett2026}; esa separación coincide con
+la que propuso Hába entre las dos mitades de la gama (\textit{Sección~\ref{sec:altura}}). Para
 contrastar esta afirmación se midió la \emph{mezcla vertical} $V$, definida como la fracción del tiempo, en pasos de
 20~ms, en que la voz aguda y el bajo suenan simultáneamente en campos distintos (\textit{Sección~\ref{sec:campos}}).
 
@@ -475,8 +476,8 @@ Fabienk, además, los cuartos de tono coinciden con el pulso con menor frecuenci
   \centering
   \includegraphics[width=\textwidth]{g_campos_tiempo.png}
   \caption[Cuartos de tono y mezcla de campos a lo largo de cada canción.]{Cuartos de tono y mezcla de campos a lo largo
-  de cada canción. Cada bloque combina un diagrama de barras con una franja de color: la franja inferior indica el porcentaje de cada compás en cuarto de tono, de blanco
-  (0\,\%) a azul oscuro (60\,\% o más), según la barra de color; las barras superiores, el porcentaje del compás en que
+  de cada canción. Cada bloque combina un diagrama de barras con una franja de color: la franja inferior indica el porcentaje de cada compás en cuarto de tono, de gris muy
+  claro (0\,\%, como el final de Fabienk) a azul oscuro (60\,\% o más), según la barra de color; las barras superiores, el porcentaje del compás en que
   guitarra y bajo suenan en campos distintos (eje vertical, de 0 a 50\,\% o más). Eje horizontal: tiempo en minutos.}\label{fig:campos-tiempo}
 \end{figure}
 

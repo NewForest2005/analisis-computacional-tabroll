@@ -24,8 +24,8 @@ por construir una herramienta que mida en veinticuatro divisiones por octava.
 
 En sentido amplio, se entiende por análisis computacional el procedimiento que asigna a una pieza una macroestructura
 (resultados visuales, datos o patrones que la resumen) a partir de un programa que lee la información contenida en su
-registro. La obra musical es un objeto abstracto, una actividad, pero sus registros existen en contextos concretos: una
-grabación, una partitura, un archivo. El programa permite reconstruir de manera empírica, y repetible, el fundamento
+registro. La obra musical, sea como entidad abstracta o como actividad, no es directamente observable; sus registros, en
+cambio, existen en soportes concretos: una grabación, una partitura, un archivo. El programa permite reconstruir de manera empírica, y repetible, el fundamento
 técnico de esos registros.
 
 Este tipo de análisis pertenece a la recuperación de información musical (MIR, por sus siglas en inglés), un campo
@@ -47,9 +47,11 @@ La entrada de un análisis así es siempre una representación, y ninguna repres
 en FLAC no contiene el mismo flujo de datos; un MP3 de baja calidad pierde información que un formato sin compresión
 conserva; MusicXML y MIDI hacen explícitos los compases y las alturas, pero solo los que alguien decidió escribir.
 
-La representación de una pieza queda indeterminada de tres maneras: por cómo se proyectan los datos, por qué datos se
-seleccionan y por la información que se introduce desde fuera (o la incertidumbre sobre si existe). De ahí que el análisis deba revisarse de forma constante para reflejar las variaciones entre entradas, aun
-cuando correspondan a la misma pieza.
+La representación de una pieza queda indeterminada de tres maneras: por la forma en que se codifican los datos (el
+formato y su compresión), por la selección de los datos que se conservan (qué notas o qué compases se escriben) y por la
+información añadida desde fuera, como el compás que fija un transcriptor, cuya fiabilidad no siempre puede verificarse.
+Por ello, el análisis debe contrastarse con más de una entrada y tolerar las variaciones entre ellas, aun cuando
+correspondan a la misma pieza.
 
 En ese sentido, el análisis computacional busca cómo una pieza establece sus propios principios explicativos. Para que sea
 útil, su resultado debe tener una estructura temporal, contener menos información que la pieza que resume y cumplir un
@@ -86,8 +88,8 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
 
 \begin{itemize}
   \item \textbf{Declaraciones de la banda.} En la entrevista de \emph{Noize Magazine}, Khn relata que en sus inicios la banda se
-  inclinaba hacia el rock turco (el rock anatolio de los años sesenta y setenta, que cruza el rock con la música tradicional de Turquía)
-  y que siguen escuchando rock turco y música de Medio Oriente, y que usa los cuartos de tono con un fraseo «más
+  inclinaba hacia el rock turco (el rock anatolio de los años sesenta y setenta, que cruza el rock con la música tradicional de Turquía),
+  que ambos siguen escuchando rock turco y música de Medio Oriente, y que él emplea los cuartos de tono con un fraseo «más
   cubista, más a lo Zappa», en referencia a Frank Zappa, compositor y guitarrista estadounidense de rock experimental
   \citep{noize}.
 
@@ -105,9 +107,10 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
   Microtonal Banana}; la banda no lo cita \citep{mathemusique2026}. David Bennett, analista musical, afirma que en uno de
   sus temas los cuartos de tono se usan como en el \emph{maqam} hijaz (uno de los modos melódicos de la música árabe), «casi»
   un frigio dominante \citep{bennett2026}.
-  \item \textbf{Comparación propia.} Primus, trío estadounidense de rock alternativo liderado por el bajista Les
-  Claypool, se eligió al estudiar su armonía. Ninguna fuente pública consultada lo cita como influencia de la banda; en
-  este trabajo cumple el papel de control, porque es rock sin cuartos de tono.
+  \item \textbf{Comparación propia.} La inclusión de Primus, trío estadounidense de rock alternativo liderado por el
+  bajista Les Claypool, es una decisión de este trabajo, surgida del estudio de su armonía durante el desarrollo de la
+  herramienta; ninguna fuente pública consultada lo cita como influencia de la banda. Aquí cumple el papel de control,
+  porque es rock sin cuartos de tono.
 \end{itemize}
 
 Cada influencia apunta a una dimensión que se puede medir: el rock turco y el \emph{maqam} a la escala; Zappa y Gentle Giant a
@@ -154,25 +157,25 @@ dimensiones musicales se apoya esa conclusión.
 
 \paragraph{Objetivos específicos.}
 \begin{enumerate}
-  \item Diseñar e implementar una herramienta que transcriba desde el audio, en 24-EDO, la melodía, el bajo, los compases
+  \item \textbf{Herramienta.} Diseñar e implementar una herramienta que transcriba desde el audio, en 24-EDO, la melodía, el bajo, los compases
   y los acordes de cada canción.
-  \item Cuantificar los ciclos del \emph{looper} y el uso de los cuartos de tono, y estimar el error de medición de la
+  \item \textbf{Ciclos y error.} Cuantificar los ciclos del \emph{looper} y el uso de los cuartos de tono, y estimar el error de medición de la
   propia herramienta mediante un repertorio de control sin cuartos de tono.
-  \item Evaluar la transcripción frente a referencias corregidas de oído, con un protocolo de arbitraje a ciegas y una
+  \item \textbf{Evaluación.} Evaluar la transcripción frente a referencias corregidas de oído, con un protocolo de arbitraje a ciegas y una
   canción reservada para una prueba ciega, esto es, evaluada una sola vez y sin haber intervenido en el desarrollo de
   la herramienta.
-  \item Comparar cada dimensión musical con corpus de estilos y con repertorios de referencia, e integrar esas
+  \item \textbf{Comparación.} Comparar cada dimensión musical con corpus de estilos y con repertorios de referencia, e integrar esas
   comparaciones en un veredicto cuya tasa de error esté calibrada con piezas reales.
 \end{enumerate}
 
 \section{Aportes}
 
 \begin{enumerate}
-  \item Una herramienta abierta de transcripción y análisis armónico en 24-EDO, que trabaja desde el audio polifónico y
+  \item \textbf{Herramienta.} Una herramienta abierta de transcripción y análisis armónico en 24-EDO, que trabaja desde el audio polifónico y
   se guía por la repetición del \emph{looper}; su salida principal es el tabroll.
-  \item Un método de comparación con corpus reales de estilos, organizado en bloques de rasgos, que aplica a los corpus
+  \item \textbf{Método de comparación.} Un método de comparación con corpus reales de estilos, organizado en bloques de rasgos, que aplica a los corpus
   el error de medición de la herramienta y cuya tasa de falsos hallazgos de novedad está calibrada.
-  \item Una respuesta cuantitativa, acompañada de su incertidumbre, a la pregunta de si la banda pertenece a un estilo
+  \item \textbf{Respuesta.} Una respuesta cuantitativa, acompañada de su incertidumbre, a la pregunta de si la banda pertenece a un estilo
   existente o constituye una propuesta nueva.
 \end{enumerate}
 

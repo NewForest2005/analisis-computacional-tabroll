@@ -190,8 +190,11 @@ def dibujar(filas: list[dict], salida: Path, titulo: str, sub: str, escrito: boo
     ax.set_theta_direction(-1)
     ax.set_facecolor(fondo)
     ax.set_ylim(0, 100)
-    ax.set_yticks([25, 50, 75, 100], ["25", "50", "75", "100"], fontsize=7.5, color=gris)
-    ax.set_rlabel_position(180 / len(nombres))
+    # marcas del eje radial como textos propios, encima de las líneas y con fondo: sin montarse con los perfiles
+    ax.set_yticks([25, 50, 75, 100], [""] * 4)
+    for v in (25, 50, 75, 100):
+        ax.text(np.pi / len(nombres), v, str(v), fontsize=7.5, color=gris, ha="center", va="center", zorder=10,
+                bbox=dict(boxstyle="round,pad=0.12", fc=fondo, ec="none", alpha=0.9))
     ax.set_xticks(ang, [""] * len(nombres))
     ax.grid(color=rejilla, lw=0.9)
     ax.spines["polar"].set_color(rejilla)

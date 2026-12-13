@@ -117,7 +117,7 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
         y = list(range(len(filas)))[::-1]
         ax.axvspan(9, 13, color=rejilla, zorder=0)
         mitad = diapositiva and escrito      # figura del escrito: marcas y rótulos de los ejes a la mitad del tamaño
-        ax.text(11, len(filas) - 0.35, "piso de ruido\n(9-13 %)", ha="center", va="bottom", fontsize=9.5 if mitad else 8,
+        ax.text(11, len(filas) - 0.35, "piso de ruido\n(9–13 %)", ha="center", va="bottom", fontsize=9.5 if mitad else 8,
                 color=gris)
         ax.barh(y, [f["como_grado"] for f in filas], color=naranja, height=0.6, label="como grado (estructural)")
         ax.barh(y, [f["como_inflexion"] for f in filas], left=[f["como_grado"] for f in filas], color="#f5b48f", height=0.6,
@@ -172,7 +172,7 @@ def dibujar(filas: list[dict], salida: str, diapositiva: bool = False, escrito: 
         ax.bar(ang, np.sqrt(v), width=2 * np.pi / 24 * 0.85, color=[naranja if i % 2 else azul for i in range(24)], alpha=0.9)
         ax.set_xticks(ang, [g if i % 2 == 0 else "" for i, g in enumerate(GRADOS24)], fontsize=12, color=tinta)
         ax.set_ylim(0, tope)
-        ax.set_yticks([np.sqrt(5), np.sqrt(25)], ["5 %", "25 %"] if k % cols == 0 else ["", ""], fontsize=9, color=gris)
+        ax.set_yticks([np.sqrt(5), np.sqrt(25)], ["5 %", "25 %"] if k % cols == 0 and not escrito else ["", ""], fontsize=9, color=gris)   # en el escrito, sin rótulo: se montaría sobre los pétalos (la clave da los anillos)
         ax.set_rlabel_position(190)
         ax.set_facecolor(fondo)
         ax.spines["polar"].set_color(rejilla)

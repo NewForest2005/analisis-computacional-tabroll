@@ -33,10 +33,11 @@ A partir de ese prototipo, el diseño inicial de la investigación descansaba so
 tono se restringían a una zona del mástil, que la partitura publicada constituía una referencia fiable, que pYIN
 bastaba para extraer la melodía y que las secciones podían reconocerse por el timbre.
 
-El análisis del audio refutó los
-cuatro: pYIN sigue una sola voz y no percibe las capas superpuestas del \emph{looper}; la desviación respecto del
-semitono no distingue un cuarto de tono de una nota desafinada; una red neuronal entrenada con descriptores de timbre
-reconoció la sección en solo 3 de 7 fragmentos; y las partituras publicadas también contienen errores.
+El análisis del audio invalidó los
+cuatro, en ese orden: el audio no indica en qué zona del mástil suena una nota, y la desviación respecto del semitono,
+que tendría que suplir ese dato, no distingue un cuarto de tono de una nota desafinada; las partituras publicadas
+también contienen errores; pYIN sigue una sola voz y no percibe las capas superpuestas del \emph{looper}; y una red
+neuronal entrenada con descriptores de timbre reconoció la sección en solo 3 de 7 fragmentos.
 
 De esa refutación derivan las tres decisiones que estructuran el método final: transcribir notas, compases y acordes con
 la resolución completa de 24-EDO; promediar entre las vueltas del \emph{looper} antes de decidir cada nota; y medir el
@@ -421,7 +422,7 @@ por el ajuste del método.
     Idea & Resultado & Estado \\
     \midrule
     Consenso entre vueltas del \emph{looper} & Menos tiempo de cálculo y una lectura más estable entre vueltas & adoptada \\
-    Atracción al registro de la melodía & Mata Zyklek pasa de 57 a 64 & adoptada \\
+    Atracción al registro de la melodía & La medida F de Mata Zyklek pasa de 57 a 64 & adoptada \\
     Quitar notas sueltas & De $+1.4$ a $+3.1$ puntos en las tres canciones & adoptada \\
     Guiarse por la partitura & La herramienta debe servir sin partitura; además no mejoraba de forma estable & descartada \\
     REPET (separar lo que se repite) & Solo deja en primer plano entre el 1 y el 18\,\% de la melodía & descartada \\
@@ -550,7 +551,8 @@ En el primero de estos instrumentos, la matriz de verosimilitud armónica, cada 
 corpus en dos aspectos: qué fundamentales suenan y durante cuánto tiempo
 (12 grados respecto de la tónica), y cómo se producen los cambios de fundamental (intervalo del cambio y grado de
 llegada, en una matriz de $12 \times 12$). La verosimilitud de una canción en un estilo es el percentil de tipicidad
-respecto del centro, promediado entre esos dos aspectos; con menos de tres cambios de acorde, solo se considera el de las
+respecto del centro, promediado entre esos dos aspectos (el término se emplea en su sentido corriente de grado de
+plausibilidad, no como la función de verosimilitud de la estadística); con menos de tres cambios de acorde, solo se considera el de las
 fundamentales. Las fundamentales de la canción se toman de los compases confiables.
 
 El resultado adopta la forma de una matriz de percentiles, que se ilustra con los dos estilos más cercanos, el rock y el
@@ -578,7 +580,7 @@ con todos los corpus que lo contienen:
 \end{itemize}
 
 La tipicidad de un bloque se mide con el percentil por vecinos ($k = 5$). Una canción solo accede al bloque de cuartos de
-tono si cumple tres condiciones: la concentración de sus cuartos de tono (\textit{Definición~\ref{def:concentracion}}) supera la
+tono si cumple tres condiciones: la concentración de sus cuartos de tono (\textit{Definición~\ref{def:concentracion}}, en la sección siguiente) supera la
 de los controles en al menos dos desviaciones estándar; tiene al menos 10~s de melodía en cuarto de tono, pues con menos
 la concentración describe unos pocos errores; y la prueba de campos de la sección~\ref{sec:res-haba} muestra que el bajo
 y la voz aguda evitan sonar en campos distintos al menos un 30\,\% más que el azar, con $p < 0.01$. Si una canción no

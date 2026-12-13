@@ -143,7 +143,7 @@ def formula_campos(run: Path | None, salida: str) -> None:
         alt, tr = fa.reparto(run)
         titulo = fa.nombre(run.name)
     fig, ax = plt.subplots(figsize=(2.8, 2.8), facecolor="white", layout="constrained")
-    fa.dibujar_circulo(ax, alt, tr, titulo, True, letra=1.15)   # más grande, los grados tapan los puntos
+    fa.dibujar_circulo(ax, alt, tr, titulo, True, letra=1.15, f_interno=0.74)   # más grande; los grados internos, apartados de sus puntos
     if run is None:                              # esquema: sin rótulo de % y puntos chicos para que se lean los grados
         ax.set_title("")
         for c in ax.collections:
