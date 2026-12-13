@@ -39,7 +39,7 @@ que tendría que suplir ese dato, no distingue un cuarto de tono de una nota des
 también contienen errores; pYIN sigue una sola voz y no percibe las capas superpuestas del \emph{looper}; y una red
 neuronal entrenada con descriptores de timbre reconoció la sección en solo 3 de 7 fragmentos.
 
-De esa refutación derivan las tres decisiones que estructuran el método final: transcribir notas, compases y acordes con
+De esa revisión derivan las tres decisiones que estructuran el método final: transcribir notas, compases y acordes con
 la resolución completa de 24-EDO; promediar entre las vueltas del \emph{looper} antes de decidir cada nota; y medir el
 acierto frente a referencias corregidas de oído. La comparación con estilos atravesó, a su vez, varias formulaciones
 (distancia al pop, reglas con umbrales propios, matriz de verosimilitud y radares) hasta adoptar el test por bloques
@@ -547,12 +547,11 @@ La pregunta central del trabajo se aborda con dos instrumentos de distinto grado
 armónica, que sitúa cada canción respecto del centro de cada estilo, y un test por bloques, que examina por separado la
 armonía, la escala, los cuartos de tono y el metro, y del que se deriva el veredicto.
 
-En el primero de estos instrumentos, la matriz de verosimilitud armónica, cada estilo se resume mediante el centro de su
+En el primero, la matriz de verosimilitud armónica, cada estilo se resume mediante el centro de su
 corpus en dos aspectos: qué fundamentales suenan y durante cuánto tiempo
 (12 grados respecto de la tónica), y cómo se producen los cambios de fundamental (intervalo del cambio y grado de
 llegada, en una matriz de $12 \times 12$). La verosimilitud de una canción en un estilo es el percentil de tipicidad
-respecto del centro, promediado entre esos dos aspectos (el término se emplea en su sentido corriente de grado de
-plausibilidad, no como la función de verosimilitud de la estadística); con menos de tres cambios de acorde, solo se considera el de las
+respecto del centro, promediado entre esos dos aspectos (no es la función de verosimilitud de la estadística); con menos de tres cambios de acorde, solo se considera el de las
 fundamentales. Las fundamentales de la canción se toman de los compases confiables.
 
 El resultado adopta la forma de una matriz de percentiles, que se ilustra con los dos estilos más cercanos, el rock y el

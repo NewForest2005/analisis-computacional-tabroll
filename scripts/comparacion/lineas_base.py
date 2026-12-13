@@ -163,7 +163,8 @@ def main() -> int:
                          ic95=tuple(np.percentile(R, [2.5, 97.5]).round(1)))
     for k in [k for k in replicas if k != "herramienta" and "confiables" not in k]:
         D = np.mean(replicas["herramienta"], axis=0) - np.mean(replicas[k], axis=0)
-        medias[f"herramienta − {k}"] = dict(media=round(float(np.mean(D)), 1), ic95=tuple(np.percentile(D, [2.5, 97.5]).round(1)))
+        obs = np.mean([res[c]["acierto"]["herramienta"] - res[c]["acierto"][k] for c in res])   # la observada, no la media de las réplicas
+        medias[f"herramienta − {k}"] = dict(media=round(float(obs) + 1e-9, 1), ic95=tuple(np.percentile(D, [2.5, 97.5]).round(1)))
     for k, v in replicas_F.items():                                     # F: réplicas centradas en la F global de cada canción
         medias[f"F {k}"] = dict(media=round(float(np.mean([res[c]["melodia" if k == "principal" else "bajo_F"] for c in res])), 1),
                                 ic95=tuple(np.percentile(np.mean(v, axis=0), [2.5, 97.5]).round(1)))

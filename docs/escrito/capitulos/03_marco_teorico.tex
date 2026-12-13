@@ -78,7 +78,7 @@ aquí la convención de esas fuentes, que cuenta los lados del polígono; \citet
 $D_{48}$, por su orden.
 
 La herramienta usa
-solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a fa
+solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a Fa
 menor), y esa diferencia es una de las que se quieren medir.
 
 \phantomsection\label{sec:campos}%
@@ -903,11 +903,11 @@ barra indica el promedio sobre $t$.
 Un pico alto y aislado en $R$ indica un ciclo largo y estable; un ciclo verdadero de $L$ corcheas produce picos en $L$ y en
 sus múltiplos. Por ejemplo, «Jerry Was a Race Car Driver» se repite cada 8 corcheas: un compás de 4/4, es decir, de cuatro negras.
 
-Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $\mathrm{Pr}$ es la
-fracción de notas detectadas que son correctas y la \emph{exhaustividad} $E$, la fracción de notas de la referencia que se
+Para evaluar una transcripción se compara cada nota detectada con las de la referencia. La \emph{precisión} $\mathrm{Prec}$ es la
+fracción de notas detectadas que son correctas y la \emph{exhaustividad} $\mathrm{Exh}$, la fracción de notas de la referencia que se
 encontraron. La medida F es su media armónica \citep{vanrijsbergen1979}:
 \begin{equation}
-  F = \frac{2\,\mathrm{Pr}\,E}{\mathrm{Pr} + E}.
+  F = \frac{2 \cdot \mathrm{Prec} \cdot \mathrm{Exh}}{\mathrm{Prec} + \mathrm{Exh}}.
 \end{equation}
 En este trabajo, una nota es correcta si su ataque cae a $\pm 75$~ms del de la referencia y su altura en la misma casilla
-de 24-EDO ($\pm 25$ cents). En el texto, $\mathrm{Pr}$, $E$ y $F$ se expresan en porcentaje (de 0 a 100).
+de 24-EDO ($\pm 25$ cents). En el texto, $\mathrm{Prec}$, $\mathrm{Exh}$ y $F$ se expresan en porcentaje (de 0 a 100).

@@ -145,10 +145,10 @@ Los intervalos de confianza del 95\,\% se obtienen por \emph{bootstrap} por bloq
   \end{tabular}
 \end{table}
 
-La herramienta supera a las cuatro líneas base en las cuatro canciones. En la media del álbum acierta 20.6 puntos más
+La herramienta supera a las cuatro líneas base en las cuatro canciones. En la media del álbum acierta 20.9 puntos más
 que la mejor de ellas, la tónica, con un intervalo de confianza (de 8.4 a 33.1 puntos) que no incluye el cero; frente a
-las plantillas de croma, la ventaja asciende a 37.4 puntos (de 27.6 a 47.3), y frente al bajo separado, a entre 26 y 27
-puntos. Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
+las plantillas de croma, la ventaja asciende a 37.4 puntos (de 27.6 a 47.3), y frente al bajo separado, a 27.5 y 27.4
+puntos (en 12 y en 24 clases). Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
 error.
 
 \begin{figure}[p]
@@ -276,7 +276,11 @@ de rock del RS~200 (los que tienen al menos tres bloques), cada uno comparado co
 En la banda, en cambio, cinco de las seis canciones tienen al menos un bloque sin vecino. Si la banda fuera rock y cada
 canción tuviera esa misma probabilidad del 5.2\,\%, la probabilidad de observar cinco o más casos entre seis, según la
 distribución binomial, sería de $2.2 \times 10^{-6}$, por lo que se rechaza la hipótesis nula, según la cual la banda
-sería un caso más del rock. Contados por bloque, quedan sin vecino 9 de los 24 (37.5\,\%).
+sería un caso más del rock.
+
+Ese rechazo procede en buena parte del metro, el único bloque sin vecino en Mata Zyklek, Yor Zarad y Angor. Si se cuenta
+solo la armonía, los casos se reducen a dos de seis, Sarniezz y Fabienk, frente al 1.5\,\% de las piezas de rock
+($p = 0.003$). La hipótesis nula se rechaza también entonces, pero con un margen mucho menor (\textbf{Tabla~\ref{tab:sin-metro}}).
 
 El mapa de fundamentales (\textbf{Figura~\ref{fig:mapa}}) ofrece una perspectiva complementaria del mismo resultado.
 Cada canción y cada pieza de corpus se reduce a su distribución de fundamentales en los 12 grados contados desde su
@@ -370,13 +374,18 @@ Primus, aunque su concentración (58\,\%) y la prueba de campos le permiten supe
 tono (\textit{Sección~\ref{sec:comparacion}}). Las mismas barras para las 36 canciones, junto con la escala de cada una,
 se presentan en el apéndice (\textbf{Figuras~\ref{fig:g-uso} a~\ref{fig:g-escalas2}}).
 
-El círculo de quintas de 24-EDO (\textbf{Figura~\ref{fig:circulo}}) muestra las escalas que forman esos grados, que se
-agrupan en dos familias:
+El círculo de quintas de 24-EDO (\textbf{Figura~\ref{fig:circulo}}) muestra las escalas que forman esos grados. En cinco
+de las seis canciones se agrupan en dos familias:
 \begin{itemize}
   \item \textbf{Familia frigia:} reúne los grados \fl2+ y \fl6+ sobre una escala frigia dominante, en Mata Zyklek y Yor Zarad, o sobre una escala frigia, en Utzp.
   \item \textbf{Familia dórica:} reúne los grados 7+, 6+ y \fl3+ sobre una escala dórica; Sarniezz emplea 7+ y \fl3+, y
   Fabienk, 7+ y 6+.
 \end{itemize}
+
+Angor no pertenece a ninguna de las dos: comparte \fl2+ con la familia frigia (el 45\,\% de su tiempo en cuarto de
+tono), pero su segundo grado más usado es 3+ (14\,\%) y no \fl6+. La familia dórica, a su vez, es menos homogénea que la
+frigia: sus dos canciones solo comparten el 7+, y en Sarniezz los cuartos de tono forman un \emph{riff} cromático, con
+la concentración más baja del álbum (48\,\%). Fabienk constituye, por tanto, su ejemplo más claro.
 
 \begin{figure}[htbp]
   \centering
@@ -386,7 +395,10 @@ agrupan en dos familias:
 
 La comparación de esas familias con los corpus (\textbf{Tabla~\ref{tab:familias}}) muestra que la familia frigia no es
 exclusiva de la banda: constituye el par más frecuente del \emph{radif} persa y también el de King Gizzard. La familia dórica,
-en cambio, no aparece en ningún corpus medido. El corpus indostánico no aporta cuartos de tono, porque sus 22
+en cambio, no aparece en ningún corpus medido.
+
+En los repertorios comparados, solo «Level Five», de King Crimson, tiene dos de esos grados como los más usados (6+ y
+\fl3+), pero no supera el filtro de cuartos de tono, de modo que no cuentan como grados fijos. El corpus indostánico no aporta cuartos de tono, porque sus 22
 \emph{shrutis} se sitúan todos en grados regulares al trasladarlos a 24-EDO.
 
 \begin{table}[ht]
@@ -697,6 +709,10 @@ vecino más cercano en conjunto es King Gizzard: en armonía, Angor coincide con
 ambas consisten en un pedal sobre I. Sarniezz y Fabienk, en cambio, carecen de vecino armónico también frente a ese
 repertorio.
 
+El bloque de escala en 12 notas figura en estas cuentas, pero no interviene en la conclusión, porque no distingue a la
+banda del control (\textit{Sección~\ref{sec:escala-12}}). Su exclusión no cambia el tipo de ningún veredicto: Sarniezz
+conserva sin vecino la armonía y los cuartos de tono, y el total pasa de 9 de 24 bloques a 8 de 18.
+
 \anclaseccion{sec:sensibilidad}%
 El veredicto anterior descansa sobre varios umbrales del test por bloques: el número de vecinos $k$, el umbral $u$ del
 percentil, el tamaño mínimo de un corpus para intervenir en el veredicto, el error de medición $\varepsilon$ y las tres
@@ -737,6 +753,44 @@ y con el filtro de cuartos de tono más estricto, Angor (13.5~s en cuarto de ton
 evitada, exactamente en el borde de los umbrales estrictos) deja de contar como microtonal, sin que cambie su
 veredicto. El error de medición $\varepsilon$ y el resto del filtro no alteran ningún veredicto.
 
+Un último contraste atañe a los propios bloques. La cuenta de canciones sin vecino se repitió sin los dos más débiles: el
+metro, porque los corpus no contienen piezas de compás cambiante, y la escala en 12 notas. En cada caso se recalculó con
+los mismos bloques la tasa del rock, y se contaron también los temas de los repertorios comparados
+(\textbf{Tabla~\ref{tab:sin-metro}}).
+
+\begin{table}[htbp]
+  \centering\small
+  \caption[Canciones sin vecino según los bloques considerados.]{Canciones sin vecino según los bloques considerados.
+  Cada fila cuenta las canciones con algún bloque sin vecino entre los indicados; $p$: probabilidad binomial del caso de
+  la banda con la tasa del rock (388 piezas, sin bloque de cuartos de tono). «Comparados»: temas de King Gizzard, Zappa,
+  King Crimson y Gentle Giant.}\label{tab:sin-metro}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Bloques considerados & Banda & Rock & $p$ & Comparados \\
+    \midrule
+    Los cuatro & 5 de 6 & 5.2\,\% & $2.2 \times 10^{-6}$ & 18 de 27 \\
+    Sin metro & 2 de 6 & 3.9\,\% & 0.02 & 13 de 27 \\
+    Sin metro ni escala & 2 de 6 & 1.5\,\% & 0.003 & 12 de 27 \\
+    Solo armonía & 2 de 6 & 1.5\,\% & 0.003 & 11 de 27 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Frente al rock, la banda resulta atípica incluso sin el metro, aunque el resultado descansa entonces en dos canciones y
+no en cinco. Frente a los repertorios afines, en cambio, no lo es más que sus pares: 18 de los 27 temas comparados
+tienen también algún bloque sin vecino, y la diferencia con la banda no es significativa (prueba exacta de Fisher, que
+compara proporciones en grupos pequeños; $p = 0.39$).
+
+Quedar sin vecino indica, por tanto, que una canción se aparta de los corpus disponibles, no que se distinga del rock
+progresivo. Lo que separa a la banda de esos repertorios es otra medida: sus seis canciones cumplen a la vez las tres
+condiciones del filtro de cuartos de tono (concentración, duración y separación de campos), frente a 3 de los 27 temas
+comparados: «Melting» y «Open Water», de King Gizzard, y «The Runaway», de Gentle Giant.
+
+El filtro es exigente, y no superarlo no equivale a carecer de cuartos de tono. «Doom City», de King Gizzard, los
+concentra en un 95\,\% en dos grados, pero queda fuera porque la mezcla de campos que evita (27.7\,\%) no alcanza el
+30\,\% exigido. La diferencia con ese repertorio reside, por tanto, en la regularidad con que la banda reúne las tres
+condiciones, y no en la presencia de grados fijos.
+
 \section{Medidas principales por canción}\label{sec:por-cancion}
 
 La tabla~\ref{tab:resumen-canciones} reúne, para cada pieza del álbum, el tempo, la proporción de compases confiables,
@@ -773,3 +827,6 @@ segunda aumentada entre \fl2 y 3 se reduce a 250 cents, la segunda-tercera de \c
 En doce notas, esta escala se leería como hijaz, lo que explica la comparación propuesta por David Bennett. Utzp sigue
 el mismo esquema sobre un frigio, con la tercera menor (\fl3). Fabienk y Sarniezz, por su parte, son dóricos (2, \fl3,
 6, \fl7), con los cuartos de tono en la melodía (7+, 6+, \fl3+) y no en el modo de los acordes.
+
+Angor (\fl2+, \fl3, 6, \fl7) queda entre ambas: es un dórico con la segunda neutra, la misma escala que resulta de tomar
+la variante más frecuente de cada grado en todo el álbum (\textit{Capítulo~\ref{cap:discusion}}).
