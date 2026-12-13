@@ -52,7 +52,7 @@ que da evidencia de cada altura posible cada 25 cents.
 **Segunda, el núcleo, en amarillo, que es la parte propia del trabajo.** Como la banda repite cada riff con el looper,
 primero se busca el ciclo del looper. Después se promedia la altura entre vueltas, se atrae la melodía a su registro
 típico, Viterbi traza el contorno y las notas caen en la rejilla de cuartos de tono. Al final se quitan las notas
-sueltas. Por eso el método funciona con cuartos de tono.
+sueltas, es decir, las breves que no vuelven en las vueltas vecinas.
 
 **Tercera, estructura y estilo:** se detectan pulsos y compases, se elige un acorde por compás con su confianza, se
 dibuja el tabroll y se comparan cuatro bloques de rasgos con los corpus.
@@ -104,9 +104,9 @@ automáticas.»
 «Para mejorar la melodía probamos varias ideas. Cada una se midió y, según el resultado, se adoptó o se descartó.
 
 - **Adoptadas:**
-  - el consenso entre vueltas del looper, que hace todo más rápido y estable;
+  - el consenso entre vueltas del looper, que hace la lectura más estable de una vuelta a otra, aunque no sube la medida F de forma clara;
   - la atracción al registro de la melodía, con la que Mata Zyklek pasó de 57 a 64;
-  - quitar las notas sueltas, que suma 3 puntos en las tres canciones.
+  - quitar las notas sueltas, que mejora las tres canciones (entre 1.5 y 3.1 puntos) y también el bajo.
 - **Descartadas:**
   - guiarse por la partitura, porque la herramienta debe servir sin ella;
   - REPET, que deja solo entre el 1 y el 18 % de la melodía;

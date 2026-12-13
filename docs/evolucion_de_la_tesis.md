@@ -32,9 +32,9 @@ Resultado actual (F de la melodía principal): Mata Zyklek 66.4, Fabienk 46.2, S
 
 | Idea | Qué pasó | Estado |
 |---|---|---|
-| Consenso entre vueltas del looper | Más rápido y más estable | Adoptada |
-| Atracción al registro de la melodía | Sube Mata Zyklek de 57 a 64 | Adoptada |
-| Quitar notas sueltas | +3 puntos en las tres canciones | Adoptada |
+| Consenso entre vueltas del looper | Lectura más estable (82–92 % de los cuadros se repiten, frente a 63–76 %); en F no hay mejora medible: −3.9 / +1.2 / −1.2 (Mata Zyklek / Sarniezz / Fabienk) | Adoptada |
+| Atracción al registro de la melodía | Sube Mata Zyklek de 57 a 64; en la versión final aporta +5.6 / +1.2 / −0.4 | Adoptada |
+| Quitar notas sueltas | +3.1 / +2.7 / +1.5 en las tres canciones | Adoptada |
 | Guiar con la partitura (.gp) | Prohibido por las reglas; además no mejoraba de forma estable | Descartada |
 | Unir notas iguales seguidas | Borra re-ataques reales | Descartada |
 | REPET (separar lo que se repite en el loop) | Solo deja el 1–18 % de la melodía en primer plano | Descartada |

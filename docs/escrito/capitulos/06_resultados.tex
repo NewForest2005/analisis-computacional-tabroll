@@ -106,9 +106,10 @@ representativa. La partitura de Guitar Pro por sí sola, en cambio, solo es fiab
   \end{tabular}
 \end{table}
 
-La función armónica estimada coincide con la de la partitura en una proporción muy próxima a la de la fundamental
+La función armónica estimada coincide con la de la partitura al menos tanto como la fundamental
 (66.0\,\% en Sarniezz, 98.1\,\% en Mata Zyklek y 82.9\,\% en Fabienk; 90.4, 98.8 y 83.5\,\% en los compases confiables),
-lo que indica que los errores provienen de la identificación de la fundamental y no de la asignación de funciones.
+lo que indica que los errores provienen de la identificación de la fundamental y no de la asignación de funciones. La
+diferencia es mayor en Sarniezz, donde parte de las fundamentales equivocadas conserva la función del acorde correcto.
 Sarniezz constituye el caso más débil: uno de sus acordes más frecuentes, \fl VIIsus2, comparte notas con los acordes
 vecinos, y su bajo de Mi suena un cuarto de tono por debajo de la afinación nominal, por lo que la herramienta lo
 identifica como Re\sh\qt{}.
@@ -148,7 +149,7 @@ Los intervalos de confianza del 95\,\% se obtienen por \emph{bootstrap} por bloq
 La herramienta supera a las cuatro líneas base en las cuatro canciones. En la media del álbum acierta 20.9 puntos más
 que la mejor de ellas, la tónica, con un intervalo de confianza (de 8.4 a 33.1 puntos) que no incluye el cero; frente a
 las plantillas de croma, la ventaja asciende a 37.4 puntos (de 27.6 a 47.3), y frente al bajo separado, a 27.5 y 27.4
-puntos (en 12 y en 24 clases). Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
+puntos (en 12 y en 24 clases); las diferencias se calculan antes de redondear. Solo en Sarniezz, la canción más difícil, la ventaja sobre la tónica (4.8 puntos) queda dentro del margen de
 error.
 
 \begin{figure}[p]
@@ -164,7 +165,7 @@ notas no puede nombrar una fundamental en cuarto de tono, y la nota más intensa
 fundamental la aporta la guitarra o cuando el bajo suena desafinado, como en Sarniezz (2.2\,\% de acierto en 24 clases).
 
 Un caso análogo se observa en Yor Zarad: su acorde más frecuente es Isus4 (Sol, Do y Re), y las
-plantillas toman la cuarta como fundamental (Do5) y aciertan solo el 6.6\,\%; la herramienta, que determina la
+plantillas toman la cuarta como fundamental (quinta sola sobre Do) y aciertan solo el 6.6\,\%; la herramienta, que determina la
 fundamental a partir del bajo y de su recurrencia a lo largo de las repeticiones del ciclo, evita esa confusión.
 
 \anclaseccion{sec:res-hooktheory}%
@@ -326,9 +327,8 @@ mismo punto que «Flying Microtonal Banana» de King Gizzard (\textbf{Figura~\re
 Frente al pop de Hooktheory, la banda se sitúa a una distancia de Jensen-Shannon de entre 0.40 y 0.59, mientras que los
 nueve álbumes de pop no superan 0.07 entre sí. Los ejes de Lendvai revelan, además, rasgos que el círculo de quintas no
 capta: en Sarniezz, el 24\,\% de los cambios de la partitura se produce dentro del eje de tónica (I $\leftrightarrow$
-\fl III, Mi $\leftrightarrow$ Sol), lo que constituye una sustitución funcional y no un movimiento por quintas; las
-canciones con cuartos de tono, por su parte, se desplazan entre un eje de Lendvai y uno neutro (Mata Zyklek
-D $\leftrightarrow$ D--S, Yor Zarad T $\leftrightarrow$ D--S).
+\fl III, Mi $\leftrightarrow$ Sol), lo que constituye una sustitución funcional y no un movimiento por quintas; las canciones con fundamentales en cuarto de tono, por su parte, se desplazan entre un eje de Lendvai y uno neutro (Mata
+Zyklek, en la introducción, D $\leftrightarrow$ D--S; Yor Zarad, T $\leftrightarrow$ D--S).
 
 La tabla~\ref{tab:funciones} resume el movimiento armónico de cada canción, en el que se distinguen tres patrones: los
 pedales (Mata Zyklek, Utzp y Angor), casi sin cambios de fundamental y con más del 90\,\% del tiempo en función de
@@ -365,7 +365,7 @@ entre I y \fl II+, fuera de la tabla de progresiones de Piston.
 
 La distribución del tiempo melódico en cuarto de tono (\textbf{Tabla~\ref{tab:cuartos}} y \textbf{Figura~\ref{fig:uso}})
 revela un patrón regular en todo el álbum. Entre el 48 y el 82\,\% de los cuartos de tono de cada canción se concentran
-en solo dos grados, que reaparecen en cada repetición del ciclo; en Primus, el grupo de control, se reparten entre más
+en solo dos grados, que reaparecen en casi todas las repeticiones del ciclo; en Primus, el grupo de control, se reparten entre más
 grados (28--37\,\%). Se trata, por tanto, de grados de la escala y no de adornos: la mayor parte del tiempo en cuarto de
 tono corresponde a grados sostenidos y no a inflexiones pasajeras.
 
@@ -538,6 +538,7 @@ cuartos de tono.
     \midrule
     Tommy the Cat (Primus) & 129 & 8 & 0.44 \\
     Jerry Was a Race Car Driver (Primus) & 123 & 8 & 0.45 \\
+    My Name Is Mud (Primus) & 98 & 4 & 0.43 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -548,6 +549,11 @@ corcheas, es decir, cada dos compases de 10 corcheas o de 5/4, y el de Fabienk, 
 de 7/4: son los compases que menciona la banda y los que planteaba la hipótesis. Sarniezz y Utzp, en cambio, están en
 compás de 4, con picos en 32 corcheas. Los ciclos de la banda son, además, mucho más estables que los de Primus
 ($R \approx 0.8$ frente a 0.44).
+
+Puesto que $R$ se mide sobre la voz aguda, cuya altura ya se promedió entre vueltas, parte de esa estabilidad podría
+provenir del propio método. El efecto es pequeño: sin ese promedio, $R$ desciende entre 0.02 y 0.06 en Mata Zyklek,
+Sarniezz y Fabienk, y el periodo no cambia. Medida sobre el bajo, al que no se aplica el promedio, $R$ se sitúa entre 0.88
+y 0.91 en la banda y entre 0.41 y 0.62 en Primus.
 
 \begin{figure}[tp]
   \centering
@@ -661,7 +667,7 @@ decidir entre ambas, y la cuestión queda pendiente de una comprobación auditiv
 
 La clasificación del álbum por corpus integra los cuatro bloques de rasgos (\textbf{Figura~\ref{fig:clasificacion}}).
 Las cifras de cada casilla indican de qué bloques procede el color: por ejemplo, Sarniezz obtiene 34 en rock
-únicamente por el metro, ya que su armonía obtiene 0. El 83 de Mata Zyklek en práctica común no refleja un parecido
+casi exclusivamente por el metro, ya que su armonía obtiene 0 y su escala, 3. El 83 de Mata Zyklek en práctica común no refleja un parecido
 real: Kostka-Payne contiene solo 46 piezas y únicamente datos armónicos, y la armonía de Mata Zyklek es un pedal (89\,\%
 del tiempo sobre I y 6\,\% sobre V), reparto entre tónica y dominante presente en cualquier corpus tonal.
 
@@ -777,14 +783,15 @@ los mismos bloques la tasa del rock, y se contaron también los temas de los rep
 \end{table}
 
 Frente al rock, la banda resulta atípica incluso sin el metro, aunque el resultado descansa entonces en dos canciones y
-no en cinco. Frente a los repertorios afines, en cambio, no lo es más que sus pares: 18 de los 27 temas comparados
-tienen también algún bloque sin vecino, y la diferencia con la banda no es significativa (prueba exacta de Fisher, que
+no en cinco. Frente a los repertorios afines, en cambio, no lo es más que sus pares: 18 de los 27 temas comparados, y uno de los tres de Primus, tienen también algún bloque
+sin vecino, y la diferencia entre esos temas y la banda no es significativa (prueba exacta de Fisher, que
 compara proporciones en grupos pequeños; $p = 0.39$).
 
 Quedar sin vecino indica, por tanto, que una canción se aparta de los corpus disponibles, no que se distinga del rock
 progresivo. Lo que separa a la banda de esos repertorios es otra medida: sus seis canciones cumplen a la vez las tres
 condiciones del filtro de cuartos de tono (concentración, duración y separación de campos), frente a 3 de los 27 temas
-comparados: «Melting» y «Open Water», de King Gizzard, y «The Runaway», de Gentle Giant.
+comparados: «Melting» y «Open Water», de King Gizzard, y «The Runaway», de Gentle Giant. Este último es
+probablemente un falso positivo, pues su tiempo en cuartos de tono (6.4\,\%) queda por debajo del piso de ruido.
 
 El filtro es exigente, y no superarlo no equivale a carecer de cuartos de tono. «Doom City», de King Gizzard, los
 concentra en un 95\,\% en dos grados, pero queda fuera porque la mezcla de campos que evita (27.7\,\%) no alcanza el

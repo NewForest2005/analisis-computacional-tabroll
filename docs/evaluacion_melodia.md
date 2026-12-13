@@ -105,11 +105,12 @@ alineada (`scripts/diagnostico/diagnostico_repeticion.py`, `diagnostico_capas.py
 - Elegir la capa más nueva funcionaría con una transcripción perfecta (elección de 83 a 97 % en Mata Zyklek, de 54 a
   89 % en Fabienk y de 70 a 77 % en Sarniezz), pero no medida en el audio. Allí la melodía es el pico más fuerte en
   74–86 % de los cuadros donde hay que elegir, y el más nuevo en 65–71 %. En un cuadro suelto solo aparece entre los
-  picos en 32–43 % de los cuadros; el cuaderno la recupera mejor (44–68 %) porque promedia vueltas (`cycle_consensus`).
+  picos en 32–43 % de los cuadros; el cuaderno recupera el 44–68 % de sus notas.
   Con un peso de edad en la voz aguda, la melodía principal bajó en Mata Zyklek (66.8 → 60.4–65.3) y en Fabienk
   (45.4 → 40.8–44.2).
 
-Conclusión: el looper ayuda a recuperar la melodía promediando vueltas, no a separarla. El cuello de botella es que
+Conclusión: la repetición del looper sirve para quitar notas sueltas y estabilizar la lectura, no para separar la melodía
+(ver «Aporte de cada paso»). El cuello de botella es que
 en muchos cuadros la melodía no aparece en la saliencia.
 
 ## Estéreo y Basic Pitch (probados y descartados)
@@ -258,3 +259,24 @@ copia, con Mata Zyklek, las dos llamadas pasan de 78 s a 40 s, y las saliencias 
 
 `cache` (un diccionario) guarda lo que no depende de `gamma`: el canal lateral ya filtrado y la saliencia del central.
 Dos llamadas con la misma canción y el mismo `cache` dan lo mismo que sin él, pero la segunda es mucho más rápida.
+
+## Aporte de cada paso (13 de diciembre)
+
+Se repite el análisis con las mismas pistas y la versión final del cuaderno, quitando un solo paso cada vez
+(`scripts/comparacion/ablacion_melodia.py`). La versión completa reproduce exactamente las cifras publicadas. Puntos de F
+de la melodía principal, completo menos sin el paso, con IC del 95 % por bloques de 10 s:
+
+| Paso | Mata Zyklek | Sarniezz | Fabienk |
+|---|---|---|---|
+| Consenso entre vueltas | −3.9 [−8.4, 0.5] | +1.2 [−2.9, 5.2] | −1.2 [−5.6, 3.3] |
+| Atracción al registro | +5.6 [1.3, 10.8] | +1.2 [−1.4, 3.9] | −0.4 [−1.7, 1.1] |
+| Quitar notas sueltas | +3.1 [1.7, 4.5] | +2.7 [1.3, 3.9] | +1.5 [0.8, 2.3] |
+
+- Quitar notas sueltas sube también el bajo: +4.3 / +3.7 / +6.0.
+- El consenso no mejora la F de forma medible; lo que da es estabilidad (la altura se repite en la vuelta siguiente en el
+  91.5 / 82.4 / 89.7 % de los cuadros, frente a 75.9 / 63.2 / 66.4 %). Sin él, la fundamental de Sarniezz sube de 57.5 a
+  69.2 % y las otras dos no cambian.
+- Las conclusiones no dependen del consenso: sin él son los mismos los dos grados principales, la concentración queda en
+  64.3 / 45.9 / 53.3 %, la mezcla de campos sigue por debajo del azar (p < 0.002) y R(ℓ) baja 0.02 / 0.06 / 0.06 con el
+  mismo periodo.
+- El método no se cambió: la prueba ciega de Yor Zarad ya estaba hecha con él.

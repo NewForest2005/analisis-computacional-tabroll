@@ -102,8 +102,8 @@ def patrones(cs: list[dict], max_p: int = 6, min_vueltas: int = 3) -> list[dict]
     return res
 
 
-def rejilla(run: Path, cs: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Rejilla de corcheas: tiempo de cada corchea, ataque (0/1) y clase de cuarto de tono de la voz aguda (−1 = nada)."""
+def rejilla(run: Path, cs: list[dict], voz: str = "aguda") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Rejilla de corcheas: tiempo de cada corchea, ataque (0/1) y clase de cuarto de tono de la voz (−1 = nada)."""
     J = json.loads((run / "line_diagnostics.json").read_text(encoding="utf-8"))
     ts = []
     for c in cs:
@@ -117,7 +117,7 @@ def rejilla(run: Path, cs: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarr
         if abs(ts[i] - t) <= paso / 2:
             on[i] = 1
     pc = np.full(len(ts), -1)
-    notas = J.get("raw_high") or J.get("raw_bass") or []
+    notas = J.get("raw_bass") or [] if voz == "bajo" else J.get("raw_high") or J.get("raw_bass") or []
     for n in notas:
         sel = (ts >= n["start_s"]) & (ts < n["end_s"])
         pc[sel] = int(round(n["midi"] * 2)) % 24
@@ -217,7 +217,7 @@ def dibujar(curvas: list[tuple[str, np.ndarray, str]], lags: np.ndarray, columna
         nota="" if diapositiva else "Eje x: distancia en corcheas ℓ. Eje y: repetición en la canción completa (0 a 1). "
              "Las cifras sobre las barras son los mejores periodos detectados.")
     # aire entre las filas de paneles, para que el título de una no toque el eje de la anterior
-    fig.get_layout_engine().set(hspace=0.11 if pocas else (0.1 if diapositiva else 0.16))
+    fig.get_layout_engine().set(hspace=0.11 if pocas else (0.1 if diapositiva else 0.0), **({} if diapositiva else dict(h_pad=0.16)))
     ejes = cuerpo.subplots(filas, columnas, sharex=True, sharey=True, squeeze=False)
     ticks = np.arange(0, min(40, int(lags[-1])) + 1, 10)
     for k, ax in enumerate(ejes.flat):
@@ -270,6 +270,8 @@ def main() -> None:
     ap.add_argument("--diapositiva", action="store_true", help="3 columnas, marcas y rótulo del eje x en cada panel")
     ap.add_argument("--solo", default="", help="canciones de la figura, separadas por comas (p. ej. «mata_zyklek,fabienk»); "
                     "el informe .md sigue con todas")
+    ap.add_argument("--voz", choices=("aguda", "bajo"), default="aguda", help="voz con que se mide R(ℓ); el bajo no pasa por el "
+                    "consenso entre vueltas y sirve de comprobación")
     a = ap.parse_args()
 
     por = {}
@@ -284,7 +286,7 @@ def main() -> None:
             print(f"falta armonia.json: {run}")
             continue
         cs, bpm = compases(run)
-        ts, on, pc = rejilla(run, cs)
+        ts, on, pc = rejilla(run, cs, a.voz)
         R = repeticion(on, pc, lags)
         curvas.append((nombre(run.name), R, artista(run.name)))
         md += [f"## {nombre(run.name)} ({bpm:.0f} BPM, {len(cs)} compases)", "",
