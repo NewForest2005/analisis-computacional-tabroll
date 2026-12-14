@@ -7,7 +7,7 @@ Uso:
   (la crea `make graficas-diapositivas`).
 - Los tabroll de ejemplo son páginas de Sarniezz y Fabienk de la corrida más reciente con Demucs (sin «_roformer»).
   La de Fabienk (diapositiva 10, 4:42-4:52) se recorta al registro de la guitarra (Re♯3+ a Mi4+), con las filas al doble de alto y
-  la columna de notas rehecha con letra grande: notas regulares a la izquierda, cuartos de tono (subíndice 1/4, en azul) a la
+  la columna de notas rehecha con letra grande: notas regulares a la izquierda, cuartos de tono (con «+», en azul) a la
   derecha y el grado de Mi dórico en color. En la diapositiva la página entera quedaba a una quinta parte de su tamaño.
 Las imágenes que no salen de este repositorio se ponen a mano en presentacion/img/: la captura de Hooktheory
 (hooktheory_fabienk.png) y las figuras del primer cuaderno, que dibuja scripts/comparacion/figuras_cuaderno_original.py:
@@ -108,7 +108,7 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
     out.paste(rejilla, (margen, alto_cab))
     fuentes = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
     f = lambda nombre, t: ImageFont.truetype(str(fuentes / nombre), t)
-    grande, chica, mini = f("DejaVuSans-Bold.ttf", 34), f("DejaVuSans.ttf", 27), f("DejaVuSans.ttf", 17)
+    grande, chica = f("DejaVuSans-Bold.ttf", 34), f("DejaVuSans.ttf", 27)
     d = ImageDraw.Draw(out)
 
     # notas de la izquierda: grado, nota regular y cuarto de tono
@@ -116,9 +116,7 @@ def zoom_guitarra(origen: Path, destino: Path, compases: list[dict], desde: int 
         y = alto_cab + (hasta - n) * alto_fila + alto_fila // 2 + estirar
         nota, octava = NOTAS[(n // 2) % 12], 3 + (n // 2 + 4) // 12   # Mi3 = n 0; la octava cambia en Do
         if n % 2:
-            sub = "1/4"                                                # como en el tabroll: la nota con subíndice ¼
-            d.text((margen - 12, y + 9), sub, font=mini, fill="#5aa0ff", anchor="rm")
-            d.text((margen - 14 - d.textlength(sub, font=mini), y), nota, font=chica, fill="#5aa0ff", anchor="rm")
+            d.text((margen - 12, y), nota + "+", font=chica, fill="#5aa0ff", anchor="rm")   # como en el tabroll: D♯+
         else:
             d.text((margen - 92, y), nota + (str(octava) if nota in ("E", "C") else ""), font=grande, fill="#e8e8ea", anchor="rm")
             if nota in GRADOS:

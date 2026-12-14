@@ -155,22 +155,19 @@ resultados y las conclusiones son de mi autoría y responsabilidad.
 
 **Mi trabajo**
 
-- El marco teórico del escrito.
-- El primer cuaderno de Python y el cuaderno de Jupyter en el que reside el análisis, y la organización de este repositorio.
-- La conducción del proyecto, incluida la corrección de oído de las referencias y su arbitraje a ciegas.
-- Las ideas, sugerencias y correcciones que depuraron el método (apéndice «Evolución del método» del escrito).
+- La idea del tabroll, a partir de mi estudio previo de la armonía de Primus, y la pregunta de investigación.
+- El primer cuaderno de Python, del que parte todo el análisis.
+- La conducción del proyecto: sus etapas, el repertorio, los controles y la decisión de qué medir, conservar y descartar.
+- La corrección de oído de las referencias y su arbitraje a ciegas.
+- La corrección de la mayor parte de las propuestas del asistente, con frecuencia en varias rondas.
 
-**Apoyo del asistente**, siempre a partir de instrucciones que le formulé paso a paso:
-
-- corrección y depuración del código;
-- estilo de las gráficas y de las figuras;
-- organización y composición tipográfica del escrito, y revisión de su redacción según mis correcciones;
-- ejecución de simulaciones y pruebas, y corrección de los errores que revelaban.
+**Apoyo del asistente**, bajo mi dirección: escritura y depuración de código, propuesta y ejecución de pruebas
+complementarias, y redacción y revisión del escrito, sus figuras y sus referencias.
 
 **Verificación.** Cada propuesta pasó por mi revisión antes de incorporarse: el código, mediante las pruebas automáticas
 (`make test`); las figuras, contra los datos que representan; y el texto, contra el rigor que exige un trabajo de grado.
 
-**Los resultados no provienen de la inteligencia artificial.** Todas las cifras, transcripciones y veredictos se
+**Los resultados no los genera un modelo de lenguaje.** Todas las cifras, transcripciones y veredictos se
 obtienen mediante un procedimiento determinista y reproducible (ver [Reproducir los resultados](#reproducir-los-resultados))
 y se validan frente a referencias corregidas de oído. La declaración completa está en el escrito
 ([`docs/escrito/`](docs/escrito)), a continuación del estado del arte.

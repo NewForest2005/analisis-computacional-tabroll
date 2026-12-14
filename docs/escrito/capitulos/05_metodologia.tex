@@ -77,7 +77,7 @@ después se descartan las notas breves que no reaparecen en las vueltas vecinas.
   \vspace{1em}
   \begin{subfigure}{\textwidth}\centering
     \includegraphics[width=\linewidth]{tabroll_fabienk.png}
-    \caption{Tabroll desde el audio (4:42--4:52), un \emph{piano roll} de 24 filas por octava: los cuartos de tono, en las filas azules con subíndice 1/4.}
+    \caption{Tabroll desde el audio (4:42--4:52), un \emph{piano roll} de 24 filas por octava: los cuartos de tono, en las filas azules con «+».}
   \end{subfigure}
   \caption[De Hooktheory al tabroll: Fabienk en 12 notas y en 24.]{De Hooktheory al tabroll: Fabienk en 12 notas y en 24. En (a), cada barra es una nota y su color, el que Hooktheory asigna al grado. En (b), las franjas y las notas llevan el color de su grado en el modo, numerado a la izquierda, y los rótulos azules marcan las filas de cuarto de tono; bajo cada compás, el acorde (cifrado, función y nombre) va enmarcado en el color del grado de su fundamental.}\label{fig:tabroll}
 \end{figure}
@@ -103,7 +103,7 @@ tomaron directamente del código, de modo que la descripción coincide con lo qu
   $\hat S \leftarrow \textsc{Consenso}(S, \ell^*)$\tcp*{media en $\pm3$ vueltas}
   $w \leftarrow \textsc{Registro}(\hat S)$\tcp*{altura típica de la melodía}
   $m^* \leftarrow \textsc{Viterbi}(w \hat S)$\tcp*{contorno sin saltos innecesarios}
-  $N \leftarrow \textsc{Notas}(m^*)$\tcp*{redondeo a \cuarto{} de tono}
+  $N \leftarrow \textsc{Notas}(m^*)$\tcp*{redondeo al cuarto de tono}
   $N \leftarrow \textsc{Limpiar}(N, \ell^*)$\tcp*{fuera notas sueltas}
   \tcp{3 · Estructura y estilo}
   $B \leftarrow \textsc{Compases}(\textsc{Pulso}(x))$\tcp*{de 2 a 8 pulsos}
@@ -331,7 +331,7 @@ vale $C_8 = (1 + 0.2)/1.6 = 0.75$ y $C_{14} = C_{22} = 0.2/1.6 = 0.125$. Para la
 ($I = \{0, 6, 14\}$), todo el contenido cae dentro del acorde, y $S = 1.5 \cdot 1 - 0.5 + 0.5 \cdot 1 - 0.02 = 1.48$.
 
 La quinta sola ($I = \{0, 14\}$), en cambio, deja fuera la clase 14 y cubre solo $0.875$ del perfil, de modo que
-$S = 1.5 \cdot 0.875 - 0.5 + 0.5 = 1.3125$; el acorde elegido es, por tanto, Mi menor. Si la voz aguda tocara Sol\qt{}
+$S = 1.5 \cdot 0.875 - 0.5 + 0.5 = 1.3125$; el acorde elegido es, por tanto, Mi menor. Si la voz aguda tocara Sol+
 (clase 15) en lugar de Sol, la calidad neutra ($I = \{0, 7, 14\}$) alcanzaría el mismo puntaje, 1.48, y el compás se
 leería como Mi con tercera neutra.
 \end{ejemplo}
@@ -431,7 +431,7 @@ por el ajuste del método.
     REPET (separar lo que se repite) & Solo deja en primer plano entre el 1 y el 18\,\% de la melodía & descartada \\
     Elegir la capa más nueva del \emph{looper} & Funciona sobre la partitura, falla sobre el audio & descartada \\
     Estéreo por canal & La melodía sigue enmascarada en el 50--65\,\% de los cuadros & descartada \\
-    Basic Pitch & Recupera menos melodía y no produce cuartos de tono & descartada \\
+    Basic Pitch & Recupera menos melodía y sus notas son semitonos & descartada \\
     Unir notas iguales consecutivas & Elimina reataques reales & descartada \\
     Decidir la altura por votación entre vueltas, refinar por armónicos, prueba de octava, otros umbrales & Ninguna mejora las tres
     canciones a la vez & descartadas \\
@@ -493,8 +493,8 @@ descartar notas espurias y estabilizar la lectura, no para separar la melodía d
 Tampoco el transcriptor multinota Basic Pitch \citep{bittner2022} supera a la herramienta: con el ajuste para notas
 cortas, recupera el 36, el 47 y el 48\,\% de la melodía (Sarniezz, Mata Zyklek y Fabienk), frente al 51, el 69 y el
 49\,\% de la herramienta. Combinado con ella, recupera entre 7 y 14 puntos más, pero esas notas se sitúan sobre todo
-donde la herramienta ya propone otra altura, y ninguna regla para combinarlas mejora la medida principal. Además, su
-salida, en notas MIDI enteras, no puede representar cuartos de tono.
+donde la herramienta ya propone otra altura, y ninguna regla para combinarlas mejora la medida principal. Además, asigna cada nota a un semitono, y la
+inflexión que puede añadirle avanza en tercios de semitono, no en cuartos de tono.
 
 \anclaseccion{sec:separacion}%
 La separación de instrumentos se sometió a una evaluación análoga. El separador por defecto es Demucs
@@ -518,7 +518,7 @@ $\kappa$ (\textit{Definición~\ref{def:confianza}}); en las canciones sin \emph{
 fuera de ciclo no se penalizan.
 
 En cuanto al centro tonal, el de la canción es la tónica obtenida en la detección de tonalidad, que coincide con la
-tónica identificada de oído en las cinco canciones evaluadas (Mata Zyklek, Sol; Sarniezz, Mi; Fabienk, Mi; Utzp, Mi;
+tónica identificada de oído en las cinco canciones en que esta se comprobó (Mata Zyklek, Sol; Sarniezz, Mi; Fabienk, Mi; Utzp, Mi;
 Yor Zarad, Sol). Ninguna canción del álbum tiene el centro fijado a mano.
 
 La adaptación de la medida en tres partes de Piston a la música sin dominante (en cada capa, la nota que más tiempo
@@ -526,7 +526,7 @@ suena, la que más aparece al principio y al final de cada vuelta y la que más 
 para el bajo) se probó como centro de la canción y se descartó, porque en Sarniezz y Fabienk produce Re (\fl VII). Se
 conserva para medir el centro de cada tramo, con su margen como indicador de duda.
 
-En el cifrado, «+» marca el cuarto de tono y «n», la tercera neutra. Los cambios de fundamental entre compases confiables
+En el cifrado, «+» marca la fundamental en cuarto de tono y «n», la tercera neutra. Los cambios de fundamental entre compases confiables
 se clasifican con dos criterios: el movimiento de la fundamental en la tabla de Piston (quinta abajo, quinta arriba,
 tercera, segunda, tritono o microtonal) y el eje de Lendvai (adelante, atrás, dentro del mismo eje, en el mismo eje
 neutro o microtonal).
@@ -616,8 +616,8 @@ con todos los corpus que lo contienen:
 La tipicidad de un bloque se mide con el percentil por vecinos ($k = 5$). Una canción solo accede al bloque de cuartos de
 tono si cumple tres condiciones: la concentración de sus cuartos de tono (\textit{Definición~\ref{def:concentracion}}, en la sección siguiente) supera la
 de los controles en al menos dos desviaciones estándar; tiene al menos 10~s de melodía en cuarto de tono, pues con menos
-la concentración describe unos pocos errores; y la prueba de campos de la sección~\ref{sec:res-haba} muestra que el bajo
-y la voz aguda evitan sonar en campos distintos al menos un 30\,\% más que el azar, con $p < 0.01$. Si una canción no
+la concentración describe unos pocos errores; y la prueba de campos de la sección~\ref{sec:res-haba} muestra que el bajo y la voz aguda suenan en campos distintos al menos un 30\,\% menos de lo que produciría el azar, con
+$p < 0.01$. Si una canción no
 cumple las tres condiciones, se trata como una canción de 12 notas.
 
 La tercera condición elimina falsos positivos que la concentración por sí sola deja pasar: en «Red», de King Crimson, la
@@ -685,6 +685,6 @@ Toda medición de cuartos de tono debe interpretarse, además, respecto del piso
 (\textit{Capítulo~\ref{cap:datos}}). Ese valor fija el nivel mínimo por debajo del cual una medida no puede atribuirse a la música, sino al propio procedimiento,
 y se mide en Primus, cuyo repertorio se interpreta en doce notas por octava.
 
-En Primus, la herramienta marca entre el 9 y el 13\,\% de la melodía en cuartos de tono, casi todo como inflexión. La
-proporción de tiempo en cuartos de tono no permite, por tanto, distinguir a la banda (Utzp marca un 11\,\%), pero la
-concentración sí: en Primus se sitúa entre el 28 y el 37\,\%, muy por debajo de los valores de la banda.
+En Primus, la herramienta marca entre el 9 y el 13\,\% de la melodía en cuartos de tono, y entre el 51 y el 65\,\% de ese
+tiempo queda clasificado como grado, aunque se trate de errores. Ni la cantidad (Utzp marca un 11\,\%) ni la duración de
+las notas permiten, por tanto, distinguir por sí solas a la banda, pero la concentración sí: en Primus se sitúa entre el 28 y el 37\,\%, muy por debajo de los valores de la banda.

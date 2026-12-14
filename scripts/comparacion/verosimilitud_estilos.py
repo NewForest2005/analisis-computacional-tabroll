@@ -232,7 +232,7 @@ def figura_mapa(filas: list[dict], C: dict, diapositiva: bool = False):
         subtitulo="" if diapositiva else "Cada punto del fondo es una pieza de un corpus; los símbolos son las canciones "
                   "comparadas. La cercanía resume el parecido entre sus repartos de fundamentales.",
         nota="" if diapositiva else "Cada eje es una componente principal; entre paréntesis, los tres grados que más pesan "
-             "en ella (+ y − indican el sentido).")
+             "en ella («más» y «menos» indican el sentido).")
     ax = cuerpo.subplots()
     for e in est:
         k = [i for i, l in enumerate(lab) if l == e]
@@ -250,7 +250,12 @@ def figura_mapa(filas: list[dict], C: dict, diapositiva: bool = False):
         tam = (260 if banda else 50) if diapositiva else (200 if banda else 60)
         ax.scatter(*q, s=tam, marker=marca, color=color, zorder=6 if banda else 5,
                    edgecolors=FONDO if banda else TINTA, linewidths=1 if banda else 0.5)
-    eje = lambda v: ", ".join(f"{GRADOS[k]}{'+' if v[k] > 0 else '−'}" for k in np.argsort(-np.abs(v))[:3])
+    def eje(v) -> str:
+        """Los tres grados que más pesan, en palabras («más II y VI, menos I»): el «+» marca el cuarto de tono."""
+        top = np.argsort(-np.abs(v))[:3]
+        lados = (("más", [GRADOS[k] for k in top if v[k] > 0]), ("menos", [GRADOS[k] for k in top if v[k] <= 0]))
+        return ", ".join(f"{s} " + " y ".join(", ".join(g).rsplit(", ", 1)) for s, g in lados if g)
+
     letra_eje = {"fontsize": 11, "labelpad": 20} if diapositiva else {}   # en la diapositiva, rótulo separado de las marcas
     ax.set_xlabel(f"Componente 1 ({eje(Vt[0])})", color=GRIS, **letra_eje)
     ax.set_ylabel(f"Componente 2 ({eje(Vt[1])})", color=GRIS, **letra_eje)

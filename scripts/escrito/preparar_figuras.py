@@ -3,7 +3,7 @@
 Uso:
     python scripts/escrito/preparar_figuras.py --clave outputs/graficas_clave_<fecha> \
         --completas outputs/graficas_completas_<fecha> --haba outputs/graficas_haba_<fecha> \
-        [--cuaderno outputs/_letra]
+        [--cuaderno outputs/_notacion]
     python scripts/escrito/limpiar_figuras.py        # quita títulos y notas → docs/escrito/figuras/limpias/
 
 - --clave: `make graficas-diapositivas` (matriz y mapa de verosimilitud, cuartos de tono, ciclos, bloques, álbum).

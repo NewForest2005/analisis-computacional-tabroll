@@ -6,7 +6,8 @@ Uso:
 Para cada canción con referencia, en los mismos compases y con el mismo peso (la duración del compás) con que se mide la
 herramienta (evaluacion_armonia_por_compas.csv), compara la fundamental de la referencia con:
 - herramienta: la fundamental del cuaderno (columna ok_fundamental; reproduce la tabla de acierto);
-- tónica: siempre la tónica de la partitura (una línea base que conoce la respuesta de antemano y favorece a los pedales);
+- tónica: siempre el centro de la partitura según la medida en tres partes, que en las cuatro canciones es su fundamental más
+  frecuente (Re, y no la tónica Mi, en Fabienk y Sarniezz); conoce la respuesta de antemano y favorece a los pedales;
 - croma 12: plantillas de croma en 12 notas sobre la mezcla, a la manera de Fujishima (1999): mayor, menor y quinta sola;
   la fundamental de la plantilla con mayor correlación;
 - bajo 12 y bajo 24: la clase más fuerte del croma de la pista de bajo de Demucs (la misma que usa la herramienta), en 12 y

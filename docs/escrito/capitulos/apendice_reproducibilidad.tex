@@ -9,7 +9,7 @@ los datos, que se describen en ese orden.
 Todas las cifras se obtuvieron con el entorno descrito a continuación (\textbf{Tabla~\ref{tab:entorno}}), en un computador portátil con procesador
 Intel Core i9-9880H (8 núcleos, 2.3~GHz) y 16~GB de memoria, sin GPU, con macOS. El código está en
 \url{https://github.com/NewForest2005/analisis-computacional-tabroll}; la versión que acompaña este documento es la del
-commit \texttt{9768bd2} (13 de diciembre de 2026).
+commit \texttt{7d83acc} (13 de diciembre de 2026).
 
 \begin{table}[ht]
   \centering\small
@@ -72,10 +72,10 @@ la que provienen esos mapas; las notas, la armonía y los ciclos fueron los mism
   \item \texttt{make graficas} ejecuta la comparación con estilos, la prueba de campos y el test por bloques sobre las 36
   canciones.
   \item \texttt{python scripts/comparacion/lineas\_base.py} calcula las líneas base y los intervalos de confianza
-  (\textit{Sección~\ref{sec:lineas-base}}); \texttt{python scripts/comparacion/sensibilidad\_bloques.py <bloques.json>}, el análisis
-  de sensibilidad, y \texttt{calibracion\_por\_bloque.py}, en la misma carpeta, la cuenta sin el metro ni la escala
-  (\textit{Sección~\ref{sec:sensibilidad}}), y \texttt{ablacion\_melodia.py}, el aporte de cada paso a la melodía
-  (\textbf{Tabla~\ref{tab:ablacion}}).
+  (\textit{Sección~\ref{sec:lineas-base}}). En la misma carpeta, \texttt{sensibilidad\_bloques.py <bloques.json>} hace el
+  análisis de sensibilidad; \texttt{calibracion\_por\_bloque.py}, la cuenta sin el metro ni la escala
+  (\textit{Sección~\ref{sec:sensibilidad}}); y \texttt{ablacion\_melodia.py}, la medida del aporte de cada paso a la
+  melodía (\textbf{Tabla~\ref{tab:ablacion}}).
   \item \texttt{scripts/escrito/preparar\_figuras.py} y \texttt{scripts/escrito/limpiar\_figuras.py} copian y recortan las
   figuras; \texttt{make escrito} compila este documento.
   \item \texttt{make test} ejecuta las pruebas automáticas.

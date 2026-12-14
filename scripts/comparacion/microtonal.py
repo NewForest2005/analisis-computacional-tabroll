@@ -16,8 +16,8 @@ grados elegidos de la escala de la canción; si están repartidos por igual entr
 Además, para cada grado en cuarto de tono, qué tanto se repite: % de las vueltas del ciclo principal de la voz aguda en
 que aparece (si un grado vuelve en casi todas las vueltas, es parte fija del motivo, no un accidente).
 
-Piso de ruido: en canciones sin cuartos de tono (Primus) el cuaderno marca 9-13 % del tiempo en cuartos de tono, casi
-todo como inflexión (bends, vibrato, slides). Lo que sube por encima de eso, sobre todo como grado, es de la banda.
+Piso de ruido: en canciones sin cuartos de tono (Primus) el cuaderno marca 9-13 % del tiempo en cuartos de tono, entre el 51 y el 65 % como grado. Ni la cantidad ni la duración
+separan a la banda; la concentración en pocos grados, sí.
 """
 from __future__ import annotations
 

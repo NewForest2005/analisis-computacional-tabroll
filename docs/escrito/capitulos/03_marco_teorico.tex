@@ -63,12 +63,17 @@ se obtiene en 24-EDO redondeando al medio semitono y reduciendo módulo la octav
 donde $\round(x)$ es el entero más cercano a $x$ y $a \bmod 24$, el resto de la división entera de $a$ por 24. Una
 altura cae así en la casilla de 24-EDO cuyo centro está a menos de 25 cents; el empate exacto, a 25 cents de dos
 casillas, no se presenta con alturas medidas. Las clases pares son los doce grados
-regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono, que se escriben, como en las filas del
-tabroll, con el subíndice 1/4 (Do\qt{} y Re\qt{} son un cuarto de tono sobre Do y sobre Re).
+regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono.
 
-Los grados se cuentan desde
-la tónica de la canción y, como en el cifrado del tabroll, el cuarto de tono se marca con «+»: por ejemplo, \fl2+ es el
-segundo grado rebajado un semitono y subido un cuarto de tono.
+En todo el trabajo, en el texto, las tablas, las figuras y el tabroll, el cuarto de tono se escribe con un solo signo, «+», pospuesto
+al nombre de la clase regular inmediatamente inferior. El signo vale igual para una nota (Mi+, entre Mi y Fa), para un
+grado (\fl2+) y para la fundamental de un acorde (\fl II+5, la quinta sola sobre ese grado), y nunca indica un acorde
+aumentado, que se abrevia «aum».
+
+Las notas transcritas se escriben con sostenidos y los grados, contados desde la tónica de la canción, con bemoles, salvo
+\sh4. Por ello, una misma altura puede llevar los dos nombres: con centro en Sol, la nota Sol\sh+ es el grado \fl2+, el
+segundo rebajado un semitono y subido un cuarto de tono. El tabroll nombra las notas con letras (de C, Do, a B, Si), de
+modo que su fila D\sh+ es Re\sh+. La abreviatura «\cuarto» se reserva para los rótulos de tablas y figuras.
 
 Contar los grados desde la tónica $t$ equivale a aplicar la transposición $T_{-t}$, con $T_k(y) = y + k$ en
 $\mathbb{Z}_{24}$, de modo que los perfiles y los grados de este trabajo son los mismos en cualquier tonalidad. Las
@@ -211,7 +216,8 @@ aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en se
 
 \begin{itemize}
   \item \textbf{Dórico:} 1, 2, \fl3, 4, 5, 6, \fl7. Es la escala menor natural con la sexta elevada; la pieza
-  «So What» de Miles Davis, que la banda menciona, está construida sobre el dórico de Re.
+  «So What» de Miles Davis, que la banda menciona, está construida sobre el dórico de Re y, en la sección central, sobre el
+  de Mi\fl.
   \item \textbf{Frigio:} 1, \fl2, \fl3, 4, 5, \fl6, \fl7. Es un menor con la segunda rebajada, de sonido «oriental» o
   «flamenco».
   \item \textbf{Frigio dominante:} 1, \fl2, 3, 4, 5, \fl6, \fl7. Es el frigio con la tercera mayor; entre \fl2 y 3 queda
@@ -373,26 +379,11 @@ rígido es el tempo. Por la proposición~\ref{prop:viterbi}, el máximo de $C$ s
 recuperan hacia atrás. La división en compases se resuelve igual, sobre la sucesión de pulsos
 (\textit{Sección~\ref{sec:met-compases}}).
 
-El \emph{timbre} es la cualidad que permite distinguir dos sonidos de igual altura e intensidad, como la misma nota tocada
-en una guitarra y en un piano; depende sobre todo de cómo se reparte la energía entre los armónicos y de cómo cambia ese
-reparto en el tiempo. Para describirlo se usa una escala de frecuencia que imita al oído: la \emph{escala Mel} (de
-\emph{melody}) asigna a cada frecuencia una altura percibida, de modo que distancias iguales en mels suenan como
-distancias iguales \citep{stevens1937},
-\[
-  \operatorname{mel}(f) = 2595 \log_{10}(1 + f/700).
-\]
-Es aproximadamente lineal en el grave y logarítmica en el agudo, porque el oído distingue mejor las diferencias de
-frecuencia en la región grave.
-
-Los \emph{coeficientes cepstrales en escala Mel} (MFCC, por \emph{Mel-Frequency Cepstral Coefficients}) resumen esa
-envolvente espectral en pocos números \citep{davis1980}. Un banco de filtros triangulares espaciados uniformemente en mels
-agrupa el espectrograma en bandas; se toma el logaritmo de la energía de cada banda y se le aplica la transformada coseno
-discreta, una variante real de la de Fourier que escribe el vector de energías como suma de cosenos de frecuencia
-creciente; sus primeros coeficientes describen la forma general del espectro.
-
-El resultado, el \emph{cepstro} (el espectro del logaritmo del espectro), separa la envolvente lenta, que define
-el timbre, de la estructura fina de los armónicos, que define la nota. Por ello, los MFCC describen el timbre y no la altura;
-en este trabajo solo se usaron en el primer algoritmo (\textit{Sección~\ref{sec:primer-algoritmo}}).
+El \emph{timbre}, la cualidad que distingue dos sonidos de igual altura e intensidad, depende sobre todo de cómo se
+reparte la energía entre los armónicos. Los \emph{coeficientes cepstrales en escala Mel} (MFCC, por \emph{Mel-Frequency
+Cepstral Coefficients}) resumen ese reparto en pocos números, sobre una escala de frecuencia que imita la del oído
+\citep{stevens1937,davis1980}. Describen el timbre y no la altura, y en este trabajo solo se usaron en el primer algoritmo
+(\textit{Sección~\ref{sec:primer-algoritmo}}).
 
 \section{Teoría armónica extendida a 24-EDO}\label{sec:armonia-teoria}
 
@@ -711,7 +702,7 @@ y se anula solo cuando $P = Q$. La desigualdad triangular es un resultado más d
 $\sqrt{D_{\mathrm{JS}}}$ es una métrica sobre el símplex. En este trabajo se usa solo para justificar que las distancias
 entre canciones se pueden comparar de manera coherente.
 
-Los corpus de escala y de armonía obligan a comparar a la banda después de pasar sus perfiles por $\Phi$. La pregunta es
+Los corpus de escala y de armonía obligan a comparar a la banda después de llevar sus perfiles a doce notas. La pregunta es
 qué se pierde en ese paso. La respuesta general es que una proyección estocástica nunca aumenta la divergencia.
 
 \begin{proposicion}[Monotonía bajo proyección]\label{prop:proyeccion}

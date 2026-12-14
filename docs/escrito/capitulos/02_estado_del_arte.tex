@@ -28,7 +28,7 @@ toma de ella, y a continuación se discuten en ese mismo orden.
     Línea & Trabajos & Aporte & Limitación en este caso & En este trabajo \\
     \midrule
     Altura desde el audio & \citet{mauch2014}; \citet{bittner2022} & Melodía y notas a partir de la grabación &
-      pYIN sigue una sola voz; Basic Pitch da notas MIDI enteras y el cuarto de tono queda como desafinación &
+      pYIN sigue una sola voz; Basic Pitch asigna cada nota a un semitono y el cuarto de tono queda como desafinación &
       Saliencia armónica y consenso entre vueltas del \emph{looper} \\
     Separación de fuentes & \citet{rouard2023}; \citet{lu2024} & Aislar bajo, guitarra y batería &
       No transcriben: solo preparan la señal & Demucs para guitarra y bajo \\
@@ -66,8 +66,9 @@ el espectro de que cada altura candidata esté sonando: la extracción de melod�
 forman la melodía.
 
 El segundo enfoque corresponde a los transcriptores multinota, como Basic Pitch \citep{bittner2022}, una red neuronal
-ligera que estima notas simultáneas en cualquier instrumento; estos sistemas entregan varias notas a la vez, pero
-cuantizadas a doce notas, de modo que un cuarto de tono aparece como una nota desafinada.
+ligera que estima notas simultáneas en cualquier instrumento. Estos sistemas entregan varias notas a la vez, pero asignan
+cada una a un semitono: aunque Basic Pitch puede añadirle una inflexión de altura, en pasos de un tercio de semitono, un
+cuarto de tono aparece como una nota desafinada.
 
 Los métodos revisados resultan,
 así, complementarios e insuficientes por separado: los estimadores continuos conservan el cuarto de tono, pero no

@@ -199,7 +199,7 @@ spec={
  "g_tarjetas_1.png":dict(drop=[0,1],drop_last=1),   # título y subtítulo; nota. La clave de colores se queda
  "g_tarjetas_2.png":dict(drop=[0,1],drop_last=1),
  "g_verosimilitud_matriz.png":dict(drop=[0,1],drop_last=1,claves=[dict(pt=7,barra=PERCENTIL)]),
- "g_verosimilitud_mapa.png":dict(drop=[0,1,4]),   # título, subtítulo y nota; la leyenda se queda
+ "g_verosimilitud_mapa.png":dict(drop=[0,1],drop_last=1),   # título, subtítulo y nota; la leyenda se queda
  "g_distancias_estilos_a.png":dict(),   # pruebas_de_estilo.py --escrito: dos mitades completas (eje y clave en cada una)
  "g_distancias_estilos_b.png":dict(),
  "g_veredictos_estilos_1.png":dict(),   # --escrito: una cifra por casilla
