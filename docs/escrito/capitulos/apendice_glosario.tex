@@ -9,12 +9,12 @@
   fundamental que queda un cuarto de tono por debajo (Sol+, \fl2+, \fl II+5).
   \item[Clase de altura] Altura sin importar la octava; en 24-EDO hay 24 clases.
   \item[MIDI fraccionario] Número de nota continuo: $69 + 12\log_2(f/440)$. 52.5 es un cuarto de tono sobre Mi.
-  \item[Campo] Cada una de las dos órbitas del ciclo de quintas en 24-EDO: grados regulares y grados en cuarto de tono.
+  \item[Campo] Cada una de las dos órbitas del ciclo de quintas en 24-EDO: clases regulares y clases en cuarto de tono.
   \item[Tercera neutra] Tercera de 350 cents, entre la menor y la mayor; no existe en 12-EDO.
   \item[Grado fijo] Nota de la escala que vuelve en casi todas las vueltas del bucle, a diferencia de un adorno de paso.
   \item[Inflexión] Cuarto de tono breve que llega o sale por un paso de cuarto de tono hacia un grado regular: un \emph{bend}, un
   \emph{slide} o una nota de paso.
-  \item[Piso de ruido] Tiempo en cuartos de tono que la herramienta marca en música sin cuartos de tono (Primus, 9--13\,\%).
+  \item[Piso de ruido] Tiempo en cuartos de tono que el programa marca en música sin cuartos de tono (Primus, 9--13\,\%).
 \end{description}
 
 \section*{Señal y transcripción}
@@ -26,7 +26,7 @@
   \item[Viterbi] Algoritmo de programación dinámica que elige la sucesión de estados de mayor puntaje.
   \item[MFCC] Coeficientes cepstrales en escala Mel: describen el timbre, no la nota.
   \item[Separación de fuentes] Extracción de la pista de cada instrumento a partir de la mezcla (Demucs, BS-RoFormer).
-  \item[SDR] \emph{Signal-to-distortion ratio}: qué tan limpia sale una pista separada, en decibeles.
+  \item[SDR] \emph{Signal-to-distortion ratio}: fidelidad de una pista separada, en decibeles.
   \item[\emph{Looper}] Dispositivo que graba una frase y la repite en bucle mientras se toca encima.
   \item[Bucle] La frase que el \emph{looper} graba y repite.
   \item[Ciclo] Tramo en que una voz repite un patrón con un periodo fijo; cada ciclo distinto recibe una letra.
@@ -35,6 +35,8 @@
   \item[\emph{Piano roll}] Gráfica con el tiempo en el eje horizontal y la altura en el vertical.
   \item[Tabroll] El \emph{piano roll} de este trabajo: 24 filas por octava, compases y un acorde por compás, generado desde el
   audio.
+  \item[TabRoll24] El programa de este trabajo: transcribe y analiza la canción en 24-EDO a partir del audio y la compara con
+  los corpus de estilos. Su salida principal es el tabroll.
 \end{description}
 
 \section*{Armonía}
@@ -50,7 +52,7 @@
   \item[Eje] Grupo de grados a distancia de tercera menor que comparten función, según Lendvai.
   \item[Pedal] Nota que se sostiene o se repite mientras la armonía se mueve encima.
   \item[Vaivén] Ida y vuelta repetida entre dos acordes.
-  \item[Confianza $\kappa$] Qué tan segura está la herramienta del acorde de un compás; confiable si $\kappa \ge 0.5$.
+  \item[Confianza $\kappa$] Fiabilidad de la lectura del acorde de un compás, de 0 a 1; confiable si $\kappa \ge 0.5$.
   \item[Modo] Escala de siete grados con un centro (dórico, frigio, frigio dominante\dots).
 \end{description}
 
@@ -62,14 +64,14 @@
   \item[Percentil de tipicidad] Porcentaje de piezas del corpus igual o más lejos que la canción: 50 es típica, 0 más rara
   que todas.
   \item[Bloque de rasgos] Conjunto de medidas de una dimensión: armonía, escala, cuartos de tono o metro.
-  \item[Sin vecino] Ningún corpus llega al percentil 5 en un bloque.
-  \item[Calibración] Aplicar el método a piezas cuya respuesta se conoce para medir cuánto se equivoca.
+  \item[Sin vecino] Veredicto de una canción con algún bloque en que ningún corpus de 100 piezas o más alcanza el percentil 5.
+  \item[Calibración] Aplicar el método a piezas cuya respuesta se conoce para medir su tasa de error.
   \item[Medida F] Media armónica de la precisión y la exhaustividad de una transcripción.
   \item[Referencia corregida de oído] Partitura verificada de oído contra fragmentos de la grabación.
   \item[Arbitraje a ciegas] Escucha de la nota escrita y de sus versiones un cuarto de tono arriba y abajo, en orden al
-  azar y sin saber cuál es cuál, para decidir los desacuerdos entre la herramienta y la partitura.
+  azar y sin saber cuál es cuál, para decidir los desacuerdos entre el programa y la partitura.
   \item[Prueba ciega] Evaluación realizada una sola vez sobre una canción apartada desde el inicio (Yor Zarad), cuyas
-  salidas no se examinaron ni se usaron para ajustar la herramienta.
-  \item[Semilla fija] Valor que fija el azar del programa para que cada ejecución dé lo mismo.
+  salidas no se examinaron ni se usaron para ajustar el método.
+  \item[Semilla fija] Valor inicial del generador de números aleatorios, que hace repetible cada ejecución.
   \item[Huella SHA-256] Código de 64 caracteres que identifica un archivo y cambia si el archivo cambia \citep{nist2015}.
 \end{description}

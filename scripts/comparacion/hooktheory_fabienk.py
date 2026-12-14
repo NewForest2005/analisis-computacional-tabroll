@@ -1,4 +1,4 @@
-"""El riff de Fabienk del minuto 3: Hooktheory frente a la referencia corregida de oído y la herramienta.
+"""El riff de Fabienk del minuto 3: Hooktheory frente a la referencia corregida de oído y TabRoll24.
 
 Uso:
     python scripts/comparacion/hooktheory_fabienk.py outputs/<corrida de Fabienk> \
@@ -13,7 +13,7 @@ En la grabación oficial el riff empieza a sonar a las 2:51 (el bajo solo), sigu
 las 3:30 lo dobla la guitarra 2. Las vueltas se toman de la referencia: un Mi del bajo seguido de La+ un tiempo y medio
 después. En cada vuelta, el tiempo de 14 pulsos se reparte por igual entre dos inicios seguidos.
 
-Para cada nota de Hooktheory se busca, a ±¼ de tiempo, la nota de la referencia y la de la herramienta (voz aguda o
+Para cada nota de Hooktheory se busca, a ±¼ de tiempo, la nota de la referencia y la de TabRoll24 (voz aguda o
 bajo) más cercana en clase de altura; la octava no cuenta, porque Hooktheory escribe el bajo una octava arriba.
 Imprime la tabla por tramo y dibuja una vuelta de cada fuente.
 """
@@ -101,7 +101,7 @@ def main(argv=None) -> int:
         filas.append((tramo, len(vs), c))
         n = max(c["n"], 1)
         print(f"{tramo}: {len(vs)} vueltas, {c['n']} notas | Hooktheory = referencia {c['ht']} ({100 * c['ht'] / n:.0f} %),"
-              f" a ¼ de tono {c['ht_cuarto']} | herramienta = referencia {c['tool']} ({100 * c['tool'] / n:.0f} %),"
+              f" a ¼ de tono {c['ht_cuarto']} | TabRoll24 = referencia {c['tool']} ({100 * c['tool'] / n:.0f} %),"
               f" a ¼ de tono {c['tool_cuarto']}, sin nota {c['tool_nada']}")
 
     dibujar(a.salida, inicios, R, T)
@@ -138,8 +138,8 @@ def dibujar(salida: Path, inicios, R, T) -> None:
     v_gtr = next(s for s in inicios if 215 <= s < 220)         # 3:37, guitarra 2 y bajo
     paneles = [("Hooktheory (video de KEXP, 12 notas)", None, None),
                ("Referencia corregida de oído (3:37)", R, v_gtr),
-               ("Herramienta, guitarra 2 y bajo (3:37)", T, v_gtr),
-               ("Herramienta, bajo solo (2:57)", T, v_bajo)]
+               ("TabRoll24, guitarra 2 y bajo (3:37)", T, v_gtr),
+               ("TabRoll24, bajo solo (2:57)", T, v_bajo)]
     fig = plt.figure(figsize=(9, 12.2))
     axs = fig.subplots(len(paneles), 1, sharex=True,
                        gridspec_kw=dict(hspace=0.33, left=0.085, right=0.985, top=0.971, bottom=0.064))

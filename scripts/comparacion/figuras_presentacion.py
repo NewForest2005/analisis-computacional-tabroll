@@ -36,8 +36,8 @@ from estilo_figuras import GRIS, MUTED, REJILLA, TINTA  # noqa: E402
 LETRA = 1.4                 # escala del texto de las mini-gráficas de fórmulas: se ven a ~200 px en la diapositiva
 CORTOS = {"my_name_is_mud": "My Name Is Mud", "jerry_was": "Jerry"}   # rótulos cortos en el histograma
 VERDE, VERDE_CLARO, AMARILLO, GRIS_BARRA = "#06784f", "#14c486", "#ffb93e", "#c9c8c2"
-NOMBRES = {"mata_zyklek": "Mata Zyklek", "fabienk": "Fabienk", "sarniezz": "Sarniezz", "yor_zarad": "Yor Zarad",
-           "utzp": "Utzp", "angor": "Angor"}
+NOMBRES = {"fabienk": "Fabienk", "mata_zyklek": "Mata Zyklek", "sarniezz": "Sarniezz", "utzp": "Utzp",
+           "yor_zarad": "Yor Zarad", "angor": "Angor"}                                # Vol. II, orden del álbum
 
 
 def corrida_de(corridas: list[Path], clave: str) -> Path | None:

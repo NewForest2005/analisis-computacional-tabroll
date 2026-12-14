@@ -33,14 +33,15 @@ commit \texttt{073fb2f} (14 de diciembre de 2026).
 \section{Ejecuciones de referencia}
 
 Cada ejecución guarda la versión del cuaderno y la huella SHA-256 de la mezcla y de las dos pistas separadas. Las cifras de
-acierto provienen de las ejecuciones de referencia (\textbf{Tabla~\ref{tab:ejecuciones}}); las tarjetas, las tiras de ciclos y la comparación con
+exactitud provienen de las ejecuciones de referencia (\textbf{Tabla~\ref{tab:ejecuciones}}); las tarjetas, las tiras de ciclos y la comparación con
 estilos usan, para cada canción, la ejecución indicada en la última columna. Las dos ejecuciones de una misma canción usan el mismo audio (las mismas
 huellas) y dan la misma armonía por compás.
 
 Algunas ejecuciones se hicieron con cambios del cuaderno aún sin registrar en el
 repositorio; por eso el 30 de noviembre de 2026 las seis canciones se volvieron a ejecutar con el código registrado, y dieron
-las mismas notas y la misma armonía por compás. El 3 de diciembre, después de cambiar solo las figuras, se
-volvieron a ejecutar otra vez con el mismo audio, con el mismo resultado. De esas ejecuciones, guardadas en \texttt{outputs/\_letra5}, provienen las páginas
+las mismas notas y la misma armonía por compás.
+
+El 3 de diciembre, tras cambiar solo las figuras, se ejecutaron otra vez con el mismo audio y el mismo resultado. De esas ejecuciones, guardadas en \texttt{outputs/\_letra5}, provienen las páginas
 del tabroll y los círculos armónicos (\textit{Apéndices~\ref{ap:canciones} y~\ref{ap:circulos}}). El 12 de diciembre, tras
 cambiar solo la colocación de los rótulos de los mapas de ciclos, se repitió la ejecución en \texttt{outputs/\_letra6}, de
 la que provienen esos mapas; las notas, la armonía y los ciclos fueron los mismos.
@@ -51,13 +52,13 @@ la que provienen esos mapas; las notas, la armonía y los ciclos fueron los mism
   caracteres del SHA-256 de la mezcla). Las ejecuciones están en \texttt{outputs/}.}\label{tab:ejecuciones}
   \begin{tabular}{@{}llll@{}}
     \toprule
-    Canción & SHA-256 de la mezcla & Ejecución del acierto & Tarjetas y tiras \\
+    Canción & SHA-256 de la mezcla & Evaluación & Tarjetas y tiras \\
     \midrule
-    Mata Zyklek & \texttt{f9aeef7daeef} & \texttt{2026-11-13\_082545} & \texttt{2026-11-13\_114526} \\
     Fabienk & \texttt{6c1afb184319} & \texttt{2026-11-13\_083857} & \texttt{2026-11-13\_114938} \\
+    Mata Zyklek & \texttt{f9aeef7daeef} & \texttt{2026-11-13\_082545} & \texttt{2026-11-13\_114526} \\
     Sarniezz & \texttt{923ef441e2fc} & \texttt{2026-11-13\_081553} & \texttt{2026-11-21\_131354} \\
-    Yor Zarad & \texttt{38dfe543edf4} & \texttt{2026-11-13\_091146} & \texttt{2026-11-13\_091146} \\
     Utzp & \texttt{cc2cf7a6c436} & — & \texttt{2026-11-13\_115440} \\
+    Yor Zarad & \texttt{38dfe543edf4} & \texttt{2026-11-13\_091146} & \texttt{2026-11-13\_091146} \\
     Angor & \texttt{56df26144391} & — & \texttt{2026-11-16\_140013} \\
     \bottomrule
   \end{tabular}
@@ -114,15 +115,16 @@ Cada paso de la metodología (\textit{Capítulo~\ref{cap:metodologia}}) se imple
 huella (\textbf{Tabla~\ref{tab:ejecuciones}}). Los repertorios de comparación (Primus, King Gizzard, Zappa, King Crimson y Gentle
 Giant) se analizaron igual, desde grabaciones publicadas de cada artista, en MP3. El audio no se distribuye con el repositorio.
 
-\paragraph{Referencias.} Las referencias de Sarniezz y Fabienk parten de las transcripciones de Kahler (\citeyear{kahlersarniezz}, \citeyear{kahlerfabienk}); la de Mata
+\paragraph{Referencias.} Las referencias de Fabienk y Sarniezz parten de las transcripciones de Kahler (\citeyear{kahlerfabienk}, \citeyear{kahlersarniezz}); la de Mata
 Zyklek, de la transcripción de \citet{weigel2026} de la sesión de KEXP; la de Yor Zarad, de la tablatura y los audios por
 pista que exporta Guitar Pro \citep{waxin2026}. El protocolo de corrección y de arbitraje se describe en los datos y en la evaluación
 (\textit{Capítulo~\ref{cap:datos}} y \textit{Sección~\ref{sec:evaluacion}}), y el detalle de cada ronda, en el
-arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}). Las respuestas del arbitraje y las
-alineaciones están en \texttt{references/} del repositorio; las partituras y las referencias nota a nota, por estar
-protegidas por derechos de autor, no se distribuyen (\textbf{Tabla~\ref{tab:fuentes}}). De las partituras proceden también
-las cifras de la \textbf{Tabla~\ref{tab:campos-partituras}} (\texttt{campos\_en\_partituras.py}); las de la
-\textbf{Tabla~\ref{tab:combinacion}} se obtienen con \texttt{combinacion\_bloques.py}.
+arbitraje a ciegas (\textit{Apéndice~\ref{ap:arbitraje}}).
+
+Las respuestas del arbitraje y las alineaciones están en la carpeta \texttt{references/}; las partituras y las
+referencias nota a nota, por estar protegidas por derechos de autor, no se distribuyen (\textbf{Tabla~\ref{tab:fuentes}}).
+Dos \emph{scripts} completan las cifras: \texttt{campos\_en\_partituras.py} calcula desde las partituras la
+\textbf{Tabla~\ref{tab:campos-partituras}}, y \texttt{combinacion\_bloques.py}, la \textbf{Tabla~\ref{tab:combinacion}}.
 
 \paragraph{Corpus.} Cada corpus conserva la licencia de su fuente (\textbf{Tabla~\ref{tab:corpus}}); el repositorio publica solo
 agregados y los \emph{scripts} que los producen cuando la licencia no permite redistribuir los datos.
@@ -142,7 +144,7 @@ materiales se ofrece la fuente. Los enlaces figuran en las referencias y, reunid
     \midrule
     Grabaciones de la banda y de los repertorios comparados & Análisis y control & Derechos reservados & no \\
     Mata Zyklek \citep{weigel2026} & Referencia de melodía & No declarada & no \\
-    Sarniezz y Fabienk (Kahler, \citeyear{kahlersarniezz}, \citeyear{kahlerfabienk}) & Referencia de melodía & No declarada & no \\
+    Fabienk y Sarniezz (Kahler, \citeyear{kahlerfabienk}, \citeyear{kahlersarniezz}) & Referencia de melodía & No declarada & no \\
     Partituras de Guitar Pro \citep{waxin2026} & Referencia de acordes y Yor Zarad & Derechos reservados & no \\
     Kostka-Payne \citep{temperley2009} & Corpus & No declarada & no \\
     Radif Corpus \citep{kanani2025} & Corpus & CC BY 4.0 & no \\

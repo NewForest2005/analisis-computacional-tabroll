@@ -26,6 +26,7 @@ OUT = OUTPUTS / f"graficas_completas_{datetime.now():%Y-%m-%d_%H%M}"
 # Diapositiva 1: armonía fuera de todos los corpus · 2: cuartos de tono como grados fijos · 3: síntesis, un híbrido.
 # La lista (origen, nombre en diapositivas/) se arma en main(), cuando ya se conoce la carpeta de salida.
 CLAVE: list[tuple[Path, str]] = []
+ALBUM = ("fabienk", "mata_zyklek", "sarniezz", "utzp", "yor_zarad", "angor")
 ZAPPA_KEYS = ("g_spot_tornado", "inca_roads", "peaches_en_regalia", "the_black_page", "zomby_woof")
 
 
@@ -46,6 +47,11 @@ def latest(keys: tuple[str, ...], exclude: tuple[str, ...] = ()) -> list[Path]:
             continue
         found[song_name(run).lower()] = max(found.get(song_name(run).lower(), run), run, key=lambda p: p.name)
     return sorted(found.values(), key=lambda p: p.name)
+
+
+def orden_del_album(runs: list[Path]) -> list[Path]:
+    """Las canciones de la banda en el orden de Vol. II, el de todas las tablas y figuras."""
+    return sorted(runs, key=lambda p: next((i for i, k in enumerate(ALBUM) if k in p.name.lower()), len(ALBUM)))
 
 
 def call(args: list[str], failures: list[str]) -> None:
@@ -89,8 +95,8 @@ def main(argv: list[str] | None = None) -> int:
     os.environ.setdefault("MPLCONFIGDIR", str(cache))
 
     # Las corridas con pistas de BS-RoFormer (docs/separacion_roformer.md) no entran: Demucs es el separador por defecto.
-    banda = latest(("sarniezz", "mata_zyklek", "fabienk_official", "yor_zarad", "utzp", "angor"),
-                   exclude=("king_gizzard", "primus", "king_crimson", "gentle_giant", "_roformer"))
+    banda = orden_del_album(latest(("sarniezz", "mata_zyklek", "fabienk_official", "yor_zarad", "utzp", "angor"),
+                                   exclude=("king_gizzard", "primus", "king_crimson", "gentle_giant", "_roformer")))
     primus = latest(("primus",))
     king_gizzard = latest(("king_gizzard",))
     king_crimson = latest(("king_crimson",))
@@ -134,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     call(["scripts/comparacion/microtonal.py", *paths(todos), "--salida", str(OUT / "microtonal")], failures)
     call(["scripts/comparacion/ciclos_metricos.py", *paths(todos), "--salida", str(OUT / "ciclos_metricos")], failures)
 
-    call(["scripts/comparacion/campos_haba.py", *paths(banda), "--control", *paths(primus),
+    # el sorteo de campos_haba depende del orden de las corridas: siempre el de sus fechas
+    call(["scripts/comparacion/campos_haba.py", *paths(sorted(banda, key=lambda r: r.name)), "--control", *paths(primus),
           "--comparar", *paths(externos), "--salida", str(OUT / "campos_haba")], failures)
     call(["scripts/comparacion/verosimilitud_por_bloques.py", *paths(banda), "--control", *paths(primus),
           "--comparar", *paths(externos), "--salida", str(OUT / "bloques")], failures)

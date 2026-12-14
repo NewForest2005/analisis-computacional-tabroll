@@ -278,7 +278,7 @@ def main() -> None:
     for r in sorted(a.corridas, key=lambda r: r.name):
         if (r / "armonia.json").exists():
             por[nombre(r.name)] = r          # una corrida por canción: la más reciente
-    a.corridas = list(por.values())
+    a.corridas = [r for r in dict.fromkeys(a.corridas) if r in por.values()]     # en el orden en que se dieron
     lags = np.arange(2, a.max + 1)
     md, curvas, todas_fases = ["# Tramos de compás y ciclos métricos", ""], [], []
     for run in a.corridas:

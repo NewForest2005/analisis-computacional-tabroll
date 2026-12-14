@@ -230,7 +230,7 @@ GLIFO=dict(ms=7.5,mew=0)
 SIMBOLOS=[P(GRIS,"Angine de Poitrine",m="$★$",**GLIFO),P(GRIS,"Primus",m="$◆$",**GLIFO),P(GRIS,"repertorio comparado",m="$▲$",**GLIFO)]
 ANILLOS=[P(GOLD,"columna principal del compás",mfc="none",mew=1.4),P("#f2f2f2","otra columna de pulso",mfc="none",mew=0.8)]
 PERCENTIL=(["#f1f0ea","#a9c8ef","#2a78d6","#0d3c78"],0,60,[0,15,30,45,60],["0","15","30","45","≥ 60"],"Percentil (50 = típica)")
-JS=(["#0d3c78","#2a78d6","#a9c8ef","#f1f0ea"],0,0.8,[0,.2,.4,.6,.8],["0","0.2","0.4","0.6","≥ 0.8"],"Distancia de Jensen-Shannon (0 = iguales)")
+JS=(["#0d3c78","#2a78d6","#a9c8ef","#f1f0ea"],0,0.8,[0,.2,.4,.6,.8],["0","0.2","0.4","0.6","≥ 0.8"],"Divergencia de Jensen-Shannon (0 = iguales)")
 spec={
  "formula_js.png":dict(drop=[0],claves=[dict(items=[B("#06784f","My Name Is Mud"),B(GR,"centro del rock")],ancho=0.427,pt=7.5,arriba=True)]),   # leyenda redibujada con el título correcto
  "formula_percentil.png":dict(),   # su leyenda (colores) se queda

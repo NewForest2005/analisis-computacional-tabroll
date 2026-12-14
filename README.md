@@ -1,13 +1,13 @@
-# Tabroll 24-EDO: análisis computacional de Angine de Poitrine
+# TabRoll24: análisis computacional de Angine de Poitrine
 
 ![Python](https://img.shields.io/badge/python-3.10–3.12-blue)
 ![Afinación](https://img.shields.io/badge/afinación-24--EDO-orange)
 
-Herramienta de transcripción y análisis en **24-EDO** (cuartos de tono) a partir del audio, aplicada al álbum de la
-banda microtonal Angine de Poitrine. Desde la grabación produce notas en cuartos de tono, compases, un acorde por compás
+**TabRoll24** es un programa que transcribe y analiza música en **24-EDO** (cuartos de tono) a partir del audio, aplicado al
+álbum *Vol. II* de la banda microtonal Angine de Poitrine. Desde la grabación produce notas en cuartos de tono, compases, un acorde por compás
 y un **tabroll**: un piano roll de 24 filas por octava con los acordes debajo. Después compara cada canción con corpus de
-estilos (rock, jazz, práctica común, pop, radif persa, indostánica) para responder si la banda es un estilo existente o
-una recombinación nueva.
+estilos (rock, jazz, práctica común, pop, radif persa, indostánica) para responder si su música
+encaja en un estilo existente o es una propuesta nueva.
 
 Trabajo de grado · Facultad de Ciencias, Departamento de Matemáticas · Universidad Nacional de Colombia, sede Bogotá.
 
@@ -15,10 +15,15 @@ Trabajo de grado · Facultad de Ciencias, Departamento de Matemáticas · Univer
 
 | Dimensión | Resultado |
 |---|---|
-| Armonía | 5 de 6 canciones con algún bloque sin vecino (9 de 24 bloques), frente al 5.2 % de las piezas reales de rock |
-| Melodía | 2 grados en cuarto de tono concentran entre el 48 y el 82 % de los cuartos de tono de cada canción |
-| Metro | ciclos de dos compases de 5 y de 7 (picos en 20 y 28 corcheas) |
-| Acierto | fundamental del acorde: 85 % en compases confiables; melodía: 49 % (media de 4 canciones) |
+| Melodía | dos grados concentran entre el 48 y el 82 % de los cuartos de tono de cada canción (control: 28–37 %) |
+| Campos | la guitarra y el bajo evitan sonar en campos distintos de 24-EDO; las seis canciones reúnen este rasgo y el anterior, frente a 3 de las 27 comparadas |
+| Armonía | rock modal: 4 de 6 canciones tienen vecinos en el corpus de rock |
+| Metro | ciclos de dos compases de 5 y de 7 pulsos (20 y 28 corcheas) en tres canciones |
+| Síntesis | 5 de 6 canciones con algún bloque sin vecino, frente al 5.2 % de los análisis de rock |
+| Exactitud | fundamental del acorde: 85 % en compases confiables; melodía: medida F de 49 (media de 4 canciones) |
+
+La música de la banda parte de un lenguaje conocido, el rock modal, pero no encaja en ninguno de los estilos medidos; lo que
+la distingue son sus cuartos de tono, fijos y en campos separados.
 
 El detalle y la fuente de cada cifra están en [`docs/defensa/`](docs/defensa) y [`docs/guion_defensa.md`](docs/guion_defensa.md).
 
@@ -26,7 +31,7 @@ El detalle y la fuente de cada cifra están en [`docs/defensa/`](docs/defensa) y
 
 ```text
 analisis-computacional-tabroll/
-├── notebooks/            Tabroll_Angine_de_Poitrine.ipynb: fuente de verdad del análisis
+├── notebooks/            Tabroll_Angine_de_Poitrine.ipynb: versión de referencia del análisis
 ├── src/tabroll/cells/    una celda del notebook = un módulo (generados, no se editan a mano)
 ├── scripts/
 │   ├── run_song.py       corre el notebook completo sobre una canción
@@ -108,7 +113,7 @@ no se modifica: los ajustes se aplican solo a esa corrida.
 
 ## Desarrollo
 
-El notebook es la fuente de verdad. Los módulos de `src/tabroll/cells/` se generan desde él: el cambio se hace en la
+El notebook es la versión de referencia. Los módulos de `src/tabroll/cells/` se generan desde él: el cambio se hace en la
 celda y después se regenera.
 
 ```bash
@@ -142,9 +147,7 @@ El repositorio no distribuye el audio, las partituras ni los textos protegidos p
 nota a nota que derivan de ellos. El documento [`references/FUENTES.md`](references/FUENTES.md) identifica cada fuente, su
 uso, su licencia y el sitio donde puede obtenerse. De los corpus en bruto solo se incluyen el de rock y el de jazz, ambos con
 licencia CC BY 4.0 (ver [`docs/corpus_estilos.md`](docs/corpus_estilos.md)). Sin las partituras, la evaluación del acierto se
-omite y las pruebas correspondientes se marcan como omitidas.
-
- Los pesos de BS-RoFormer SW no
+omite y las pruebas correspondientes se marcan como omitidas. Los pesos de BS-RoFormer SW no
 declaran licencia y se usan solo con fines académicos.
 
 ## Declaración de uso de inteligencia artificial

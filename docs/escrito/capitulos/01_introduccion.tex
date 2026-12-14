@@ -17,47 +17,11 @@ Responderla de oído es difícil, porque la banda combina rasgos de tradiciones 
 computacionales también lo es, porque las herramientas estándar de análisis musical están concebidas para doce notas por
 octava: \texttt{music21}
 (una biblioteca de Python para el análisis de partituras; \citealp{cuthbert2010}) reduce toda altura a doce clases, y los
-transcriptores automáticos redondean cada cuarto de tono al semitono más cercano. En este repertorio, medir en doce notas equivale a borrar lo que lo hace distinto. Por esta razón, el trabajo comienza
-por construir una herramienta que mida en veinticuatro divisiones por octava.
+transcriptores automáticos redondean cada cuarto de tono al semitono más cercano. En este repertorio, medir en doce notas equivale a borrar lo que lo hace distinto.
 
-\section{Concepto de análisis computacional}
-
-En sentido amplio, se entiende por análisis computacional el procedimiento que asigna a una pieza una macroestructura
-(resultados visuales, datos o patrones que la resumen) a partir de un programa que lee la información contenida en su
-registro. La obra musical, sea como entidad abstracta o como actividad, no es directamente observable; sus registros, en
-cambio, existen en soportes concretos: una grabación, una partitura, un archivo. El programa permite reconstruir de manera empírica, y repetible, el fundamento
-técnico de esos registros.
-
-Este tipo de análisis pertenece a la recuperación de información musical (MIR, por sus siglas en inglés), un campo
-interdisciplinario que reúne el procesamiento de señales, la informática, la musicología y la psicología de la música
-\citep{downie2003,casey2008}. \citet{downie2003} describe la información musical como multifacética: altura, tiempo,
-armonía, timbre y tres facetas externas al sonido (editorial, textual y bibliográfica). Este trabajo se ocupa de las tres primeras; el timbre
-interviene solo en el primer prototipo (\textit{Apéndice~\ref{ap:evolucion}}).
-
-En cuanto a su origen, las fuentes se dividen en simbólicas, como la partitura o los archivos MIDI (\emph{Musical Instrument
-Digital Interface}, el formato que codifica las notas como instrucciones y no como sonido), y de audio \citep{orio2006}:
-aquí la banda se mide desde el audio, y los corpus (colecciones de piezas analizadas) con que se compara son simbólicos.
-
-Entre los descriptores de bajo nivel, calculados directamente de la señal, y los de alto nivel, que un músico
-reconocería (un acorde, un modo, un estilo), media una distancia que la literatura llama \emph{brecha semántica}
-\citep{casey2008,schedl2014}. Buena parte del método consiste en cruzarla por pasos: del espectro a la altura, de la
-altura al acorde y del acorde a la comparación de estilos.
-
-La entrada de un análisis así es siempre una representación, y ninguna representación es única. Un mismo audio en WAV y
-en FLAC no contiene el mismo flujo de datos; un MP3 de baja calidad pierde información que un formato sin compresión
-conserva; MusicXML y MIDI hacen explícitos los compases y las alturas, pero solo los que alguien decidió escribir.
-
-La representación de una pieza queda indeterminada de tres maneras: por la forma en que se codifican los datos (el
-formato y su compresión), por la selección de los datos que se conservan (qué notas o qué compases se escriben) y por la
-información añadida desde fuera, como el compás que fija un transcriptor, cuya fiabilidad no siempre puede verificarse.
-Por ello, el análisis debe contrastarse con más de una entrada y tolerar las variaciones entre ellas, aun cuando
-correspondan a la misma pieza.
-
-En ese sentido, el análisis computacional busca determinar cómo una pieza establece sus propios principios explicativos. Para que sea
-útil, su resultado debe tener una estructura temporal, contener menos información que la pieza que resume y cumplir un
-protocolo explícito que limite los sesgos de quien analiza. En este trabajo, ese protocolo es concreto: la herramienta
-nunca lee la partitura, la referencia se corrige de oído y a ciegas, el azar queda fijo y el error de la propia
-herramienta se mide y se aplica a los corpus con que se compara.
+Por esta razón, el trabajo comienza por construir TabRoll24, un programa que transcribe y analiza en veinticuatro
+divisiones por octava. Su salida principal es una gráfica, el \emph{tabroll}, que reúne la melodía, el bajo, los compases y
+los acordes de cada canción; sobre sus medidas descansa la comparación con los estilos conocidos.
 
 \section{La banda}
 
@@ -82,7 +46,7 @@ reconocible \citep{progressivesubway2026}. La excepción es Angor, que en la ter
 angina de pecho \citep{oqlf2021}, el mismo padecimiento que nombra la banda: \emph{angine de poitrine} es el término
 francés para el dolor torácico causado por la falta de oxígeno en el corazón.
 
-\section{Influencias declaradas y comparaciones}\label{sec:influencias}
+\section{Influencias declaradas y repertorios de comparación}\label{sec:influencias}
 
 Las influencias que se ponen a prueba provienen de tres fuentes distintas, y conviene separarlas desde el principio:
 
@@ -105,8 +69,9 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
   y doctor en matemáticas aplicadas a la música \citep{lascabettes2023}, pone como precedente a King Gizzard and the
   Lizard Wizard, banda australiana de rock psicodélico, que en 2017 adoptó la afinación de veinticuatro notas en \emph{Flying
   Microtonal Banana}; la banda no lo cita \citep{mathemusique2026}. David Bennett, analista musical, afirma que en uno de
-  sus temas los cuartos de tono se usan como en el \emph{maqam} hijaz (uno de los modos melódicos de la música árabe), «casi»
-  un frigio dominante \citep{bennett2026}.
+  sus temas los cuartos de tono se usan como en el \emph{maqam} hijaz (uno de los modos melódicos de la música árabe), «casi» un frigio dominante \citep{bennett2026}. Levi McClain, autor
+de otro video de análisis, sostiene que la banda emplea los cuartos de tono en la melodía y casi nunca en
+los acordes \citep{mcclain2026}.
   \item \textbf{Comparación propia.} La inclusión de Primus, trío estadounidense de rock alternativo liderado por el
   bajista Les Claypool, es una decisión de este trabajo: del estudio previo de su armonía surgió la idea
   del tabroll (\textit{Sección~\ref{sec:idea-tabroll}}). Ninguna fuente pública consultada lo cita como influencia de la banda. Aquí cumple el papel de control,
@@ -115,8 +80,40 @@ Las influencias que se ponen a prueba provienen de tres fuentes distintas, y con
 
 Cada influencia apunta a una dimensión que se puede medir: el rock turco y el \emph{maqam} a la escala; Zappa y Gentle Giant a
 la melodía y la métrica; Scofield y Miles Davis a la armonía; el \emph{techno} y los bucles a la forma en ciclos; y la
-declaración «en 5 y en 7» al metro. Así la pregunta general se descompone en preguntas que se contrastan dimensión por
-dimensión.
+declaración «en 5 y en 7» al metro. Así la pregunta general se
+descompone en preguntas que se contrastan dimensión por dimensión, y cuyo balance se presenta en la discusión
+(\textit{Sección~\ref{sec:radif-influencias}}).
+
+\section{Concepto de análisis computacional}
+
+En sentido amplio, se entiende por análisis computacional el procedimiento que asigna a una pieza una macroestructura
+(resultados visuales, datos o patrones que la resumen) a partir de un programa que lee la información contenida en su
+registro. La obra musical, sea como entidad abstracta o como actividad, no es directamente observable; sus registros, en
+cambio, existen en soportes concretos: una grabación, una partitura, un archivo.
+
+Este tipo de análisis pertenece a la recuperación de información musical (MIR, por sus siglas en inglés), un campo
+interdisciplinario que reúne el procesamiento de señales, la informática, la musicología y la psicología de la música
+\citep{downie2003,casey2008}. \citet{downie2003} describe la información musical como multifacética: altura, tiempo,
+armonía, timbre y tres facetas externas al sonido (editorial, textual y bibliográfica). Este trabajo se ocupa de las tres
+primeras; el timbre interviene solo en el primer prototipo (\textit{Apéndice~\ref{ap:evolucion}}).
+
+Las fuentes se dividen en simbólicas, como la partitura o los archivos MIDI (\emph{Musical Instrument Digital Interface},
+el formato que codifica las notas como instrucciones y no como sonido), y de audio \citep{orio2006}: aquí la banda se mide
+desde el audio, y los corpus (colecciones de piezas analizadas) con que se compara son simbólicos. Entre los descriptores
+calculados directamente de la señal y los que un músico reconocería (un acorde, un modo, un estilo) media una distancia que
+la literatura llama \emph{brecha semántica} \citep{casey2008,schedl2014}, y el método la cruza por pasos: del espectro a la
+altura, de la altura al acorde y del acorde a la comparación de estilos.
+
+Ninguna representación de una pieza es única ni completa. Depende del formato, pues un MP3 de baja calidad pierde
+información que un formato sin pérdida conserva; de los datos que se seleccionan, porque una partitura solo contiene las
+notas y los compases que alguien decidió escribir; y de la información añadida desde fuera, como el compás que fija un
+transcriptor, cuya fiabilidad no siempre puede verificarse. Por ello, el análisis debe contrastarse con más de una entrada.
+
+El análisis computacional busca, en suma, los principios que organizan una pieza a partir de sus propios datos. Para que
+sea útil, su resultado debe tener una estructura temporal, contener menos información que la pieza que resume y cumplir un
+protocolo explícito que limite los sesgos de quien analiza. En este trabajo, ese protocolo es concreto: el programa nunca
+lee la partitura, la referencia se corrige de oído y a ciegas, el azar queda fijo y el error del propio programa se mide y
+se aplica a los corpus con que se compara.
 
 \section{Hipótesis}
 
@@ -145,9 +142,8 @@ señalan en el análisis de validez (\textit{Sección~\ref{sec:validez}}):
   quedan fuera de este criterio, porque ningún corpus disponible los reúne con los otros tres rasgos.
 \end{description}
 
-La hipótesis nula correspondiente es que, una vez descontado el error de medición de la herramienta, el álbum no se
-distingue del rock: la fracción de canciones con algún bloque sin vecino no es mayor en la banda que en piezas reales de
-rock sometidas al mismo procedimiento. La calibración del método (\textit{Capítulo~\ref{cap:resultados}}) proporciona esa fracción de
+La hipótesis nula correspondiente es que, una vez descontado el error de medición del programa, el álbum no se
+distingue del rock: la fracción de canciones con algún bloque sin vecino no es mayor en la banda que en los análisis de piezas reales de rock sometidos al mismo procedimiento. La calibración del método (\textit{Capítulo~\ref{cap:resultados}}) proporciona esa fracción de
 referencia.
 
 \section{Objetivos}
@@ -159,13 +155,11 @@ dimensiones musicales se apoya esa conclusión.
 
 \paragraph{Objetivos específicos.}
 \begin{enumerate}
-  \item \textbf{Herramienta.} Diseñar e implementar una herramienta que transcriba desde el audio, en 24-EDO, la melodía, el bajo, los compases
+  \item \textbf{Transcripción.} Diseñar e implementar un programa que transcriba desde el audio, en 24-EDO, la melodía, el bajo, los compases
   y los acordes de cada canción.
-  \item \textbf{Ciclos y error.} Cuantificar los ciclos del \emph{looper} y el uso de los cuartos de tono, y estimar el error de medición de la
-  propia herramienta mediante un repertorio de control sin cuartos de tono.
+  \item \textbf{Ciclos y error.} Cuantificar los ciclos del \emph{looper} y el uso de los cuartos de tono, y estimar el error de medición del propio programa mediante un repertorio de control sin cuartos de tono.
   \item \textbf{Evaluación.} Evaluar la transcripción frente a referencias corregidas de oído, con un protocolo de arbitraje a ciegas y una
-  canción reservada para una prueba ciega, esto es, evaluada una sola vez y sin haber intervenido en el desarrollo de
-  la herramienta.
+  canción reservada para una prueba ciega, esto es, evaluada una sola vez y sin haber intervenido en el desarrollo del programa.
   \item \textbf{Comparación.} Comparar cada dimensión musical con corpus de estilos y con repertorios de referencia, e integrar esas
   comparaciones en un veredicto cuya tasa de error esté calibrada con piezas reales.
 \end{enumerate}
@@ -173,11 +167,11 @@ dimensiones musicales se apoya esa conclusión.
 \section{Aportes}
 
 \begin{enumerate}
-  \item \textbf{Herramienta.} Una herramienta abierta de transcripción y análisis armónico en 24-EDO, que parte del audio
+  \item \textbf{TabRoll24:} un programa abierto de transcripción y análisis armónico en 24-EDO, que parte del audio
   polifónico, se guía por la repetición del \emph{looper} y produce el tabroll.
-  \item \textbf{Método de comparación.} Un método de comparación con corpus reales de estilos, organizado en bloques de rasgos, que aplica a los corpus
-  el error de medición de la herramienta y cuya tasa de falsos hallazgos de novedad está calibrada.
-  \item \textbf{Respuesta.} Una respuesta cuantitativa, acompañada de su incertidumbre, a la pregunta de si la banda pertenece a un estilo
+  \item \textbf{Comparación calibrada:} un método que contrasta cada canción con corpus reales de estilos, organizado en bloques de rasgos, que aplica a los corpus
+  el error de medición del programa y cuya tasa de falsos hallazgos de novedad está calibrada.
+  \item \textbf{Resultado sobre la banda:} una respuesta cuantitativa, acompañada de su incertidumbre, a la pregunta de si la banda pertenece a un estilo
   existente o constituye una propuesta nueva.
 \end{enumerate}
 
@@ -185,7 +179,7 @@ dimensiones musicales se apoya esa conclusión.
 
 El capítulo~\ref{cap:estado} revisa el estado del arte; el~\ref{cap:marco} presenta el marco matemático y musical;
 el~\ref{cap:datos}, los conjuntos de datos; el~\ref{cap:metodologia}, el método, su evaluación y la comparación con
-estilos; y el~\ref{cap:herramienta}, la construcción de la herramienta y su reproducibilidad. El
-capítulo~\ref{cap:resultados} informa qué tan bien mide la herramienta y qué revelan sus medidas; el~\ref{cap:discusion}
+estilos; y el~\ref{cap:herramienta}, la construcción del programa y su reproducibilidad. El
+capítulo~\ref{cap:resultados} informa la exactitud de las medidas y lo que revelan sobre el álbum; el~\ref{cap:discusion}
 discute su alcance, y el~\ref{cap:conclusiones} contrasta las hipótesis y propone trabajo futuro. Tras las referencias
 figuran las listas de figuras, de símbolos y de tablas, y los apéndices, con el detalle de los análisis y el glosario.

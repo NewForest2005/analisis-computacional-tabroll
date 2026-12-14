@@ -379,7 +379,11 @@ def main() -> None:
     # un cuarto de tono fijo vive en una voz de forma estable. Se declara en el artículo: la medida es también un resultado.
     from campos_haba import medir as medir_campos
     rng = np.random.default_rng(0)
-    for run, r in R.items():
+    # El sorteo es uno solo para todas las canciones: se recorre siempre en el mismo orden (la banda, por fecha de corrida),
+    # para que el valor p no dependa del orden en que se dibujan.
+    banda = sorted((r for r, g in canciones if g == "banda" and r in R), key=lambda r: r.name)
+    for run in banda + [r for r in R if r not in banda]:
+        r = R[run]
         r["z_concentracion"] = round((r["concentracion"] - media) / de, 1) if r["concentracion"] is not None else None
         r["p_campos"] = None
         previo = bool(r["z_concentracion"] is not None and r["z_concentracion"] >= 2

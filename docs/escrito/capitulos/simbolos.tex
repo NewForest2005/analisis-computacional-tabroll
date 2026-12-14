@@ -1,6 +1,7 @@
 \chapter*{Lista de símbolos}
 \addcontentsline{toc}{chapter}{Lista de símbolos}\markboth{Lista de símbolos}{Lista de símbolos}
 
+\begingroup\renewcommand{\arraystretch}{0.89}
 \begin{longtable}{@{}p{2.6cm}p{11.4cm}@{}}
   \toprule
   Símbolo & Significado \\
@@ -38,24 +39,26 @@
   $S(r, q)$, $\lambda$, $\xi$, $\zeta$ & Puntaje del acorde de fundamental $r$ y calidad $q$, y sus tres pesos \\
   $\tau$ & Temperatura de la función \emph{softmax} \\
   $I_q$ & Conjunto de intervalos de la calidad $q$ \\
-  $P$, $R$, $L$ & Transformaciones neorriemannianas paralela, relativa y de intercambio de sensible \\
+  $P$, $R$, $L$ & Transformaciones neorriemannianas (paralela, relativa y de sensible) \\
+  T, D, S, N & Funciones de tónica, dominante, subdominante y neutra \\
   $\kappa$ & Confianza del compás; confiable si $\kappa \ge 0.5$ \\
-  $Z$ & Puntaje de centro de una clase (medida en tres partes) \\[0.4em]
+  $Z$; $T$, $B$, $R$ & Puntaje de centro y sus partes: tiempo, bordes y reapariciones \\[0.4em]
   \multicolumn{2}{@{}l}{\emph{Comparación y evaluación}} \\
   $h_r$, $v$ & Tiempo de la clase $r$ y perfil o reparto normalizado (suma 1) \\
-  $P$, $Q$ & Distribuciones genéricas sobre un conjunto finito de clases \\
+  $P$, $Q$ & Distribuciones genéricas sobre un conjunto finito de clases  \\
   $\mathcal{P}_n$, $\operatorname{supp} P$ & Símplex de las distribuciones sobre $n$ clases y soporte de $P$ \\
   $e_i$ & Distribución concentrada en la clase $i$ \\
-  $\Phi$ & Proyección de la escala de 24 a 12 clases (matriz estocástica por columnas) \\
+  $\Phi$ & Proyección de 24 a 12 clases (matriz estocástica por columnas) \\
   $H(P)$ & Entropía de Shannon de $P$, en bits \\
   $D_{\mathrm{KL}}$, $D_{\mathrm{JS}}$ & Divergencias de Kullback-Leibler y de Jensen-Shannon \\
   $d_{\mathrm{H}}$ & Distancia de Hellinger \\
   $\bar x$, $d(x)$, $d_k(x)$ & Centro de un corpus, distancia al centro y distancia a la $k$-ésima vecina \\
   $p(s)$, $p_k(s)$ & Percentil de tipicidad de $s$ respecto del centro y por vecinos ($k = 5$) \\
-  $u$ & Umbral del veredicto (5) \\
+  $u$ & Percentil umbral del veredicto (5) \\
   $\varepsilon$, $\eta$ & Error de medición aplicado a los corpus en altura y en metro \\
   $Y = U D V^{\top}$, $\sigma_j$ & Descomposición en valores singulares de los repartos centrados \\
-  $R(\ell)$, $z_t$, $a_t$ & Repetición a distancia $\ell$ corcheas, clase e intensidad de ataque en la corchea $t$ \\
+  $R(\ell)$, $z_t$, $a_t$ & Repetición a $\ell$ corcheas, y clase y ataque en la corchea $t$ \\
   $V$ & Mezcla vertical de campos \\
   $\mathrm{Prec}$, $\mathrm{Exh}$, $F$ & Precisión, exhaustividad y medida F \\
 \end{longtable}
+\endgroup

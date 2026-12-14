@@ -1,26 +1,12 @@
 \chapter{Estado del arte}\label{cap:estado}
 
-Construir una herramienta nueva solo se justifica si las existentes no bastan. El análisis computacional de la música
+Construir un programa nuevo solo se justifica si los existentes no bastan. El análisis computacional de la música
 ofrece un marco cuantificable para estudiar la melodía, la armonía, el ritmo y el timbre, pero sus métodos se
 desarrollaron, casi siempre, para músicas que dividen la octava en doce notas. La microtonalidad, es decir, el uso de
 intervalos menores que el semitono, queda por eso en sus márgenes: la notación occidental y la mayoría de las
 herramientas de análisis no representan con precisión las alturas que caen entre los semitonos.
 
-Las revisiones generales de la recuperación de información musical \citep{casey2008,schedl2014} y los textos de referencia \citep{muller2015} organizan
-el análisis del audio por tareas (altura y melodía, acordes y tonalidad, pulso y metro, estructura) y suelen suponer una
-división de la octava en 12 notas.
-
-El ejemplo más claro de esa suposición es el \emph{croma}, la representación que suma la energía del
-espectro de todas las octavas en cada una de las 12 clases de altura (el conjunto de las notas del mismo nombre en todas las
-octavas) y resume así cada instante en un vector de 12
-componentes \citep{muller2015}: un cuarto de tono no tiene allí una casilla propia y se reparte entre sus dos vecinos.
-
-Estudiar otras tradiciones con sus propios conceptos, y no solo con los de la música occidental, es uno de los retos
-que la propia disciplina se ha planteado \citep{serra2011,serra2013}. Este trabajo aborda ese reto a partir de ocho líneas
-de investigación. La tabla~\ref{tab:estado} resume, para cada una, qué resuelve, qué le falta para abordar este estilo musical y qué se
-toma de ella, y a continuación se discuten en ese mismo orden.
-
-\begin{table}[ht]
+\begin{table}[tp]
   \centering\small
   \caption[Líneas de trabajo previo y su relación con este trabajo.]{Líneas de trabajo previo y su relación con este trabajo. Para cada línea se indican los trabajos de referencia, su aporte, la limitación que presenta ante la música de la banda en 24-EDO y el modo en que este trabajo la aborda.}\label{tab:estado}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.2cm}>{\raggedright}p{3.1cm}>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
@@ -48,6 +34,20 @@ toma de ella, y a continuación se discuten en ese mismo orden.
     \bottomrule
   \end{tabularx}
 \end{table}
+
+Las revisiones generales de la recuperación de información musical \citep{casey2008,schedl2014} y los textos de referencia \citep{muller2015} organizan
+el análisis del audio por tareas (altura y melodía, acordes y tonalidad, pulso y metro, estructura) y suelen suponer una
+división de la octava en 12 notas.
+
+El ejemplo más claro de esa suposición es el \emph{croma}, la representación que suma la energía del
+espectro de todas las octavas en cada una de las 12 clases de altura (el conjunto de las notas del mismo nombre en todas las
+octavas) y resume así cada instante en un vector de 12
+componentes \citep{muller2015}: un cuarto de tono no tiene allí una casilla propia y se reparte entre sus dos vecinos.
+
+Estudiar otras tradiciones con sus propios conceptos, y no solo con los de la música occidental, es uno de los retos
+que la propia disciplina se ha planteado \citep{serra2011,serra2013}. Este trabajo aborda ese reto a partir de ocho líneas
+de investigación. La tabla~\ref{tab:estado} resume, para cada una, qué resuelve, qué le falta para abordar este estilo musical y qué se
+toma de ella, y a continuación se discuten en ese mismo orden.
 
 La primera de esas líneas es la estimación de la altura a partir del audio. \citet{byrd2002} señalaron que pocos
 proyectos de recuperación de información musical trataban música polifónica, y que buscar solo por la altura, suficiente
@@ -102,8 +102,7 @@ menor y sus variantes, entendida la calidad como el tipo de acorde que determina
 En consecuencia, un acorde con tercera neutra (un intervalo a medio camino entre la tercera menor y la
 mayor), o con la fundamental en cuarto de tono,
 no tiene nombre en ese vocabulario. Este trabajo extiende las calidades a 24-EDO (\textbf{Tabla~\ref{tab:calidades}}) y conserva
-el método de plantillas de Fujishima como línea base, es decir, como la referencia mínima que la herramienta debe
-superar (\textit{Sección~\ref{sec:lineas-base}}).
+el método de plantillas de Fujishima como línea base, es decir, como la referencia mínima que el programa debe superar (\textit{Sección~\ref{sec:lineas-base}}).
 
 El análisis de la estructura musical, por su parte, busca las partes de una grabación que se repiten.
 \citet{foote2000} propuso la matriz de autosimilitud, que compara cada instante de la grabación con todos los demás, y
@@ -153,8 +152,7 @@ ese procedimiento: un percentil por vecinos y su calibración con piezas reales 
 El problema de comparar una pieza medida desde el audio con corpus simbólicos ya lo estudiaron \citet{tzanetakis2003}:
 calcularon histogramas de altura, parientes de los perfiles de tonalidad de \citet{krumhansl1990} (valoraciones de qué tan bien encaja
 cada clase de altura en una tonalidad), a partir de archivos MIDI y del audio sintetizado desde ellos, y midieron cuánto empeoraba la clasificación por género con los errores de la detección de alturas: aunque la
-degradan, el perfil sigue conteniendo información sobre el estilo. Este trabajo recorre el camino inverso: en lugar de convertir los corpus en audio, les aplica el error medido
-de la herramienta.
+degradan, el perfil sigue conteniendo información sobre el estilo. Este trabajo recorre el camino inverso: en lugar de convertir los corpus en audio, les aplica el error medido del programa.
 
 El estudio de la métrica irregular desde el audio se ha centrado en tradiciones con ciclos rítmicos largos o
 asimétricos, como los \emph{usul} del \emph{makam} turco y los \emph{tala} de la música india, patrones fijos de tiempos
@@ -164,21 +162,19 @@ instante a instante, la posición dentro del ciclo a partir de los \emph{ataques
 
 El seguimiento de pulsos por programación dinámica de \citet{ellis2007}, un método que resuelve el problema por etapas
 reutilizando las soluciones parciales y que se expone en la sección~\ref{sec:senal}, es la referencia clásica cuando el
-tempo es estable. Ninguno de estos trabajos incorpora la dimensión de altura: el compás se
-infiere del ritmo de los ataques, no de las notas que se repiten. En una canción construida con \emph{looper}, en cambio,
+tempo es estable. En estos trabajos, el compás se infiere del ritmo de los ataques, no de las notas que se repiten. En una canción construida con \emph{looper}, en cambio,
 el ciclo se reconoce precisamente porque vuelven las mismas alturas, y por eso la medida de repetición de este trabajo
 combina ambas fuentes de información (\textit{Sección~\ref{sec:estadistica}}).
 
 La evaluación de transcripciones compara, según la práctica habitual de la disciplina, las notas detectadas con las de una referencia
-mediante tolerancias fijas. La biblioteca \emph{mir\_eval} \citep{raffel2014}, que implementa de manera abierta las
-medidas de evaluación habituales, fija por defecto $\pm50$~ms en el ataque y $\pm50$~cents en la altura. Este trabajo usa
+mediante tolerancias fijas. La biblioteca \emph{mir\_eval} \citep{raffel2014}, de uso común, fija por defecto $\pm50$~ms en el ataque y $\pm50$~cents en la altura. Este trabajo usa
 una tolerancia de $\pm75$~ms en el ataque, porque la referencia se alinea con la grabación por secciones, y una más
 estricta en la altura, la misma casilla de 24-EDO ($\pm25$~cents), para que un cuarto de tono mal leído cuente como
 error (\textit{Sección~\ref{sec:evaluacion}}).
 
-En la recuperación de información musical, la evaluación comparativa de sistemas se organiza desde 2005 en torno a MIREX (\emph{Music Information Retrieval Evaluation
+La evaluación comparativa de sistemas se organiza desde 2005 en torno a MIREX (\emph{Music Information Retrieval Evaluation
 eXchange}), una campaña anual que fija tareas, conjuntos de prueba y medidas comunes para comparar sistemas
-\citep{downie2008}. \citet{flexer2006} mostró que la mayoría de los artículos de esa disciplina informaba solo promedios, sin su
+\citep{downie2008}. \citet{flexer2006} mostró que la mayoría de los artículos de la disciplina informaba solo promedios, sin su
 variabilidad ni una prueba de significancia estadística; por eso aquí las cifras principales se acompañan de su
 intervalo de confianza o de su prueba (\textit{Sección~\ref{sec:lineas-base}}).
 
@@ -187,9 +183,6 @@ problema, pero ningún trabajo consultado reúne a la vez el audio polifónico, 
 y la comparación con corpus de estilos. Los transcriptores pierden el cuarto de tono o la polifonía, los estudios
 microtonales se limitan a una sola voz, y la teoría armónica y los corpus se quedan en doce notas.
 
-Este trabajo une esas líneas para estudiar una banda de rock con cuartos de tono y \emph{looper}: transcribe en 24-EDO
+Este trabajo une esas líneas: transcribe en 24-EDO
 guiado por la repetición del \emph{looper}, extiende la armonía funcional a los cuartos de tono y compara con corpus de
-estilos mediante un procedimiento cuya tasa de error está calibrada. Los capítulos siguientes desarrollan esa
-propuesta: el capítulo~\ref{cap:marco} establece el marco teórico, matemático y musical, sobre el que se apoya; el
-capítulo~\ref{cap:datos} describe los conjuntos de datos utilizados; y los capítulos~\ref{cap:metodologia}
-y~\ref{cap:herramienta} presentan el método y la herramienta que lo implementa.
+estilos mediante un procedimiento cuya tasa de error está calibrada. 

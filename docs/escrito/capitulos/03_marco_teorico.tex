@@ -56,14 +56,14 @@ números fraccionarios:
 \end{equation}
 Así, el Mi de la nota 52 subido 50 cents queda en $M = 52.5$: un cuarto de tono sobre Mi, que un sistema de doce notas
 redondearía a Mi o a Fa. La \emph{clase de altura} (el conjunto de las notas que difieren en un número entero de octavas)
-se obtiene en 24-EDO redondeando al medio semitono y reduciendo módulo la octava:
+se obtiene en 24-EDO redondeando al cuarto de tono y reduciendo módulo la octava:
 \begin{equation}
   \operatorname{pc}_{24}(M) = \round(2M) \bmod 24 \in \mathbb{Z}_{24},
 \end{equation}
 donde $\round(x)$ es el entero más cercano a $x$ y $a \bmod 24$, el resto de la división entera de $a$ por 24. Una
 altura cae así en la casilla de 24-EDO cuyo centro está a menos de 25 cents; el empate exacto, a 25 cents de dos
-casillas, no se presenta con alturas medidas. Las clases pares son los doce grados
-regulares (Do, Do\sh, Re, \dots) y las impares, los doce grados en cuarto de tono.
+casillas, no se presenta con alturas medidas. Las clases pares son las doce
+\emph{clases regulares} (Do, Do\sh, Re, \dots) y las impares, las doce en cuarto de tono.
 
 En todo el trabajo, en el texto, las tablas, las figuras y el tabroll, el cuarto de tono se escribe con un solo signo, «+», pospuesto
 al nombre de la clase regular inmediatamente inferior. El signo vale igual para una nota (Mi+, entre Mi y Fa), para un
@@ -82,8 +82,7 @@ simetrías, rotaciones y reflexiones, de un polígono regular de 24 lados \citep
 aquí la convención de esas fuentes, que cuenta los lados del polígono; \citet{dummit2004} escriben el mismo grupo
 $D_{48}$, por su orden.
 
-La herramienta usa
-solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a Fa
+El método usa solo las transposiciones, de manera deliberada: una inversión convierte una tríada mayor en una menor ($I_0$ lleva Do mayor a Fa
 menor), y esa diferencia es una de las que se quieren medir.
 
 \phantomsection\label{sec:campos}%
@@ -92,8 +91,8 @@ En 24-EDO la quinta justa temperada mide 700 cents, es decir, 14 pasos de cuarto
 
 \begin{proposicion}\label{prop:campos}
 El subgrupo de $\mathbb{Z}_{24}$ generado por $14$ es $\langle 14 \rangle = \langle 2 \rangle = \{0, 2, 4, \dots, 22\}$,
-de orden 12. En consecuencia, el ciclo de quintas de 24-EDO se parte en dos órbitas disjuntas de doce clases: los grados
-regulares (clases pares) y los grados en cuarto de tono (clases impares).
+de orden 12. En consecuencia, el ciclo de quintas de 24-EDO se parte en dos órbitas disjuntas de doce clases: las regulares (pares) y las
+de cuarto de tono (impares).
 \end{proposicion}
 
 \begin{proof}
@@ -114,15 +113,28 @@ pares, y $1 + \langle 2 \rangle$, las impares. Como 14 es par, sumar una quinta 
 clase queda contenida en su clase lateral.
 \end{proof}
 
-Cada órbita se llama un \emph{campo}; el término procede de la teoría de Hába y no guarda relación con la estructura
-algebraica del mismo nombre. Alois Hába armonizaba dentro de un solo campo y pasaba de uno al otro por la
-melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}. En las figuras del círculo de 24-EDO
-(\textit{Capítulo~\ref{cap:resultados}}) el anillo exterior es el campo regular y el interior, el de cuarto de tono;
-cada grado «+» queda junto a su vecino regular.
+Cada órbita se llama un \emph{campo} (\textbf{Figura~\ref{fig:campos-quintas}}); el término procede de la teoría de Alois
+Hába y no guarda relación con la estructura algebraica del mismo nombre. En las figuras del círculo de 24-EDO
+(\textit{Capítulo~\ref{cap:resultados}}), el anillo exterior es el campo regular y el interior, el de cuarto de tono; cada
+grado «+» queda junto a su vecino regular.
 
-El propio Hába, en su tratado, describe la gama de
-cuartos de tono como dos mitades, los doce grados convencionales y los doce en cuarto de tono, y para pasar de una a otra
-recomienda movimiento contrario en las voces extremas \citep[cap.~II]{haba1927}; \citet[cap.~3]{skinner2006} encuentra en
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{formula_campos.png}
+  \caption[Los dos campos de quintas de 24-EDO.]{Los dos campos de quintas de 24-EDO, en un diagrama circular: amarillo, el campo regular; azul, el de cuarto de tono. Los puntos vecinos de un mismo anillo están a una quinta, y ninguna quinta une los dos anillos.}\label{fig:campos-quintas}
+\end{figure}
+
+Hába (1893--1973), compositor checo, escribió obras en cuartos, quintos y sextos de tono, y en 1927 publicó la \emph{Neue
+Harmonielehre}, una teoría de la armonía para los sistemas de tercios, cuartos, sextos y doceavos de tono
+\citep{haba1927,choroscian2018}. Desde 1924 enseñó cuartos de tono en el Conservatorio de Praga y trabajó con la casa
+Förster en pianos y armonios microtonales \citep{spurny2021}. Armonizaba dentro de un solo campo y pasaba de uno al otro por
+la melodía, lo que se ha llamado «desplazamiento de campos» \citep{little2019}; esa es la idea que se pone a prueba en la
+sección~\ref{sec:res-haba}.
+
+En su tratado, Hába describe la gama de cuartos de tono como dos mitades, los doce grados convencionales y los doce en
+cuarto de tono, y para pasar de una a otra recomienda movimiento contrario en las voces extremas \citep[cap.~II]{haba1927}.
+Su música se ha estudiado en los cuartetos de cuerda \citep{choroscian2018} y en las obras para violín solo
+\citep{jin2015}; \citet[cap.~3]{skinner2006} encuentra en
 su \emph{Suite für vier Posaunen}, op.~72, acordes puramente convencionales que alternan con acordes puramente en cuarto
 de tono, aunque la regla del movimiento contrario no siempre se cumple.
 
@@ -209,7 +221,7 @@ tercera, sexta y séptima neutras (3, 7, 17 y 21 cuartos de tono), a medio camin
   \end{tabular}
 \end{table}
 
-\section{Microtonalidad, modos y \emph{looper}}\label{sec:contexto-musical}
+\section{Contexto musical: modos, microtonalidad y \emph{looper}}\label{sec:contexto-musical}
 
 Un \emph{modo} es una escala de siete grados leída desde su tónica, que actúa como centro. Los modos que
 aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en semitonos sobre la tónica:
@@ -218,8 +230,7 @@ aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en se
   \item \textbf{Dórico:} 1, 2, \fl3, 4, 5, 6, \fl7. Es la escala menor natural con la sexta elevada; la pieza
   «So What» de Miles Davis, que la banda menciona, está construida sobre el dórico de Re y, en la sección central, sobre el
   de Mi\fl.
-  \item \textbf{Frigio:} 1, \fl2, \fl3, 4, 5, \fl6, \fl7. Es un menor con la segunda rebajada, de sonido «oriental» o
-  «flamenco».
+  \item \textbf{Frigio:} 1, \fl2, \fl3, 4, 5, \fl6, \fl7. Es la escala menor natural con la segunda rebajada.
   \item \textbf{Frigio dominante:} 1, \fl2, 3, 4, 5, \fl6, \fl7. Es el frigio con la tercera mayor; entre \fl2 y 3 queda
   una segunda aumentada, un intervalo de tres semitonos escrito entre dos grados vecinos. Es la escala más cercana, en doce notas, al \emph{maqam} hijaz.
   \item \textbf{Mixolidio:} 1, 2, 3, 4, 5, 6, \fl7. Es un mayor con la séptima rebajada, frecuente en el rock.
@@ -227,15 +238,12 @@ aparecen en este trabajo se distinguen por los grados 2, 3, 6 y 7, medidos en se
 
 En 24-EDO cada uno de esos grados puede aparecer además en su versión neutra, un cuarto de tono por encima de la
 rebajada, con el nombre que \citet[§6]{wyschnegradsky2017} da a esos intervalos: \fl2+, \fl3+, \fl6+ y \fl7+ son la
-segunda, la tercera, la sexta y la séptima neutras. La herramienta no fuerza un nombre de doce notas: describe el modo por
+segunda, la tercera, la sexta y la séptima neutras. El programa no fuerza un nombre de doce notas: describe el modo por
 la versión de los grados 2, 3, 6 y 7 que más suena (por ejemplo «\fl2+, 3, \fl6+, \fl7»).
 
 La banda no es la primera en usar \emph{microtonos}, intervalos menores que el semitono. Las tradiciones y los autores que siguen reaparecen a lo largo del trabajo por razones distintas: el \emph{maqam} árabe y el \emph{makam} turco están detrás de
-las influencias que la banda declara o que le atribuyen los analistas; el \emph{radif} persa aporta el corpus microtonal con que
-se comparan sus escalas; Alois Hába formuló la idea de los campos que se pone a prueba, y King Gizzard llevó al rock la
-misma afinación de veinticuatro notas.
-
-En todos los casos interesa la misma distinción: si el microtono es un grado estable de la escala o
+las influencias que la banda declara o que le atribuyen los analistas; el \emph{radif} persa aporta el corpus microtonal con que se comparan sus escalas; y King Gizzard llevó al rock la misma
+afinación de veinticuatro notas. En todos los casos interesa la misma distinción: si el microtono es un grado estable de la escala o
 una inflexión expresiva alrededor de un grado regular.
 
 \paragraph{Maqam árabe.} El \emph{maqam} es el sistema de modos melódicos de la música árabe. Su teoría del siglo XX
@@ -253,35 +261,24 @@ y los estudios de altura del \emph{makam} usan histogramas finos \citep{bozkurt2
 microtonales: el \emph{koron}, que baja una nota aproximadamente un cuarto de tono, y el \emph{sori}, que la sube
 \citep{kanani2025}.
 
-\paragraph{Alois Hába.} El compositor checo Alois Hába (1893--1973) escribió obras en cuartos, quintos y sextos de
-tono, y en 1927 publicó la \emph{Neue Harmonielehre}, una teoría de la armonía para los sistemas de tercios, cuartos,
-sextos y doceavos de tono \citep{haba1927,choroscian2018}.
-
-Su música en cuartos de tono se ha estudiado en los cuartetos
-de cuerda \citep{choroscian2018}, en las obras para violín solo \citep{jin2015} y en la suite para cuatro trombones
-\citep{skinner2006}; desde 1924 enseñó cuartos de tono en el Conservatorio de Praga y trabajó con la casa Förster en
-pianos y armonios de cuarto y sexto de tono \citep{spurny2021}. Su idea de armonizar dentro de un campo y desplazarse
-entre campos por la melodía es la que se pone a prueba en la sección~\ref{sec:res-haba}.
-
 \paragraph{King Gizzard and the Lizard Wizard.} En \emph{Flying Microtonal Banana} (2017) la banda australiana usó
 guitarras y bajos con trastes de cuarto de tono, es decir, el mismo 24-EDO que Angine de Poitrine; la nota de
 lanzamiento del álbum termina con «24-TET EVERYBODY» \citep{kinggizzard2017}. Es el precedente más cercano en el rock y
 por eso entra en la comparación (\textit{Sección~\ref{sec:repertorios}}).
 
-Como se indicó en la introducción, un \emph{looper} es un dispositivo que graba una frase y la reproduce en bucle mientras el
-músico toca encima; cada nueva capa se suma a las anteriores (\emph{overdub}, sobregrabación). Una canción construida así
-tiene tres propiedades: las dos primeras favorecen el método, y la tercera lo dificulta:
+En una canción construida con \emph{looper}, cada nueva capa se suma a las anteriores (\emph{overdub}, sobregrabación).
+El procedimiento le da tres propiedades: las dos primeras favorecen el método, y la tercera lo dificulta:
 \begin{enumerate}
   \item \textbf{Periodicidad:} dentro de una sección, el audio se repite con un periodo fijo, el largo del bucle. Esto
     permite promediar entre vueltas y descartar notas que no se repiten (\textit{Sección~\ref{sec:met-consenso}}).
   \item \textbf{Tempo constante:} el bucle no cambia de velocidad, de modo que la alineación con la partitura puede
   ajustarse a una recta por sección (\textit{Sección~\ref{sec:evaluacion}}).
   \item \textbf{Capas del mismo instrumento:} varias guitarras grabadas por la misma persona, con el mismo timbre, suenan a
-  la vez. Ningún separador de fuentes las distingue, y ese es el cuello de botella de la melodía
+  la vez. Ningún separador de fuentes las distingue, y esa es la principal limitación en la melodía
   (\textit{Sección~\ref{sec:res-separacion}}).
 \end{enumerate}
 
-\section{Del audio a las alturas}\label{sec:senal}
+\section{Estimación de la altura y del pulso desde el audio}\label{sec:senal}
 
 Un audio digital es una sucesión de amplitudes $x[n] = x(n/f_s)$, con $f_s$ la frecuencia de muestreo (el número de
 muestras por segundo). Para saber qué frecuencias suenan en cada instante, la señal se divide en tramos breves y a cada uno se
@@ -298,7 +295,7 @@ espurias; aquí se usa la ventana de Hann, $w[n] = \sin^2(\pi n / N)$.
 El espectrograma $S(m,k) = |X(m,k)|^2$ muestra
 cómo cambia el contenido frecuencial en el tiempo. Una ventana larga mejora la resolución en frecuencia y empeora la
 temporal; en este trabajo la ventana del análisis de altura es de 4096 muestras (186~ms a 22\,050~Hz), lo que hace que
-las notas se detecten ligeramente antes de su ataque real (\textit{Sección~\ref{sec:circulo-vivo}}).
+las notas se detecten ligeramente antes de su ataque real (\textit{Apéndice~\ref{ap:circulos}}).
 
 Una nota de guitarra no es una sola frecuencia: tiene una fundamental $f$ y armónicos en $2f, 3f, \dots$. La
 \emph{saliencia armónica} estima, para cada altura candidata $p$, de frecuencia $f_p$, y cada instante $t$, cuánta
@@ -312,11 +309,11 @@ cents, la mitad de un paso de 24-EDO. A diferencia
 de un estimador de una sola voz, la saliencia considera todas las alturas simultáneamente, lo que permite seguir la melodía en una
 textura polifónica \citep{salamon2012}.
 
-Se utilizó el algoritmo pYIN \citep{mauch2014} (\emph{probabilistic YIN}), el cual estima la frecuencia fundamental de una
+El algoritmo pYIN \citep{mauch2014} (\emph{probabilistic YIN}) estima la frecuencia fundamental de una
 sola voz buscando el periodo con que se repite la forma de onda, a partir del método YIN \citep{decheveigne2002}, y elige
 entre las lecturas posibles el camino más probable mediante un modelo oculto de Markov (un modelo de estados no
-observables que se infieren a partir de las observaciones). En este trabajo se empleó en el primer prototipo y como
-referencia temporal para sincronizar las notas del círculo animado (\textit{Sección~\ref{sec:circulo-vivo}}). Funciona bien en una
+observables que se infieren a partir de las observaciones). En este trabajo se emplea en el primer prototipo y
+como referencia temporal del círculo animado (\textit{Apéndice~\ref{ap:circulos}}). Funciona bien en una
 línea monofónica, pero entrega una sola altura por instante.
 
 El algoritmo de Viterbi, propuesto por \citet{viterbi1967} para decodificar códigos convolucionales, encuentra, en una sucesión de
@@ -395,7 +392,7 @@ fundamental una tercera y una quinta, y su \emph{calidad} (mayor, menor, \dots) 
 existe en doce notas: la tríada con \emph{tercera neutra}, a 350 cents, justo entre la menor y la mayor. Wyschnegradsky
 la llama \emph{neutral fifth chord} y la describe como dos terceras neutras superpuestas, entre el acorde mayor y el
 menor, y simétrica como el aumentado y el disminuido \citep[§16, p.~8]{wyschnegradsky2017}. La
-tabla~\ref{tab:calidades} muestra las ocho calidades que usa la herramienta, con los intervalos que las definen.
+tabla~\ref{tab:calidades} muestra las ocho calidades que usa el programa, con los intervalos que las definen.
 
 \begin{table}[ht]
   \centering
@@ -416,8 +413,7 @@ tabla~\ref{tab:calidades} muestra las ocho calidades que usa la herramienta, con
 \end{table}
 
 La quinta sola es el acorde de quinta (\emph{power chord}) característico del rock con guitarra distorsionada: al no
-tener tercera, no es mayor ni menor, y la herramienta la elige cuando la tercera no suena en el compás, porque una nota de
-más que no se oye se penaliza (\textit{Sección~\ref{sec:pasos}}). Las calidades m, n y M comparten la quinta justa de 14 pasos y
+tener tercera, no es mayor ni menor, y el programa la elige cuando la tercera no suena en el compás, porque el puntaje penaliza levemente los acordes con más notas (\textit{Sección~\ref{sec:pasos}}). Las calidades m, n y M comparten la quinta justa de 14 pasos y
 se distinguen solo por la tercera; las suspendidas reemplazan la tercera por la segunda o la cuarta.
 
 Piston distingue además grados tonales (I, IV y V, los que definen la tonalidad), casi tonal (II) y modales (III y VI), y
@@ -483,12 +479,15 @@ tríadas neutras con fundamentales $x+17$ y $x+7$, de paridad contraria a la de 
 \end{proof}
 
 La acción de $P$ sobre la tríada neutra corresponde a la simetría que señala Wyschnegradsky: la inversión que
-intercambia la fundamental y la quinta deja el acorde invariante, como ocurre con los acordes aumentado y disminuido.
+intercambia la fundamental y la quinta deja el acorde invariante, como ocurre con los acordes aumentado y disminuido. Para el análisis, la
+consecuencia es que ninguna de las tres transformaciones lleva una tríada mayor o menor a otro campo: un cambio así
+solo puede ser una transposición impar, y por eso forma una clase propia, la microtonal, al clasificar los cambios de
+fundamental (\textit{Sección~\ref{sec:pasos}}).
 
-\citet{riemann1893} agrupa los acordes en tres funciones, es decir, en tres papeles respecto de la tónica: \emph{tónica},
+\citet{riemann1893} agrupa los acordes en tres funciones, o papeles respecto de la tónica: \emph{tónica},
 el reposo; \emph{subdominante}, el alejamiento; y \emph{dominante}, la tensión que pide volver.
 
-La herramienta asigna a cada grado una función con criterios explícitos. \fl III, III y VI son \emph{tónica relativa},
+El método asigna a cada grado una función con criterios explícitos. \fl III, III y VI son \emph{tónica relativa},
 porque comparten dos notas con el acorde de tónica. \fl VII es \emph{dominante modal}: carece de \emph{sensible}, la nota
 un semitono bajo la tónica que tiende a resolver en ella, y por eso se le llama también \emph{subtónica}. II mayor es
 \emph{dominante de la dominante}, porque prepara a V como V prepara a I; \fl II es la \emph{napolitana}; \fl VI, una
@@ -543,12 +542,12 @@ en el campo regular y las de $a = 1, 3, 5$, en el de cuarto de tono. Además, pa
 de modo que las tres clases pares son las imágenes de los ejes de Lendvai.
 \end{proof}
 
-Cada eje neutro queda entre dos ejes de Lendvai: T--D (1+, \fl3+, \sh4+, 6+), D--S (\fl2+, 3+, 5+, \fl7+) y S--T (2+, 4+,
+Cada eje neutro queda entre dos ejes de Lendvai, que se abrevian T (tónica), D (dominante) y S (subdominante): T--D (1+, \fl3+, \sh4+, 6+), D--S (\fl2+, 3+, 5+, \fl7+) y S--T (2+, 4+,
 \fl6+, 7+). El eje y la función de Riemann difieren en cuatro grados: III y \fl II son dominante para Lendvai, VII es
 subdominante y \sh IV es tónica. Además, II mayor, que para Riemann es dominante de la dominante, es subdominante para
 Lendvai.
 
-\section{Medidas de comparación}\label{sec:estadistica}
+\section{Medidas de comparación, repetición y evaluación}\label{sec:estadistica}
 
 Una canción, o un compás, se resume en un perfil que dice qué fracción del tiempo suena cada clase. Si la nota $j$ ocupa
 el intervalo $[a_j, b_j)$ y cae en la clase $r$,
@@ -616,7 +615,7 @@ $P_i > 0$; por eso se usa la divergencia de Jensen-Shannon \citep{lin1991}:
 \end{equation}
 Con logaritmos en base 2, $0 \le D_{\mathrm{JS}} \le 1$: vale 0 si las distribuciones coinciden y 1 si no comparten
 masa. Por ejemplo, el reparto de
-fundamentales de «My Name Is Mud» (Primus) queda a 0.15 del centro del rock (\textbf{Figura~\ref{fig:formulas}}).
+fundamentales de «My Name Is Mud» (Primus) tiene una divergencia de 0.15 respecto del centro del rock (\textbf{Figura~\ref{fig:formulas}}).
 
 Las propiedades anteriores se deducen de la entropía de Shannon, $H(P) = -\sum_i P_i \log_2 P_i$ (con $0 \log 0 = 0$),
 que mide en bits qué tan repartida está una distribución.
@@ -689,10 +688,6 @@ para $Q$.
   \begin{subfigure}{0.48\textwidth}\centering
     \includegraphics[width=\linewidth]{formula_repeticion.png}
     \caption{Repetición: diagrama de barras de $R(\ell)$ en «Jerry Was a Race Car Driver»; el pico en 8 corcheas es un compás de 4/4.}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.48\textwidth}\centering
-    \includegraphics[width=0.77\linewidth]{formula_campos.png}
-    \caption{Los dos campos de quintas de 24-EDO, en un diagrama circular: amarillo, el regular; azul, el de cuarto de tono.}
   \end{subfigure}
   \caption[Las medidas de comparación, ilustradas con canciones de Primus.]{Las medidas de comparación, ilustradas con canciones de Primus. Cada panel representa una medida mediante el tipo de gráfica que mejor la expresa.}\label{fig:formulas}
 \end{figure}
@@ -743,16 +738,17 @@ $e_1$ y $e_2$; por tanto $\Phi P = \tfrac12 (e_1 + e_2) = \Phi Q$, y la divergen
 proposición~\ref{prop:js}(2).
 \end{proof}
 
-La proposición y el corolario tienen dos consecuencias para el estudio de la banda. La primera es una garantía: si una canción de Angine de
-Poitrine queda lejos de un corpus después de proyectarla a doce notas, también queda lejos en 24-EDO, porque la proyección
-puede ocultar diferencias pero no inventarlas. La segunda es un límite: \fl2+ es el grado en cuarto de tono que
+La proposición y el corolario tienen dos consecuencias para el estudio de la banda. La primera es una garantía: la
+divergencia entre una canción y un corpus en 24-EDO es al menos la que se mide en doce notas, porque la proyección puede
+ocultar diferencias, pero no inventarlas. La garantía vale para la divergencia, no para el percentil, que depende también de
+las distancias entre las piezas del corpus. La segunda es un límite: \fl2+ es el grado en cuarto de tono que
 caracteriza a la familia frigia de Mata Zyklek y Yor Zarad (\textit{Sección~\ref{sec:res-melodia}}), y una comparación en doce notas
 no distingue esa segunda neutra fija de un trino entre la segunda menor y la mayor.
 
 La proyección borra justamente el
 rasgo que el trabajo estudia. Por esta razón, el bloque de cuartos de tono se compara solo con corpus que tienen cuartos de tono
 (\textit{Sección~\ref{sec:comparacion}}). El mismo efecto ayuda a entender por qué el bloque de escala en doce notas, que se obtiene
-mediante $\Phi$, no separa a la banda de un control sin cuartos de tono y queda fuera de la conclusión
+mediante $\Phi$, no separa a la banda de un control sin cuartos de tono; incluirlo no cambia la conclusión
 (\textit{Sección~\ref{sec:escala-12}}).
 
 Una distancia sola no dice si una canción es normal dentro de un estilo. El \emph{percentil de tipicidad} la compara con
@@ -769,8 +765,8 @@ distancia de cada pieza al centro de las demás. Para una canción $s$, con $d(s
 Un valor de 50 corresponde a una pieza típica del estilo; 0, a una canción más rara que todas las piezas del corpus.
 «My Name Is Mud» obtiene 37.2 en el rock y «Jerry Was a Race Car Driver», 2.2. Esta versión se usa en la matriz de armonía.
 
-Un estilo puede tener varias zonas: un corpus con 93\,\% de piezas en 4 y 7\,\% en 3 tiene un promedio «en 4 con un poco
-de 3» que no se parece a ninguna pieza. Por esta razón, en el test por bloques, la tipicidad se mide con vecinos.
+Un estilo puede tener varias zonas: un corpus con 93\,\% de piezas en compás de 4 pulsos y 7\,\% en compás de 3
+tiene un promedio que mezcla ambos y no se parece a ninguna pieza. Por esta razón, en el test por bloques, la tipicidad se mide con vecinos.
 
 \begin{definicion}[Percentil de tipicidad por vecinos]
 Sea $d_k(s)$ la distancia de $s$ a su $k$-ésima pieza más cercana del corpus ($k = 5$). Para cada pieza $x \in C$ se
@@ -855,7 +851,7 @@ varianza. La varianza de la proyección sobre un vector unitario $w$ es proporci
 $\|Yw\|^2 = \sum_k (y_k^{\top} w)^2$, donde $Y$ es la matriz cuyas filas son los $y_k$; la varianza muestral es esa suma
 dividida por $N - 1$, un factor que no cambia la dirección óptima.
 
-La herramienta para encontrarla es la \emph{descomposición en valores singulares}: toda matriz real $Y$ se escribe
+Esa dirección se obtiene mediante la \emph{descomposición en valores singulares}: toda matriz real $Y$ se escribe
 $Y = U D V^{\top}$, con $U$ y $V$ ortogonales ($U^{\top} U = I$ y $V^{\top} V = I$) y $D$ diagonal, con entradas
 $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$, los \emph{valores singulares} \citep[§2.6]{hornjohnson2013}.
 

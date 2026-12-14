@@ -71,7 +71,7 @@ def main() -> None:
         por_nombre = {}
         for r in sorted(lista, key=lambda r: r.name):
             por_nombre[corto(r)] = r
-        return list(por_nombre.values())
+        return [r for r in dict.fromkeys(lista) if r in por_nombre.values()]     # en el orden en que se dieron
 
     a.banda, a.repertorio, a.control = unicas(a.banda), unicas(a.repertorio), unicas(a.control)
     R = {r: rasgos_cancion(r) for r in a.banda + a.repertorio + a.control}

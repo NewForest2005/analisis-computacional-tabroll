@@ -4,43 +4,43 @@ Las decisiones de la metodología (\textit{Capítulo~\ref{cap:metodologia}}) se 
 extensión, se detallan por separado. Salvo indicación en contrario, las cifras son medidas F frente a las
 referencias corregidas de oído, con las pistas de Demucs de semilla 0.
 
-\section{Altura de la línea: cambios probados y descartados}
+\section{Modificaciones evaluadas en la altura de la melodía}
 
-Cada cambio se midió con una réplica, fuera del cuaderno, del paso que extrae la línea melódica, que reproduce la F guardada con
-$\pm0.9$ puntos en la voz aguda y exactamente en el bajo. Solo se adoptaba si subía en las tres canciones
-(\textbf{Tabla~\ref{tab:ronda-altura}}).
+Cada modificación se midió con una réplica del paso que extrae la melodía, que reproduce la medida F de la ejecución con una
+diferencia de $\pm0.9$ puntos en la voz aguda y exactamente en el bajo. Solo se adoptaba si el valor subía en las tres canciones,
+y ninguna lo logró (\textbf{Tabla~\ref{tab:ronda-altura}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption[Altura de la línea: cambios probados y su efecto en la medida F.]{Cambio en puntos de F (Sarniezz / Mata Zyklek / Fabienk). Variación de la medida F, en puntos, que produce cada modificación probada; los tres valores corresponden, en ese orden, a Sarniezz, Mata Zyklek y Fabienk. En la primera fila se cuentan los errores corregidos y los aciertos perdidos.}\label{tab:ronda-altura}
+  \caption[Modificaciones de la altura de la melodía y su efecto en la medida F.]{Modificaciones de la altura de la melodía y su efecto en la medida F. Variación, en puntos, que produce cada modificación; los tres valores corresponden, en ese orden, a Fabienk, Mata Zyklek y Sarniezz. En la primera fila se cuentan los errores corregidos y los aciertos perdidos.}\label{tab:ronda-altura}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}X l@{}}
     \toprule
-    Cambio & Resultado \\
+    Modificación & Resultado \\
     \midrule
-    Voto entre vueltas para el cuarto de tono & arregla 1 / 17 / 5 errores, rompe 6 / 4 / 0 aciertos \\
-    Altura fina por el pico de cada armónico & $-0.1$ / $-0.2$ / $+0.1$ \\
-    Bajar una octava cuando suenan los armónicos de la nota grave & $-0.4$ / $+0.2$ / $+0.6$ \\
-    Piso de la voz aguda en MIDI 45 (en lugar de 47) & $-2.9$ / $-1.6$ / $-1.6$ \\
-    Atracción al registro más ancha o local & $-0.3$ a $-0.9$ / $-2.7$ a $-3.8$ / $+0.2$ a $+0.5$ \\
-    Umbral de ataques de la guitarra 0.2 (en lugar de 0.3) & $-0.4$ / $0.0$ / $-0.2$ \\
-    Nota del bajo cuando la guitarra lo dobla & $-0.5$ / $-2.4$ / $-0.2$ \\
-    Bajo: ataques de banda completa & $+0.5$ / $+2.3$ / $-1.1$ \\
+    Voto entre vueltas para el cuarto de tono & corrige 5 / 17 / 1 errores y pierde 0 / 4 / 6 aciertos \\
+    Altura fina por el pico de cada armónico & $+0.1$ / $-0.2$ / $-0.1$ \\
+    Bajar una octava cuando suenan los armónicos de la nota grave & $+0.6$ / $+0.2$ / $-0.4$ \\
+    Piso de la voz aguda en MIDI 45 (en lugar de 47) & $-1.6$ / $-1.6$ / $-2.9$ \\
+    Atracción al registro más ancha o local & $+0.2$ a $+0.5$ / $-2.7$ a $-3.8$ / $-0.3$ a $-0.9$ \\
+    Umbral de ataques de la guitarra 0.2 (en lugar de 0.3) & $-0.2$ / $0.0$ / $-0.4$ \\
+    Nota del bajo cuando la guitarra lo dobla & $-0.2$ / $-2.4$ / $-0.5$ \\
+    Bajo: ataques de banda completa & $-1.1$ / $+2.3$ / $+0.5$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 Los errores de cuarto de tono se repiten igual en todas las vueltas. En el 74--83\,\% de ellos, el pico de la pista de
-guitarra está más cerca de la altura que leyó la herramienta que de la partitura (mediana: 34--45 cents desde la
-partitura), y se concentran en pocas notas: apuntan a la referencia, lo que motivó el arbitraje a ciegas. En Fabienk, el
-10\,\% de la melodía está por debajo de MIDI 47, donde la guitarra dobla al bajo; ahí la voz aguda toma un armónico, y bajar
-el piso hace caer la línea una octava en todas las canciones. En el bajo, el error mayor son los re-ataques perdidos
-(9--11\,\% en Mata Zyklek y Fabienk).
+guitarra está más cerca de la altura que leyó el programa que de la partitura (mediana: 34--45 cents desde la
+partitura), y se concentran en pocas notas. Estos indicios apuntan a la referencia, lo que motivó el arbitraje a ciegas. En Fabienk, el
+10\,\% de la melodía está por debajo de MIDI 47, donde la guitarra dobla al bajo; en ese registro, la voz aguda toma un armónico, y bajar el
+límite inferior desplaza la melodía una octava en todas las canciones. En el bajo, el error más frecuente es la omisión de
+ataques repetidos (9--11\,\% en Fabienk y Mata Zyklek).
 
-\section{El peso de la capa más nueva}
+\section{Ponderación de la capa más reciente}
 
-Se probó dar más peso a la capa más nueva del \emph{looper} en la voz aguda, con tres valores del parámetro de edad. La melodía
-cambió, pero la fundamental del acorde no, salvo en un valor extremo para Mata Zyklek (\textbf{Tabla~\ref{tab:edad}}). Estas
-ejecuciones son de una versión anterior del cuaderno.
+En una versión anterior del programa se evaluó dar más peso a la capa más reciente del \emph{looper} en la voz aguda, con tres
+valores del parámetro de edad. La melodía varió, pero la fundamental del acorde no, salvo con un valor extremo en Mata Zyklek
+(\textbf{Tabla~\ref{tab:edad}}).
 
 \begin{table}[ht]
   \centering\small
@@ -49,9 +49,9 @@ ejecuciones son de una versión anterior del cuaderno.
     \toprule
     Canción & Melodía principal & Fundamental \\
     \midrule
-    Sarniezz & 46.0 · 46.8 · 47.9 & 72.3 · 72.3 · 72.3 \\
     Fabienk & 40.8 · 42.8 · 44.2 & 82.3 · 82.3 · 82.3 \\
     Mata Zyklek & 60.4 · 62.8 · 65.3 & 90.9 · 98.1 · 98.1 \\
+    Sarniezz & 46.0 · 46.8 · 47.9 & 72.3 · 72.3 · 72.3 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -85,47 +85,46 @@ principal obtenida con cada uno ($n$: número de notas de la referencia; \textbf
 
 \section{Columnas melódicas y patrones frente a la partitura}
 
-La misma regla de columnas aplicada a la partitura permite medir qué tan estable es frente a los errores de transcripción
-(\textbf{Tabla~\ref{tab:columnas}}). La nota de la partitura suele estar entre las columnas de pulso de la herramienta aunque no sea
-la principal. La partitura confirma además que la guitarra dobla al bajo en unísono u octava buena parte del tiempo
+La misma regla de columnas aplicada a la partitura permite medir su estabilidad frente a los errores de transcripción
+(\textbf{Tabla~\ref{tab:columnas}}). La nota de la partitura suele estar entre las columnas de pulso de la transcripción, aunque no sea la principal. La partitura confirma además que la guitarra dobla al bajo en unísono u octava buena parte del tiempo
 (38--74\,\% de las columnas), y que el resto se apoya en quintas y terceras.
 
 \begin{table}[ht]
   \centering\small
-  \caption[Columnas melódicas: coincidencia con la partitura.]{Columnas melódicas: coincidencia con la partitura. Porcentaje de coincidencia entre la regla de columnas aplicada a la salida de la herramienta y a la partitura: misma nota principal, nota de la partitura entre las columnas de pulso, mismo bajo, misma nota del acorde y mismo arco melódico.}\label{tab:columnas}
+  \caption[Columnas melódicas: coincidencia con la partitura.]{Columnas melódicas: coincidencia con la partitura. Porcentaje de coincidencia entre la regla de columnas aplicada a la transcripción y a la partitura: misma nota principal, nota de la partitura entre las columnas de pulso, mismo bajo, misma nota del acorde y mismo arco melódico.}\label{tab:columnas}
   \begin{tabular}{@{}lrrrrr@{}}
     \toprule
     Canción & \shortstack{Misma nota\\principal} & \shortstack{Entre las\\columnas} & \shortstack{Mismo\\bajo} &
     \shortstack{Misma nota\\del acorde} & \shortstack{Mismo\\arco} \\
     \midrule
-    Sarniezz & 31\,\% & 58\,\% & 30\,\% & 35\,\% & 58\,\% \\
-    Mata Zyklek & 62\,\% & 81\,\% & 84\,\% & 63\,\% & 54\,\% \\
     Fabienk & 36\,\% & 72\,\% & 32\,\% & 36\,\% & 42\,\% \\
+    Mata Zyklek & 62\,\% & 81\,\% & 84\,\% & 63\,\% & 54\,\% \\
+    Sarniezz & 31\,\% & 58\,\% & 30\,\% & 35\,\% & 58\,\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-En los patrones de ciclo, el patrón de cada ciclo de la herramienta se compara con el de la partitura, junto con la
-fracción de notas de cada vuelta que se acoge al patrón (\textbf{Tabla~\ref{tab:patrones}}).
+En los patrones de ciclo, el patrón de cada ciclo de la transcripción se compara con el de la partitura, junto con la
+fracción de notas de cada vuelta que se ajusta al patrón (\textbf{Tabla~\ref{tab:patrones}}).
 
 \begin{table}[ht]
   \centering\small
-  \caption[Patrones de ciclo frente a la partitura.]{Patrones de ciclo frente a la partitura. La primera columna mide el parecido entre el patrón de cada ciclo de la herramienta y el de la partitura (medida F); las dos siguientes, la fracción de notas de cada vuelta que se ajusta al patrón.}\label{tab:patrones}
+  \caption[Patrones de ciclo frente a la partitura.]{Patrones de ciclo frente a la partitura. La primera columna mide el parecido entre el patrón de cada ciclo de la transcripción y el de la partitura (medida F); las dos siguientes, la fracción de notas de cada vuelta que se ajusta al patrón.}\label{tab:patrones}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Canción & Parecido de los patrones (F) & Se acogen: herramienta & Se acogen: partitura \\
+    Canción & Parecido de los patrones (F) & Ajuste: transcripción & Ajuste: partitura \\
     \midrule
-    Sarniezz & 52\,\% & 58\,\% & 64\,\% \\
-    Mata Zyklek & 85\,\% & 66\,\% & 68\,\% \\
     Fabienk & 78\,\% & 78\,\% & 92\,\% \\
+    Mata Zyklek & 85\,\% & 66\,\% & 68\,\% \\
+    Sarniezz & 52\,\% & 58\,\% & 64\,\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \section{Ruido de muestreo en los cambios de acorde}
 
-Con pocos cambios de fundamental, las distancias entre repartos de transiciones son sobre todo ruido. Para medirlo se
-sacaron dos muestras de $n$ cambios de una misma canción y se midió cuánto difieren (\textbf{Tabla~\ref{tab:ruido}}). Con unos 10
+Con pocos cambios de fundamental, las distancias entre repartos de transiciones reflejan sobre todo ruido. Para medirlo se
+extrajeron dos muestras de $n$ cambios de una misma canción y se calculó la distancia entre ambas (\textbf{Tabla~\ref{tab:ruido}}). Con unos 10
 cambios, como en Utzp (9) y Yor Zarad (11), el ruido (0.19) supera la distancia típica entre un audio y su partitura
 (alrededor de 0.1).
 Por eso, en la distancia combinada entre círculos, las transiciones y los movimientos pesan según el número de cambios:
@@ -146,15 +145,14 @@ nada con menos de 5, $n/20$ entre 5 y 20, y completo desde 20.
   \end{tabular}
 \end{table}
 
-\section{Las referencias de Guitar Pro}
+\section{Referencias de Guitar Pro}
 
-La referencia completa de acordes se armó con las tablaturas de los PDF por pista (alturas, cuerdas, trastes, ligados y
+La referencia completa de acordes se elaboró con las tablaturas de los PDF por pista (alturas, cuerdas, trastes, ligados y
 \emph{bends}) y con los audios que Guitar Pro exporta por pista (tiempos). Entre el 82 y el 88\,\% de las notas tiene su ataque
 medido en el audio; el resto se interpola entre sus vecinas. El \emph{render} se alinea con la grabación por DTW sobre un croma
 de cuartos de tono.
 
-De las notas de la referencia corregida de oído, también están en Guitar Pro (misma altura, $\pm75$~ms)
-el 92\,\% en Mata Zyklek, el 70\,\% en Fabienk y el 57\,\% en Sarniezz; sin contar la octava, el 96, el 80 y el 77\,\%. El
-acuerdo entre referencias en la fundamental por compás, entre la corregida y la completa, es del 100\,\% en Mata Zyklek,
-92.6\,\% en Sarniezz y 97.0\,\% en Fabienk; entre la corregida y Guitar Pro sola, del 95.4, 49.5 y 75.5\,\%, en el mismo
-orden.
+De las notas de la referencia corregida de oído, también figuran en Guitar Pro (misma altura, $\pm75$~ms) el 70\,\% en Fabienk,
+el 92\,\% en Mata Zyklek y el 57\,\% en Sarniezz; sin contar la octava, el 80, el 96 y el 77\,\%. En la fundamental por
+compás, la referencia corregida coincide con la completa en el 97.0\,\% en Fabienk, el 100\,\% en Mata Zyklek y el 92.6\,\% en
+Sarniezz, y con Guitar Pro por sí sola, en el 75.5, el 95.4 y el 49.5\,\%, en el mismo orden.

@@ -1,70 +1,70 @@
 \chapter{Conjuntos de datos utilizados}\label{cap:datos}
 
-El conjunto de datos necesario para el desarrollo del proyecto fue diverso: las canciones objeto de análisis, las
-referencias con que se mide el acierto de la herramienta, los corpus de estilos con que se comparan los resultados, las
+El trabajo se apoya en datos de naturaleza diversa: las canciones objeto de análisis, las
+referencias con que se mide la exactitud del programa, los corpus de estilos con que se comparan los resultados, las
 fuentes documentales sobre la banda y las licencias que regulan el uso de todo ese material. Estos datos desempeñan dos
 papeles distintos: las canciones se miden directamente desde el audio, mientras que los corpus de estilos son
-\emph{simbólicos}, es decir, están codificados como notas y acordes escritos y no como grabaciones.
+\emph{simbólicos}: están codificados como notas y acordes escritos y no como grabaciones.
 
-Las canciones procesadas con la herramienta se agrupan en cinco conjuntos, que resume la tabla~\ref{tab:conjuntos}.
+Las canciones procesadas con TabRoll24 se agrupan en cinco conjuntos, que resume la tabla~\ref{tab:conjuntos}.
 Todas se analizan a partir del audio oficial, con el mismo \emph{cuaderno} de Python (un documento que integra el código
 y sus resultados) y con los mismos parámetros, de modo que las diferencias entre ellas no pueden atribuirse a ajustes
 particulares del procedimiento.
 
 \begin{table}[ht]
   \centering
-  \caption[Canciones analizadas con la herramienta.]{Canciones analizadas con la herramienta. Cada conjunto se indica con su tamaño y con la función que cumple en el trabajo: objeto de estudio, evaluación, control o repertorio de comparación.}\label{tab:conjuntos}
+  \caption[Canciones analizadas con TabRoll24.]{Canciones analizadas con TabRoll24. Cada conjunto se indica con su tamaño y con la función que cumple en el trabajo: objeto de estudio, evaluación, control o repertorio de comparación.}\label{tab:conjuntos}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{6.2cm}c>{\raggedright\arraybackslash}X@{}}
     \toprule
     Conjunto & Tamaño & Uso \\
     \midrule
-    Angine de Poitrine, \emph{Vol.~II} & 6 temas & Objeto de estudio (audio oficial) \\
-    Referencias corregidas de oído & 4 temas & Evaluación; Yor Zarad, a ciegas \\
-    Primus & 3 temas & Control sin cuartos de tono: mide el error \\
-    King Gizzard, \emph{Flying Microtonal Banana} (2017) & 9 temas & Rock en 24-EDO (precedente señalado por analistas) \\
-    Zappa / King Crimson / Gentle Giant & 6 / 6 / 6 & Rock progresivo comparado \\
+    Angine de Poitrine, \emph{Vol.~II} & 6 canciones & Objeto de estudio (audio oficial) \\
+    Referencias corregidas de oído & 4 canciones & Evaluación; Yor Zarad, a ciegas \\
+    Primus & 3 canciones & Control sin cuartos de tono: mide el error \\
+    King Gizzard, \emph{Flying Microtonal Banana} (2017) & 9 canciones & Rock en 24-EDO (precedente señalado por analistas) \\
+    Zappa / King Crimson / Gentle Giant & 6 / 6 / 6 canciones & Rock progresivo comparado \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 En total se midieron 36 canciones: las 6 del álbum, las 3 de Primus y 27 pertenecientes a los repertorios comparados;
 las referencias de oído corresponden a canciones del álbum y, por ello, no se suman al total. Las seis canciones del
-álbum son, en el orden del disco, Fabienk, Mata Zyklek, Sarniezz, Utzp, Yor Zarad y Angor, y las de Primus son «Tommy
+álbum son, en su orden, Fabienk, Mata Zyklek, Sarniezz, Utzp, Yor Zarad y Angor, y las de Primus son «Tommy
 the Cat», «My Name Is Mud» y «Jerry Was a Race Car Driver».
 
 Se entiende por \emph{control} un repertorio en el que se sabe de antemano que el rasgo medido no existe. Primus cumple
 esa función, además de constituir la comparación propia del trabajo: como su música no emplea cuartos de tono, todo
-cuarto de tono que la herramienta detecte en sus canciones debe atribuirse a error de medición. Con él se estima el
-\emph{piso de ruido} de la herramienta, esto es, el nivel de error que produce aun cuando no hay cuartos de tono que
+cuarto de tono que el programa detecte en sus canciones debe atribuirse a error de medición. Con él se estima el
+\emph{piso de ruido} del programa, esto es, el nivel de error que produce aun cuando no hay cuartos de tono que
 detectar.
 
-La evaluación del acierto de la herramienta exige transcripciones verificadas que actúen como \emph{referencia} (en
+La evaluación de la exactitud del programa exige transcripciones verificadas que actúen como \emph{referencia} (en
 inglés, \emph{ground truth}), es decir, como el patrón contra el cual se comparan sus salidas. Se elaboraron cuatro, con
 procedimientos distintos según el material disponible para cada canción:
 
 \begin{itemize}
-  \item \textbf{Sarniezz y Fabienk.} Transcripciones de Andrew Kahler (\citeyear{kahlersarniezz}, \citeyear{kahlerfabienk}) hechas en
+  \item \textbf{Fabienk y Sarniezz.} Son transcripciones de Andrew Kahler (\citeyear{kahlerfabienk}, \citeyear{kahlersarniezz}) hechas en
   MuseScore, un editor libre de partituras, y corregidas de oído en el curso de este trabajo. Cada corrección se verificó mediante \emph{clips}, fragmentos breves
   de audio que presentan la pista de guitarra real en un canal y la partitura sintetizada en el otro.
-  \item \textbf{Mata Zyklek.} La transcripción de Stephen Weigel (\citeyear{weigel2026}) de la sesión en vivo de KEXP \citep{kexpvideo2026}, que entró sin
-  correcciones previas a la primera ronda del arbitraje a ciegas y se corrigió de oído, en el curso de este trabajo, tras la segunda
-  (\textit{Apéndice~\ref{ap:arbitraje}}). Aunque se trata de otra
-  interpretación, en vivo la banda toca la misma melodía, la misma armonía y el mismo ritmo que en el disco, como se
+  \item \textbf{Mata Zyklek.} Es la transcripción de Stephen Weigel (\citeyear{weigel2026}) de la sesión en vivo de KEXP
+  \citep{kexpvideo2026}, sin correcciones previas en la primera ronda del arbitraje a ciegas y corregida de oído tras la
+  segunda (\textit{Apéndice~\ref{ap:arbitraje}}). Aunque se trata de otra
+  interpretación, en vivo la banda toca la misma melodía, la misma armonía y el mismo ritmo que en el álbum, como se
   comprueba también con el \emph{riff} de Fabienk (\textit{Sección~\ref{sec:res-hooktheory}}); las diferencias de tiempo las
   absorbe la alineación por secciones (\textit{Sección~\ref{sec:evaluacion}}).
-  \item \textbf{Yor Zarad.} La primera referencia elaborada sin consultar ninguna salida de la herramienta: las alturas se
+  \item \textbf{Yor Zarad.} Es la primera referencia elaborada sin consultar ninguna salida del programa: las alturas se
   tomaron de los PDF de Guitar Pro \citep{waxin2026}, un editor de \emph{tablaturas} (la notación que indica la cuerda y el
-  traste de cada nota), y los tiempos, de los audios que el programa exporta por pista. La
+  traste de cada nota), y los tiempos, de los audios por pista que exporta ese editor. La
   referencia se verificó de oído con 20 clips, y en otros 6 se eligió a ciegas entre versiones alternativas.
 \end{itemize}
 
-Para Sarniezz, Mata Zyklek y Fabienk se construyó, además, una referencia de acordes a partir de \emph{todas} las pistas
+Para Fabienk, Mata Zyklek y Sarniezz se construyó también una referencia de acordes a partir de \emph{todas} las pistas
 de la partitura de Guitar Pro (guitarras I a VI y bajo), previamente alineadas con el tiempo de la grabación oficial; la de
 Fabienk transcribe la versión en vivo de KEXP.
 Puesto que el acorde de un compás depende del conjunto de las voces y no solo de la guitarra principal, esta referencia
 se emplea únicamente para evaluar la armonía (\textit{Sección~\ref{sec:evaluacion}}).
 
-En ningún caso se emplean las partituras publicadas para orientar el análisis, ya que la herramienta debe funcionar con
+En ningún caso se emplean las partituras publicadas para orientar el análisis, ya que el programa debe funcionar con
 canciones que carecen de ellas. Utzp estaba prevista como una segunda prueba ciega, pero su referencia no superó la
 verificación de oído, en particular en el ritmo de las guitarras de acordes, y la canción se incorporó después al
 análisis como una más del álbum.
@@ -79,7 +79,7 @@ para un total de 400 análisis \citep{declercq2011}.
 \begin{table}[ht]
   \centering\small
   \caption[Corpus de estilos usados en la comparación.]{Corpus de estilos usados en la comparación. Para cada estilo se indican el corpus, los bloques de rasgos que aporta al test por bloques y el número de piezas. Entre paréntesis, en el rock, el número de análisis (dos por canción) y, en el pop, el de piezas que entran en el test.}\label{tab:corpus}
-  \begin{tabularx}{\textwidth}{@{}l>{\raggedright}Xlr@{}}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright}X>{\raggedright}p{3.2cm}r@{}}
     \toprule
     Estilo & Corpus & Bloques & Piezas \\
     \midrule
@@ -87,13 +87,13 @@ para un total de 400 análisis \citep{declercq2011}.
     Práctica común & Kostka-Payne \citep{temperley2009} & armonía & 46 \\
     Jazz & iRealPro \citep{irealpro} & armonía, metro & 1\,186 \\
     Pop & 9 álbumes de Hooktheory & armonía & 121 (91) \\
-    Persa & Radif Corpus \citep{kanani2025} & escala, cuartos de tono & 229 \\
-    Indostánica & Hindustani Classical Music Transcription Dataset \citep{singh2022} & escala, cuartos de tono & 50 \\
+    \emph{Radif} persa & Radif Corpus \citep{kanani2025} & escala, cuartos de tono & 229 \\
+    Música indostánica & Hindustani Classical Music Transcription Dataset \citep{singh2022} & escala, cuartos de tono & 50 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-La \emph{práctica común}, es decir, la música tonal europea de los siglos XVIII y XIX, está representada por el corpus
+La \emph{práctica común}, la música tonal europea de los siglos XVIII y XIX, está representada por el corpus
 Kostka-Payne \citep{temperley2009}, compuesto por los ejemplos del manual de armonía de Kostka y Payne, del que solo se
 dispone del análisis armónico. El jazz se representa mediante los cifrados de los \emph{estándares}, los temas que
 integran el repertorio común de los músicos de jazz, tal como los distribuye la aplicación de acompañamiento iRealPro
@@ -106,9 +106,9 @@ Eilish), \emph{Midnights} (Taylor Swift), \emph{Montero} (Lil Nas X), \emph{Sola
 (Ed Sheeran) y \emph{Think Later} (Tate McRae), publicados entre 2021 y 2023; el test por bloques considera únicamente
 los 91 temas que contienen al menos cuatro acordes.
 
-Los dos corpus restantes aportan lo que a los anteriores les falta: microtonos. El \emph{radif}, repertorio clásico de la
-música persa organizado en sistemas modales llamados \emph{dastgah}, emplea intervalos menores que el semitono, que su
-notación marca con las alteraciones \emph{koron} y \emph{sori}; la conversión realizada en este trabajo comprende 229
+Los dos corpus restantes proceden de tradiciones que emplean intervalos menores que el semitono. El \emph{radif}, repertorio clásico de la
+música persa organizado en sistemas modales llamados \emph{dastgah}, marca esos intervalos con las alteraciones \emph{koron} y \emph{sori}, y es el
+único corpus de la comparación con cuartos de tono en 24-EDO; la conversión realizada en este trabajo comprende 229
 piezas \citep{kanani2025}.
 
 El corpus indostánico \citep{singh2022}, de música clásica del norte de la India, codifica
@@ -120,17 +120,16 @@ La selección de los corpus distinguió, además, dos niveles: no todo corpus di
 no todo corpus que interviene tiene el mismo peso en el veredicto. La
 exclusión de algunos repertorios y el tamaño mínimo exigido a los restantes se precisan a continuación.
 
-\paragraph{Descargados pero no usados.} SymbTr \citep{karaosmanoglu2012}, con unas 2\,200 piezas de \emph{makam} turco cuyas
+\paragraph{Corpus descartados.} SymbTr \citep{karaosmanoglu2012}, con unas 2\,200 piezas de \emph{makam} turco cuyas
 alturas se expresan en \emph{comas de Holder} (la división de la octava en 53 partes), y The Session, un archivo
 colaborativo de música folk irlandesa, se convirtieron a bloques de rasgos, pero se retiraron de la comparación final.
 El \emph{maqam} árabe, por su parte, carece de un corpus simbólico abierto equivalente. ProgGP \citep{loth2023}, un corpus de
 tablaturas de metal progresivo que permitiría la comparación con el rock progresivo, solo se facilita a petición de sus
 autores y no estuvo disponible para este trabajo.
 
-\paragraph{Corpus pequeños.} Solo intervienen en el veredicto los corpus con 100 piezas o más, porque en un corpus
+\paragraph{Tamaño mínimo de los corpus.} Solo intervienen en el veredicto los corpus con 100 piezas o más, porque en un corpus
 pequeño y disperso casi cualquier canción encuentra vecinos y parece típica. Por esa razón, en las figuras, las
-comparaciones con corpus de menos de 100 piezas (Kostka-Payne, el indostánico y el pop en el test por bloques) aparecen
-rayadas.
+comparaciones con corpus de menos de 100 piezas (Kostka-Payne, el indostánico y el pop en el test por bloques) llevan un asterisco.
 
 Además de los datos cuantitativos de carácter musical, el estudio se apoya en fuentes documentales sobre la banda, cuya
 función es orientar la formulación de las hipótesis y no aportar mediciones. Las declaraciones de sus integrantes
