@@ -36,6 +36,7 @@ def autocrop(a,pad=24):
     m=inkmask(a,bgcol(a)); ys=np.where(m.any(1))[0]; xs=np.where(m.any(0))[0]
     return a[max(ys[0]-pad,0):ys[-1]+pad+1, max(xs[0]-pad,0):xs[-1]+pad+1]
 TEXTO_PT=455.24   # ancho del texto del escrito, en puntos
+ROTULO_PT=7       # letra de los nombres de las filas y de la función del acorde en el tabroll impreso
 def _tira(fig,bg):
     import io
     buf=io.BytesIO(); fig.savefig(buf,format="png",dpi=100,facecolor=bg,bbox_inches="tight",pad_inches=0.04)
@@ -96,7 +97,7 @@ def ventana(a, margen=2, fila=15):
     """Recorta una página del tabroll a las filas con notas, para que se imprima más grande: deja el encabezado de
     pulsos, los tramos de filas con notas (con `margen` filas a cada lado) y la franja de acordes. Los tramos vacíos
     largos entre registros (entre el bajo y la voz aguda, por ejemplo) se quitan, y una raya discontinua marca cada
-    corte; los rótulos de las filas que quedan siguen siendo los suyos."""
+    corte. Devuelve también la y de origen de cada renglón de píxeles (−1 en los cortes y en la franja de acordes), para rehacer los rótulos."""
     H,W=a.shape[:2]; b=a.astype(int); mx=b.max(2); viva=(mx>130)&(mx-b.min(2)>70)   # notas, anillos y barras
     x0=int(0.09*W); cuenta=viva[:,x0:].sum(1)
     larga=np.where(cuenta>0.55*(W-x0))[0]; larga=larga[larga>H-220]   # solo abajo: una nota pedal larga no es la franja
@@ -117,17 +118,73 @@ def ventana(a, margen=2, fila=15):
     cab=a[:enc].copy()
     if libre(max(enc,tramos[0][0]-margen*fila),1)>enc:   # la ventana no empieza arriba: sin restos de rótulos encima
         cab[-fila:,:x0]=np.median(a[:enc,:x0//3].reshape(-1,3),0).astype(np.uint8)
-    partes=[cab]
+    partes=[cab]; ys0=[np.arange(enc)]
     for i,(t0,t1) in enumerate(tramos):
         if i:
             c=np.empty((10,W,3),np.uint8); c[:]=fondo
             for x in range(0,W,14): c[4:6,x:x+7]=(150,150,150)
-            partes.append(c)
-        partes.append(a[libre(max(enc,t0-margen*fila),1):libre(min(franja-8,t1+margen*fila),-1)])
-    return np.concatenate(partes+[a[franja-8:]])
-def proc(n, drop=(), drop_last=0, rects=(), xmax=None, xmin=None, top_lines=0, gap=None, keep_crop=True, claves=(), tabroll=False):
+            partes.append(c); ys0.append(np.full(10,-1))
+        u,v=libre(max(enc,t0-margen*fila),1),libre(min(franja-8,t1+margen*fila),-1)
+        partes.append(a[u:v]); ys0.append(np.arange(u,v))
+    return np.concatenate(partes+[a[franja-8:]]),np.concatenate(ys0+[np.full(H-franja+8,-1)])
+CROMATICA=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"]
+def _letra(px,negrita=False):
+    import matplotlib; from PIL import ImageFont
+    return ImageFont.truetype(f"{matplotlib.get_data_path()}/fonts/ttf/DejaVuSans{'-Bold' if negrita else ''}.ttf",px)
+def agrandar_funcion(a,px):
+    """Agranda a `px` píxeles de letra la función del acorde («D modal») en la franja de una página del tabroll, que en el
+    cuaderno mide 11 puntos como mucho. Abre para ello unas filas entre el cifrado y la función."""
+    H,W=a.shape[:2]; b=a.astype(int); viva=(b.max(2)-b.min(2)>70); x0=int(0.09*W)
+    filas=np.where(viva[:,x0:].sum(1)>0.55*(W-x0))[0]; filas=filas[filas>H-220]
+    if not len(filas): return a
+    y0=filas.min(); barra=viva[y0+4]                        # barra de color de arriba: una por compás
+    bordes=np.flatnonzero(np.diff(np.r_[0,barra.astype(int),0])); extra=9
+    a=np.concatenate([a[:y0+42],np.repeat(a[y0+41:y0+42],extra,0),a[y0+42:]])
+    for x1,x2 in zip(bordes[::2],bordes[1::2]):
+        if x2-x1<30: continue
+        x1+=4; x2-=4; banda=a[y0+42+extra:y0+59+extra,x1:x2]; fondo=np.median(banda.reshape(-1,3),0)
+        m=np.abs(banda.astype(int)-fondo).sum(2)>60; m[-1:]=False      # la última fila toca la barra de abajo
+        ys,xs=np.where(m.any(1))[0],np.where(m.any(0))[0]
+        if not len(xs): continue
+        trozo=banda[max(ys[0]-1,0):ys[-1]+2,max(xs[0]-1,0):xs[-1]+2].copy()
+        esc=min(max(px*0.75/(ys[-1]-ys[0]+1),1.0),1.6,(x2-x1-4)/trozo.shape[1])
+        g=np.array(Image.fromarray(trozo).resize((round(trozo.shape[1]*esc),round(trozo.shape[0]*esc)),Image.LANCZOS))
+        banda[:-1]=fondo.astype(np.uint8)
+        cx=x1+(xs[0]+xs[-1])//2; base=y0+42+extra+ys[-1]+2; gx=min(max(cx-g.shape[1]//2,x1),x2-g.shape[1])
+        a[base-g.shape[0]:base,gx:gx+g.shape[1]]=g
+    return a
+def rotular(a,orig,ys0,tonica,px,fila=15,x_rejilla=104):
+    """Rehace los nombres de las filas de una página del tabroll con letra de `px` píxeles, que en una sola columna no cabe
+    (las filas están a 15): grado en su color, nota regular en blanco y, en otra columna, la nota con «+» en azul."""
+    from PIL import ImageDraw
+    b=orig.astype(int); W=orig.shape[1]; fondo=np.median(orig[200:400,:20].reshape(-1,3),0).astype(int)
+    col=b[:,W//2]; gris=[y for y in range(len(b)) if col[y].sum()>250 and np.ptp(col[y])<12]
+    lineas=[y for y in gris if any(abs(y-z)==24*fila for z in gris)]; y_t=lineas[0]-fila//2-1      # centro de una fila de tónica
+    donde={int(y):i for i,y in enumerate(ys0) if y>=0}; tono0=CROMATICA.index(tonica)
+    filas=[]
+    for k in range(-24*8,24*8):
+        y=y_t-k*fila
+        if not 6<=y<len(b)-7 or y not in donde: continue
+        if np.abs(np.median(b[y-3:y+4,x_rejilla+4:x_rejilla+60].reshape(-1,3),0)-fondo).sum()<9: continue   # fuera de la rejilla
+        g=b[y-6:y+7,20:46].reshape(-1,3); s=np.ptp(g,1); filas.append((k,donde[y],tuple(g[s.argmax()]) if s.max()>60 else None))
+    chica,gruesa=_letra(px),_letra(px,True); dib=ImageDraw.Draw(Image.new("RGB",(9,9)))
+    an=[max(dib.textlength(n+"+",font=chica) for n in CROMATICA),max(dib.textlength(n,font=chica) for n in CROMATICA),dib.textlength("7",font=gruesa)]
+    sep=int(0.45*px); margen=int(sum(an)+3*sep+6)
+    im=Image.new("RGB",(margen,a.shape[0]),tuple(int(v) for v in fondo)); d=ImageDraw.Draw(im)
+    grados=sorted({k%24 for k,_,c in filas if c})
+    for k,y,c in filas:
+        nombre=CROMATICA[(tono0+(k%24)//2)%12]
+        if k%2: d.text((margen-sep-an[0],y),nombre+"+",font=chica,fill="#6aa9ff",anchor="lm")
+        else: d.text((margen-2*sep-an[0]-an[1],y),nombre,font=chica,fill="#f2f2f2",anchor="lm")
+        if c: d.text((4,y),str(grados.index(k%24)+1),font=gruesa,fill=c,anchor="lm")
+    return np.concatenate([np.array(im),a[:,x_rejilla:]],1)
+def proc(n, drop=(), drop_last=0, rects=(), xmax=None, xmin=None, top_lines=0, gap=None, keep_crop=True, claves=(), tabroll=False, tonica=None, ancho=1.0):
     a=np.array(Image.open(path(n)).convert("RGB"))
-    if tabroll: a=ventana(a)
+    if tabroll:
+        px=round(ROTULO_PT*(a.shape[1]+40)/(ancho*TEXTO_PT)) if tonica else 0   # letra de los rótulos, en píxeles
+        if tonica: a=agrandar_funcion(a,px)
+        pagina=a; a,ys0=ventana(a)
+        if tonica: a=rotular(a,pagina,ys0,tonica,px)
     bg=bgcol(a); H,W=a.shape[:2]
     b=bands(a,gap)
     dl=[b[i] for i in drop]+(b[-drop_last:] if drop_last else [])
@@ -214,17 +271,18 @@ spec={
  "g_ciclo_aguda_mata.png":dict(tabroll=True),   # patrones de ciclo: solo las filas con notas
  "g_ciclo_grave_mata.png":dict(tabroll=True),
  "tabroll_fabienk.png":dict(claves=[dict(pt=7,items=ANILLOS,oscuro=True)]),
- "g_tabroll_armonia_sarniezz.png":dict(tabroll=True,claves=[dict(pt=7,items=ANILLOS,oscuro=True)]),
+ "g_tabroll_armonia_sarniezz.png":dict(tabroll=True,tonica="E",claves=[dict(pt=7,items=ANILLOS,oscuro=True)]),
 }
 for g in ("kg","kc"): spec[f"g_comparar_{g}.png"]=dict(claves=[dict(barra=JS,ancho=0.95,pt=7)])   # comparar_repertorio.py --escrito: sin título ni nota
 for g in ("zappa","gg"): spec[f"g_comparar_{g}.png"]=dict(drop_last=2,claves=[dict(barra=JS,ancho=0.95,pt=7)])   # su barra se cambia por la común, con rótulo
 for s in ["mata_zyklek","fabienk","sarniezz","yor_zarad","utzp"]: spec[f"{s}_radar_estilos.png"]=dict(drop=[0,1,5])
 ANCHO_TABROLL={"mata_zyklek":0.82}   # fracción del ancho del texto a la que se imprime cada tabroll (si el alto lo limita)
+TONICA=dict(mata_zyklek="G",yor_zarad="G",angor="G",fabienk="E",sarniezz="E",utzp="E")
 for s in SONGS:
     spec[f"{s}_tira_de_ciclos.png"]=dict(drop=[0,1])
     spec[f"{s}_circulo_armonico.png"]=dict(drop=[0],drop_last=1,claves=[dict(items=[B(AZ,"fundamental"),B(NA,"bajo"),L(GRIS,"cambio de fundamental")],ancho=0.48,pt=7)])   # título y pie; las barras de escala se quedan
     spec[f"{s}_mapa_ciclos.png"]=dict(drop=[0],claves=[dict(items=[P("#50c878","entra una capa",m="^"),P("#e05050","sale una capa",m="v")],oscuro=True,pt=7)])   # el título va en la leyenda
-    spec[f"{s}_tabroll24.png"]=dict(tabroll=True,claves=[dict(items=ANILLOS,oscuro=True,pt=7,ancho=ANCHO_TABROLL.get(s,1.0))])
+    spec[f"{s}_tabroll24.png"]=dict(tabroll=True,tonica=TONICA[s],ancho=ANCHO_TABROLL.get(s,1.0),claves=[dict(items=ANILLOS,oscuro=True,pt=7,ancho=ANCHO_TABROLL.get(s,1.0))])
 only=sys.argv[1:]
 for n,kw in spec.items():
     if only and n not in only: continue

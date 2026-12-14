@@ -86,7 +86,7 @@ def dibujar(filas: list[dict], grupos: list[str], medidas: list[tuple[str, str]]
             txt = "sin cambios" if v is None and m == "novedad_progresion" else "—" if v is None else f"{v:g}"
             if m == "novedad_progresion" and v is not None:
                 txt += f" ({r.get('cambios_distintos', 0)})"
-            ax.text((v or 0) + tope * 0.03, yi, txt, va="center", fontsize=7, color=TINTA)
+            ax.text((v or 0) + tope * 0.03, yi, txt, va="center", fontsize=10, color=TINTA)
         ax.set_xlim(0, tope * 1.45)
         ax.set_xticks([t for t in ax.get_xticks() if 0 <= t <= tope * 1.1])
         ax.set_ylim(-0.6, len(filas) - 0.4)
