@@ -824,8 +824,11 @@ En otros términos, una pieza auténtica del estilo queda por debajo del percent
 \emph{contraste de hipótesis} decide si los datos permiten rechazar una hipótesis, aquí «la canción pertenece al estilo»;
 su \emph{nivel} es la probabilidad de rechazarla cuando es cierta, y es \emph{de una cola} si solo los valores extremos
 en un sentido, aquí las distancias grandes, cuentan en su contra. El umbral $u = 5$ define un contraste de este tipo con
-nivel 5\,\%, y la calibración del capítulo~\ref{cap:resultados}
-(5.2\,\% de «sin vecino» en piezas reales de rock) lo confirma empíricamente.
+nivel 5\,\% para un bloque y un corpus.
+
+El veredicto completo reúne varios bloques y varios corpus, de modo que su tasa de error no se deduce de ese nivel y debe
+medirse aparte. La calibración del capítulo~\ref{cap:resultados} la sitúa en el 5.2\,\% de las piezas reales de rock; la
+cercanía entre ambas cifras es casual, pues varios bloques elevan la tasa y la elección del mejor corpus la reduce.
 
 Para dibujar en un plano los repartos de fundamentales (vectores de 12 componentes) se usa el análisis de componentes
 principales sobre la raíz cuadrada de cada reparto. La raíz tiene una justificación geométrica, que pasa por la

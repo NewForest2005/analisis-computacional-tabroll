@@ -55,7 +55,7 @@ notas por octava a partir del video de KEXP \citep{hooktheoryfabienk}.
 El \emph{tabroll}, salida principal de la herramienta, retoma esa idea con dos modificaciones: 24 filas por octava, para
 que los cuartos de tono tengan un lugar propio, y generación automática a partir del audio oficial de cualquier canción,
 sin transcripción manual (\textbf{Figura~\ref{fig:tabroll}}). En el tramo de Fabienk que muestra la figura, de 4:42 a
-4:52, la voz aguda del tabroll coincide con la partitura corregida el 78\,\% del tiempo, y 6 de sus 8 cuartos de tono
+4:52, elegido entre los mejor transcritos, la voz aguda del tabroll coincide con la partitura corregida el 78\,\% del tiempo, y 6 de sus 8 cuartos de tono
 figuran en la partitura.
 
 \section{El algoritmo completo}\label{sec:algoritmo}
@@ -572,9 +572,9 @@ referencia se elaboró a ciegas (\textit{Capítulo~\ref{cap:datos}}). La medida 
 
 Las garantías de reproducibilidad de estas medidas, entre ellas la fijación de la semilla de Demucs y el registro de las
 huellas del audio, se describen en el capítulo dedicado a la implementación (\textit{Capítulo~\ref{cap:herramienta}}).
-Como criterio propio del protocolo, un hallazgo solo se considera válido si se mantiene con dos separaciones de Demucs
-hechas con desplazamientos aleatorios distintos, porque, antes de fijar la semilla, dos separaciones de una misma canción
-llegaron a diferir en más de cuatro puntos de medida F.
+Antes de fijar la semilla, dos separaciones de una misma canción, hechas con desplazamientos aleatorios distintos,
+llegaron a diferir en más de cuatro puntos de medida F. Por ello, las diferencias de ese orden en la melodía se atribuyen
+a la separación y no se interpretan como hallazgos.
 
 \section{Comparación con estilos}\label{sec:comparacion}
 
@@ -621,9 +621,10 @@ y la voz aguda evitan sonar en campos distintos al menos un 30\,\% más que el a
 cumple las tres condiciones, se trata como una canción de 12 notas.
 
 La tercera condición elimina falsos positivos que la concentración por sí sola deja pasar: en «Red», de King Crimson, la
-distorsión produce un 25\,\% del tiempo «en cuarto de tono» sin que haya cuartos de tono reales. Un error de medición se
-distribuye al azar entre el bajo y la guitarra, mientras que un cuarto de tono fijo reside de forma estable en una voz.
-Por ello, la prueba de campos es a la vez un resultado y parte del filtro.
+distorsión produce un 25\,\% del tiempo «en cuarto de tono» sin que haya cuartos de tono reales. En principio, un error de
+medición afecta a cada voz por separado, mientras que una escala con cuartos de tono fijos coordina a ambas. La condición
+no es infalible, porque un error compartido por las dos voces produciría el mismo efecto; por ello se exige junto con las
+otras dos y se contrasta con las partituras (\textit{Sección~\ref{sec:res-haba}}).
 
 La comparación entre una grabación y un corpus simbólico exige, además, un \emph{modelo de medición} que iguale sus
 condiciones. La herramienta marca entre un 9 y un 13\,\% de cuartos de tono en música que no los contiene, y lee de
@@ -644,8 +645,17 @@ El veredicto se emite con un umbral $u = 5$\,\%, a la manera de un contraste a u
   combinación;
   \item \emph{rasgo sin vecino}: algún bloque no es típico en ningún corpus.
 \end{itemize}
-El percentil conjunto mide el parecido en todos los bloques simultáneamente, mediante la suma de las distancias de cada
-bloque divididas por su mediana en el corpus. Solo intervienen en el veredicto los corpus con 100 piezas o más.
+El percentil conjunto mide el parecido en todos los bloques simultáneamente: cada distancia se divide por su mediana en el
+corpus y se toma la mayor de ellas, de modo que dos canciones solo se consideran próximas si lo son en todos los bloques.
+Únicamente intervienen en el veredicto los corpus con 100 piezas o más.
+
+Este veredicto tiene una limitación estructural. Ningún corpus disponible contiene a la vez los cuatro bloques: al rock le
+faltan los cuartos de tono, y al \emph{radif}, la armonía y el metro. En consecuencia, una canción que supere el filtro de
+cuartos de tono no puede recibir el veredicto «estilo existente», sea cual sea su música.
+
+Para que la hipótesis de la combinación (H4) pueda resultar falsa, se emite un segundo veredicto solo con la armonía, la
+escala y el metro, los tres bloques que el corpus de rock sí contiene. Ese veredicto se aplica por igual a la banda, al
+control, a los repertorios comparados y a las piezas reales de rock (\textbf{Tabla~\ref{tab:combinacion}}).
 
 Por último, la \emph{calibración} del método aplica el mismo veredicto a cada pieza de los corpus con al menos tres
 bloques, comparada con las demás (excluida la otra versión de la misma canción), para determinar con qué frecuencia el
