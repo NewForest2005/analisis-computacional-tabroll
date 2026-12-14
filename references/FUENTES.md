@@ -21,7 +21,7 @@ comprobar si una copia coincide con la analizada.
 
 | Obra | Autoría | Uso | Fuente |
 |---|---|---|---|
-| *Mata Zyklek* (KEXP), 60 páginas | Stephen Weigel | Referencia de la melodía y del bajo | [Sitio del autor](https://www.stephenweigelcomposerperformer.com/tunings-used) |
+| *Mata Zyklek* (KEXP), 60 páginas | Stephen Weigel | Referencia de la melodía y del bajo | [Página oficial del autor](https://www.stephenweigelcomposerperformer.com/tunings-used) |
 | *Sarniezz*, 11 páginas | Andrew Kahler | Referencia de la melodía y del bajo | [MuseScore](https://musescore.com/user/29929754/scores/33878204) |
 | *Fabienk*, 11 páginas | Andrew Kahler | Referencia de la melodía y del bajo | [MuseScore](https://musescore.com/user/29929754/scores/33878105) |
 | *Fabienk* (bajo microtonal) | Dave D'Aranjo | Comprobación del tempo | [Sitio del autor](https://www.davedaranjo.com) |
