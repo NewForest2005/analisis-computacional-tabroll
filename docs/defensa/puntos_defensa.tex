@@ -19,162 +19,213 @@
 \setlist[itemize]{itemsep=1pt,topsep=2pt}
 
 \begin{document}
+\decimalpoint
 
 {\LARGE\color{azul}\textbf{Puntos para la defensa}}\par
 \vspace{0.1cm}
 {\large Análisis computacional microtonal de Angine de Poitrine}\par
 \vspace{0.3cm}
-Ordenados como avanza una defensa: la herramienta, la armonía, la melodía, la forma, la síntesis y las preguntas
-difíciles. Cada punto dice de dónde sale la cifra para poder comprobarla. Las gráficas 1a--3b son las de
-\texttt{make graficas-diapositivas}; los § remiten a \texttt{docs/evolucion\_de\_la\_tesis.md}.
+Ordenados como avanza una defensa: la respuesta, el programa, la armonía, la melodía, los campos, el metro, la síntesis y
+las preguntas difíciles. Las cifras son las del escrito; cada punto dice en qué sección o tabla está (§ y Tabla remiten a
+\texttt{docs/escrito/escrito.pdf}). Las pocas que no están allí indican el archivo del que salen.
 
-\seccion{1. La herramienta: por qué creerle}
+\vspace{0.2cm}
+\colorbox{azul!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\textbf{La respuesta en una frase.} La música de la banda parte de un lenguaje conocido, el rock modal, pero no encaja en
+ninguno de los estilos medidos. Lo que la distingue, también de los repertorios más cercanos, son sus cuartos de tono:
+grados fijos, y en campos separados entre la guitarra y el bajo (6 de 6 canciones, frente a 3 de las 27 comparadas).}}
+
+\seccion{1. El programa: por qué creerle}
 \begin{enumerate}
-\item \textbf{Una herramienta que no existía.} Ninguna herramienta estándar transcribe en 24-EDO (cuartos de tono).
-  El cuaderno separa guitarra y bajo, sigue la altura, detecta compases y ciclos del looper y analiza la armonía.
-  \fuente{\texttt{docs/evolucion\_de\_la\_tesis.md} §1.}
-\item \textbf{Se mide contra partituras corregidas de oído, no contra la oficial.} La de Guitar Pro también tiene
-  errores, y la de Fabienk es de la versión en vivo.
-  \fuente{§2.}
-\item \textbf{Prueba a ciegas.} Yor Zarad se reservó sin abrir ninguna salida del cuaderno: 36.8 en la melodía,
-  47.7 sin contar octavas y 68.6 en el bajo; el centro de la canción queda al nivel de las demás.
-  \fuente{§4.}
-\item \textbf{Arbitraje a ciegas.} En la primera ronda la partitura tenía razón en la mitad de los desacuerdos.
-  Desde entonces, que el cuaderno y la partitura no coincidan no basta para corregir.
-  \fuente{§2.}
-\item \textbf{La herramienta no usa la partitura para guiarse.} Se quitó todo lo que dependía del .gp, así que sirve
-  para canciones sin partitura.
-  \fuente{§2.}
-\item \textbf{Reproducible.} Demucs usa semilla fija y se guardan huellas SHA-256 del audio. Un hallazgo solo cuenta
-  si se mantiene con dos separaciones distintas (la misma canción dio 57 y 62).
-  \fuente{§2.}
-\item \textbf{Un separador mejor no cambió el resultado.} BS-RoFormer tiene mejor SDR público que Demucs (9.05 frente
-  a 5.22 en guitarra), pero en Sarniezz dio el mismo 44.9 en la melodía y tarda una hora por canción. El cuello de
-  botella no es la separación sino las capas superpuestas del looper. Responde de antemano a «¿por qué no usaste un
-  modelo mejor?».
-  \fuente{\texttt{docs/separacion\_roformer.md}.}
+\item \textbf{TabRoll24 transcribe donde las herramientas estándar no llegan.} Parte del audio, separa guitarra y bajo, sigue
+  la altura en 24-EDO, detecta ciclos y compases y da un acorde por compás. Su gráfica principal es el tabroll.
+  \fuente{§5.3 y §5.4.}
+\item \textbf{Se mide contra referencias corregidas de oído, no contra la partitura publicada.} La de Guitar Pro por sí sola
+  solo es fiable en Mata Zyklek (93.8\,\% de la fundamental); en Fabienk baja a 58.8\,\% y en Sarniezz a 37.8\,\%.
+  \fuente{Tabla 7.3.}
+\item \textbf{La armonía es lo más exacto.} La fundamental coincide el 80.6\,\% del tiempo en promedio, y el 84.7\,\% en los
+  compases confiables. La melodía tiene una medida F media de 48.6, y el bajo, de 74.8.
+  \fuente{Tabla 7.1.}
+\item \textbf{La prueba ciega lo confirma.} Yor Zarad se evaluó una sola vez, sin abrir antes ninguna salida: fundamental
+  87.8\,\% (90.2\,\% en los compases confiables) y el mismo centro que la partitura. La melodía es más modesta: 36.8, o 47.7
+  sin contar la octava; el bajo, 68.6.
+  \fuente{§7.1.}
+\item \textbf{Supera a cuatro líneas base en todas las canciones.} En la media aventaja en 20.9 puntos a la mejor de ellas,
+  la respuesta fija (intervalo de 8.4 a 33.1). Conviene decir también que en Sarniezz la ventaja no es concluyente.
+  \fuente{Tabla 7.4.}
+\item \textbf{Los desacuerdos se resolvieron a ciegas.} En la primera ronda la partitura tenía razón en 3 de los 5 casos
+  decididos: que el programa y la partitura no coincidan no basta para corregirla.
+  \fuente{§7.1 y apéndice E.}
+\item \textbf{El programa no lee la partitura,} así que sirve para canciones que no la tienen.
+  \fuente{§5.5 y §6.1.}
+\item \textbf{Es reproducible.} Demucs usa semilla fija y se guardan las huellas SHA-256 del audio. Con otra separación,
+  Mata Zyklek pasaba de 61.6 a 57.2; por eso el azar quedó fijo.
+  \fuente{§6.2.}
+\item \textbf{Un separador mejor no cambió el promedio.} BS-RoFormer tiene mejor SDR público en guitarra (9.05 frente a
+  5.22~dB), pero en Sarniezz da la misma melodía (44.9) y tarda unos 60 minutos. La dificultad está en las capas del
+  \emph{looper}, que comparten timbre. Responde de antemano a «¿por qué no se usó un modelo mejor?».
+  \fuente{§7.2 y Tabla 7.6.}
 \end{enumerate}
 
-\seccion{2. Armonía: no encaja en ningún estilo medido}
+\seccion{2. Armonía: rock modal, en la periferia del rock}
 \begin{enumerate}[resume]
-\item \textbf{Ninguna canción de la banda es típica de ningún corpus.} El máximo es 17.7 (Utzp en pop); Fabienk,
-  Yor Zarad y Sarniezz no pasan de 7.2.
-  \fuente{matriz de verosimilitud, gráfica 1a.}
-\item \textbf{El contraste da peso al resultado.} Con el mismo método, las referencias sí caen en estilos conocidos:
-  Gentle Giant «Experience» 92.4 en pop, King Gizzard «Billabong Valley» 86.2 en rock, Primus «Tommy the Cat» 75.1
-  en pop. El método no declara todo «raro».
-  \fuente{matriz de las 36 canciones.}
-\item \textbf{El método está calibrado.} Sobre 388 piezas reales de rock, las clasifica como «estilo existente» en el
-  92.3\,\% de los casos y como «sin vecino» solo en el 5.2\,\%. En la banda, «sin vecino» aparece en 9 de 24 casos
-  (37.5\,\%), unas siete veces más. Probablemente el mejor argumento contra «tu método siempre dice que es nuevo».
-  \fuente{salida de \texttt{verosimilitud\_por\_bloques.py}.}
-\item \textbf{Sarniezz y Fabienk caen donde no hay piezas de ningún corpus,} por el peso de \bem VII y \bem III (parte
-  baja del mapa). Mata Zyklek y Utzp, que son pedales, quedan en el borde del rock.
-  \fuente{mapa de fundamentales, gráfica 1b, y §6.}
-\item \textbf{Distancia al pop de Hooktheory:} 0.40--0.59 para la banda; los álbumes de pop entre sí no pasan de 0.07.
-  \fuente{§6.}
-\item \textbf{Los umbrales ad hoc se descartaron.} Las primeras pruebas de estilo usaban umbrales propios y se
-  reemplazaron por corpus reales. Sirvieron para descartar jazz, práctica común, tonos enteros y dodecafonismo.
-  \fuente{§6.}
+\item \textbf{Cuatro de seis canciones tienen vecinos en el rock} (percentiles por vecinos de 69.8 a 100): Mata Zyklek, Utzp,
+  Yor Zarad y Angor. Fabienk y Sarniezz no los tienen en ningún corpus de 100 piezas o más.
+  \fuente{§7.4 y Tabla 9.1.}
+\item \textbf{Tener vecinos no es ser típica.} Frente al \emph{centro} de cada corpus, ninguna canción pasa de 17.7 (Utzp en
+  pop), cuando una pieza típica da 50. Son dos medidas distintas: el centro dice si se parece al promedio del estilo; los
+  vecinos, si hay piezas parecidas.
+  \fuente{§7.4, Figura 7.3.}
+\item \textbf{El método sí reconoce estilos.} Con la misma matriz, Gentle Giant «Experience» da 92.4 en pop, King Gizzard
+  «Billabong Valley» 86.2 en rock y Primus «Tommy the Cat» 75.1 en pop.
+  \fuente{Figura H.2.}
+\item \textbf{Fabienk y Sarniezz caen donde no hay piezas de ningún corpus,} por el peso de \bem VII y \bem III. La partitura
+  lo confirma: esos dos grados suman el 78\,\% del tiempo en Fabienk y el 89\,\% en Sarniezz.
+  \fuente{§7.4, Figura 7.4.}
+\item \textbf{Frente al pop de Hooktheory, canción a canción:} la divergencia mediana va de 0.44 (Mata Zyklek) a 0.72
+  (Sarniezz); entre piezas de pop es de 0.21, y solo el 5\,\% supera 0.54.
+  \fuente{§7.4.}
+\item \textbf{Tres patrones de movimiento:} pedales (Mata Zyklek, Utzp y Angor), alternancia modal (Fabienk y Sarniezz) y
+  alternancia microtonal I $\leftrightarrow$ \bem II+ (Yor Zarad).
+  \fuente{Tabla 7.8.}
 \end{enumerate}
 
-\seccion{3. Melodía: el elemento nuevo}
+\seccion{3. Melodía: los cuartos de tono son grados fijos}
 \begin{enumerate}[resume]
-\item \textbf{Los cuartos de tono son grados de la escala, no adornos.} La banda concentra entre el 48 y el 82\,\% de
-  sus cuartos de tono en dos grados fijos, que vuelven en casi todas las vueltas del ciclo.
-  \fuente{gráfica 2a y §7.}
-\item \textbf{Piso de ruido medido.} En Primus, que no usa cuartos de tono, el cuaderno marca el 9--13\,\% de la
-  melodía en cuartos de tono por bends y slides. Lo que supera ese piso, como grado, es de la banda.
-  \fuente{gráfica 2a.}
-\item \textbf{Dos familias de escala.}
+\item \textbf{Son grados de la escala, no adornos.} Dos grados reúnen entre el 48 y el 82\,\% de los cuartos de tono de cada
+  canción, frente al 28--37\,\% en Primus, y vuelven en casi todas las vueltas del ciclo.
+  \fuente{Tabla 7.9.}
+\item \textbf{El error está medido.} En Primus, que no usa cuartos de tono, el programa marca entre el 9 y el 13\,\% de la
+  melodía. Por eso ninguna conclusión se apoya en la cantidad, sino en la concentración y en la prueba de campos.
+  \fuente{§7.5 y §8.5.}
+\pagebreak[3]
+\item \textbf{Dos familias de escala en cinco canciones.} Se distinguen por los grados que fijan.\nopagebreak
   \begin{itemize}
-  \item \bem 2+ y \bem 6+ sobre un modo frigio: Mata Zyklek, Yor Zarad y Utzp. Cercana al maqam y al makam turco, que
-    la banda cita.
-  \item 7+, 6+ y \bem 3+ sobre un modo dórico: Sarniezz y Fabienk.
+  \item Frigia (\bem 2+ y \bem 6+): Mata Zyklek, Yor Zarad y Utzp. Es el par más frecuente del \emph{radif} persa (43 de
+    190 piezas) y de King Gizzard (5 de 9 canciones).
+  \item Dórica (7+, 6+ y \bem 3+): Fabienk y Sarniezz. No aparece en ninguno de esos dos repertorios.
   \end{itemize}
-  \fuente{círculo de 24-EDO, gráfica 2b, y §7.}
-\item \textbf{Base matemática del círculo de 24-EDO.} La quinta mide 14 pasos y $\gcd(14,24)=2$: el círculo se parte
-  en dos campos, los 12 grados regulares y los 12 en cuarto de tono. En 19, 31 o 53-EDO hay un solo campo. Une el
-  álgebra del artículo con la música.
-  \fuente{gráfica 2b y la sección «Estructura algebraica» del artículo.}
-\item \textbf{Angor es la excepción:} solo un 5\,\% de cuartos de tono, bajo el piso de ruido. Si preguntan por qué
-  una canción no sigue el patrón, la respuesta está en los datos.
-  \fuente{gráfica 2a.}
+  \fuente{Tabla 7.10.}
+\item \textbf{Fabienk es el único ejemplo claro de la familia dórica.} En Sarniezz, el 7+ viene sobre todo del bajo, y en su
+  partitura la concentración de la melodía es del 42\,\%, apenas sobre el control.
+  \fuente{§7.5 y §8.1.}
+\item \textbf{Angor es el caso más débil:} 5\,\% de cuartos de tono, bajo el piso de ruido, y fuera de las dos familias. Pasa
+  el filtro por su concentración (58\,\%) y por la prueba de campos.
+  \fuente{§7.5.}
 \end{enumerate}
 
-\seccion{4. Forma: los ciclos del looper}
+\seccion{4. Campos separados: el hallazgo más firme}
 \begin{enumerate}[resume]
-\item \textbf{Picos altos y aislados en la repetición.} La banda tiene picos en 20, 24, 28 y 32 corcheas; Primus y
-  Zappa tienen curvas planas.
-  \fuente{gráfica 3a.}
-\item \textbf{Los picos coinciden con lo que dice la banda (hipótesis).} En el podcast hablan de tocar en 5 y 7
-  tiempos:
-  \begin{itemize}
-  \item Fabienk tiene casi todos sus compases de 7 pulsos; su pico de 28 corcheas equivale a dos compases de 7.
-  \item Yor Zarad tiene tramos de 7 y el mismo pico de 28.
-  \item Mata Zyklek tiene tramos de 5; su pico de 20 corcheas equivale a dos compases de 5, con picos menores en 5 y 10.
-  \end{itemize}
-  El cuaderno llegó a eso desde el audio, sin que se lo dijeran.
-  \fuente{\texttt{ciclos\_metricos.md} y §11.}
-\item \textbf{Sarniezz y Utzp, en cambio, son de 4:} picos en 16 y 32 y tramos de 4 y 8 pulsos. No toda la banda es
-  de compases irregulares; cerca de la mitad, como dice la tesis.
-  \fuente{\texttt{ciclos\_metricos.md}.}
+\item \textbf{La base matemática.} La quinta de 24-EDO mide 14 pasos y $\gcd(14,24)=2$: el ciclo de quintas se parte en dos
+  campos de doce notas, el regular y el de cuarto de tono. En 19, 31 o 53-EDO hay un solo campo.
+  \fuente{Proposición 3.3, Figura 3.1 y Tabla 8.1.}
+\item \textbf{La guitarra y el bajo evitan sonar en campos distintos.} Las seis canciones mezclan entre un 40 y un 65\,\% menos
+  de lo que daría el azar ($p \le 0.006$); Primus queda cerca del azar (entre 5 y 14\,\% menos).
+  \fuente{Tabla 7.11.}
+\item \textbf{También está en las partituras,} donde el programa no interviene: entre un 53 y un 75\,\% menos en las cuatro
+  canciones, y entre un 30 y un 54\,\% sin contar los momentos en que la guitarra dobla al bajo.
+  \fuente{Tabla 7.12.}
+\item \textbf{Reunir los rasgos es lo propio de la banda.} Las seis canciones cumplen a la vez concentración, duración y
+  separación de campos; de las 27 comparadas, solo tres («Melting», «Open Water» y «The Runaway»), con
+  $p = 7.6 \times 10^{-5}$.
+  \fuente{§7.8.}
+\item \textbf{No se afirma que sea deliberado.} La música es compatible con la regla de Hába; nada indica que la banda la
+  aplique a propósito.
+  \fuente{§8.1.}
 \end{enumerate}
 
-\seccion{5. Síntesis e influencias}
+\seccion{5. Metro: los ciclos del looper}
 \begin{enumerate}[resume]
-\item \textbf{El híbrido se ve bloque por bloque.} La armonía y el metro apuntan hacia rock; la escala y los cuartos
-  de tono, hacia radif, cada uno con un pariente distinto. Rock gana 8 de 24 bloques, radif 7 y en 9 no hay vecino.
-  \fuente{gráfica 3b.}
-\item \textbf{El vecino más cercano es King Gizzard, que la banda cita como influencia.} En armonía, la canción más
-  parecida de cada tema de la banda es casi siempre de King Gizzard:
-  \begin{itemize}
-  \item Angor con «Flying Microtonal Banana»: distancia 0.00, idénticas (las dos son un pedal 100\,\% sobre I; caen en
-    el mismo punto del mapa y tienen los mismos percentiles);
-  \item Utzp con la misma canción: 0.01;
-  \item Mata Zyklek con «Open Water»: 0.03.
-  \end{itemize}
-  En metro pasa lo mismo: Utzp, Yor Zarad y Sarniezz están a 0.00--0.01 de canciones de King Gizzard. El análisis
-  confirma una influencia declarada.
-  \fuente{salida de \texttt{verosimilitud\_por\_bloques.py}.}
-\item \textbf{Sarniezz y Fabienk no tienen vecino ni siquiera en King Gizzard.} En armonía, su canción más parecida
-  queda a 0.47--0.51. Lo propio de la banda está ahí.
-  \fuente{la misma salida.}
-\item \textbf{Primus es una comparación propia, no una influencia declarada.} Ninguna fuente pública la cita. Comparte
-  con Fabienk y Sarniezz el centro, el modo dórico y las fundamentales 1, \bem 3 y \bem 7, pero en todos los bloques
-  queda más lejos que el vecino más cercano. Conviene presentarlo así antes de que lo señalen.
-  \fuente{§8.}
+\item \textbf{Tres canciones coinciden con lo que dice la banda, «en 5 y en 7»:} Fabienk y Yor Zarad se repiten cada 28
+  corcheas (dos compases de 7), y Mata Zyklek, cada 20 (dos de 5). El programa lo mide sin recibir ese dato.
+  \fuente{Tabla 7.13.}
+\item \textbf{Las otras tres no:} Sarniezz y Utzp están en compás de 4 (32 corcheas) y Angor en 6 (24). La declaración
+  describe la mitad del álbum.
+  \fuente{§7.7 y Tabla 9.1.}
+\item \textbf{Los ciclos son mucho más estables que los del control:} $R$ medio de 0.83, frente a 0.44 en Primus, 0.69 en King
+  Gizzard y 0.45--0.52 en el rock progresivo.
+  \fuente{Tabla 8.2.}
+\item \textbf{Las canciones combinan compases.} En Fabienk, el 53\,\% del tiempo está en compases de 7, el 18\,\% en compases
+  de 4 y el 9\,\% en compases de 3.
+  \fuente{§7.7.}
+\item \textbf{En Mata Zyklek el programa lee compases de 4 sobre un \emph{riff} de 5.} Lo más probable es un error de lectura y
+  no un polímetro: dos transcripciones independientes lo escriben en 5. El ciclo de 20 no depende de esa lectura.
+  \fuente{§7.7.}
 \end{enumerate}
 
-\seccion{6. Preguntas difíciles}
+\seccion{6. Síntesis e influencias}
 \begin{enumerate}[resume]
-\item \textbf{«King Gizzard también concentra los cuartos de tono.»} Es cierto: Melting 96\,\%, Doom City 95\,\%,
-  Sleep Drifter 99.5\,\%. Lo que distingue a la banda no es concentrarlos, sino qué grados fija (\bem 2+ y \bem 6+, o
-  7+ y 6+) y sobre qué modo. Además, las canciones microtonales de King Gizzard también salen atípicas en la matriz
-  (Flying Microtonal Banana 9.1, Sleep Drifter 7.9): la banda pertenece a una corriente microtonal en el rock, no está
-  sola.
-\item \textbf{«¿Cuánto acierta la transcripción?»} Melodía: 66.4 en Mata Zyklek, 46.2 en Fabienk, 44.9 en Sarniezz y
-  36.8 en la prueba a ciegas. Bajo: 69--83. Fundamental correcta: 95\,\% en Mata Zyklek, 82--83\,\% en Fabienk y
-  58\,\% en Sarniezz (el punto débil, por su riff cromático en cuartos de tono). Los resultados de estilo usan sobre
-  todo la armonía y los ciclos, que son lo más confiable.
-\item \textbf{«Los corpus no tienen cuartos de tono.»} Es cierto. Las fundamentales en cuarto de tono se llevan al
-  grado de abajo y su peso se informa aparte (el «¼\,\%» de la matriz: 14.4\,\% en Yor Zarad, 3.9\,\% en Sarniezz).
-  Si eso sesga algo, es hacia parecerse más a los corpus: la conclusión de que no encaja es conservadora.
-\item \textbf{«Son pocas canciones.»} Son seis, todo el Vol.~II, y 30 de referencia medidas con el mismo cuaderno.
+\item \textbf{Cinco de seis canciones tienen algún bloque sin vecino,} frente al 5.2\,\% de los 388 análisis de rock
+  ($p = 2.2 \times 10^{-6}$). Por bloques son 9 de 24; el rock prevalece en 8 y el \emph{radif} en 7.
+  \fuente{§7.8, Tabla 7.15.}
+\item \textbf{Buena parte viene del metro, y hay que decirlo.} Con la armonía sola quedan dos, Fabienk y Sarniezz, frente al
+  1.5\,\% del rock ($p = 0.003$): se sigue rechazando la hipótesis nula, con menos margen.
+  \fuente{Tabla 7.17.}
+\item \textbf{Ningún corpus explica la combinación en cinco de seis.} Sin contar los cuartos de tono, solo Utzp encaja en el
+  rock (percentil conjunto de 30.2); en el rock encaja el 92.3\,\%.
+  \fuente{Tabla 7.16.}
+\item \textbf{La conjetura inicial se confirma solo en parte.} Utzp es el caso que describía, una síntesis de lenguajes
+  existentes. En las otras cinco, alguna dimensión no tiene vecinos: la banda no se limita a recombinar.
+  \fuente{§9.1.}
+\item \textbf{Los umbrales no deciden el resultado.} En 22 variantes del test, entre cuatro y seis canciones quedan sin vecino
+  en algún bloque.
+  \fuente{Tabla 7.18.}
+\item \textbf{King Gizzard es el pariente más cercano.} En el conjunto de rasgos es el vecino de cinco de las seis canciones; el
+  de Angor es King Crimson, «Larks' Tongues in Aspic, Part~I».
+  \fuente{§8.3, Figura 8.3.}
+\item \textbf{En armonía, el parecido depende de la canción.} Angor coincide con «Flying Microtonal Banana» (divergencia 0.00:
+  las dos son un pedal sobre la tónica), Utzp queda a 0.01 de ella y Mata Zyklek a 0.03 de «Open Water». Fabienk y Sarniezz
+  no tienen a nadie a menos de 0.47 y 0.51.
+  \fuente{\texttt{verosimilitud\_por\_bloques.py} (\texttt{bloques\_parecidas.csv}).}
+\item \textbf{King Gizzard no es una influencia declarada.} La propone Mathémusique; la banda cita a Zappa, Gentle Giant,
+  Scofield, el \emph{techno} y el rock turco. El análisis respalda un parentesco, no una influencia.
+  \fuente{Tabla 8.3.}
+\item \textbf{Primus es el control, no una influencia.} Ninguna fuente pública lo cita. Está en el trabajo
+  porque del estudio de su armonía salió la idea del tabroll, y sirve de control porque no usa cuartos de tono.
+  \fuente{§1.3 y §4.1.}
+\end{enumerate}
+
+\seccion{7. Preguntas difíciles}
+\begin{enumerate}[resume]
+\item \textbf{«King Gizzard también concentra los cuartos de tono.»} Es cierto: Sleep Drifter 99.5\,\%, Melting 96\,\%, Doom
+  City 95\,\%. Lo que distingue a la banda es la regularidad con que reúne las tres condiciones (6 de 6, frente a 2 de 9), y no
+  la presencia de grados fijos. Además, cuatro de las nueve canciones de King Gizzard encajan en el rock, y ninguna de la
+  banda.
+  \fuente{§7.8 y Tabla 8.2.}
+\item \textbf{«El rock progresivo también queda sin vecino.»} También es cierto: 18 de las 27 canciones comparadas, sin
+  diferencia significativa con la banda ($p = 0.39$). Por eso la conclusión no se apoya en ese conteo, sino en los cuartos de
+  tono, y frente al rock, también en la armonía.
+  \fuente{§7.8 y §8.3.}
+\item \textbf{«El test no podía dar \textup{estilo existente}, porque ningún corpus tiene cuartos de tono y lo demás.»}
+  Correcto; por eso la combinación se juzga sin los cuartos de tono, con los tres bloques que el rock sí tiene. El criterio
+  inicial se cambió por esa razón, y el escrito lo declara.
+  \fuente{§5.8 y §8.5.}
+\item \textbf{«¿Cuánto acierta la transcripción?»} Melodía: 46.2 en Fabienk, 66.4 en Mata Zyklek, 44.9 en Sarniezz y 36.8 en
+  la prueba ciega (Yor Zarad). Fundamental, en el mismo orden: 81.6, 95.4, 57.5 y 87.8\,\%. La respuesta descansa en la armonía y en la concentración, no en
+  notas aisladas de la melodía.
+  \fuente{Tabla 7.1 y §8.5.}
+\item \textbf{«¿Por qué falla Sarniezz?»} Por su \emph{riff} cromático en cuartos de tono, su acorde \bem VIIsus2, que comparte
+  notas con los vecinos, y su bajo de Mi, que suena un cuarto de tono bajo.
+  \fuente{§7.1.}
+\item \textbf{«Los corpus no tienen cuartos de tono.»} Las fundamentales en cuarto de tono se llevan al grado de abajo y su peso
+  se informa aparte: 14.4\,\% del tiempo en Yor Zarad y 3.9\,\% en Sarniezz; en las demás, cero.
+  \fuente{Figura 7.3.}
+\item \textbf{«¿La banda conoce el \emph{radif}?»} No se afirma. El parecido es de escala; una influencia exigiría fuentes
+  externas.
+  \fuente{§8.4.}
+\item \textbf{«Son pocas canciones.»} Son seis, todo el \emph{Vol.~II}, y otras 30 medidas con el mismo programa. Los
+  intervalos de confianza recogen esa incertidumbre.
+  \fuente{§8.3 y §8.5.}
 \item \textbf{Límites que conviene decir primero:}
   \begin{itemize}
-  \item fuera de la banda falla la elección del centro (Tommy the Cat sale en Sol en vez de Mi);
-  \item la síncopa del radar rítmico da lo mismo que el azar;
-  \item la referencia de Utzp no pasó la verificación de oído.
+  \item hay un solo anotador, y las referencias se elaboraron en el mismo proceso en que se construyó el programa;
+  \item solo una canción se reservó para la prueba ciega;
+  \item parte de los criterios se fijó cuando ya se conocían medidas de la banda;
+  \item la referencia de Utzp no pasó la verificación de oído, y Angor no tiene;
+  \item fuera de la banda puede fallar el centro («Tommy the Cat» sale en Sol en vez de Mi);
+  \item la escala en 12 notas no distingue a la banda de Primus, y ninguna conclusión se apoya en ella.
   \end{itemize}
-  \fuente{§5, §9 y §10.}
+  \fuente{§8.4 y §8.5.}
 \end{enumerate}
-
-\vspace{0.3cm}
-\colorbox{azul!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
-\textbf{El hilo en una frase.} La banda toma la forma del rock en loop, la armonía del rock modal y el metro de King
-Gizzard, y le suma grados neutros fijos en dos familias: la frigia (\bem 2+, \bem 6+), que comparte con el radif persa
-y con King Gizzard, y la dórica (7+, 6+, \bem 3+), que ningún corpus medido tiene. El método no
-exagera la novedad: en rock real solo declara «sin vecino» el 5\,\% de las veces.}}
 
 \end{document}
