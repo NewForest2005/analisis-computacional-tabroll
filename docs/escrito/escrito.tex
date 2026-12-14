@@ -120,7 +120,7 @@
 \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
 % Los encabezados de párrafo (\paragraph) no agregan espacio propio: quedan separados como cualquier otro párrafo.
 \titlespacing*{\paragraph}{0pt}{0pt}{1em}
-% Resumen, abstract y agradecimientos: versalitas a la derecha sobre una raya, como en la plantilla.
+% Resumen, abstract, agradecimientos y declaración de uso de IA: versalitas a la derecha sobre una raya, como en la plantilla.
 \newcommand{\preliminar}[1]{\chapter*{\hfill{\normalfont\LARGE\scshape #1}\\[-0.3em]\rule{\textwidth}{0.5pt}}%
   \addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
 
@@ -163,6 +163,8 @@
 
 \pagenumbering{roman}
 \input{capitulos/00_resumen}
+\input{capitulos/00b_agradecimientos}
+\input{capitulos/00c_declaracion_ia}
 
 \tableofcontents
 
@@ -170,7 +172,6 @@
 \pagenumbering{arabic}
 \input{capitulos/01_introduccion}
 \input{capitulos/02_estado_del_arte}
-\input{capitulos/02b_declaracion_ia}
 \input{capitulos/03_marco_teorico}
 \input{capitulos/04_datos}
 \input{capitulos/05_metodologia}

@@ -170,7 +170,7 @@ complementarias, y redacción y revisión del escrito, sus figuras y sus referen
 **Los resultados no los genera un modelo de lenguaje.** Todas las cifras, transcripciones y veredictos se
 obtienen mediante un procedimiento determinista y reproducible (ver [Reproducir los resultados](#reproducir-los-resultados))
 y se validan frente a referencias corregidas de oído. La declaración completa está en el escrito
-([`docs/escrito/`](docs/escrito)), a continuación del estado del arte.
+([`docs/escrito/`](docs/escrito)), en las páginas preliminares, después de los agradecimientos.
 
 ## Cómo citar
 
