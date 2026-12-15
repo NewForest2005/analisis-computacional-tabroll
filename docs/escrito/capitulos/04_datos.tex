@@ -1,46 +1,24 @@
 \chapter{Conjuntos de datos utilizados}\label{cap:datos}
 
-El trabajo se apoya en datos de naturaleza diversa: las canciones objeto de análisis, las
-referencias con que se mide la exactitud del programa, los corpus de estilos con que se comparan los resultados, las
-fuentes documentales sobre la banda y las licencias que regulan el uso de todo ese material. Estos datos desempeñan dos
-papeles distintos: las canciones se miden directamente desde el audio, mientras que los corpus de estilos son
-\emph{simbólicos}: están codificados como notas y acordes escritos y no como grabaciones.
+Los datos del trabajo desempeñan dos papeles distintos: las canciones se miden directamente desde el audio, mientras que
+los corpus de estilos con que se comparan son \emph{simbólicos}, es decir, codificados como notas y acordes escritos y no como
+grabaciones.
 
-Las canciones procesadas con TabRoll24 se agrupan en cinco conjuntos, que resume la tabla~\ref{tab:conjuntos}.
-Todas se analizan a partir del audio oficial, con el mismo \emph{cuaderno} de Python (un documento que integra el código
-y sus resultados) y con los mismos parámetros, de modo que las diferencias entre ellas no pueden atribuirse a ajustes
-particulares del procedimiento.
+Todas las canciones se analizan a partir del audio oficial, con el mismo \emph{cuaderno} de Python (un documento que
+integra el código y sus resultados) y con los mismos parámetros, de modo que las diferencias entre ellas no pueden
+atribuirse a ajustes particulares del procedimiento.
 
-\begin{table}[ht]
-  \centering
-  \caption[Canciones analizadas con TabRoll24.]{Canciones analizadas con TabRoll24. Cada conjunto se indica con su tamaño y con la función que cumple en el trabajo: objeto de estudio, evaluación, control o repertorio de comparación.}\label{tab:conjuntos}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{6.2cm}c>{\raggedright\arraybackslash}X@{}}
-    \toprule
-    Conjunto & Tamaño & Uso \\
-    \midrule
-    Angine de Poitrine, \emph{Vol.~II} & 6 canciones & Objeto de estudio (audio oficial) \\
-    Referencias corregidas de oído & 4 canciones & Evaluación; Yor Zarad, a ciegas \\
-    Primus & 3 canciones & Control sin cuartos de tono: mide el error \\
-    King Gizzard, \emph{Flying Microtonal Banana} (2017) & 9 canciones & Rock en 24-EDO (precedente señalado por analistas) \\
-    Zappa / King Crimson / Gentle Giant & 6 / 6 / 6 canciones & Rock progresivo comparado \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+En total se midieron 36 canciones: las seis del álbum, objeto de estudio; las
+tres de Primus, «Tommy the Cat», «My Name Is Mud» y «Jerry Was a Race Car Driver», control sin cuartos de tono con que se
+mide el error; nueve de King Gizzard, del álbum \emph{Flying Microtonal Banana} (2017), rock en 24-EDO señalado como
+precedente por los analistas; y seis de cada uno de Zappa, King Crimson y Gentle Giant, el rock progresivo comparado.
 
-En total se midieron 36 canciones: las 6 del álbum, las 3 de Primus y 27 pertenecientes a los repertorios comparados;
-las referencias de oído corresponden a canciones del álbum y, por ello, no se suman al total. Las seis canciones del
-álbum son, en su orden, Fabienk, Mata Zyklek, Sarniezz, Utzp, Yor Zarad y Angor, y las de Primus son «Tommy
-the Cat», «My Name Is Mud» y «Jerry Was a Race Car Driver».
+Se entiende por \emph{control} un repertorio en el que se sabe de antemano que el rasgo medido no existe. Como Primus no
+emplea cuartos de tono, todo cuarto de tono que el programa detecte en sus canciones es error de medición, y con él se
+estima el \emph{piso de ruido} del programa: el nivel de error que produce aun cuando no hay cuartos de tono que detectar.
 
-Se entiende por \emph{control} un repertorio en el que se sabe de antemano que el rasgo medido no existe. Primus cumple
-esa función, además de constituir la comparación propia del trabajo: como su música no emplea cuartos de tono, todo
-cuarto de tono que el programa detecte en sus canciones debe atribuirse a error de medición. Con él se estima el
-\emph{piso de ruido} del programa, esto es, el nivel de error que produce aun cuando no hay cuartos de tono que
-detectar.
-
-La evaluación de la exactitud del programa exige transcripciones verificadas que actúen como \emph{referencia} (en
-inglés, \emph{ground truth}), es decir, como el patrón contra el cual se comparan sus salidas. Se elaboraron cuatro, con
-procedimientos distintos según el material disponible para cada canción:
+La exactitud del programa se mide frente a transcripciones verificadas que actúan como \emph{referencia} (en inglés,
+\emph{ground truth}). Se elaboraron cuatro, con procedimientos distintos según el material disponible para cada canción:
 
 \begin{itemize}
   \item \textbf{Fabienk y Sarniezz.} Son transcripciones de Andrew Kahler (\citeyear{kahlerfabienk}, \citeyear{kahlersarniezz}) hechas en
@@ -103,25 +81,20 @@ El pop actual quedó representado por 121 temas de nueve álbumes cuyas progresi
 análisis armónico de canciones populares, en sus infografías de álbumes \citep{hooktheoryalbumes}. Se trata de \emph{30}
 (Adele), \emph{Everything to Everyone} (Reneé Rapp), \emph{Gettin' Old} (Luke Combs), \emph{Happier Than Ever} (Billie
 Eilish), \emph{Midnights} (Taylor Swift), \emph{Montero} (Lil Nas X), \emph{Solar Power} (Lorde), \emph{$-$ (Subtract)}
-(Ed Sheeran) y \emph{Think Later} (Tate McRae), publicados entre 2021 y 2023; el test por bloques considera únicamente
+(Ed Sheeran) y \emph{Think Later} (Tate McRae), publicados entre 2021 y 2023; el test por bloques usa
 los 91 temas que contienen al menos cuatro acordes.
 
-Los dos corpus restantes proceden de tradiciones que emplean intervalos menores que el semitono. El \emph{radif}, repertorio clásico de la
-música persa organizado en sistemas modales llamados \emph{dastgah}, marca esos intervalos con las alteraciones \emph{koron} y \emph{sori}, y es el
-único corpus de la comparación con cuartos de tono en 24-EDO; la conversión realizada en este trabajo comprende 229
-piezas \citep{kanani2025}.
+Los dos corpus restantes proceden de tradiciones con intervalos menores que el semitono. El \emph{radif} persa,
+con sus alteraciones \emph{koron} y \emph{sori} (\textit{Sección~\ref{sec:contexto-musical}}), es el único corpus de la
+comparación con cuartos de tono en 24-EDO; la conversión de este trabajo comprende 229 piezas \citep{kanani2025}.
 
 El corpus indostánico \citep{singh2022}, de música clásica del norte de la India, codifica
 las alturas en 22 \emph{shrutis}, los intervalos mínimos de la teoría india, que al llevarse a 24-EDO caen todos en
 grados regulares; en el bloque de cuartos de tono representa, por tanto, una tradición sin ellos en esa
 cuadrícula, y con 50 piezas no interviene en el veredicto.
 
-La selección de los corpus distinguió, además, dos niveles: no todo corpus disponible interviene en la comparación, y
-no todo corpus que interviene tiene el mismo peso en el veredicto. La
-exclusión de algunos repertorios y el tamaño mínimo exigido a los restantes se precisan a continuación.
-
-\paragraph{Corpus descartados.} SymbTr \citep{karaosmanoglu2012}, con unas 2\,200 piezas de \emph{makam} turco cuyas
-alturas se expresan en \emph{comas de Holder} (la división de la octava en 53 partes), y The Session, un archivo
+\paragraph{Corpus descartados.} SymbTr \citep{karaosmanoglu2012}, con unas 2\,200 piezas de \emph{makam} turco anotadas en comas
+de Holder (\textit{Sección~\ref{sec:contexto-musical}}), y The Session, un archivo
 colaborativo de música folk irlandesa, se convirtieron a bloques de rasgos, pero se retiraron de la comparación final.
 El \emph{maqam} árabe, por su parte, carece de un corpus simbólico abierto equivalente. ProgGP \citep{loth2023}, un corpus de
 tablaturas de metal progresivo que permitiría la comparación con el rock progresivo, solo se facilita a petición de sus
@@ -131,32 +104,29 @@ autores y no estuvo disponible para este trabajo.
 pequeño y disperso casi cualquier canción encuentra vecinos y parece típica. Por esa razón, en las figuras, las
 comparaciones con corpus de menos de 100 piezas (Kostka-Payne, el indostánico y el pop en el test por bloques) llevan un asterisco.
 
-Además de los datos cuantitativos de carácter musical, el estudio se apoya en fuentes documentales sobre la banda, cuya
-función es orientar la formulación de las hipótesis y no aportar mediciones. Las declaraciones de sus integrantes
-proceden de la entrevista concedida a \emph{Noize Magazine} \citep{noize} y del podcast \emph{Aucard de Tours}
-\citep{aucard2026}, en los que los músicos explican con sus propias palabras el modo en que construyen su música.
+Las fuentes documentales sobre la banda orientan la formulación de las hipótesis y no aportan mediciones
+(\textit{Sección~\ref{sec:influencias}}). Las declaraciones de sus integrantes proceden de la entrevista de \emph{Noize
+Magazine} \citep{noize} y del podcast \emph{Aucard de Tours} \citep{aucard2026}, del que se empleó una transcripción de
+trabajo, no oficial, del tramo entre 1:33 y 2:58; en él, Khn describe además la repetición con \emph{crescendo} (aumento
+gradual de la intensidad) y la tradición del rock instrumental en que se inscribe el dúo.
 
-Del podcast se empleó una transcripción de trabajo, no oficial, del tramo comprendido entre 1:33 y 2:58. En él, Khn
-describe el dúo de guitarra y bajo microtonales, la construcción de las canciones por bucles, la repetición con
-\emph{crescendo} (aumento gradual de la intensidad), la relación estructural de su música con el \emph{techno}, la tradición
-del rock instrumental en que se inscriben y el uso de compases de 5 y de 7 tiempos.
+Los análisis externos proceden de
+los videos de Mathémusique \citep{mathemusique2026}, David Bennett \citep{bennett2026} y Levi McClain
+\citep{mcclain2026}; el de Thomas Little \citep{little2019} no trata sobre la banda sino sobre Hába, y solo aporta
+la idea del desplazamiento de campos.
 
-Los análisis externos proceden de los videos de los analistas musicales Mathémusique \citep{mathemusique2026}, David
-Bennett \citep{bennett2026} y Levi McClain \citep{mcclain2026}. El video de Thomas Little \citep{little2019} no trata
-sobre la banda sino sobre Hába, y se utilizó exclusivamente como fuente de la idea del desplazamiento de campos.
+La prensa y las reseñas \citep{weller2026,panm360,progressivesubway2026} se emplearon únicamente para los datos generales
+de la banda y de su instrumento; el número de trastes se determinó a partir del video del concierto de KEXP
+\citep{kexpvideo2026}, y la transcripción de Fabienk publicada en Hooktheory \citep{hooktheoryfabienk} interviene solo en
+la comparación de la sección~\ref{sec:res-hooktheory}.
 
-La prensa y las reseñas \citep{weller2026,panm360,progressivesubway2026} se emplearon únicamente para establecer los
-datos generales de la banda y de su instrumento, mientras que el número de trastes se determinó a partir del video del
-concierto de KEXP \citep{kexpvideo2026}. Por último, la transcripción de Fabienk publicada en Hooktheory
-\citep{hooktheoryfabienk} interviene solo en la comparación de la sección~\ref{sec:res-hooktheory}.
+El uso de este material está sujeto a sus licencias: el audio de la banda no se distribuye, cada corpus conserva la
+licencia de su fuente, y los \emph{pesos} de BS-RoFormer SW (los parámetros obtenidos en su entrenamiento), que no
+declaran licencia, se emplearon solo con fines académicos.
 
-El uso de todo este material está sujeto a las condiciones de sus licencias. El audio de la banda no se distribuye, y
-cada corpus conserva la licencia de su fuente original. Los \emph{pesos} del modelo de separación BS-RoFormer SW, es
-decir, los parámetros obtenidos en su entrenamiento, no declaran una licencia explícita, por lo que se emplearon
-exclusivamente con fines académicos.
-
-En consecuencia, el repositorio del proyecto publica \emph{agregados} (estadísticas derivadas de las piezas, no las
-piezas mismas), \emph{huellas criptográficas} (códigos que identifican de manera unívoca cada archivo sin reproducir su
-contenido), los programas de análisis y los datos del arbitraje, pero no las partituras, las referencias nota a nota que
-derivan de ellas ni los corpus cuya licencia no permite redistribuirlos (\textbf{Tabla~\ref{tab:fuentes}}). De este modo, quien disponga del material original puede comprobar que coincide con el analizado y
+El repositorio publica, por ello, \emph{agregados}
+(estadísticas derivadas de las piezas, no las piezas mismas), \emph{huellas criptográficas} (códigos que identifican de
+manera unívoca cada archivo sin reproducir su contenido), los programas de análisis y los datos del arbitraje, pero no
+las partituras, las referencias nota a nota ni los corpus cuya licencia no permite redistribuirlos
+(\textbf{Tabla~\ref{tab:fuentes}}); quien tenga el material original puede verificarlo con las huellas y
 reproducir los resultados.

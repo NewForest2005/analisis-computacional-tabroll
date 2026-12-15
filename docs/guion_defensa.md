@@ -354,7 +354,7 @@ Por canciones, el pariente más cercano es King Gizzard: lo es de cinco de las s
 **Si preguntan…**
 - **…por qué solo dos canciones en la 3a:** «Son las que muestran los ciclos de 5 y 7. Sarniezz y Utzp van en 4, con
   picos en 16 y 32 corcheas, y Angor en 6, con pico en 24. Yor Zarad repite cada 28, como Fabienk. Las curvas de las 36
-  canciones están en el apéndice H del escrito.»
+  canciones están en el apéndice G del escrito.»
 - **…si el rock progresivo también queda sin vecino:** «Sí: 18 de las 27 canciones comparadas, sin diferencia significativa con
   la banda. Por eso la conclusión no se apoya en ese conteo, sino en los cuartos de tono.»
 - **…por qué King Gizzard, si la banda no lo cita:** «Lo propone Mathémusique. Es un parentesco medido, no una influencia

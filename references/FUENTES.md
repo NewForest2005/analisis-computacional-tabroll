@@ -14,7 +14,7 @@ completas, en formato APA, figuran en la bibliografía del escrito (`docs/escrit
 | Angine de Poitrine, *Full Performance (Live on KEXP)* | Contexto y fragmento de la presentación | [YouTube](https://www.youtube.com/watch?v=0Ssi-9wS1so) |
 | Primus, King Gizzard & the Lizard Wizard, Frank Zappa, King Crimson y Gentle Giant | Control y repertorios de comparación | Ediciones comerciales de cada artista |
 
-Cada archivo de audio de la banda se identifica en el apéndice I del escrito mediante su huella SHA-256, que permite
+Cada archivo de audio de la banda se identifica en el apéndice H del escrito mediante su huella SHA-256, que permite
 comprobar si una copia coincide con la analizada.
 
 ### 1.2. Transcripciones y partituras

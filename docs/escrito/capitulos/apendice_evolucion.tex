@@ -1,8 +1,7 @@
-\chapter{Evolución del método}\label{ap:evolucion}
+\chapter{Evolución del método}\label{ap:evolucion}\solotitulo
 
-El método descrito en la metodología (\textit{Capítulo~\ref{cap:metodologia}}) es el resultado de varias versiones
-sucesivas, cuyo recorrido se reconstruye a continuación: los supuestos iniciales, el primer algoritmo, las primeras
-versiones de la comparación con estilos y la evidencia que el audio aportó en cada paso.
+El método descrito en la metodología (\textit{Capítulo~\ref{cap:metodologia}}) resultó de varias versiones sucesivas, cuyo
+recorrido se reconstruye a continuación.
 
 \section{La idea inicial y la evidencia del audio}\label{sec:idea-inicial}
 
@@ -36,9 +35,8 @@ tono hasta una posición $k_0$ y de semitono a partir de ella,
     f(k_0) \cdot 2^{(k - k_0)/12}, & k > k_0,
   \end{cases}
 \end{equation}
-inspirada en el instrumento de Khn: en el concierto de KEXP \citep{kexpvideo2026} se cuentan, en la guitarra, 30 trastes
-de cuarto de tono seguidos de 6 de semitono, y en el bajo, 24 de cuarto de tono seguidos de 6 de semitono. El método final no presupone
-esa división: mide cada nota con la resolución completa de 24-EDO.
+inspirada en el instrumento de Khn: en el concierto de KEXP \citep{kexpvideo2026}, la guitarra muestra 30 trastes de
+cuarto de tono y 6 de semitono, y el bajo, 24 y 6. El método final no presupone esa división y mide cada nota en 24-EDO.
 
 El punto de partida fue la transcripción de Sarniezz en MuseScore, leída como \emph{piano roll} en un primer cuaderno de
 Python (\textbf{Figura~\ref{fig:primer-cuaderno}}; \textit{Sección~\ref{sec:evolucion-breve}}).
@@ -84,11 +82,11 @@ referencia de oído.
 
 \section{Primeras comparaciones con estilos}\label{sec:primeras-comparaciones}
 
-Antes del test por bloques se ensayaron cinco formas de comparación, cada una corregida por la siguiente.
+Antes del test por bloques se ensayaron cinco formas de comparación, cada una corregida por la siguiente hasta llegar a él.
 
 \begin{enumerate}
-  \item \textbf{Pop de Hooktheory.} La primera comparación fue con nueve álbumes de pop analizados en Hooktheory. La banda resultó
-  distante de todos ellos (\textit{Sección~\ref{sec:res-armonia}}), pero un único estilo no bastaba para situarla.
+  \item \textbf{Pop de Hooktheory.} La banda resultó distante de los nueve álbumes de pop analizados en Hooktheory
+  (\textit{Sección~\ref{sec:res-armonia}}), pero un único estilo no bastaba para situarla.
   \item \textbf{Tarjetas al estilo de Hooktheory.} Las cinco métricas de Hooktheory son percentiles frente a su base de unas
   40\,000 canciones y no se pueden recalcular fuera de ella, así que se usaron valores crudos y las de Hooktheory solo
   como contexto. El resultado es una tarjeta por canción (\textbf{Figura~\ref{fig:tarjeta-mata}}).
@@ -100,26 +98,19 @@ Antes del test por bloques se ensayaron cinco formas de comparación, cada una c
   \item \textbf{Matriz de tipicidad.} Para no depender de umbrales propios, se pasó a ubicar cada canción dentro de la
   distribución real de cada estilo, con corpus: es la matriz de la comparación con estilos
   (\textit{Sección~\ref{sec:comparacion}}).
-  \item \textbf{Radares.} Una figura de radar con una punta por estilo, separada en armonía, melodía y ritmo, resumía el
-  perfil de cada canción (\textbf{Figura~\ref{fig:radar-mata}}). La primera versión ponía cada punta en su propia escala, lo que
-  impedía comparar puntas; se corrigió usando el percentil de tipicidad.
+  \item \textbf{Radares.} Un radar con una punta por estilo, en armonía, melodía y ritmo, resumía cada canción; cada punta
+  tenía su propia escala, lo que impedía compararlas, y se pasó al percentil de tipicidad.
   \item \textbf{Test por bloques.} Finalmente, la comparación se separó en bloques y se calibró con el error medido en
   Primus (\textit{Sección~\ref{sec:comparacion}}).
 \end{enumerate}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.6\textwidth]{mata_zyklek_tarjeta.png}
+  \includegraphics[width=0.55\textwidth]{mata_zyklek_tarjeta.png}
   \caption[Tarjeta de Mata Zyklek.]{Tarjeta de Mata Zyklek. Arriba, centro, modo, tempo, compases, ámbito y acorde más usado; abajo, seis métricas en valores crudos (0--100 o \% del tiempo; no son percentiles). La tarjeta no usa código de color: los rótulos van en gris y los valores, en negro. Compases confiables: 78.3\,\% del tiempo; acierto contra la referencia antes del arbitraje a ciegas: F 66.5 en la melodía y 95.4 en la fundamental.}\label{fig:tarjeta-mata}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{mata_zyklek_radar_estilos.png}
-  \caption[Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre).]{Radar de estilos de Mata Zyklek (versión descartada, 15 de noviembre de 2026). Diagramas de radar con una punta por estilo, en escala de 0 a 100: cuanto más lejos del centro, mayor el parecido. A la izquierda, en azul, la estructura armónica; a la derecha, en naranja, la estructura melódica; el número junto a cada punto da su valor.}\label{fig:radar-mata}
 \end{figure}
 
 La lectura de los cuartos de tono siguió un recorrido análogo. La primera versión medía solo la \emph{cantidad} de tiempo en
 cuartos de tono y atribuía a la banda poca microtonalidad, porque las fundamentales de los acordes rara vez caen en cuarto de
 tono. Después se intentó distinguir el adorno del grado por la duración de la nota, pero ese criterio también encontraba
-«grados» en Primus. Lo que separa a la banda del control es la \emph{concentración} en pocos grados fijos (\textit{Sección~\ref{sec:metodo-cuartos}}).
+«grados» en Primus. La banda se separa del control por la \emph{concentración} en pocos grados fijos (\textit{Sección~\ref{sec:metodo-cuartos}}).

@@ -140,10 +140,10 @@ de tono, aunque la regla del movimiento contrario no siempre se cumple.
 
 La imagen de las dos mitades aparece también en Ivan Wyschnegradsky. En su \emph{Manuel d'harmonie à quarts de ton}
 (1932) describe los doce grados nuevos como la relación entre dos escalas cromáticas, una transportada un cuarto de tono,
-que se parecen a dos peines cuyos dientes encajan \citep[§3, p.~1]{wyschnegradsky2017}. En el mismo manual observa que el
+que se parecen a dos peines cuyos dientes encajan \citep[§3, p.~1]{wyschnegradsky2017}. Observa también que el
 ciclo de terceras neutras recorre las 24 notas y se parte en dos ciclos de quintas, separados por una tercera neutra
 \citep[§10, p.~5]{wyschnegradsky2017}. Es la proposición~\ref{prop:campos} vista desde la tercera neutra: como
-$\mcd(7, 24) = 1$, sumar 7 recorre todo $\mathbb{Z}_{24}$, y sumar 7 dos veces es sumar 14, la quinta, que no abandona el
+$\mcd(7, 24) = 1$, sumar 7 recorre todo $\mathbb{Z}_{24}$, y sumar 7 dos veces es sumar 14, la quinta, que no sale del
 campo.
 
 El manual permite comprender, además, por qué funciona la regla de Hába: dos escalas de cuartos de tono en movimiento contrario que
@@ -264,10 +264,10 @@ microtonales: el \emph{koron}, que baja una nota aproximadamente un cuarto de to
 \paragraph{King Gizzard and the Lizard Wizard.} En \emph{Flying Microtonal Banana} (2017) la banda australiana usó
 guitarras y bajos con trastes de cuarto de tono, es decir, el mismo 24-EDO que Angine de Poitrine; la nota de
 lanzamiento del álbum termina con «24-TET EVERYBODY» \citep{kinggizzard2017}. Es el precedente más cercano en el rock y
-por eso entra en la comparación (\textit{Sección~\ref{sec:repertorios}}).
+por ello entra en la comparación (\textit{Sección~\ref{sec:repertorios}}).
 
 En una canción construida con \emph{looper}, cada nueva capa se suma a las anteriores (\emph{overdub}, sobregrabación).
-El procedimiento le da tres propiedades: las dos primeras favorecen el método, y la tercera lo dificulta:
+El procedimiento le da tres propiedades; las dos primeras favorecen el método, y la tercera lo dificulta:
 \begin{enumerate}
   \item \textbf{Periodicidad:} dentro de una sección, el audio se repite con un periodo fijo, el largo del bucle. Esto
     permite promediar entre vueltas y descartar notas que no se repiten (\textit{Sección~\ref{sec:met-consenso}}).
@@ -282,8 +282,9 @@ El procedimiento le da tres propiedades: las dos primeras favorecen el método, 
 
 Un audio digital es una sucesión de amplitudes $x[n] = x(n/f_s)$, con $f_s$ la frecuencia de muestreo (el número de
 muestras por segundo). Para saber qué frecuencias suenan en cada instante, la señal se divide en tramos breves y a cada uno se
-le aplica la transformada discreta de Fourier, que lo descompone en componentes sinusoidales. El resultado, función del
-tiempo y de la frecuencia, es la \emph{transformada de Fourier de tiempo corto}:
+le aplica la \emph{transformada rápida de Fourier} (FFT, por \emph{Fast Fourier Transform}), el algoritmo que calcula la
+transformada discreta de Fourier y descompone el tramo en componentes sinusoidales. El resultado es una función del
+tiempo y de la frecuencia:
 \begin{align*}
   X(m, k) &= \sum_{n=0}^{N-1} x[n + m\Delta]\, w[n]\, e^{-2\pi i k n / N}, &
   f_k &= \frac{k f_s}{N},
@@ -418,7 +419,7 @@ se distinguen solo por la tercera; las suspendidas reemplazan la tercera por la 
 
 Piston distingue además grados tonales (I, IV y V, los que definen la tonalidad), casi tonal (II) y modales (III y VI), y
 propone una medida del centro en tres partes para música sin dominante, que este trabajo adapta para el centro de cada
-tramo (\textit{Sección~\ref{sec:armonia-metodo}}). Piston deja fuera las escalas microtonales \citep[p.~474]{piston1987}; por eso,
+tramo (\textit{Sección~\ref{sec:armonia-metodo}}). Piston deja fuera las escalas microtonales \citep[p.~474]{piston1987}; por ello,
 en este trabajo, los grados en cuarto de tono reciben una función \emph{neutra}.
 
 Con fundamental $x \in \mathbb{Z}_{24}$, las tríadas mayor, menor y neutra son $\{x, x+8, x+14\}$, $\{x, x+6, x+14\}$ y
@@ -481,7 +482,7 @@ tríadas neutras con fundamentales $x+17$ y $x+7$, de paridad contraria a la de 
 La acción de $P$ sobre la tríada neutra corresponde a la simetría que señala Wyschnegradsky: la inversión que
 intercambia la fundamental y la quinta deja el acorde invariante, como ocurre con los acordes aumentado y disminuido. Para el análisis, la
 consecuencia es que ninguna de las tres transformaciones lleva una tríada mayor o menor a otro campo: un cambio así
-solo puede ser una transposición impar, y por eso forma una clase propia, la microtonal, al clasificar los cambios de
+solo puede ser una transposición impar, y por ello forma una clase propia, la microtonal, al clasificar los cambios de
 fundamental (\textit{Sección~\ref{sec:pasos}}).
 
 \citet{riemann1893} agrupa los acordes en tres funciones, o papeles respecto de la tónica: \emph{tónica},
@@ -489,7 +490,7 @@ el reposo; \emph{subdominante}, el alejamiento; y \emph{dominante}, la tensión 
 
 El método asigna a cada grado una función con criterios explícitos. \fl III, III y VI son \emph{tónica relativa},
 porque comparten dos notas con el acorde de tónica. \fl VII es \emph{dominante modal}: carece de \emph{sensible}, la nota
-un semitono bajo la tónica que tiende a resolver en ella, y por eso se le llama también \emph{subtónica}. II mayor es
+un semitono bajo la tónica que tiende a resolver en ella, y por ello se le llama también \emph{subtónica}. II mayor es
 \emph{dominante de la dominante}, porque prepara a V como V prepara a I; \fl II es la \emph{napolitana}; \fl VI, una
 \emph{mixtura}, un acorde tomado del modo menor; y \sh IV, a un \emph{tritono} (seis semitonos) de la tónica, queda sin
 función.
@@ -520,7 +521,11 @@ $2 + \langle 3 \rangle$. Con el centro en 0, la clase $\langle 3 \rangle = \{\ma
 el de dominante; y $2 + \langle 3 \rangle = \{\mathrm{II}, \mathrm{IV}, \fl\mathrm{VI}, \mathrm{VII}\}$, el de
 subdominante.
 
-\paragraph{Extensión a 24-EDO (propuesta de este trabajo).} Un grado en cuarto de tono cae entre dos ejes vecinos.
+\paragraph{Extensión a 24-EDO (propuesta de este trabajo).} Los tres ejes de Lendvai (tónica, dominante y subdominante)
+solo clasifican las doce clases regulares. Un grado en cuarto de tono queda a medio camino entre dos grados regulares
+separados por un semitono, y estos pertenecen siempre a ejes distintos, porque el eje es el grado módulo 3 y dos grados
+vecinos difieren en 1: \fl2+, por ejemplo, está entre \fl II, del eje de dominante, y II, del de subdominante. Los
+cuartos de tono forman, a su vez, tres ejes propios.
 
 \begin{proposicion}\label{prop:ejes-neutros}
 La tercera menor mide 6 pasos de cuarto de tono, y el subgrupo $\langle 6 \rangle = \{0, 6, 12, 18\}$ de $\mathbb{Z}_{24}$
@@ -608,7 +613,7 @@ es
 \end{equation}
 Se adoptan las convenciones $0 \log_2 (0/q) = 0$ para todo $q \ge 0$ y $p \log_2 (p/0) = +\infty$ si $p > 0$, que
 prolongan la fórmula por continuidad. La divergencia no es simétrica y es infinita si $Q_i = 0$ en alguna clase con
-$P_i > 0$; por eso se usa la divergencia de Jensen-Shannon \citep{lin1991}:
+$P_i > 0$; por ello se usa la divergencia de Jensen-Shannon \citep{lin1991}:
 \begin{equation}
   D_{\mathrm{JS}}(P, Q) = \tfrac12 D_{\mathrm{KL}}(P \,\|\, M) + \tfrac12 D_{\mathrm{KL}}(Q \,\|\, M),
   \qquad M = \tfrac12 (P + Q).
@@ -866,7 +871,7 @@ De $Y = U D V^{\top}$ y $U^{\top} U = I$ se sigue $Y^{\top} Y = V D^{\top} D V^{
 $Y^{\top} Y v_j = \sigma_j^2 v_j$: las columnas $v_1, \dots, v_{12}$ de $V$ son vectores propios de $Y^{\top} Y$, con
 valores propios $\sigma_1^2 \ge \sigma_2^2 \ge \dots \ge 0$, y forman una base ortonormal porque $V$ es ortogonal.
 Ortonormal significa que $v_j^{\top} v_l = 0$
-si $j \ne l$ y $v_j^{\top} v_j = 1$; por eso las coordenadas de $w$ en esa base son $\alpha_j = v_j^{\top} w$ y
+si $j \ne l$ y $v_j^{\top} v_j = 1$; por ello las coordenadas de $w$ en esa base son $\alpha_j = v_j^{\top} w$ y
 $\sum_j \alpha_j^2 = \|w\|^2 = 1$.
 
 En estas coordenadas,
